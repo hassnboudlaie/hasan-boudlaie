@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103933">
+  <meta name="description" content="کارگاه چهار‌ساعته ارتباط اثربخش، پاسخ‌گویی و مذاکره ویژه مدیران و مسئولان مدارس کیش">
+  <title>گفت‌وگو در مدرسه | کارگاه مدیران مدارس کیش</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="course.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">رفتن به محتوای اصلی</a>
+  <header class="masthead">
+    <div class="shell header-inner">
+      <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none"><path d="M5 8.5h22v14H16l-5 4v-4H5zM10 14h12m-12 4h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span><span><strong>گفت‌وگو در مدرسه</strong><small>کارگاه مدیران مدارس کیش</small></span></a>
+      <nav aria-label="بخش‌های کارگاه">
+        <a href="#agenda">طرح درس</a><a href="#practice">تمرین‌ها</a><a href="#assessment">ارزشیابی</a>
+      </nav>
+      <button class="outline screen-only" id="print" type="button">چاپ طرح درس</button>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> کارگاه حضوری · جزیره کیش</p>
+        <h1 id="title">گفت‌وگو<br> در مدرسه</h1>
+        <p class="hero-subtitle">ارتباط اثربخش، پاسخ‌گویی و مذاکره<br class="desktop"> با والدین و معلمان</p>
+        <p class="hero-detail">ویژه مدیران، معاونان و مسئولان مدارس جزیره کیش</p>
+        <p class="print-only">مدرس: دکتر حسن بودلایی</p>
+        <a class="primary" href="#agenda">مشاهده مسیر کارگاه <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-visual">
+        <img src="kish.webp" width="1024" height="768" alt="ساحل مرجانی جزیره کیش در خلیج فارس" fetchpriority="high">
+        <figcaption><span aria-hidden="true">◉</span> ساحل کیش، خلیج فارس</figcaption>
+      </figure>
+    </section>
+
+    <section class="overview" aria-label="مشخصات کارگاه">
+      <div><strong>۴ ساعت</strong><span>کارگاه حضوری با یک نوبت استراحت</span></div>
+      <div><strong>۳ موقعیت تمرینی</strong><span>گفت‌وگو با والد، معلم و مذاکره سه‌جانبه</span></div>
+      <div><strong>۱ برنامه هفت‌روزه</strong><span>به‌کارگیری یک مهارت در مدرسه</span></div>
+    </section>
+
+    <section class="section" id="agenda">
+      <div class="section-heading">
+        <div><p class="section-label">طرح درس</p><h2>مسیر چهار‌ساعته کارگاه</h2></div>
+        <p>از شنیدن نگرانی تا رسیدن به توافق و پیگیری آن</p>
+      </div>
+      <div class="agenda-layout">
+        <div class="timeline" id="timeline"></div>
+        <aside class="outcomes">
+          <p class="section-label">خروجی‌های یادگیری</p>
+          <h3>پس از کارگاه چه می‌توانید انجام دهید؟</h3>
+          <ul class="ticks">
+            <li>با سؤال باز و بازگویی دقیق، نگرانی والد یا معلم را روشن کنید.</li>
+            <li>برای درخواست خانواده، مسئول رسیدگی و زمان پاسخ تعیین کنید.</li>
+            <li>در مذاکره، منافع طرفین را از درخواست اولیه جدا کنید و گزینه بسازید.</li>
+            <li>به معلم بازخورد رفتاری بدهید و اقدام بعدی را با او مشخص کنید.</li>
+          </ul>
+          <div class="progress-area screen-only">
+            <div><strong>پیشرفت شما</strong><output id="progress-text" aria-live="polite"></output></div>
+            <progress id="progress" max="6" value="0" aria-label="پیشرفت در بخش‌های آموزشی"></progress>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section practice" id="practice">
+      <div class="section-heading">
+        <div><p class="section-label">تمرین کارگاهی</p><h2>موقعیت‌های گفت‌وگو</h2></div>
+        <p>یک موقعیت را انتخاب کنید و پاسخ خود را با نمونه مقایسه کنید.</p>
+      </div>
+      <div class="practice-layout">
+        <div class="practice-card">
+          <fieldset id="scenario-selector" class="scenario-selector"><legend class="sr-only">انتخاب موقعیت تمرینی</legend></fieldset>
+          <div id="scenario-card"></div>
+        </div>
+        <aside class="rubric">
+          <p class="section-label">بازخورد همتا</p>
+          <h3>چک‌لیست مشاهده‌گر</h3>
+          <p>پس از هر دور، هر رفتار قابل مشاهده را علامت بزنید و یک نمونه برای بازخورد بیاورید.</p>
+          <div id="criteria"></div>
+          <button id="clear-criteria" class="outline screen-only" type="button">پاک‌کردن علامت‌ها</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section assessment" id="assessment">
+      <div class="section-heading">
+        <div><p class="section-label">پایان کارگاه</p><h2>ارزشیابی و اقدام بعدی</h2></div>
+        <p>پاسخ‌تان را بسنجید و یک رفتار را برای هفته آینده انتخاب کنید.</p>
+      </div>
+      <div class="assessment-layout">
+        <form id="quiz" class="plain-card">
+          <h3>آزمون موقعیتی</h3>
+          <div id="questions"></div>
+          <button type="submit" class="primary screen-only">مشاهده نتیجه</button>
+          <p id="score" role="status"></p>
+        </form>
+        <form id="action" class="plain-card action-card">
+          <h3>برنامه اقدام هفت‌روزه</h3>
+          <p>فقط موقعیت را شرح دهید. نام، نمره یا اطلاعات شخصی دانش‌آموز را وارد نکنید.</p>
+          <label for="action-situation">در چه موقعیتی؟</label>
+          <input id="action-situation" name="situation" required maxlength="160" placeholder="مثال: اولین تماس پیگیری با یکی از والدین">
+          <label for="action-behavior">چه رفتاری را تمرین می‌کنم؟</label>
+          <input id="action-behavior" name="behavior" required maxlength="200" placeholder="مثال: قبل از پاسخ، نگرانی والد را بازگو می‌کنم.">
+          <label for="action-time">چه زمانی و با چه نشانه‌ای پیگیری می‌کنم؟</label>
+          <input id="action-time" name="time" required maxlength="200" placeholder="مثال: هفته آینده، ثبت اقدام و موعد در دفتر پیگیری">
+          <button type="submit" class="primary screen-only">ذخیره روی این دستگاه</button>
+          <p id="saved" role="status">یادداشت‌ها فقط در مرورگر همین دستگاه ذخیره می‌شوند.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="facilitator">
+      <details class="plain-card facilitator"><summary>راهنمای اجرای مدرس</summary>
+        <p><strong>آماده‌سازی.</strong> صندلی‌ها را برای کار دونفره و سه‌نفره بچینید. طرح درس، موقعیت‌ها و چک‌لیست مشاهده‌گر را روی صفحه یا در برگه چاپی ارائه کنید. زمان هر فعالیت را به شرکت‌کنندگان اعلام کنید.</p>
+        <p><strong>بازخورد.</strong> بعد از هر تمرین، ابتدا برداشت فرد از عملکردش را بپرسید. مشاهده‌گر یک رفتار مؤثر و یک تغییر مشخص پیشنهاد می‌دهد. از فرد بخواهید جمله کلیدی را دوباره اجرا کند.</p>
+        <p><strong>سنجش و انتقال.</strong> پاسخ آغاز و پایان را با چک‌لیست مشترک مقایسه کنید. معیار پیشنهادی تمرین، مشاهده دست‌کم ۳ رفتار از ۴ رفتار است. در پایان، برنامه اقدام هفت‌روزه را فردی ثبت کنید و زمان مرور آن را در مدرسه تعیین کنید.</p>
+        <p><strong>حریم گفت‌وگو.</strong> مثال‌ها ساختگی‌اند. نمونه‌های واقعی را بی‌نام مطرح کنید و موارد حساس را از مسیر مصوب مدرسه پیگیری کنید.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="shell footer"><strong>گفت‌وگو در مدرسه · دکتر حسن بودلایی</strong><span>عکس ساحل <a href="https://commons.wikimedia.org/wiki/File:Ile-Kish-Iran.jpg" lang="fr" dir="ltr">Turquoise Persane</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" dir="ltr">CC BY-SA 4.0</a> · تبدیل به WebP و برش نمایشی</span></footer>
+</body>
+</html>
