@@ -110,7 +110,7 @@
         (item.score == null ? '' : ' · ' + digits.format(item.score) + ' از ۲۰') + '</span></div><p class="portfolio-meta">ثبت ' +
         date(item.submitted_at) + '</p>' + (item.feedback ? '<p class="portfolio-copy">بازخورد مدرس · ' + escape(item.feedback) + '</p>' : '') + '</article>') : "") +
       group("حضور و غیاب", [...attendance].sort((a, b) => a.session_no - b.session_no), item => '<div class="portfolio-session portfolio-line"><strong>جلسه ' +
-        digits.format(item.session_no) + '</strong><span>' + classroomStatus[item.status] + ' · ' + date(item.checked_at) + '</span></div>') +
+        digits.format(item.session_no) + '</strong><span>' + (item.status === 'absent' ? 'غایب' : classroomStatus[item.status]) + ' · ' + date(item.checked_at) + '</span></div>') +
       '</section>';
   }
 
