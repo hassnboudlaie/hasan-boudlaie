@@ -99,7 +99,7 @@
         (teacher ? '<a class="btn" href="./index.html?view=caseReviews">مشاهده پاسخ‌ها و ارزیابی کیس</a>' : '') + '</div>').join("");
     }
     function participationStatus(session) {
-      return participation.filter(item => item.session_no === session).map(item => '<div class="portfolio-session"><div class="portfolio-line"><strong>مشارکت گروهی جلسه ' + digits.format(session) + '</strong><span>امتیاز ' + digits.format(item.score) + (item.recoverable ? ' · قابل جبران' : '') + '</span></div><p class="portfolio-copy">' + escape(item.feedback) + '</p><p class="portfolio-meta">ثبت ' + date(item.recorded_at) + '</p></div>').join('');
+      return participation.filter(item => item.session_no === session).map(item => '<div class="portfolio-session"><div class="portfolio-line"><strong>' + (item.score == null ? 'مشارکت کلاسی جلسه ' : 'مشارکت گروهی جلسه ') + digits.format(session) + '</strong><span>' + (item.score == null ? 'مشارکت داشت' : 'امتیاز ' + digits.format(item.score) + (item.recoverable ? ' · قابل جبران' : '')) + '</span></div><p class="portfolio-copy">' + escape(item.feedback) + '</p><p class="portfolio-meta">ثبت ' + date(item.recorded_at) + '</p></div>').join('');
     }
     return '<section class="card" id="classroomHistory"><h2>فعالیت‌های کلاسی</h2><h3>وضعیت آزمون و تحلیل کیس هر جلسه</h3>' +
       (current.length ? current.map(quiz => '<section style="border:1px solid #9994;border-radius:12px;padding:.5rem;margin:.5rem 0"><h4 style="margin:.25rem .5rem">جلسه ' + digits.format(quiz.session) +
