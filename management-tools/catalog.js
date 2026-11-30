@@ -169,12 +169,12 @@ window.HB_TOOL_CATALOG = [
       },
       {
         "id": "strategy-19",
-        "fa": "شاخص‌های کلیدی عملکرد",
-        "en": "KPI",
-        "desc": "تعریف و پایش شاخص‌ها",
-        "href": "../strategic-management/?page=resources%2Fonline-guides%2Fkpi-guide",
-        "note": "راهنمای موجود",
-        "status": "guide"
+        "fa": "داشبورد مدیریتی و شاخص‌های کلیدی عملکرد",
+        "en": "Management Dashboard / KPI Studio",
+        "desc": "فرهنگ ۵۲ شاخص در ۸ حوزه، فرمول، مثال، محاسبه، تعیین هدف و ثبت عملکرد دوره‌ای، خروجی CSV و PDF.",
+        "href": "./kpi-dashboard/",
+        "note": "نسخه تعاملی با ذخیره محلی؛ راهنمای عمومی KPI در بخش مدیریت استراتژیک نیز محفوظ است.",
+        "status": "available"
       },
       {
         "id": "strategy-20",
