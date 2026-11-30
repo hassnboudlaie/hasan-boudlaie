@@ -1,0 +1,90 @@
+/* HB Unified Experience — shared visual tokens, navigation and workspace. */
+@font-face{font-family:HBVazirmatn;src:url('./assets/fonts/Vazirmatn.woff2') format('woff2');font-weight:100 900;font-display:swap}
+body.hb-unified{--hb-bg:#f7f8f5;--hb-paper:#fff;--hb-ink:#193831;--hb-muted:#576e65;--hb-line:#dce5de;--hb-primary:#16483f;--hb-gold:#ad8454;--bg:var(--hb-bg);--paper:var(--hb-paper);--surface:#fff;--ink:var(--hb-ink);--line:var(--hb-line);background:var(--hb-bg);color:var(--hb-ink)}
+html[lang=fa] body.hb-unified,html[lang=fa] .hb-unified :where(button,input,select,textarea){font-family:HBVazirmatn,Vazirmatn,Tahoma,sans-serif}
+html[lang=fa] .hb-unified :where(h1,h2,h3,h4){font-family:HBVazirmatn,Vazirmatn,Tahoma,sans-serif;letter-spacing:0;line-height:1.55}
+.hb-unified :focus-visible{outline:3px solid #ad8454;outline-offset:3px}
+.hb-unified .topbar,.hb-unified .site-header{background:#ffffffed;border-bottom:1px solid var(--hb-line);box-shadow:none}
+.hb-unified .nav-wrap{min-height:70px;gap:14px}
+.hb-unified .brand-mark{background:var(--hb-primary);border-radius:11px;width:40px;height:40px}
+.hb-unified .brand-info small{font-size:.64rem;letter-spacing:.04em}
+.hb-unified .topnav,.hb-unified .navlinks{gap:clamp(10px,1.4vw,20px)}
+.hb-unified .topnav>a,.hb-unified .navlinks>a{font-size:.88rem;font-weight:650;white-space:nowrap}
+.hb-unified .hb-more{position:relative;min-width:0}
+.hb-unified .hb-more summary{list-style:none;cursor:pointer;font-size:.88rem;font-weight:650;padding:9px 0;color:var(--hb-muted);white-space:nowrap}
+.hb-unified .hb-more summary::-webkit-details-marker{display:none}
+.hb-unified .hb-more summary:after{content:'⌄';margin-inline-start:6px;color:var(--hb-muted)}
+.hb-unified .hb-more[open] summary:after{content:'⌃'}
+.hb-unified .hb-more-menu{position:absolute;inset-inline-end:0;top:calc(100% + 8px);min-width:190px;background:white;border:1px solid var(--hb-line);border-radius:13px;padding:8px;box-shadow:0 12px 30px #19383113;z-index:90}
+.hb-unified .hb-more-menu a{display:block;padding:10px 12px;border-radius:8px;color:var(--hb-ink);font-size:.88rem}
+.hb-unified .hb-more-menu a:hover,.hb-unified .hb-more-menu a[aria-current=page]{background:#edf4ef}
+.hb-unified .btn{border-radius:10px;box-shadow:none}
+.hb-unified .hb-hero{padding-block:clamp(25px,4.7vw,62px);gap:clamp(24px,5vw,68px);grid-template-columns:minmax(0,1.8fr) minmax(210px,.8fr)}
+.hb-unified .hb-hero h1{font-size:clamp(2rem,4vw,3.55rem);max-width:20ch}
+.hb-unified .hb-profile{max-width:310px;justify-self:end;border-radius:18px;padding:8px}
+.hb-unified .hb-profile img{border-radius:12px;aspect-ratio:4/4.15}
+.hb-unified .hb-lead{font-size:clamp(.95rem,1.4vw,1.08rem);margin-block:14px 20px}
+.hb-unified .hb-section{padding-block:clamp(24px,4vw,48px)}
+.hb-unified .hb-heading{margin-bottom:16px}
+.hb-unified .hb-service,.hb-unified .hb-case,.hb-unified .hb-banner{border:1px solid var(--hb-line);border-radius:15px;box-shadow:none}
+.hb-unified .hb-service,.hb-unified .hb-case{padding:clamp(16px,2.1vw,24px)}
+.hb-unified .hb-work{background:#eef3ef}
+.hb-unified .hb-workspace{margin-block:12px 24px;padding:clamp(17px,2.6vw,27px);border:1px solid var(--hb-line);border-radius:18px;background:#fff}
+.hb-unified .hb-workspace-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.hb-unified .hb-workspace h2{font-size:clamp(1.2rem,2.2vw,1.65rem);margin:0}
+.hb-unified .hb-workspace-head p{font-size:.83rem;color:var(--hb-muted);margin:0}
+.hb-unified .hb-workspace-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hb-unified .hb-workspace-card{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;padding:16px;border:1px solid var(--hb-line);border-radius:13px;background:#fafbf9;text-decoration:none;color:var(--hb-ink);transition:background .15s,border-color .15s}
+.hb-unified .hb-workspace-card:hover{background:#edf4ef;border-color:#94b3a3}
+.hb-unified .hb-workspace-card[aria-current=page]{background:#edf4ef;border-color:#94b3a3}
+.hb-unified .hb-workspace-card strong{font-size:.96rem;line-height:1.55}
+.hb-unified .hb-workspace-card small{font-size:.78rem;color:var(--hb-muted);line-height:1.7}
+.hb-unified .hb-workspace-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#e6efe8;color:#16483f}
+.hb-unified .hb-workspace-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hb-unified .hub-hero{padding-block:20px 10px}
+.hb-unified .hub-card{background:#16483f;border-radius:17px;padding:clamp(18px,3vw,30px);box-shadow:none}
+.hb-unified .hub-card h1{font-size:clamp(1.6rem,3vw,2.35rem);max-width:unset}
+.hb-unified .hub-card p{font-size:.94rem;margin-top:5px}
+.hb-unified .hub-card .install-feedback:empty{display:none}
+.hb-unified .hub-quick-section{border:0;margin:20px 0;padding:0}
+.hb-unified .hub-heading{font-size:1.35rem;margin:20px 0 10px}
+.hb-unified .super-controls{gap:10px;margin:12px 0}
+.hb-unified .super-search{width:100%;max-width:660px}
+.hb-unified .super-search input{border-color:var(--hb-line);background:white;border-radius:12px}
+.hb-unified .super-filters{gap:6px}
+.hb-unified .super-filters button{font-size:.82rem;min-height:40px;padding:7px 12px;border-color:var(--hb-line)}
+.hb-unified .super-directory{gap:12px}
+.hb-unified .super-group{border:1px solid var(--hb-line);border-radius:15px;background:#fff;padding:12px 16px}
+.hb-unified .super-group-head{margin:0}
+.hb-unified .super-group-head h3{font-size:1rem}
+.hb-unified .hb-group-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;background:transparent;border:0;color:var(--hb-ink);font:inherit;text-align:start;padding:4px 0}
+.hb-unified .hb-group-toggle:after{content:'＋';color:#427461;font-size:1.2rem}
+.hb-unified .hb-group-toggle[aria-expanded=true]:after{content:'−'}
+.hb-unified .hb-group-toggle .group-count{margin-inline-start:auto;font-size:.76rem;background:#edf3ee;color:#365b49}
+.hb-unified .super-grid{margin-top:12px;gap:9px}
+.hb-unified .super-grid[hidden]{display:none!important}
+.hb-unified .super-app-entry{border-radius:11px;background:#fafbf9;min-height:82px}
+.hb-unified .super-app-entry>.super-app-link{min-height:80px!important;gap:9px}
+.hb-unified .super-app-media{width:42px;height:42px;min-width:42px;border-radius:10px}
+.hb-unified .super-app-meta strong{font-size:.88rem}
+.hb-unified .super-app-meta small{font-size:.75rem;line-height:1.65;color:#576e65}
+.hb-unified .hb-expand{background:white;border:1px solid var(--hb-line);padding:7px 12px;min-height:40px;border-radius:9px;color:var(--hb-primary);font:inherit;font-size:.83rem}
+.hb-unified .hb-directory-title{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.hb-unified .hb-directory-title .hub-heading{margin:0}
+.hb-unified .hb-install-link{font-size:.83rem;color:var(--hb-primary);text-decoration:underline;text-underline-offset:3px}
+.hb-unified .hub-site-links{margin-block:28px 15px}
+.hb-unified .footer{padding-block:24px}
+@media(max-width:1050px){.hb-unified .hb-workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hb-unified .hb-more-menu{position:static;box-shadow:none;min-width:0;margin-top:3px}.hb-unified .hb-more summary{padding:10px 14px}.hb-unified .navlinks .hb-more{grid-column:1/-1}}
+@media(max-width:620px){.hb-unified .container{width:calc(100% - 24px)}.hb-unified .hb-hero{grid-template-columns:1fr;padding-block:22px;gap:18px}.hb-unified .hb-profile{justify-self:stretch;max-width:100%;display:flex;align-items:center;gap:12px}.hb-unified .hb-profile img{width:72px;height:78px;object-fit:cover}.hb-unified .hb-hero h1{font-size:1.95rem}.hb-unified .hb-workspace{padding:12px}.hb-unified .hb-workspace-card{padding:12px;gap:5px}.hb-unified .hb-workspace-card strong{font-size:.9rem}.hb-unified .hb-workspace-card small{font-size:.74rem}.hb-unified .hb-workspace-icon{width:33px;height:33px}.hb-unified .super-group{padding:10px 12px}.hb-unified .hub-card{gap:12px}.hb-unified .hub-card .btn{align-self:flex-start;min-height:42px}.hb-unified .super-filters{flex-wrap:nowrap;overflow-x:auto;padding-block:3px 7px;scrollbar-width:thin}.hb-unified .super-filters button{flex:none}.hb-unified .super-app-entry{min-height:76px}.hb-unified .super-app-entry>.super-app-link{min-height:74px!important}.hb-unified .brand-info small{display:none}}
+@media(prefers-reduced-motion:reduce){.hb-unified *{scroll-behavior:auto!important;transition:none!important}}
+/* Toolkit and KPI share the same visual palette without changing calculation logic. */
+body.hb-tool-surface{background:#f7f8f5;color:#193831;font-family:HBVazirmatn,Vazirmatn,Tahoma,sans-serif}
+.hb-tool-surface .hero{background:#16483f;border-radius:17px;padding:clamp(19px,3vw,30px)}
+.hb-tool-surface .hero h1{font-size:clamp(23px,3vw,34px);line-height:1.5}
+.hb-tool-surface .panel,.hb-tool-surface .tool,.hb-tool-surface .card{border-color:#dce5de;border-radius:13px;box-shadow:none}
+.hb-tool-surface .nav{border-bottom:1px solid #dce5de;padding-bottom:12px}
+.hb-tool-surface .nav a{font-size:.88rem;text-decoration:none}
+.hb-tool-surface .chips{gap:6px}
+.hb-tool-surface .tool h3,.hb-tool-surface .card h3{line-height:1.6}
+@media(max-width:620px){.hb-tool-surface .chips{flex-wrap:nowrap;overflow-x:auto;padding-block:3px 7px}.hb-tool-surface .chips button{flex:none}.hb-tool-surface .hero .metrics{margin-top:13px}}
