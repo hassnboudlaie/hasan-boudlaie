@@ -202,6 +202,24 @@ window.HB_TOOL_CATALOG = [
         "href": "https://hassnboudlaie.github.io/behparvar-leadership-lab/okr/",
         "note": "نسخه اختصاصی به‌پرور",
         "status": "restricted"
+      },
+      {
+        "id": "ceo-100-questions",
+        "fa": "۱۰۰ سؤال کلیدی مدیرعامل",
+        "en": "100 Questions for the CEO",
+        "desc": "چک‌لیست خودارزیابی مدیرعامل در پنج حوزه: رهبری و راهبرد، تعالی مالی و عملیاتی، مدیریت کارکنان و فرهنگ، بازار و مشتری، فناوری و انطباق بین‌المللی. هر حوزه ۲۰ سؤال.",
+        "href": null,
+        "note": "منبع اولیه: اینفوگرافیک Industrial Knowledge؛ طراحی پرسشنامه و اعتبارسنجی پیش از فعال‌سازی.",
+        "status": "planned"
+      },
+      {
+        "id": "four-golden-voices",
+        "fa": "چهار صدای کلیدی مدیریت",
+        "en": "Four Golden Voices of Management (VOB / VOC / VOE / VOP)",
+        "desc": "تلفیق صدای کسب‌وکار (VOB)، مشتری (VOC)، کارکنان (VOE) و فرایند (VOP) برای تصمیم‌گیری متوازن و بهبود مستمر.",
+        "href": null,
+        "note": "منبع اولیه: اینفوگرافیک Industrial Knowledge؛ طراحی داشبورد چهار منظر و اعتبارسنجی پیش از فعال‌سازی.",
+        "status": "planned"
       }
     ]
   },
