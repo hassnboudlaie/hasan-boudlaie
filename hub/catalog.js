@@ -82,6 +82,12 @@
   if(clear)clear.hidden=!recent.length;
   syncFavoriteControls();
  }
+ const groupPanels=new Map(),expandedGroups=new Set();
+ const expandAll=document.getElementById('hbExpandAll');
+ function setPanel(group,open){const p=groupPanels.get(group);if(!p)return;p.grid.hidden=!open;p.button.setAttribute('aria-expanded',String(open))}
+ function syncExpand(){if(!expandAll)return;const visible=groups.filter(g=>!g.hidden&&groupPanels.has(g));const open=visible.length>0&&visible.every(g=>!groupPanels.get(g).grid.hidden);const label=expandAll.querySelector('span');if(label){label.dataset.en=open?'Collapse all':'Expand all';label.dataset.fa=open?'بستن همه':'باز کردن همه';label.textContent=translate(label.dataset.en,label.dataset.fa)}expandAll.hidden=!visible.length;expandAll.setAttribute('aria-expanded',String(open))}
+ for(const group of groups){const head=group.querySelector('.super-group-head'),grid=group.querySelector('.super-grid'),title=head?.querySelector('h3'),badge=head?.querySelector('.group-count');if(!head||!grid||!title||!badge)continue;const button=document.createElement('button');button.type='button';button.className='hb-group-toggle';const name=document.createElement('span');name.textContent=title.textContent;for(const k of ['en','fa'])if(title.dataset[k])name.dataset[k]=title.dataset[k];grid.id='hb-group-'+group.dataset.group;button.setAttribute('aria-controls',grid.id);button.append(name,badge);head.replaceChildren(button);groupPanels.set(group,{grid,button});button.addEventListener('click',()=>{const open=grid.hidden;if(open)expandedGroups.add(group);else expandedGroups.delete(group);setPanel(group,open);syncExpand()})}
+ expandAll?.addEventListener('click',()=>{const visible=groups.filter(g=>!g.hidden&&groupPanels.has(g));const open=!visible.every(g=>!groupPanels.get(g).grid.hidden);visible.forEach(g=>{if(open)expandedGroups.add(g);else expandedGroups.delete(g);setPanel(g,open)});syncExpand()});
  function update(){
   const query=normalize(input.value),compact=squash(query);
   let count=0;
@@ -97,7 +103,9 @@
    }
    group.hidden=!found;
    const badge=group.querySelector('.group-count');if(badge)badge.textContent=String(found);
+   setPanel(group,!!found&&(!!query||active!=='all'||expandedGroups.has(group)));
   }
+  syncExpand();
   empty.hidden=count>0;
   const fa=lang()==='fa';
   if(status)status.textContent=fa?'نمایش '+count.toLocaleString('fa-IR')+' اپلیکیشن':
