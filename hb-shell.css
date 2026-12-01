@@ -1,0 +1,37 @@
+/* Shared HB public shell. */
+.hb-unified .hb-shell-header{background:#fffaf2;border-bottom:1px solid #e6d9c8;position:sticky;top:0;z-index:100}
+.hb-unified .hb-shell-header .nav-wrap{position:relative;min-height:70px;gap:12px}
+.hb-unified .hb-shell-header .brand{min-width:0;flex-shrink:0;gap:10px}
+.hb-unified .hb-shell-header .hb-brand-portrait{display:block;width:44px;height:44px;object-fit:cover;object-position:center 25%;border-radius:50%;border:1px solid #d6bea0;flex:none}
+.hb-unified .hb-shell-header .brand-info strong{color:#382a20;font-size:15px;font-weight:850}
+.hb-unified .hb-shell-header .brand-info small{color:#68584a;font-size:10px}
+.hb-unified .hb-shell-header .topnav{gap:clamp(10px,1.3vw,20px)}
+.hb-unified .hb-shell-header .topnav a,.hb-unified .hb-shell-header .hb-more summary{color:#584638;font-size:14px;font-weight:700;line-height:1.55}
+.hb-unified .hb-shell-header .topnav a[aria-current=page]{color:#684d38;font-weight:850}
+.hb-unified .hb-shell-header .hb-more-menu{background:#fffdf9;border:1px solid #dfcfb9;min-width:210px}
+.hb-unified .hb-shell-header .hb-more-menu a{min-height:44px;padding:10px 12px}
+.hb-unified .hb-shell-header .hb-more-menu a:hover,.hb-unified .hb-shell-header .hb-more-menu a[aria-current=page]{background:#f1e5d3}
+.hb-unified .hb-shell-header .menu-toggle{background:#fffdf9;color:#49352a;border-color:#dfcfb9;min-height:44px;min-width:44px}
+.hb-unified .hb-shell-header .lang-toggle button[aria-pressed=true]{background:#684d38;color:#fff}
+.hb-unified .hb-shell-header :focus-visible{outline:2px solid #a67a4c;outline-offset:3px}
+.hb-unified .hb-shell-footer{background:#49352a!important;color:#fff8ee!important;border-top:1px solid #6d5340;padding:24px 0}
+.hb-unified .hb-shell-footer .hb-shell-footer-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hb-unified .hb-shell-footer strong,.hb-unified .hb-shell-footer a{color:#fff8ee;font-size:14px;font-weight:700}
+.hb-unified .hb-shell-footer p{color:#e0d1bf;font-size:12px;margin:6px 0 0}
+@media(min-width:1101px){.hb-unified .hb-shell-header .topnav{display:flex;position:static;flex-direction:row;align-items:center;padding:0;background:transparent;box-shadow:none;border:0}.hb-unified .hb-shell-header .menu-toggle{display:none}}
+@media(max-width:1100px){.hb-unified .hb-shell-header .nav-wrap{min-height:64px}.hb-unified .hb-shell-header .menu-toggle{display:grid}.hb-unified .hb-shell-header .topnav{display:none;position:absolute;top:100%;inset-inline:0;width:100%;max-height:calc(100dvh - 76px);overflow-y:auto;background:#fffdf9;flex-direction:column;align-items:stretch;padding:10px 12px;gap:2px;border:1px solid #dfcfb9;box-shadow:0 12px 24px #49352a16;border-radius:0 0 12px 12px}.hb-unified .hb-shell-header .topnav.open{display:flex}.hb-unified .hb-shell-header .topnav>a,.hb-unified .hb-shell-header .hb-more summary{padding:12px;min-height:44px}.hb-unified .hb-shell-header .hb-more-menu{position:static;min-width:0;box-shadow:none;margin:0 8px;padding:3px 6px}.hb-unified .hb-shell-header .topnav a[aria-current=page]{background:#f1e5d3;border-radius:7px}.hb-unified .hb-shell-header .topnav a[aria-current=page]:after{display:none}}
+@media(max-width:400px){.hb-unified .hb-shell-header .brand-info strong{font-size:13px}.hb-unified .hb-shell-header .brand-info small{font-size:9px}.hb-unified .hb-shell-header .hb-brand-portrait{width:37px;height:37px}.hb-unified .hb-shell-header .nav-wrap{gap:7px}.hb-unified .hb-shell-header .header-actions{gap:5px}}
+@media print{.hb-shell-header,.hb-shell-footer{display:none!important}}
+.hb-unified .hb-hub-filterbar{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.7fr);gap:10px;align-items:end;margin:16px 0 8px}
+.hb-unified .hb-hub-filterbar .hb-hub-field{display:grid;gap:5px;font-size:13px;font-weight:750;color:#49352a;min-width:0}
+.hb-unified .hb-hub-filterbar select{width:100%;min-width:0;min-height:48px;padding:8px 11px;background:#fffdf9;border:1px solid #d6bea0;color:#382a20;border-radius:9px;font:inherit}
+.hb-unified .hb-hub-filterbar .super-search{margin:0;min-height:48px}
+.hb-unified .hb-hub-filterbar .super-search input{min-height:46px;color:#382a20}
+.hb-unified .hb-hub-quick-disclosure{margin:12px 0 22px;padding:0;border-bottom:1px solid #dfcfb9}
+.hb-unified .hb-hub-quick-disclosure>summary{cursor:pointer;min-height:44px;font-weight:750;color:#49352a;padding:10px 0}
+.hb-unified .hb-hub-quick-disclosure .hub-quick-section{margin:0 0 15px}
+.hb-unified .hb-hub-quick-disclosure .hub-quick-head{display:none}
+.hb-unified .hb-hub-quick-disclosure .hub-quick-panel[hidden],.hb-unified .hb-hub-quick-disclosure[hidden]{display:none!important}
+.hb-unified .hb-hub-canonical-links{margin:12px 0 20px;gap:8px}
+.hb-unified .hb-hub-compact h1{font-size:clamp(24px,3vw,34px);font-weight:850;color:#382a20}
+@media(max-width:620px){.hb-unified .hb-hub-filterbar{grid-template-columns:1fr;gap:9px}.hb-unified .hb-hub-filterbar .hb-hub-field{font-size:14px}.hb-unified .hb-hub-filterbar select{min-height:48px}.hb-unified .hb-hub-canonical-links{margin:12px 0 14px}.hb-unified .hb-directory-title{gap:8px}}

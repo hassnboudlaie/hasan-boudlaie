@@ -3,12 +3,11 @@
 (function(){'use strict';
  const input=document.getElementById('superSearch');
  const groups=[...document.querySelectorAll('.super-group')];
- const buttons=[...document.querySelectorAll('[data-super-filter]')];
+ const categorySelect=document.getElementById('hubCategory');
+ const options=[...categorySelect.options];
  const empty=document.getElementById('superEmpty');
  const reset=document.getElementById('superReset');
  const status=document.getElementById('superResultCount');
- const menu=document.querySelector('.menu-toggle');
- const nav=document.getElementById('topnav');
  if(!input||!groups.length||!empty)return;
  const appLinks=[...document.querySelectorAll('.super-app-link')];
  const appMap=new Map(appLinks.map(a=>[a.getAttribute('href'),a]));
@@ -48,7 +47,7 @@
    const label=translate(isSaved?'Remove saved app: ':'Save app: ',isSaved?'حذف از نشان‌شده‌ها: ':'نشان‌کردن اپ: ')+titleOf(a);
    button.setAttribute('aria-label',label);button.title=label;
   }
-  const chip=buttons.find(b=>b.dataset.superFilter==='pinned')?.querySelector('[data-en][data-fa]');
+  const chip=options.find(o=>o.value==='pinned');
   if(chip){chip.dataset.en='Saved ('+saved.length+')';chip.dataset.fa='نشان‌شده ('+saved.length.toLocaleString('fa-IR')+')';chip.textContent=lang()==='fa'?chip.dataset.fa:chip.dataset.en;}
  }
  function quickLink(href){
@@ -76,6 +75,9 @@
  function renderQuick(){
   const section=document.getElementById('hubQuickAccess');
   if(section)section.hidden=!saved.length&&!recent.length;
+  const disclosure=document.getElementById('hubQuickDisclosure');if(disclosure)disclosure.hidden=!saved.length&&!recent.length;
+  document.getElementById('hubPinnedList').closest('.hub-quick-panel').hidden=!saved.length;
+  document.getElementById('hubRecentList').closest('.hub-quick-panel').hidden=!recent.length;
   fillQuick('hubPinnedList',saved,translate('Tap the star on an app below to save it here.','برای دسترسی سریع، ستاره کنار اپ‌های پایین را انتخاب کنید.'));
   fillQuick('hubRecentList',recent,translate('Open an app to see it here.','پس از بازکردن یک اپ، مسیر آن اینجا نمایش داده می‌شود.'));
   const clear=document.getElementById('hubClearRecents');
@@ -111,10 +113,10 @@
   if(status)status.textContent=fa?'نمایش '+count.toLocaleString('fa-IR')+' اپلیکیشن':
    'Showing '+count+' application'+(count===1?'':'s');
   input.setAttribute('aria-label',translate('Search applications','جست‌وجوی اپلیکیشن‌ها'));
-  const filterGroup=document.querySelector('.super-filters');
-  if(filterGroup)filterGroup.setAttribute('aria-label',translate('Filter application categories','فیلتر گروه اپلیکیشن‌ها'));
+  categorySelect.setAttribute('aria-label',translate('Application category','حوزه فعالیت'));
+  const disclosure=document.getElementById('hubQuickDisclosure');if(disclosure)disclosure.hidden=!!query||active!=='all'||(!saved.length&&!recent.length);
  }
- function setFilter(kind){active=kind;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.superFilter===kind)));update();}
+ function setFilter(kind){active=kind;categorySelect.value=kind;update();}
  function clearFilters(){input.value='';setFilter('all');input.focus();}
  function toggle(href){
   const a=appMap.get(href);if(!a)return;
@@ -148,37 +150,21 @@
   recent=[];write(recentKey,[]);renderQuick();
   announce(translate('Recently opened apps cleared.','سابقه اپ‌های بازشده پاک شد.'));
  });
- buttons.forEach(b=>b.addEventListener('click',()=>setFilter(b.dataset.superFilter)));
+ categorySelect.addEventListener('change',()=>setFilter(categorySelect.value));
  input.addEventListener('input',update);
  reset?.addEventListener('click',clearFilters);
- function syncMenu(){
-  if(!menu)return;
-  const expanded=menu.getAttribute('aria-expanded')==='true';
-  menu.setAttribute('aria-label',translate(expanded?'Close navigation':'Open navigation',expanded?'بستن منو':'بازکردن منو'));
-  if(nav)nav.setAttribute('aria-label',translate('Main navigation','ناوبری اصلی'));
- }
- function closeMenu(refocus){
-  nav?.classList.remove('open');menu?.setAttribute('aria-expanded','false');
-  syncMenu();if(refocus)menu?.focus();
- }
- menu?.addEventListener('click',syncMenu);
- nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>closeMenu(false)));
- document.addEventListener('click',e=>{
-  if(menu&&nav?.classList.contains('open')&&!menu.contains(e.target)&&!nav.contains(e.target))closeMenu(false);
- });
  document.addEventListener('keydown',e=>{
   const typing=e.target.closest?.('input,textarea,select,[contenteditable="true"]');
   if((e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))&&!typing&&!e.altKey){
    e.preventDefault();input.focus();return;
   }
   if(e.key!=='Escape')return;
-  if(nav?.classList.contains('open')){e.preventDefault();closeMenu(true);return;}
   if(document.activeElement===input&&input.value){e.preventDefault();input.value='';update();}
  });
  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{
-  renderQuick();update();syncMenu();
+  renderQuick();update();
  }));
- const all=buttons.find(b=>b.dataset.superFilter==='all')?.querySelector('[data-en][data-fa]');
+ const all=options.find(o=>o.value==='all');
  if(all){
   all.dataset.en='All ('+appLinks.length+')';
   all.dataset.fa='همه ('+appLinks.length.toLocaleString('fa-IR')+')';
@@ -186,9 +172,9 @@
  }
  function applyCategoryLink(){
   const requested=location.hash.slice(1);
-  const category=buttons.find(button=>button.dataset.superFilter===requested);
-  if(category)setFilter(category.dataset.superFilter);
+  const category=options.find(o=>o.value===requested);
+  if(category)setFilter(category.value);
  }
  window.addEventListener('hashchange',applyCategoryLink);
- renderQuick();syncMenu();update();applyCategoryLink();
+ renderQuick();update();applyCategoryLink();
 })();

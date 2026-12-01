@@ -19,3 +19,7 @@ One H1 per page; one primary purpose; no copy-pasted service or app catalogs; sh
 - Tool library has one category selector, one search field and one status filter. Do not duplicate filters as parallel card grids or chip rows.
 - Gallery is an experience surface: real photographs first, short captions only, no mandatory filters, account login or social-media embeds. Use local image assets; avoid duplicate scenes, unverified identities, fabricated photos and screenshots with interface chrome. Record source and keep original files available.
 - Initial gallery source: owner's professional capability and services portfolio (2026), curated ministry, railway and Saba Naft workshop photos. Instagram Highlights media not directly retrieved.
+
+## Shared navigation contract
+- Canonical public shell generator: `node scripts/sync-public-shell.mjs`; rendered HTML remains usable without JS. Shared shell stylesheet and menu controller.
+- Hub discovery is search-first with one category selector; saved and recent apps are optional disclosure, not a second catalog. Existing destination URLs, category hash links and storage keys remain intact.
