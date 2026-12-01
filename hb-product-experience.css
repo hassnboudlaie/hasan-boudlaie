@@ -1,0 +1,35 @@
+/* HB product experience — progressive enhancement; existing pages and services remain intact. */
+:root{--hb-deep:#103c34;--hb-accent:#a77b42;--hb-soft:#edf4ef;--hb-ink:#173a32;--hb-border:#dce7df}
+.hb-product-hero{position:relative;overflow:hidden;border-radius:26px;margin-block:22px 30px;padding:clamp(24px,5vw,58px);background:radial-gradient(ellipse at 12% 0%,#397363 0,transparent 58%),linear-gradient(125deg,#0e332d,#184c40);color:#fff;display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(20px,4vw,48px);align-items:center;box-shadow:0 16px 40px #133c3217}
+.hb-product-hero h1{font-size:clamp(29px,4.4vw,52px);line-height:1.35;margin:8px 0 16px;color:#fff;letter-spacing:normal}
+.hb-product-hero p{color:#e0eee6;line-height:1.9;max-width:660px}
+.hb-product-kicker{font-size:12px;letter-spacing:.13em;color:#e0c397;font-weight:700}
+.hb-product-search{display:flex;gap:8px;margin-block:22px 12px;flex-wrap:wrap}
+.hb-product-search input{flex:1;min-width:0;background:#fff;border:1px solid #fff;border-radius:12px;padding:13px 15px;color:#173a32;font:inherit}
+.hb-product-search button,.hb-product-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:#e5c591;color:#173a32;border:0;border-radius:11px;padding:10px 18px;font:inherit;font-weight:750;text-decoration:none}
+.hb-product-hero a.hb-product-secondary{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.hb-product-preview{background:#ffffff0e;border:1px solid #ffffff30;border-radius:20px;padding:16px;display:grid;gap:10px}
+.hb-product-preview a{display:flex;align-items:center;gap:13px;background:#fff;color:#173a32;border-radius:13px;padding:14px;text-decoration:none;transition:transform .18s ease}
+.hb-product-preview a:hover{transform:translateY(-2px)}
+.hb-product-preview a b{display:block;color:#173a32}
+.hb-product-preview a small{display:block;color:#63786e;font-size:12px}
+.hb-product-code{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:12px;background:#e9f2ec;color:#22594a;font-size:13px;font-weight:800;direction:ltr}
+.hb-product-path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-block:18px 34px}
+.hb-product-path article{background:#fff;border:1px solid var(--hb-border);padding:19px;border-radius:16px}
+.hb-product-path article h3{margin:5px 0;font-size:17px;color:var(--hb-ink)}
+.hb-product-path article p{margin:0;color:#52675e;font-size:14px;line-height:1.85}
+.hb-product-path article small{color:#84602f;font-weight:750;direction:ltr}
+.hb-tool-surface .hero{background:radial-gradient(ellipse at 10% 0%,#3b7867,transparent 70%),#103c34;border-radius:24px;padding:clamp(25px,4vw,48px)}
+.hb-tool-surface .tool{border-radius:18px;box-shadow:0 4px 16px #103c3407;transition:transform .18s ease,box-shadow .18s ease}
+.hb-tool-surface .tool:hover{transform:translateY(-3px);box-shadow:0 12px 26px #103c3411}
+.hb-tool-surface .tool .trial-link{padding:11px;border-radius:11px}
+.hb-tool-surface .tool .request-link{display:block;text-align:center;border:1px solid #c5d6cb;border-radius:10px;padding:9px;margin-top:3px}
+.hb-tool-surface .section h2{border-inline-start:4px solid #a77b42;padding-inline-start:10px}
+.hb-trial-surface .hero{background:radial-gradient(ellipse at 10% 0%,#397363,transparent 75%),#103c34;border-radius:22px}
+.hb-trial-surface .panel{border-radius:18px;box-shadow:0 6px 22px #103c3409}
+.hb-trial-surface .steps span{padding:8px 14px;border-radius:10px}
+.hb-trial-surface .hb-ai-card{background:#f0f5f0;border:1px solid #cbded0;border-radius:14px;padding:16px;margin-block:16px}
+.hb-trial-surface .hb-ai-card h3{margin:0 0 6px;color:#173a32}
+.hb-ai-output{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}
+@media(max-width:720px){.hb-product-hero{grid-template-columns:1fr;padding:23px;border-radius:20px}.hb-product-path{grid-template-columns:1fr;gap:8px}.hb-product-path article{padding:14px}.hb-product-search button{flex:0 0 auto}.hb-product-preview a{padding:10px}.hb-product-code{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.hb-product-preview a,.hb-tool-surface .tool{transition:none}}
