@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#103933"><meta name="description" content="کارگاه چهار‌ساعته ارتباط اثربخش، پاسخ‌گویی و مذاکره ویژه مدیران مدارس کیش">
 <title>گفت‌وگو در مدرسه | کارگاه مدیران مدارس کیش</title>
-<link rel="stylesheet" href="style.css?v=lite2"><script defer src="course.js"></script><script defer src="app.js?v=lite2"></script>
+<link rel="stylesheet" href="style.css?v=lite3"><script defer src="course.js?v=lite3"></script><script defer src="app.js?v=lite3"></script>
 </head>
 <body>
 <a class="skip" href="#main">رفتن به محتوای اصلی</a>
@@ -14,27 +14,26 @@
 </div></header>
 <main id="main" class="shell">
 <section class="hero" aria-labelledby="title"><div class="hero-copy"><h1 id="title">گفت‌وگو در مدرسه</h1><p class="hero-subtitle">ارتباط اثربخش، مشتری‌مداری و مذاکره با والدین و معلمان</p><p class="hero-detail">۴ ساعت حضوری · مدرس: دکتر حسن بودلایی</p></div><figure class="hero-visual"><img src="kish.webp" width="1024" height="768" alt="ساحل مرجانی کیش" fetchpriority="high"></figure></section>
-<section class="section" id="agenda">
+<nav class="workshop-nav screen-only" aria-label="مسیر کارگاه"><a href="#agenda" aria-current="location">طرح درس</a><a href="#practice">تمرین‌ها</a><a href="#quiz-view">آزمون</a><a href="#action-view">برنامه عمل</a></nav>
+<section class="section" id="agenda" data-view>
 <div class="section-heading"><h2>طرح درس</h2><p class="duration">۲۴۰ دقیقه، با استراحت</p></div>
 <div class="timeline" id="timeline"></div>
 <div class="progress-area screen-only"><label for="progress">پیشرفت کارگاه</label><output id="progress-text" aria-live="polite"></output><progress id="progress" max="6" value="0" aria-label="پیشرفت در بخش‌های آموزشی"></progress></div>
 <details class="learning-outcomes"><summary>هدف‌های یادگیری</summary><ul><li>شنیدن فعال، سؤال باز و بازگویی نگرانی.</li><li>پاسخ‌گویی محترمانه با مسئول و موعد مشخص.</li><li>شناخت منافع طرفین و ساخت گزینه‌های مذاکره.</li><li>بازخورد رفتاری به معلم و توافق بر اقدام بعدی.</li></ul></details>
+<div id="facilitator"><details class="facilitator"><summary>راهنمای مدرس</summary><p><strong>آماده‌سازی:</strong> گروه‌های دو یا سه‌نفره و زمان هر تمرین را تعیین کنید.</p><p><strong>بازخورد:</strong> خودارزیابی، یک رفتار مؤثر، یک پیشنهاد اصلاحی و اجرای دوباره.</p><p><strong>سنجش:</strong> پاسخ آغاز و پایان را مقایسه کنید؛ معیار تمرین، دست‌کم ۳ رفتار از ۴ رفتار است. موعد مرور برنامه هفت‌روزه را تعیین کنید.</p><p><strong>محرمانگی:</strong> نمونه‌ها بی‌نام؛ موارد حساس از مسیر مصوب مدرسه.</p></details></div>
 </section>
-<section class="section" id="practice">
-<details class="stage"><summary><h2>تمرین‌های کارگاهی</h2><span>۳ موقعیت</span><span class="chevron" aria-hidden="true">⌄</span></summary>
-<div class="stage-body"><fieldset id="scenario-selector" class="scenario-selector"><legend class="sr-only">انتخاب موقعیت تمرینی</legend></fieldset><div id="scenario-card"></div>
+<section class="section" id="practice" data-view>
+<div class="section-heading"><h2>تمرین‌های کارگاهی</h2><span class="duration">۳ موقعیت</span></div>
+<div class="view-body"><fieldset id="scenario-selector" class="scenario-selector"><legend class="sr-only">انتخاب موقعیت تمرینی</legend></fieldset><div id="scenario-card"></div>
 <details class="rubric"><summary>چک‌لیست بازخورد همتا</summary><p>رفتارهای مشاهده‌شده را علامت بزنید.</p><div id="criteria"></div><button id="clear-criteria" class="outline screen-only" type="button">پاک‌کردن علامت‌ها</button></details>
-</div></details></section>
-<section class="section assessment" id="assessment">
-<details class="stage"><summary><h2>ارزشیابی و اقدام بعدی</h2><span class="chevron" aria-hidden="true">⌄</span></summary>
-<div class="stage-body"><details class="assessment-item"><summary>آزمون موقعیتی · ۳ سؤال</summary><form id="quiz"><div id="questions"></div><button type="submit" class="primary screen-only">مشاهده نتیجه</button><p id="score" role="status"></p></form></details>
-<details class="assessment-item"><summary>برنامه اقدام هفت‌روزه</summary><form id="action" class="action-card"><p class="privacy">اطلاعات شخصی دانش‌آموزان را وارد نکنید.</p>
+</div></section>
+<section class="section" id="quiz-view" data-view><div class="section-heading"><h2>آزمون موقعیتی</h2><span class="duration">۳ سؤال</span></div><div class="view-body"><form id="quiz"><div id="questions"></div><button type="submit" class="primary screen-only">مشاهده نتیجه</button><p id="score" role="status"></p></form></div><a class="next-view screen-only" href="#action-view">برنامه عمل هفته آینده ←</a></section>
+<section class="section" id="action-view" data-view><div class="section-heading"><h2>برنامه اقدام هفت‌روزه</h2></div><div class="view-body"><form id="action" class="action-card"><p class="privacy">اطلاعات شخصی دانش‌آموزان را وارد نکنید.</p>
 <label for="action-situation">موقعیت</label><input id="action-situation" name="situation" required maxlength="160" placeholder="مثلاً تماس با یکی از والدین">
 <label for="action-behavior">رفتاری که تمرین می‌کنم</label><input id="action-behavior" name="behavior" required maxlength="200" placeholder="مثلاً بازگویی نگرانی والد">
 <label for="action-time">زمان و نشانه پیگیری</label><input id="action-time" name="time" required maxlength="200" placeholder="مثلاً هفته آینده، ثبت موعد پیگیری">
-<button type="submit" class="primary screen-only">ذخیره برنامه</button><p id="saved" role="status">ذخیره فقط در مرورگر همین دستگاه.</p></form></details></div>
-</details></section>
-<section id="facilitator"><details class="facilitator"><summary>راهنمای مدرس</summary><p><strong>آماده‌سازی:</strong> گروه‌های دو یا سه‌نفره و زمان هر تمرین را تعیین کنید.</p><p><strong>بازخورد:</strong> خودارزیابی، یک رفتار مؤثر، یک پیشنهاد اصلاحی و اجرای دوباره.</p><p><strong>سنجش:</strong> پاسخ آغاز و پایان را مقایسه کنید؛ معیار تمرین، دست‌کم ۳ رفتار از ۴ رفتار است. موعد مرور برنامه هفت‌روزه را تعیین کنید.</p><p><strong>محرمانگی:</strong> نمونه‌ها بی‌نام؛ موارد حساس از مسیر مصوب مدرسه.</p></details></section>
+<button type="submit" class="primary screen-only">ذخیره برنامه</button><p id="saved" role="status">ذخیره فقط در مرورگر همین دستگاه.</p></form></div></section>
+
 <noscript><p>برای مشاهده طرح درس و تمرین‌ها، جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
 </main><footer class="shell footer"><span>عکس ساحل: <a href="https://commons.wikimedia.org/wiki/File:Ile-Kish-Iran.jpg" lang="fr" dir="ltr">Turquoise Persane</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" dir="ltr">CC BY-SA 4.0</a> · تبدیل به WebP و برش نمایشی</span></footer>
 </body></html>

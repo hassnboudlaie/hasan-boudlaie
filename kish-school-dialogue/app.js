@@ -32,7 +32,7 @@ function updateProgress() {
   byId('progress-text').textContent = `${number(count)} از ۶ بخش`;
 }
 
-const brief = [["شروع و سنجش اولیه","یک گفت‌وگوی دشوار و معیار موفقیت آن را مشخص کنید.","یک جمله برای شروع دوباره بنویسید."],["شنیدن فعال","سؤال باز، بازگویی نگرانی و توافق بر گام بعدی.","والد تازه‌وارد به کیش نگران سازگاری فرزندش است؛ ابتدا نگرانی او را روشن کنید."],["پاسخ‌گویی به خانواده‌ها","مسیر رسمی رسیدگی، مسئول و موعد پاسخ.","زمان خروج تغییر کرده؛ یک پیام روشن با زمان به‌روزرسانی بنویسید."],["استراحت","بازگشت در دقیقه ۱۲۰.",""],["مذاکره و حل مسئله","منافع طرفین، دو گزینه عملی، معیار منصفانه و موعد پیگیری.","والد شیفتی و معلم باید بر زمان جلسه توافق کنند."],["اعتراض والدین و بازخورد به معلم","حفظ حریم، کاهش تنش و بازخورد موقعیت، رفتار و اثر (SBI).","اعتراض به نمره را خصوصی پیگیری کنید؛ سپس با معلم بر اصلاح رفتار توافق کنید."],["سنجش و برنامه عمل","مرور پاسخ اولیه و ثبت اقدام هفت‌روزه.","یک رفتار، موقعیت اجرا و نشانه پیگیری را تعیین کنید."]];
+const brief = [["شروع و سنجش اولیه","یک گفت‌وگوی دشوار و معیار موفقیت آن را مشخص کنید.","یک جمله برای شروع دوباره بنویسید."],["شنیدن فعال","سؤال باز، بازگویی نگرانی و توافق بر گام بعدی.","والد تازه‌وارد به کیش نگران سازگاری فرزندش است؛ ابتدا نگرانی او را روشن کنید."],["مشتری‌مداری و پاسخ‌گویی","مسیر رسمی رسیدگی، مسئول و موعد پاسخ.","زمان خروج تغییر کرده؛ یک پیام روشن با زمان به‌روزرسانی بنویسید."],["استراحت","بازگشت در دقیقه ۱۲۰.",""],["مذاکره و حل مسئله","منافع طرفین، دو گزینه عملی، معیار منصفانه و موعد پیگیری.","والد شیفتی و معلم باید بر زمان جلسه توافق کنند."],["اعتراض والدین و بازخورد به معلم","حفظ حریم، کاهش تنش و بازخورد موقعیت، رفتار و اثر (SBI).","اعتراض به نمره را خصوصی پیگیری کنید؛ سپس با معلم بر اصلاح رفتار توافق کنید."],["سنجش و برنامه عمل","مرور پاسخ اولیه و ثبت اقدام هفت‌روزه.","یک رفتار، موقعیت اجرا و نشانه پیگیری را تعیین کنید."]];
 let elapsed = 0;
 byId('timeline').innerHTML = lessons.map((lesson, index) => {
   const start = elapsed; elapsed += lesson.minutes;
@@ -52,7 +52,7 @@ byId('timeline').innerHTML = lessons.map((lesson, index) => {
     </div></details>`;
 }).join('');
 
-byId('timeline').addEventListener('toggle', (event) => { const opened=event.target; if (opened.matches('.station[open]') && !printing) byId('timeline').querySelectorAll('.station[open]').forEach(other=>{if(other!==opened)other.open=false}); }, true);
+byId('timeline').addEventListener('click', event => { const summary=event.target.closest('.station > summary');if(!summary||summary.parentElement.open||printing)return;byId('timeline').querySelectorAll('.station[open]').forEach(other=>other.open=false); });
 byId('timeline').addEventListener('change', (event) => {
   const box = event.target.closest('[data-lesson]');
   if (!box) return;
@@ -158,3 +158,22 @@ window.addEventListener('afterprint', () => {
   printing = false;
 });
 byId('print').addEventListener('click', () => window.print());
+
+const views = ['agenda','practice','quiz-view','action-view'];
+const aliases = {assessment:'quiz-view',facilitator:'agenda',timeline:'agenda',quiz:'quiz-view',action:'action-view'};
+const navLinks = [...document.querySelectorAll('.workshop-nav a')];
+function currentView() {
+  const id = location.hash.slice(1);
+  return views.includes(id) ? id : (aliases[id] || 'agenda');
+}
+function showView() {
+  const id = currentView();
+  for (const view of views) byId(view).hidden = view !== id;
+  for (const link of navLinks) {
+    if (link.hash === '#' + id) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  }
+  byId('print').hidden = id !== 'agenda';
+}
+window.addEventListener('hashchange', showView);
+showView();
