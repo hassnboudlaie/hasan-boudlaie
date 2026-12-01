@@ -102,3 +102,11 @@ body.hb-unified,body.hb-tool-surface,body.hb-trial-surface,body.hb-financial-sur
 .hb-unified .hb-home-profile.hb-profile-top>a:last-child{margin-inline-start:auto;flex:none;font-size:13px}
 .hb-unified .hb-hero-simple:has(.hb-smart-search){overflow:visible}
 @media(max-width:540px){.hb-unified .hb-hero-simple .hb-product-search.hb-smart-search{grid-template-columns:90px minmax(0,1fr);gap:6px}.hb-unified .hb-smart-search>.hb-find-button{font-size:12px;padding-inline:5px}.hb-unified .hb-smart-search .hb-search-field>input{font-size:13px;padding:10px 7px}.hb-unified .hb-hero-simple .hb-smart-search .hb-category-trigger{font-size:11px;padding:6px;gap:3px}.hb-unified .hb-smart-search .hb-category-menu{inset-inline-end:0;inset-inline-start:auto;width:min(310px,calc(100vw - 45px))}.hb-unified .hb-home-profile.hb-profile-top img{width:50px;height:50px}.hb-unified .hb-home-profile.hb-profile-top strong{font-size:14px}.hb-unified .hb-home-profile.hb-profile-top p{font-size:12px}}
+
+/* Accessible footer palette — shared by all HB public pages and Hub. */
+.hb-unified .footer{background:#49352a;color:#fff8ee;border-top:1px solid #6d5340}
+.hb-unified .footer h3,.hb-unified .footer a,.hb-unified .footer a span{color:#fff8ee}
+.hb-unified .footer p,.hb-unified .footer-bottom,.hb-unified .footer-bottom span{color:#e0d1bf}
+.hb-unified .footer-bottom{border-top-color:#90745b}
+.hb-unified .footer a:hover{text-decoration:underline;text-underline-offset:4px;color:#fff}
+.hb-unified .footer :focus-visible{outline:2px solid #ead7b7;outline-offset:4px}
