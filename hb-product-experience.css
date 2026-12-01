@@ -33,3 +33,37 @@
 .hb-ai-output{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9}
 @media(max-width:720px){.hb-product-hero{grid-template-columns:1fr;padding:23px;border-radius:20px}.hb-product-path{grid-template-columns:1fr;gap:8px}.hb-product-path article{padding:14px}.hb-product-search button{flex:0 0 auto}.hb-product-preview a{padding:10px}.hb-product-code{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){.hb-product-preview a,.hb-tool-surface .tool{transition:none}}
+
+/* HB v2: one coherent, calm, task-first experience. */
+.hb-unified .hb-product-hero{margin-block:18px 22px;gap:clamp(16px,3vw,34px);padding:clamp(24px,4vw,48px)}
+.hb-unified .hb-product-hero h1{font-size:clamp(28px,4vw,46px);max-width:16em}
+.hb-unified .hb-product-preview{grid-template-columns:repeat(2,minmax(0,1fr));background:transparent;padding:0;border:0}
+.hb-unified .hb-product-preview>.hb-product-kicker{grid-column:1/-1}
+.hb-unified .hb-product-preview a{flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:14px;min-height:110px}
+.hb-unified .hb-product-preview a small{line-height:1.55}
+.hb-unified .hb-product-preview .hb-product-code{width:auto;min-width:42px;height:30px;padding:3px 8px;border-radius:7px}
+.hb-product-categories{margin-block:30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.hb-product-categories>h2{grid-column:1/-1;font-size:clamp(18px,2.4vw,24px);margin:0 0 4px;color:#173a32}
+.hb-product-categories>a{border:1px solid #dce7df;border-radius:13px;background:#fff;padding:13px 15px;display:flex;align-items:center;gap:11px;text-decoration:none;color:#173a32;min-width:0;line-height:1.6;font-weight:650;font-size:14px}
+.hb-product-categories>a:hover{background:#edf4ef;border-color:#a8c7b5}
+.hb-product-categories .hb-cat-mark{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:8px;background:#edf4ef;color:#316554;font-size:13px;font-weight:750}
+.hb-unified .hb-product-path{margin-block:12px 26px}
+.hb-unified .hb-product-path article{padding:14px 16px}
+.hb-unified .hb-product-path article small{font-size:10px}
+.hb-unified .hb-profile-summary{grid-template-columns:minmax(0,1fr) 120px!important;align-items:center!important;padding-block:20px!important;margin-block:12px 28px!important;border-top:1px solid #dce7df;border-bottom:1px solid #dce7df}
+.hb-profile-summary .hb-profile img{width:100%;height:auto;max-height:140px;object-fit:cover;border-radius:12px}
+.hb-profile-summary .hb-profile figcaption{font-size:11px}
+.hb-profile-summary .hb-hero-copy h2{font-size:clamp(20px,3vw,29px);margin-block:4px 8px}
+.hb-profile-summary .hb-lead{font-size:14px;max-width:66ch}
+.hb-hub-compact{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:18px 0}
+.hb-hub-compact h1{font-size:22px;margin:0}
+.hb-hub-compact p{margin:0;color:#52675e;font-size:13px}
+.hb-hub-compact .btn{min-height:44px}
+.hb-tool-surface .hb-category-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-block:18px}
+.hb-tool-surface .hb-category-overview button{cursor:pointer;text-align:start;border:1px solid #dce7df;border-radius:14px;background:#fff;padding:17px;color:#173a32;min-height:80px}
+.hb-tool-surface .hb-category-overview button:hover{border-color:#a8c7b5;background:#edf4ef}
+.hb-tool-surface .hb-category-overview b,.hb-tool-surface .hb-category-overview small{display:block}
+.hb-tool-surface .hb-category-overview small{color:#60766c;font-size:12px}
+.hb-tool-surface .hb-show-all{display:block;margin:20px auto;padding:10px 24px;border:1px solid #a8c7b5;border-radius:10px;color:#173a32;background:#fff;cursor:pointer}
+.hb-unified .hb-product-hero a:focus-visible,.hb-product-categories>a:focus-visible,.hb-tool-surface .hb-category-overview button:focus-visible{outline:3px solid #ad8454;outline-offset:3px}
+@media(max-width:720px){.hb-product-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.hb-product-categories>a{padding:10px 8px;font-size:12px;gap:6px}.hb-product-categories .hb-cat-mark{width:26px;height:26px;font-size:11px}.hb-unified .hb-product-preview a{min-height:94px;padding:10px}.hb-unified .hb-profile-summary{grid-template-columns:minmax(0,1fr) 76px!important;gap:12px!important}.hb-profile-summary .hb-profile figcaption{display:none}.hb-tool-surface .hb-category-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hb-tool-surface .hb-category-overview button{padding:12px;font-size:13px}.hb-hub-compact h1{font-size:18px}}
