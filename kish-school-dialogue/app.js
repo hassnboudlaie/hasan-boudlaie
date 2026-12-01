@@ -32,30 +32,27 @@ function updateProgress() {
   byId('progress-text').textContent = `${number(count)} از ۶ بخش`;
 }
 
+const brief = [["شروع و سنجش اولیه","یک گفت‌وگوی دشوار و معیار موفقیت آن را مشخص کنید.","یک جمله برای شروع دوباره بنویسید."],["شنیدن فعال","سؤال باز، بازگویی نگرانی و توافق بر گام بعدی.","والد تازه‌وارد به کیش نگران سازگاری فرزندش است؛ ابتدا نگرانی او را روشن کنید."],["پاسخ‌گویی به خانواده‌ها","مسیر رسمی رسیدگی، مسئول و موعد پاسخ.","زمان خروج تغییر کرده؛ یک پیام روشن با زمان به‌روزرسانی بنویسید."],["استراحت","بازگشت در دقیقه ۱۲۰.",""],["مذاکره و حل مسئله","منافع طرفین، دو گزینه عملی، معیار منصفانه و موعد پیگیری.","والد شیفتی و معلم باید بر زمان جلسه توافق کنند."],["اعتراض والدین و بازخورد به معلم","حفظ حریم، کاهش تنش و بازخورد موقعیت، رفتار و اثر (SBI).","اعتراض به نمره را خصوصی پیگیری کنید؛ سپس با معلم بر اصلاح رفتار توافق کنید."],["سنجش و برنامه عمل","مرور پاسخ اولیه و ثبت اقدام هفت‌روزه.","یک رفتار، موقعیت اجرا و نشانه پیگیری را تعیین کنید."]];
 let elapsed = 0;
 byId('timeline').innerHTML = lessons.map((lesson, index) => {
-  const start = elapsed;
-  elapsed += lesson.minutes;
+  const start = elapsed; elapsed += lesson.minutes;
   const isBreak = lesson.type === 'وقفه';
-  return `<details class="station ${isBreak ? 'break' : ''}" ${index === 0 ? 'open' : ''}>
-    <summary>
-      <span class="step">${number(index + 1)}</span>
-      <span class="station-title"><strong>${lesson.title}</strong><span>${lesson.summary}</span></span>
-      <span class="duration">${number(lesson.minutes)} دقیقه</span>
-      <span class="chevron" aria-hidden="true">⌄</span>
-    </summary>
+  const [title, goal, task] = brief[index];
+  if (isBreak) return `<div class="break-row"><strong>${title}</strong><span>${goal}</span><span class="duration">${number(lesson.minutes)} دقیقه</span></div>`;
+  return `<details class="station">
+    <summary><span class="station-title"><strong>${title}</strong></span><span class="duration">${number(lesson.minutes)} دقیقه</span><span class="chevron" aria-hidden="true">⌄</span></summary>
     <div class="station-body">
-      <p class="station-meta">${lesson.type} · از دقیقه ${number(start)} تا ${number(elapsed)}</p>
-      <p><strong>هدف.</strong> ${lesson.objective}</p>
-      <ul>${lesson.flow.map((item) => `<li>${item}</li>`).join('')}</ul>
-      <p><strong>تمرین.</strong> ${lesson.practice}</p>
-      ${lesson.sample ? `<blockquote>${lesson.sample}</blockquote>` : ''}
-      <p><strong>خروجی.</strong> ${lesson.output}</p>
-      ${isBreak ? '' : `<label class="check screen-only"><input data-lesson="${index}" type="checkbox" ${state.completed.has(index) ? 'checked' : ''}> این بخش را تکمیل کردم</label>`}
-    </div>
-  </details>`;
+      <p>${goal}</p>
+      <p><strong>تمرین:</strong> ${task}</p>
+      <details class="role-details lesson-full"><summary>جزئیات اجرا و نمونه</summary>
+      <p class="station-meta">${lesson.type} · دقیقه ${number(start)} تا ${number(elapsed)}</p><p><strong>هدف:</strong> ${lesson.objective}</p>
+      <ul>${lesson.flow.map(item => `<li>${item}</li>`).join('')}</ul><p><strong>تمرین کامل:</strong> ${lesson.practice}</p>
+      ${lesson.sample ? `<blockquote>${lesson.sample}</blockquote>` : ''}<p><strong>خروجی:</strong> ${lesson.output}</p></details>
+      <label class="check screen-only"><input data-lesson="${index}" type="checkbox" ${state.completed.has(index) ? 'checked' : ''}> تکمیل شد</label>
+    </div></details>`;
 }).join('');
 
+byId('timeline').addEventListener('toggle', (event) => { const opened=event.target; if (opened.matches('.station[open]') && !printing) byId('timeline').querySelectorAll('.station[open]').forEach(other=>{if(other!==opened)other.open=false}); }, true);
 byId('timeline').addEventListener('change', (event) => {
   const box = event.target.closest('[data-lesson]');
   if (!box) return;
@@ -148,13 +145,16 @@ action.addEventListener('submit', (event) => {
   byId('saved').textContent = persist() ? 'برنامه اقدام روی همین دستگاه ذخیره شد.' : 'ذخیره در این مرورگر در دسترس نیست.';
 });
 
+let printing = false;
 let openedForPrint = [];
 window.addEventListener('beforeprint', () => {
+  printing = true;
   openedForPrint = [...document.querySelectorAll('#agenda details:not([open]), #facilitator details:not([open])')];
   openedForPrint.forEach((details) => { details.open = true; });
 });
 window.addEventListener('afterprint', () => {
   openedForPrint.forEach((details) => { details.open = false; });
   openedForPrint = [];
+  printing = false;
 });
 byId('print').addEventListener('click', () => window.print());
