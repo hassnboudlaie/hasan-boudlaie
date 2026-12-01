@@ -1,0 +1,39 @@
+/* Approved photo-first landing design, shared by website and HB Hub. */
+.hb-unified .hb-welcome-main{width:min(1200px,100%);margin:0 auto;padding:0 clamp(16px,3vw,36px);box-sizing:border-box}
+.hb-unified .hb-welcome-main *{box-sizing:border-box}
+.hb-unified .hb-welcome{margin:18px 0 0}
+.hb-unified .hb-welcome-hero{position:relative;background:linear-gradient(180deg,#f6ecdf,#fffaf3);border-radius:16px;overflow:hidden}
+.hb-unified .hb-welcome-photo{position:relative;margin:0;height:clamp(280px,35vw,470px);overflow:hidden;background:#d7c3ab}
+.hb-unified .hb-welcome-photo img{width:100%;height:100%;display:block;object-fit:cover;object-position:88% 40%}
+.hb-unified .hb-welcome-photo:after{content:"";position:absolute;inset:auto 0 0;height:23%;background:linear-gradient(180deg,transparent,#f6ecdf);pointer-events:none}
+.hb-unified .hb-welcome-copy{text-align:center;padding:0 clamp(16px,4vw,48px) 32px;position:relative;margin-top:-10px}
+.hb-unified .hb-welcome-copy h1{font-size:clamp(32px,4.7vw,57px);font-weight:900;color:#38271d;line-height:1.45;max-width:23ch;margin:0 auto 13px;letter-spacing:0;text-wrap:balance}
+.hb-unified .hb-welcome-copy p{font-size:clamp(15px,1.65vw,19px);font-weight:500;line-height:1.9;color:#625044;max-width:58ch;margin:0 auto 22px}
+.hb-unified .hb-welcome-actions{display:flex;justify-content:center;align-items:stretch;gap:12px;flex-wrap:wrap}
+.hb-unified .hb-welcome-actions a{display:flex;align-items:center;justify-content:center;min-height:48px;min-width:170px;padding:12px 22px;border:1px solid #68462d;border-radius:8px;font-size:15px;line-height:1.6;font-weight:800;text-decoration:none}
+.hb-unified .hb-welcome-primary{background:#65432c;color:#fffaf2}
+.hb-unified .hb-welcome-primary:hover{background:#493225;color:#fff}
+.hb-unified .hb-welcome-secondary{color:#65432c;background:#fffaf2}
+.hb-unified .hb-welcome-secondary:hover{background:#f0e2d0}
+.hb-unified .hb-welcome-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0 32px;padding:0}
+.hb-unified .hb-welcome-tile{min-width:0;min-height:132px;padding:22px 12px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;background:#f9f1e6;border:1px solid #e4d5c2;border-radius:12px;color:#60412b;text-decoration:none}
+.hb-unified .hb-welcome-tile svg{width:35px;height:35px;flex:none}
+.hb-unified .hb-welcome-tile strong{font-size:clamp(14px,1.8vw,20px);line-height:1.55;font-weight:850;color:#38271d}
+.hb-unified .hb-welcome-tile:hover{border-color:#b9946e;background:#f1e2cf}
+.hb-unified .hb-welcome-next{text-align:center;background:#f3e7d8;border-radius:12px;padding:clamp(28px,5vw,56px) 20px;margin:0 0 35px}
+.hb-unified .hb-welcome-next h2{color:#38271d;font-size:clamp(26px,3.8vw,40px);font-weight:900;line-height:1.5;margin:0 0 8px}
+.hb-unified .hb-welcome-next p{font-size:16px;line-height:1.9;color:#625044;margin:0 auto 18px;max-width:60ch}
+.hb-unified .hb-welcome-proof{display:flex;justify-content:center;gap:12px 24px;flex-wrap:wrap}
+.hb-unified .hb-welcome-proof a,.hb-unified .hb-welcome-small-link{color:#68462d;font-size:14px;font-weight:750;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.hb-unified .hb-welcome-main :focus-visible{outline:2px solid #936638;outline-offset:3px}
+.hb-unified .hb-welcome-hub .hb-welcome-photo{height:clamp(180px,23vw,300px)}
+.hb-unified .hb-welcome-hub .hb-welcome-copy h1{font-size:clamp(27px,3.2vw,40px)}
+.hb-unified .hb-welcome-hub .hb-welcome-copy{padding-bottom:22px}
+.hb-unified .hb-welcome-hub .hb-welcome-tiles{margin-bottom:20px}
+.hb-unified .hb-welcome-hub .hb-welcome-tile{min-height:100px;padding:14px 8px}
+.hb-unified .hb-welcome-directory{width:100%;max-width:none;padding-inline:0;margin-inline:auto}
+.hb-unified .hb-welcome-hub-actions{display:flex;gap:10px 18px;align-items:center;flex-wrap:wrap;margin:0 0 16px}
+.hb-unified .hb-welcome-hub-actions #installMessage:empty{display:none}
+.hb-unified #applications{scroll-margin-top:85px}
+@media(max-width:700px){.hb-unified .hb-welcome-main{padding:0 14px}.hb-unified .hb-welcome{margin:10px 0 0}.hb-unified .hb-welcome-hero{border-radius:12px}.hb-unified .hb-welcome-photo{height:clamp(215px,62vw,330px)}.hb-unified .hb-welcome-photo img{object-position:92% 43%}.hb-unified .hb-welcome-copy{padding:0 14px 25px}.hb-unified .hb-welcome-copy h1{font-size:clamp(27px,6.6vw,38px);max-width:20ch;margin-bottom:10px}.hb-unified .hb-welcome-copy p{font-size:14px;line-height:1.9;margin-bottom:18px}.hb-unified .hb-welcome-actions{gap:8px;flex-wrap:nowrap}.hb-unified .hb-welcome-actions a{min-width:0;flex:1;padding:10px 7px;font-size:14px}.hb-unified .hb-welcome-tiles{gap:8px;margin:14px 0 24px}.hb-unified .hb-welcome-tile{padding:14px 5px;min-height:112px;gap:9px;border-radius:10px}.hb-unified .hb-welcome-tile strong{font-size:13px}.hb-unified .hb-welcome-tile svg{width:29px;height:29px}.hb-unified .hb-welcome-next{padding:25px 14px;margin-bottom:24px}.hb-unified .hb-welcome-next p{font-size:14px}.hb-unified .hb-welcome-hub .hb-welcome-photo{height:clamp(155px,45vw,230px)}.hb-unified .hb-welcome-hub .hb-welcome-copy h1{font-size:27px}.hb-unified .hb-welcome-hub .hb-welcome-tile{min-height:94px}}
+@media(max-width:350px){.hb-unified .hb-welcome-tile strong{font-size:12px}.hb-unified .hb-welcome-actions a{font-size:12px}.hb-unified .hb-welcome-tiles{gap:5px}}

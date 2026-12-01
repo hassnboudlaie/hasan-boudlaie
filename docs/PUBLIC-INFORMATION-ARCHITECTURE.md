@@ -23,3 +23,6 @@ One H1 per page; one primary purpose; no copy-pasted service or app catalogs; sh
 ## Shared navigation contract
 - Canonical public shell generator: `node scripts/sync-public-shell.mjs`; rendered HTML remains usable without JS. Shared shell stylesheet and menu controller.
 - Hub discovery is search-first with one category selector; saved and recent apps are optional disclosure, not a second catalog. Existing destination URLs, category hash links and storage keys remain intact.
+
+## Approved photo-first landing
+- Shared `hb-welcome.css` implements the selected first visual concept. Use the existing authentic ministry workshop photograph; no synthetic event images. Website carries brand promise and three gateways; Hub retains its operational title, compact hero, installation and complete app directory. No duplicate lists of tools or services.
