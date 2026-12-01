@@ -13,3 +13,9 @@
 
 ## Release checks
 One H1 per page; one primary purpose; no copy-pasted service or app catalogs; shared navigation and champagne palette; verified publication links; keep legacy app URLs and access controls intact; test desktop/mobile and offline shell before declaring visual completion.
+
+## Distill / photo-first standard
+- Apply HB App Builder Pro and Impeccable Distill before modifying public navigation or layouts. Use Persian Writing for formal-but-human RTL copy.
+- Tool library has one category selector, one search field and one status filter. Do not duplicate filters as parallel card grids or chip rows.
+- Gallery is an experience surface: real photographs first, short captions only, no mandatory filters, account login or social-media embeds. Use local image assets; avoid duplicate scenes, unverified identities, fabricated photos and screenshots with interface chrome. Record source and keep original files available.
+- Initial gallery source: owner's professional capability and services portfolio (2026), curated ministry, railway and Saba Naft workshop photos. Instagram Highlights media not directly retrieved.
