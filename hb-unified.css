@@ -88,3 +88,28 @@ body.hb-tool-surface{background:#f7f8f5;color:#193831;font-family:HBVazirmatn,Va
 .hb-tool-surface .chips{gap:6px}
 .hb-tool-surface .tool h3,.hb-tool-surface .card h3{line-height:1.6}
 @media(max-width:620px){.hb-tool-surface .chips{flex-wrap:nowrap;overflow-x:auto;padding-block:3px 7px}.hb-tool-surface .chips button{flex:none}.hb-tool-surface .hero .metrics{margin-top:13px}}
+
+/* HB shared visual rhythm — public website, products and app directory. */
+body.hb-unified{--hb-bg:#f8f9f6;--hb-line:#dce7df;--hb-primary:#103c34;--hb-gold:#a77b42}
+.hb-unified .topbar,.hb-unified .site-header{background:#fff;border-bottom-color:#dce7df}
+.hb-unified .brand-mark{background:#103c34;color:white}
+.hb-unified .btn-dark,.hb-unified .btn.primary{background:#103c34;border-color:#103c34;color:white}
+.hb-unified .btn:not(.btn-small){min-height:44px}
+.hb-unified :where(.page-intro,.cases-hero,.hb-intro){padding-block:clamp(24px,4vw,48px)}
+.hb-unified :where(.page-intro,.cases-hero,.hb-intro) h1{font-size:clamp(1.7rem,3.8vw,3rem);line-height:1.35;max-width:23ch;margin-block:8px 14px}
+.hb-unified :where(.page-intro,.cases-hero,.hb-intro) .lead{max-width:68ch;color:#52675e;line-height:1.9}
+.hb-unified :where(.page-content,.cases-collection){padding-block:clamp(14px,2.6vw,34px)}
+.hb-unified :where(.contact-panel,.contact-option,.research-link-panel,.case-detail,.hb-training,.hb-service,.hb-case,.super-group){border:1px solid #dce7df;border-radius:16px;background:#fff;box-shadow:none}
+.hb-unified :where(.contact-panel,.research-link-panel,.hb-training){padding:clamp(18px,3vw,30px)}
+.hb-unified :where(.contact-option,.hb-workspace-card,.super-app-entry){transition:background .16s ease,border-color .16s ease}
+.hb-unified :where(.contact-option,.hb-workspace-card,.super-app-entry):hover{background:#edf4ef;border-color:#a8c7b5}
+.hb-unified :where(.page-content,.cases-collection,.hb-section) h2{line-height:1.55}
+.hb-unified :where(.super-app-meta,.hb-workspace-card,.contact-option){overflow-wrap:anywhere}
+.hb-unified .hub-quick-section{margin-block:14px}
+.hb-unified .super-group{padding:10px 14px}
+.hb-unified .super-group-head{margin:0}
+.hb-unified .super-app-entry{background:#fafbf9;border-color:#e0e9e1}
+.hb-unified .super-filters button[aria-pressed=true]{background:#103c34;border-color:#103c34;color:white}
+.hb-unified .footer{border-top:1px solid #dce7df}
+@media(max-width:620px){.hb-unified :where(.page-intro,.cases-hero,.hb-intro){padding-block:20px}.hb-unified :where(.page-intro,.cases-hero,.hb-intro) h1{font-size:1.75rem}.hb-unified .super-group{padding:8px 10px}.hb-unified .hb-workspace{margin-block:12px 18px}.hb-unified :where(.contact-panel,.research-link-panel,.hb-training){padding:15px}}
+@media(prefers-reduced-motion:reduce){.hb-unified :where(.contact-option,.hb-workspace-card,.super-app-entry){transition:none}}
