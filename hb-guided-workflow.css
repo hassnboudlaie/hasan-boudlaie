@@ -27,3 +27,11 @@
 @media(max-width:620px){.hb-wizard{padding:10px 12px}.hb-wizard-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.hb-wizard-tabs button{flex:none}.hb-wizard-actions{position:static;padding:9px}.hb-wizard-actions button{flex:1}.hb-financial-surface main{padding:12px}.hb-financial-surface .step{padding:14px}}
 @media print{.hb-wizard,.hb-wizard-actions,.hb-request-jump{display:none!important}.hb-financial-surface .hb-wizard-hidden{display:block!important}}
 @media(prefers-reduced-motion:reduce){.hb-wizard-progress span{transition:none}}
+
+.hb-financial-surface .hb-wizard-tabs button{font-size:12px}
+.hb-financial-surface .hb-wizard-actions{position:sticky;bottom:8px;z-index:5;box-shadow:0 6px 24px #153c3410}
+.hb-financial-surface .hb-wizard-top strong{font-size:17px}
+.hb-financial-surface .hb-wizard-actions .hb-next{background:#e7c799;color:#153c34;border-color:#e7c799}
+.hb-trial-surface .hb-wizard-actions .hb-next{background:#e7c799;color:#153c34;border-color:#e7c799}
+.hb-trial-surface .hero{background:#153c34}
+@media print{.hb-financial-surface .hb-wizard-hidden{display:block!important}.hb-financial-surface details.hb-coach-disclosure{display:none!important}}
