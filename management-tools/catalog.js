@@ -10,18 +10,20 @@ window.HB_TOOL_CATALOG = [
         "fa": "سه افق مک‌کینزی",
         "en": "Three Horizons",
         "desc": "تحلیل افق‌های زمانی رشد و نوآوری",
-        "href": null,
+        "href": "./workbench/?tool=strategy-1",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "strategy-2",
         "fa": "پنج نیروی پورتر",
         "en": "Porter's Five Forces",
         "desc": "تحلیل ساختار رقابتی صنعت",
-        "href": null,
+        "href": "./workbench/?tool=strategy-2",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "strategy-3",
@@ -37,9 +39,10 @@ window.HB_TOOL_CATALOG = [
         "fa": "ماتریس GE–McKinsey",
         "en": "GE–McKinsey Matrix",
         "desc": "اولویت‌بندی سرمایه‌گذاری در سبد کسب‌وکار",
-        "href": null,
+        "href": "./workbench/?tool=strategy-4",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "strategy-5",
@@ -55,9 +58,10 @@ window.HB_TOOL_CATALOG = [
         "fa": "ماتریس رشد–سهم",
         "en": "BCG Matrix",
         "desc": "تحلیل سبد محصولات",
-        "href": null,
+        "href": "./workbench/?tool=strategy-6",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "strategy-7",
@@ -91,9 +95,10 @@ window.HB_TOOL_CATALOG = [
         "fa": "ماتریس آنسوف",
         "en": "Ansoff Matrix",
         "desc": "انتخاب مسیر رشد محصول و بازار",
-        "href": null,
+        "href": "./workbench/?tool=strategy-10",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "strategy-11",
@@ -136,9 +141,10 @@ window.HB_TOOL_CATALOG = [
         "fa": "تحلیل SWOT",
         "en": "SWOT",
         "desc": "تحلیل عوامل داخلی و خارجی",
-        "href": null,
+        "href": "./workbench/?tool=strategy-15",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "strategy-16",
@@ -154,9 +160,10 @@ window.HB_TOOL_CATALOG = [
         "fa": "تحلیل محیط کلان",
         "en": "PESTEL",
         "desc": "ارزیابی محیط بیرونی",
-        "href": null,
+        "href": "./workbench/?tool=strategy-17",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "strategy-18",
@@ -208,18 +215,20 @@ window.HB_TOOL_CATALOG = [
         "fa": "۱۰۰ سؤال کلیدی مدیرعامل",
         "en": "100 Questions for the CEO",
         "desc": "چک‌لیست خودارزیابی مدیرعامل در پنج حوزه: رهبری و راهبرد، تعالی مالی و عملیاتی، مدیریت کارکنان و فرهنگ، بازار و مشتری، فناوری و انطباق بین‌المللی. هر حوزه ۲۰ سؤال.",
-        "href": null,
-        "note": "منبع اولیه: اینفوگرافیک Industrial Knowledge؛ طراحی پرسشنامه و اعتبارسنجی پیش از فعال‌سازی.",
-        "status": "planned"
+        "href": "./workbench/?tool=ceo-100-questions",
+        "note": "۱۰۰ پرسش در پنج حوزه، بازنویسی‌شده از تصویر مرجع؛ همراه با شواهد، داشبورد و برنامه توسعه.",
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "four-golden-voices",
         "fa": "چهار صدای کلیدی مدیریت",
         "en": "Four Golden Voices of Management (VOB / VOC / VOE / VOP)",
         "desc": "تلفیق صدای کسب‌وکار (VOB)، مشتری (VOC)، کارکنان (VOE) و فرایند (VOP) برای تصمیم‌گیری متوازن و بهبود مستمر.",
-        "href": null,
-        "note": "منبع اولیه: اینفوگرافیک Industrial Knowledge؛ طراحی داشبورد چهار منظر و اعتبارسنجی پیش از فعال‌سازی.",
-        "status": "planned"
+        "href": "./workbench/?tool=four-golden-voices",
+        "note": "چهار منظر با شاخص‌های قابل‌ویرایش، ثبت شواهد و تحلیل تعارض‌ها.",
+        "status": "available",
+        "version": "1.0"
       }
     ]
   },
@@ -357,9 +366,10 @@ window.HB_TOOL_CATALOG = [
         "fa": "قیف تبدیل فروش",
         "en": "Conversion Funnel",
         "desc": "سنجش مسیر آگاهی تا خرید",
-        "href": null,
+        "href": "./workbench/?tool=marketing-4",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "marketing-5",
@@ -560,18 +570,20 @@ window.HB_TOOL_CATALOG = [
         "fa": "بهترین گزینه جایگزین توافق",
         "en": "BATNA",
         "desc": "تعیین گزینه در صورت عدم توافق",
-        "href": null,
+        "href": "./workbench/?tool=negotiation-4",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "negotiation-5",
         "fa": "محدوده توافق ممکن",
         "en": "ZOPA",
         "desc": "بررسی هم‌پوشانی محدوده قابل قبول طرفین",
-        "href": null,
+        "href": "./workbench/?tool=negotiation-5",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       }
     ]
   },
@@ -612,18 +624,20 @@ window.HB_TOOL_CATALOG = [
         "fa": "نقطه سربه‌سر",
         "en": "Break-even Analysis",
         "desc": "محاسبه حداقل فروش لازم برای پوشش هزینه",
-        "href": null,
+        "href": "./workbench/?tool=finance-4",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "finance-5",
         "fa": "بودجه‌بندی و تحلیل انحراف",
         "en": "Budget Variance",
         "desc": "مقایسه عملکرد مالی با برنامه",
-        "href": null,
+        "href": "./workbench/?tool=finance-5",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       }
     ]
   },
@@ -637,9 +651,10 @@ window.HB_TOOL_CATALOG = [
         "fa": "مدل 7S مک‌کینزی",
         "en": "McKinsey 7S",
         "desc": "هم‌راستایی راهبرد، ساختار، سیستم‌ها و عوامل انسانی",
-        "href": null,
+        "href": "./workbench/?tool=people-1",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "people-2",
@@ -725,9 +740,10 @@ window.HB_TOOL_CATALOG = [
         "fa": "مدل کوچینگ GROW",
         "en": "GROW",
         "desc": "هدف، واقعیت، گزینه‌ها و اقدام",
-        "href": null,
+        "href": "./workbench/?tool=leadership-2",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "leadership-3",
@@ -786,9 +802,10 @@ window.HB_TOOL_CATALOG = [
         "fa": "تحلیل ریشه‌ای مسئله",
         "en": "Root Cause Analysis / 5 Whys",
         "desc": "کاوش علل مسئله",
-        "href": null,
+        "href": "./workbench/?tool=operations-2",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "operations-3",
@@ -804,27 +821,30 @@ window.HB_TOOL_CATALOG = [
         "fa": "چرخه بهبود مستمر",
         "en": "PDCA",
         "desc": "برنامه‌ریزی، اجرا، بررسی و اصلاح",
-        "href": null,
+        "href": "./workbench/?tool=operations-4",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "operations-5",
         "fa": "تحلیل بهره‌وری",
         "en": "Productivity Analysis",
         "desc": "سنجش رابطه ورودی و خروجی",
-        "href": null,
+        "href": "./workbench/?tool=operations-5",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "9m-process-assessment",
         "fa": "ارزیابی فرایند بر اساس مدل 9M",
         "en": "9M Process Assessment",
         "desc": "چک‌لیست ۴۵ معیار در ۹ بعد: نیروی انسانی، ماشین‌آلات، مواد، روش، اندازه‌گیری، محیط، نگهداری و تعمیرات، مدیریت و منابع مالی؛ تحلیل شکاف و اولویت‌بندی بهبود فرایند.",
-        "href": null,
-        "note": "منبع اولیه: اینفوگرافیک Industrial Knowledge. نسخه توسعه‌یافته 4M/6M با سه بعد تکمیلی؛ طراحی پرسش‌های بسته و باز، شواهد، امتیاز هر بعد و برنامه اصلاحی پس از اعتبارسنجی.",
-        "status": "planned"
+        "href": "./workbench/?tool=9m-process-assessment",
+        "note": "۴۵ معیار قابل ارزیابی، همراه با شواهد، داشبورد نه‌بُعدی و برنامه اصلاحی.",
+        "status": "available",
+        "version": "1.0"
       }
     ]
   }

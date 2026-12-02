@@ -1,6 +1,11 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id),items=(window.HB_TOOL_CATALOG||[]).flatMap(g=>g.tools),id=new URLSearchParams(location.search).get('tool')||'general',t=items.find(x=>x.id===id),spec=window.HB_TRIALS?.[id],toolId=t?.id||'general',toolName=t?.fa||'درخواست عمومی',fmt=n=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:2}).format(n);
 const make=(tag,txt,cls)=>{let e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e};const rows=[];let resultText='',example=false;const trial=$('trialForm');
+if(t?.version && t.href){
+  const full=make('a','ورود به میز کار و تحلیل کامل');
+  full.href=new URL(t.href,new URL('../',location.href)).href;
+  $('desc').after(full);
+}
 $('toolLabel').value=toolName;$('emailLink').href='mailto:hasanboudlaie@gmail.com?subject='+encodeURIComponent('درخواست خدمات: '+toolName);
 const setStep=n=>[1,2,3].forEach(i=>i===n?$('s'+i).setAttribute('aria-current','step'):$('s'+i).removeAttribute('aria-current'));
 const calculators={

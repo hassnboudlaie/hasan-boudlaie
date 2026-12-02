@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c35">
+  <title>میز کار ابزارهای مدیریت | HB</title>
+  <link rel="stylesheet" href="./workbench.css">
+  <script defer src="../catalog.js"></script>
+  <script defer src="./assessments.js"></script>
+  <script defer src="./models.js"></script>
+  <script defer src="./workbench.js"></script>
+</head>
+<body>
+  <header class="shell topbar">
+    <a href="../">کتابخانه ابزارهای مدیریت</a>
+    <div class="controls">
+      <button type="button" id="theme" aria-pressed="false">حالت تاریک</button>
+      <button type="button" id="projector" aria-pressed="false">حالت پروژکتور</button>
+    </div>
+  </header>
+  <main class="shell">
+    <header class="hero">
+      <bdi id="english" lang="en" dir="ltr"></bdi>
+      <h1 id="title">میز کار ابزارهای مدیریت</h1>
+      <p id="intro"></p>
+    </header>
+    <p id="notice" role="status"></p>
+    <noscript>برای اجرای ابزار، جاوااسکریپت را فعال کنید.</noscript>
+    <div id="workspace" hidden>
+      <section class="panel project">
+        <div class="controls">
+          <label>پروژه‌های این ابزار <select id="projects"></select></label>
+          <button type="button" id="new">پروژه جدید</button>
+          <button type="button" id="delete">حذف پروژه</button>
+          <label>حالت استفاده <select id="mode">
+            <option value="consulting">مشاوره | Consulting</option>
+            <option value="learning">یادگیری | Learning</option>
+            <option value="executive">مدیران ارشد | Executive</option>
+          </select></label>
+        </div>
+        <p class="muted">پروژه‌ها در همین مرورگر ذخیره می‌شوند. فایل گزارش می‌تواند شامل پاسخ‌ها و شواهد شما باشد.</p>
+      </section>
+      <nav id="steps" class="controls" aria-label="مراحل ابزار"></nav>
+      <progress id="progress" aria-label="پیشرفت تکمیل پرسش‌ها"></progress>
+      <section id="stage" class="panel" aria-labelledby="stage-title"></section>
+      <div id="navigation" class="controls"></div>
+    </div>
+  </main>
+</body>
+</html>
