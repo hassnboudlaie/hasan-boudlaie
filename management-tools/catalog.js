@@ -30,9 +30,10 @@ window.HB_TOOL_CATALOG = [
         "fa": "مدل 3C",
         "en": "3C",
         "desc": "تحلیل شرکت، مشتری و رقبا",
-        "href": null,
+        "href": "./workbench/?tool=strategy-3",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "strategy-4",
@@ -105,9 +106,10 @@ window.HB_TOOL_CATALOG = [
         "fa": "ماتریس ریسک",
         "en": "Risk Matrix",
         "desc": "سنجش احتمال و پیامد ریسک",
-        "href": null,
+        "href": "./workbench/?tool=strategy-11",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "strategy-12",
@@ -287,18 +289,20 @@ window.HB_TOOL_CATALOG = [
         "fa": "اندازه بازار",
         "en": "TAM / SAM / SOM",
         "desc": "برآورد اندازه و سهم دست‌یافتنی بازار",
-        "href": null,
+        "href": "./workbench/?tool=growth-6",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "growth-7",
         "fa": "ارزش پیشنهادی",
         "en": "Value Proposition",
         "desc": "تعریف ارزش متمایز برای مشتری",
-        "href": null,
+        "href": "./workbench/?tool=growth-7",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "growth-8",
@@ -339,9 +343,10 @@ window.HB_TOOL_CATALOG = [
         "fa": "آمیخته بازاریابی هفت‌گانه",
         "en": "7P Marketing Mix",
         "desc": "محصول، قیمت، توزیع، ترویج، افراد، فرایند، شواهد فیزیکی",
-        "href": null,
+        "href": "./workbench/?tool=marketing-1",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "marketing-2",
@@ -357,9 +362,10 @@ window.HB_TOOL_CATALOG = [
         "fa": "مدل AIDA",
         "en": "AIDA",
         "desc": "توجه، علاقه، تمایل و اقدام",
-        "href": null,
+        "href": "./workbench/?tool=marketing-3",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "marketing-4",
@@ -385,9 +391,10 @@ window.HB_TOOL_CATALOG = [
         "fa": "چارچوب RACE",
         "en": "Smart Insights RACE",
         "desc": "دسترسی، تعامل اولیه، تبدیل و تعامل مستمر",
-        "href": null,
+        "href": "./workbench/?tool=marketing-6",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "marketing-7",
@@ -428,36 +435,40 @@ window.HB_TOOL_CATALOG = [
         "fa": "سفر قهرمان",
         "en": "Hero's Journey",
         "desc": "روایت تحول مخاطب",
-        "href": null,
+        "href": "./workbench/?tool=brand-1",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "brand-2",
         "fa": "دایره طلایی",
         "en": "Golden Circle",
         "desc": "چرایی، چگونگی و چیستی",
-        "href": null,
+        "href": "./workbench/?tool=brand-2",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "brand-3",
         "fa": "چه شد، چرا مهم است، حالا چه؟",
         "en": "What? So What? Now What?",
         "desc": "تبدیل مشاهده به تحلیل و اقدام",
-        "href": null,
+        "href": "./workbench/?tool=brand-3",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "brand-4",
         "fa": "هرم فرایتگ",
         "en": "Freytag's Pyramid",
         "desc": "ساختار روایی و نقطه اوج",
-        "href": null,
+        "href": "./workbench/?tool=brand-4",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "brand-5",
@@ -473,9 +484,10 @@ window.HB_TOOL_CATALOG = [
         "fa": "الگوی پیکسار",
         "en": "Pixar Story Spine",
         "desc": "روایت زنجیره‌ای علت و نتیجه",
-        "href": null,
+        "href": "./workbench/?tool=brand-6",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "brand-7",
@@ -491,36 +503,40 @@ window.HB_TOOL_CATALOG = [
         "fa": "روش STAR",
         "en": "STAR",
         "desc": "وضعیت، وظیفه، اقدام و نتیجه",
-        "href": null,
+        "href": "./workbench/?tool=brand-8",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "brand-9",
         "fa": "چارچوب SCQA",
         "en": "SCQA",
         "desc": "وضعیت، چالش، سؤال و پاسخ",
-        "href": null,
+        "href": "./workbench/?tool=brand-9",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "brand-10",
         "fa": "چارچوب ABT",
         "en": "And–But–Therefore",
         "desc": "ساخت پیام کوتاه و منسجم",
-        "href": null,
+        "href": "./workbench/?tool=brand-10",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "brand-11",
         "fa": "ساختار سه‌پرده‌ای",
         "en": "Three-Act Structure",
         "desc": "شروع، تقابل و حل",
-        "href": null,
+        "href": "./workbench/?tool=brand-11",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "brand-12",
@@ -561,9 +577,10 @@ window.HB_TOOL_CATALOG = [
         "fa": "مذاکره اصولی هاروارد",
         "en": "Principled Negotiation",
         "desc": "تمرکز بر منافع، گزینه‌ها و معیارهای عینی",
-        "href": null,
+        "href": "./workbench/?tool=negotiation-3",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "negotiation-4",
@@ -750,18 +767,20 @@ window.HB_TOOL_CATALOG = [
         "fa": "برنامه توسعه فردی",
         "en": "Individual Development Plan (IDP)",
         "desc": "تعیین هدف توسعه، اقدام و پیگیری",
-        "href": null,
+        "href": "./workbench/?tool=leadership-3",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "leadership-4",
         "fa": "بازخورد توسعه‌ای",
         "en": "Developmental Feedback",
         "desc": "تدوین بازخورد رفتاری و گام بعدی",
-        "href": null,
+        "href": "./workbench/?tool=leadership-4",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "leadership-5",
@@ -793,9 +812,10 @@ window.HB_TOOL_CATALOG = [
         "fa": "نظریه محدودیت‌ها",
         "en": "Theory of Constraints (TOC)",
         "desc": "شناسایی و بهبود گلوگاه",
-        "href": null,
+        "href": "./workbench/?tool=operations-1",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "operations-2",
@@ -812,9 +832,10 @@ window.HB_TOOL_CATALOG = [
         "fa": "ماتریس تصمیم‌گیری",
         "en": "Weighted Decision Matrix",
         "desc": "مقایسه گزینه‌ها بر اساس معیارها",
-        "href": null,
+        "href": "./workbench/?tool=operations-3",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.0"
       },
       {
         "id": "operations-4",
