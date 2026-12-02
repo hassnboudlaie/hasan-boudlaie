@@ -592,21 +592,26 @@
       group('ثبت ریسک',[texts('name','رویداد و پیامد ریسک','اگر این رویداد رخ دهد، کدام نتیجه به خطر می‌افتد؟'),
       rated('likelihood','احتمال (۱ تا ۵)','۱ برای بسیار بعید و ۵ برای بسیار محتمل در افق ثبت‌شده.'),
       rated('impact','شدت پیامد (۱ تا ۵)','۱ برای اثر اندک و ۵ برای اثر بحرانی بر هدف.'),
-      choice('control','وضعیت کنترل',['اجرا و آزمون شده','وجود دارد، آزمون نشده','کنترل ثبت نشده','اطلاعات کافی ندارم'],'شواهد کارکرد کنترل را جدا از وجود آن بررسی کنید.'),evidence],true)],
+      choice('control','وضعیت کنترل',['اجرا و آزمون شده','وجود دارد، آزمون نشده','کنترل ثبت نشده','اطلاعات کافی ندارم'],'شواهد کارکرد کنترل را جدا از وجود آن بررسی کنید.'),
+      {id:'responses',type:'multiple',label:'پاسخ‌های قابل بررسی',options:['کاهش اثر','کاهش احتمال','انتقال','پذیرش و پایش','اجتناب'],
+        required:false,hint:'می‌توانید چند پاسخ انتخاب کنید. در برنامه اقدام مشخص کنید کدام گزینه مسئول و موعد دارد.'},evidence],true)],
     examples:samples(['پروژه فناوری','تأمین قطعات','افتتاح شعبه'],[
       [[{threshold:'15',horizon:'فصل پایلوت'}],...riskExample([['مهاجرت ناقص داده',3,5,'وجود دارد، آزمون نشده'],['تأخیر آموزش',4,2,'کنترل ثبت نشده']])],
       [[{threshold:'16',horizon:'شش ماه'}],...riskExample([['توقف تأمین',4,5,'کنترل ثبت نشده'],['افزایش کرایه',3,2,'اجرا و آزمون شده']])],
       [[{threshold:'12',horizon:'سه ماه نخست'}],...riskExample([['تأخیر تحویل محل',3,4,'وجود دارد، آزمون نشده'],['کمبود آموزش',2,3,'اجرا و آزمون شده']])]]),
     analyze(groups){
       const limit=n(groups[0][0]?.threshold);
-      const rows=groups[1].filter(r=>Number.isFinite(n(r.likelihood)*n(r.impact))).map(r=>
-        [r.name,n(r.likelihood),n(r.impact),n(r.likelihood)*n(r.impact),r.control]).sort((a,b)=>b[3]-a[3]);
+      const rows=groups[1].filter(r=>Number.isFinite(n(r.likelihood)*n(r.impact))).map(r=>{
+        let responses=[];
+        try { const parsed=JSON.parse(r.responses); if(Array.isArray(parsed)) responses=parsed; } catch {}
+        return [r.name,n(r.likelihood),n(r.impact),n(r.likelihood)*n(r.impact),r.control,responses.join('، ')||'—'];
+      }).sort((a,b)=>b[3]-a[3]);
       const priority=rows.filter(r=>r[3]>=limit||r[2]===5);
       const matrix=[5,4,3,2,1].flatMap(impact=>[1,2,3,4,5].map(likelihood=>[
         'پ '+format(likelihood)+' · ش '+format(impact),rows.filter(r=>r[1]===likelihood&&r[2]===impact).map(r=>r[0]).join('\n')||'—'
       ]));
       return report(Number.isFinite(limit)?format(priority.length)+' ریسک از آستانه اولویت گذشته‌اند یا پیامد بحرانی دارند.':'آستانه اولویت و افق را ثبت کنید.',
-        ['ریسک','احتمال','شدت','امتیاز','کنترل'],rows,priority.slice(0,6).map(r=>'مسئول و راه آزمون کنترل «'+r[0]+'» را تعیین کنید.'),{matrix,columnsCount:5});
+        ['ریسک','احتمال','شدت','امتیاز','کنترل','پاسخ‌های قابل بررسی'],rows,priority.slice(0,6).map(r=>'مسئول و راه آزمون کنترل «'+r[0]+'» را تعیین کنید.'),{matrix,columnsCount:5});
     }
   };
 
@@ -959,5 +964,6 @@
     complete:'بررسی کنید هر پرده تغییر مشخصی در موقعیت یا فهم مخاطب ایجاد می‌کند.'
   });
 
-  window.HB_TOOL_MODELS=Object.freeze(models);
+  window.HB_TOOL_MODELS=models;
+  window.HB_MODEL_BUILDERS={texts,number,choice,rated,group,report,n,format,samples,evidence,addPlanningModel,narrativeModel};
 })();

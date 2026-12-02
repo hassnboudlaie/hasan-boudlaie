@@ -114,6 +114,12 @@
     return value.trim().replace(/[۰-۹٠-٩]/g,digit=>String(digit.charCodeAt(0)-(digit>='۰'?1776:1632)))
       .replace(/٫/g,'.').replace(/−/g,'-');
   }
+  function readChoices(raw) {
+    try {
+      const result=JSON.parse(raw);
+      return Array.isArray(result)?result:[];
+    } catch {return [];}
+  }
   function validValue(spec, value='') {
     const clean=value.trim();
     if(!clean) return !spec.required;
@@ -121,6 +127,10 @@
       const v=normalizedNumeric(clean);
       return /^-?(?:\d+(?:\.\d*)?|\.\d+)$/.test(v) && Number.isFinite(Number(v)) &&
         (spec.min===undefined || Number(v)>=spec.min) && (spec.max===undefined || Number(v)<=spec.max);
+    }
+    if(spec.type==='multiple') {
+      const values=readChoices(clean);
+      return (!spec.required||values.length>0)&&values.every(v=>spec.options.includes(v));
     }
     if(spec.type==='scale') return (spec.options||['1','2','3','4','5','اطلاعات کافی ندارم']).includes(clean);
     return spec.type!=='choice' || spec.options.includes(clean);
@@ -203,7 +213,7 @@
       const box=node('div',undefined,{class:'stack',role:'group','aria-label':spec.label});
       for(const option of spec.options) {
         const checkbox=node('input',undefined,{type:'checkbox'});
-        const current=()=>new Set(JSON.parse(row[spec.id]||'[]'));
+        const current=()=>new Set(readChoices(row[spec.id]));
         checkbox.checked=current().has(option);
         checkbox.addEventListener('change',()=>{
           const selected=current();
@@ -233,6 +243,18 @@
         const cell=node('div');
         const control=questionControl(spec,row);
         cell.append(spec.type==='multiple'?control:field(spec.label,control));
+        if(spec.type==='number') {
+          const error=node('small','عدد و دامنه مجاز را بررسی کنید.',{id:'validation-'+index+'-'+rowIndex+'-'+spec.id});
+          const validate=()=>{
+            const invalid=Boolean(control.value.trim())&&!validValue(spec,control.value);
+            control.setAttribute('aria-invalid',String(invalid));
+            error.hidden=!invalid;
+          };
+          control.setAttribute('aria-describedby',error.id);
+          control.addEventListener('input',validate);
+          validate();
+          cell.append(error);
+        }
         const guidance=spec.type==='number' && (spec.min!==undefined || spec.max!==undefined)
           ? [spec.hint,spec.min===undefined?'':'حداقل '+format(spec.min),spec.max===undefined?'':'حداکثر '+format(spec.max)].filter(Boolean).join(' · ')
           : spec.hint;
@@ -319,9 +341,13 @@
     const output=node('div',undefined,{class:'controls no-print'});
     output.append(button('چاپ / ذخیره PDF',()=>window.print()),
       button('دریافت CSV گزارش',()=>download('csv',reportCsv(),'text/csv;charset=utf-8')),
-      button('پشتیبان JSON',backup),
-      button('دریافت خلاصه برای اشتراک',()=>download('txt',[tool.fa,analyzed.summary,'اقدام‌های پیشنهادی',...analyzed.suggestions].join('\n'),'text/plain;charset=utf-8')));
-    stage.append(output,node('p','برای انتقال فایل، ابتدا متن و اعداد آن را از نظر محرمانگی بازبینی کنید.',{class:'muted no-print'}));
+      button('پشتیبان JSON',backup));
+    const share=node('details',undefined,{class:'coach no-print'});
+    const draft=[tool.fa,analyzed.summary,...analyzed.suggestions].join('\n');
+    const shareText=input(draft,()=>{}, {maxlength:'12000'},'textarea');
+    share.append(node('summary','بازبینی خلاصه برای اشتراک'),field('متن قابل ویرایش خلاصه',shareText),
+      button('دریافت فایل خلاصه',()=>download('txt',shareText.value,'text/plain;charset=utf-8')));
+    stage.append(output,share);
     stage.append(node('a','درخواست مشاوره، آموزش یا استقرار', {href:'../try/?tool='+encodeURIComponent(id)+'#request',class:'no-print'}));
   }
   function actionPlan() {
@@ -361,7 +387,7 @@
   function history() {
     stage.append(node('h3','سوابق ارزیابی',{class:'no-print'}),button('ثبت وضعیت فعلی برای مقایسه',()=>{
       const time=new Date().toISOString();
-      project.snapshots.push({time,result:structuredClone(analyzed),groups:structuredClone(project.groups)});
+      project.snapshots.push({time,result:structuredClone(analyzed)});
       persist();render(false);
     },{class:'no-print',...(project.snapshots.length>=40?{disabled:''}:{})}));
     if(!project.snapshots.length) return;
@@ -387,14 +413,40 @@
   function backup() {
     download('json',JSON.stringify({version:1,tool:id,project},null,2),'application/json');
   }
+  function restoreBackup(payload) {
+    const source=payload?.project;
+    if(payload?.version!==1||payload.tool!==id||!source||!Array.isArray(source.groups)||source.groups.length!==model.groups.length) {
+      throw new Error('incompatible backup');
+    }
+    const clean=(value,limit=3000)=>typeof value==='string'?value.slice(0,limit):'';
+    const current=create(clean(source.name,120));
+    current.groups=source.groups.map((rows,i)=>{
+      if(!Array.isArray(rows)||!rows.length||rows.length>(model.groups[i].repeat?30:1)) throw new Error('invalid rows');
+      return rows.map(row=>Object.fromEntries(model.groups[i].fields.map(spec=>[spec.id,clean(row?.[spec.id])])));
+    });
+    current.context=Object.fromEntries(strings.map((_,i)=>[i,clean(source.context?.[i],600)]));
+    if(['consulting','learning','executive'].includes(source.mode)) current.mode=source.mode;
+    current.step=Number.isInteger(source.step)?Math.max(0,Math.min(last,source.step)):0;
+    current.actions=(Array.isArray(source.actions)?source.actions:[]).slice(0,300).map(action=>({
+      suggestion:clean(action?.suggestion),values:actions.map((_,i)=>clean(action?.values?.[i],1200))
+    }));
+    current.snapshots=(Array.isArray(source.snapshots)?source.snapshots:[]).slice(0,40).filter(snapshot=>
+      snapshot?.result && Number.isFinite(Date.parse(snapshot.time)) && Array.isArray(snapshot.result.columns) && Array.isArray(snapshot.result.rows))
+      .map(({time,result})=>({time,result:{
+        summary:clean(result.summary),columns:result.columns.slice(0,30).map(value=>clean(value)),
+        rows:result.rows.slice(0,300).filter(Array.isArray).map(row=>row.slice(0,30).map(value=>clean(String(value??''))))
+      }}));
+    return current;
+  }
   function reportCsv() {
     const escape=value=>{
       const text=String(value??'');
       const clean=/^[\s\u200b\ufeff]*[=+\-@]/u.test(text) && !/^-\d+(\.\d+)?$/.test(text)?"'"+text:text;
       return '"'+clean.replaceAll('"','""')+'"';
     };
-    const answerRows=project.groups.flatMap((rows,i)=>rows.flatMap((row,j)=>model.groups[i].fields.map(spec=>
-      [model.groups[i].title,j+1,spec.label,row[spec.id]||''])));
+    const answerRows=project.groups.flatMap((rows,i)=>rows.flatMap((row,j)=>model.groups[i].fields
+      .filter(spec=>!spec.when||spec.when(row)).map(spec=>
+      [model.groups[i].title,j+1,spec.label,spec.type==='multiple'?readChoices(row[spec.id]).join('، '):row[spec.id]||''])));
     return '\ufeff'+[[tool.fa,project.name],[analyzed.summary],[],['زمینه','پاسخ'],
       ...strings.map((label,i)=>[label,project.context[i]||'']),[],
       analyzed.columns,...analyzed.rows,...(analyzed.details||[]),[],['بخش','ردیف','سؤال','پاسخ'],...answerRows,[],
@@ -430,6 +482,18 @@
   el('projects').addEventListener('change',event=>{
     const next=saved().find(item=>item.id===event.target.value);
     if(next) open(next);
+  });
+  el('restore').addEventListener('click',()=>el('restore-file').click());
+  el('restore-file').addEventListener('change',async event=>{
+    const file=event.target.files?.[0];
+    event.target.value='';
+    if(!file)return;
+    try {
+      if(file.size>5_000_000) throw new Error('large backup');
+      const restored=restoreBackup(JSON.parse(await file.text()));
+      launch(restored);
+      if(!drafts.has(restored.id)) notify('پشتیبان بازیابی شد و به‌عنوان یک پروژه مستقل در فهرست قرار گرفت.');
+    } catch {notify('فایل معتبر نیست یا به همین ابزار تعلق ندارد.');}
   });
   el('new').addEventListener('click',()=>{const fresh=create();fresh.step=1;launch(fresh);});
   el('delete').addEventListener('click',()=>{

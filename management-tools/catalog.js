@@ -13,7 +13,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-1",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "strategy-2",
@@ -23,7 +23,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-2",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "strategy-3",
@@ -33,7 +33,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-3",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "strategy-4",
@@ -43,16 +43,17 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-4",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "strategy-5",
         "fa": "عملیات جاری و تحول",
         "en": "Run & Change",
         "desc": "تعادل تداوم عملیات و تحول",
-        "href": null,
+        "href": "./workbench/?tool=strategy-5",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       },
       {
         "id": "strategy-6",
@@ -62,34 +63,37 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-6",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "strategy-7",
         "fa": "ماتریس فرصت",
         "en": "Opportunity Matrix",
         "desc": "اولویت‌بندی فرصت‌ها",
-        "href": null,
+        "href": "./workbench/?tool=strategy-7",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       },
       {
         "id": "strategy-8",
         "fa": "هفت درجه رشد",
         "en": "Seven Degrees of Growth",
         "desc": "شناسایی مسیرهای توسعه",
-        "href": null,
+        "href": "./workbench/?tool=strategy-8",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       },
       {
         "id": "strategy-9",
         "fa": "فرایند مدیریت استراتژیک",
         "en": "Strategy Process",
         "desc": "تحلیل، طراحی و اجرا",
-        "href": null,
+        "href": "./workbench/?tool=strategy-9",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       },
       {
         "id": "strategy-10",
@@ -99,7 +103,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-10",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "strategy-11",
@@ -109,7 +113,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-11",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "strategy-12",
@@ -125,18 +129,20 @@ window.HB_TOOL_CATALOG = [
         "fa": "نقشه راه استراتژیک",
         "en": "Strategy Roadmap",
         "desc": "تبدیل جهت‌گیری به مسیر اجرا",
-        "href": null,
+        "href": "./workbench/?tool=strategy-13",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       },
       {
         "id": "strategy-14",
         "fa": "هرم استراتژی",
         "en": "Strategy Pyramid",
         "desc": "پیوند اهداف بلندمدت و برنامه‌ها",
-        "href": null,
+        "href": "./workbench/?tool=strategy-14",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       },
       {
         "id": "strategy-15",
@@ -146,16 +152,17 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-15",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "strategy-16",
         "fa": "نبردهای بردنی",
         "en": "Must-Win Battles",
         "desc": "تمرکز بر اولویت‌های حیاتی",
-        "href": null,
+        "href": "./workbench/?tool=strategy-16",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       },
       {
         "id": "strategy-17",
@@ -165,7 +172,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-17",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "strategy-18",
@@ -220,7 +227,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=ceo-100-questions",
         "note": "۱۰۰ پرسش در پنج حوزه، بازنویسی‌شده از تصویر مرجع؛ همراه با شواهد، داشبورد و برنامه توسعه.",
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "four-golden-voices",
@@ -230,7 +237,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=four-golden-voices",
         "note": "چهار منظر با شاخص‌های قابل‌ویرایش، ثبت شواهد و تحلیل تعارض‌ها.",
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       }
     ]
   },
@@ -244,45 +251,50 @@ window.HB_TOOL_CATALOG = [
         "fa": "اعتبارسنجی نیاز بازار",
         "en": "Problem Validation",
         "desc": "کشف مسئله واقعی مشتری",
-        "href": null,
+        "href": "./workbench/?tool=growth-1",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       },
       {
         "id": "growth-2",
         "fa": "کارهای مورد انتظار مشتری",
         "en": "Jobs to Be Done (JTBD)",
         "desc": "درک نیاز کارکردی، احساسی و اجتماعی",
-        "href": null,
+        "href": "./workbench/?tool=growth-2",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       },
       {
         "id": "growth-3",
         "fa": "تناسب زبان با بازار",
         "en": "Language–Market Fit",
         "desc": "آزمون پیام با زبان واقعی مشتری",
-        "href": null,
+        "href": "./workbench/?tool=growth-3",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       },
       {
         "id": "growth-4",
         "fa": "حلقه رشد",
         "en": "Growth Loop",
         "desc": "طراحی چرخه تقویت‌شونده رشد",
-        "href": null,
+        "href": "./workbench/?tool=growth-4",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       },
       {
         "id": "growth-5",
         "fa": "اهرم‌های رشد",
         "en": "Growth Levers",
         "desc": "شناسایی اقدامات پربازده",
-        "href": null,
+        "href": "./workbench/?tool=growth-5",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       },
       {
         "id": "growth-6",
@@ -292,7 +304,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=growth-6",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "growth-7",
@@ -302,7 +314,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=growth-7",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "growth-8",
@@ -346,16 +358,17 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=marketing-1",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "marketing-2",
         "fa": "بخش‌بندی مشتریان",
         "en": "Customer Segmentation",
         "desc": "تفکیک مشتریان و طراحی پرسش متناسب",
-        "href": null,
+        "href": "./workbench/?tool=marketing-2",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       },
       {
         "id": "marketing-3",
@@ -365,7 +378,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=marketing-3",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "marketing-4",
@@ -375,16 +388,17 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=marketing-4",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "marketing-5",
         "fa": "نقشه محتوای چرخه مشتری",
         "en": "Customer Lifecycle Content Map",
         "desc": "جذب، نگهداشت، وفاداری و طرفداری",
-        "href": null,
+        "href": "./workbench/?tool=marketing-5",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       },
       {
         "id": "marketing-6",
@@ -394,7 +408,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=marketing-6",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "marketing-7",
@@ -419,9 +433,10 @@ window.HB_TOOL_CATALOG = [
         "fa": "تجربه مشتری",
         "en": "Customer Experience",
         "desc": "تحلیل نقاط تماس و تجربه خرید",
-        "href": null,
+        "href": "./workbench/?tool=marketing-9",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       }
     ]
   },
@@ -438,7 +453,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=brand-1",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "brand-2",
@@ -448,7 +463,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=brand-2",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "brand-3",
@@ -458,7 +473,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=brand-3",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "brand-4",
@@ -468,16 +483,17 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=brand-4",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "brand-5",
         "fa": "داستان مبدأ",
         "en": "Origin Story",
         "desc": "روایت قبل، نقطه تغییر و اکنون",
-        "href": null,
+        "href": "./workbench/?tool=brand-5",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       },
       {
         "id": "brand-6",
@@ -487,16 +503,17 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=brand-6",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "brand-7",
         "fa": "گاو بنفش",
         "en": "Purple Cow",
         "desc": "تمایز معنادار و قابل توجه",
-        "href": null,
+        "href": "./workbench/?tool=brand-7",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       },
       {
         "id": "brand-8",
@@ -506,7 +523,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=brand-8",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "brand-9",
@@ -516,7 +533,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=brand-9",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "brand-10",
@@ -526,7 +543,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=brand-10",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "brand-11",
@@ -536,16 +553,17 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=brand-11",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "brand-12",
         "fa": "توالی انگیزشی مونرو",
         "en": "Monroe's Motivated Sequence",
         "desc": "طراحی ارائه متقاعدکننده",
-        "href": null,
+        "href": "./workbench/?tool=brand-12",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       }
     ]
   },
@@ -559,18 +577,20 @@ window.HB_TOOL_CATALOG = [
         "fa": "چارچوب IFORSAWIT",
         "en": "IFORSAWIT",
         "desc": "چک‌لیست آمادگی مذاکره؛ اعتبارسنجی منبع پیش از اجرا",
-        "href": null,
+        "href": "./workbench/?tool=negotiation-1",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       },
       {
         "id": "negotiation-2",
         "fa": "تکنیک‌های کریس واس",
         "en": "Chris Voss Techniques",
         "desc": "سؤال هدایت‌شده، آینه‌کردن و نام‌گذاری احساس",
-        "href": null,
+        "href": "./workbench/?tool=negotiation-2",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       },
       {
         "id": "negotiation-3",
@@ -580,7 +600,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=negotiation-3",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "negotiation-4",
@@ -590,7 +610,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=negotiation-4",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "negotiation-5",
@@ -600,7 +620,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=negotiation-5",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       }
     ]
   },
@@ -644,7 +664,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=finance-4",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "finance-5",
@@ -654,7 +674,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=finance-5",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       }
     ]
   },
@@ -671,16 +691,17 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=people-1",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "people-2",
         "fa": "آمادگی قابلیت‌ها",
         "en": "Capability Readiness",
         "desc": "سنجش توان اجرای راهبرد",
-        "href": null,
+        "href": "./workbench/?tool=people-2",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       },
       {
         "id": "people-3",
@@ -723,18 +744,20 @@ window.HB_TOOL_CATALOG = [
         "fa": "ارزیابی فرهنگ سازمانی",
         "en": "Organizational Culture",
         "desc": "تشخیص و توسعه رفتارها و ارزش‌ها",
-        "href": null,
+        "href": "./workbench/?tool=people-7",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       },
       {
         "id": "people-8",
         "fa": "ارزیابی عملکرد",
         "en": "Performance Review",
         "desc": "پایش عملکرد و گفت‌وگوی توسعه‌ای",
-        "href": null,
+        "href": "./workbench/?tool=people-8",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       }
     ]
   },
@@ -748,9 +771,10 @@ window.HB_TOOL_CATALOG = [
         "fa": "نه الگوی ذهنی مدیران اثربخش",
         "en": "Managerial Mindsets",
         "desc": "تأمل درباره نگرش‌ها و رفتارهای مدیریتی",
-        "href": null,
+        "href": "./workbench/?tool=leadership-1",
         "note": null,
-        "status": "planned"
+        "status": "available",
+        "version": "1.1"
       },
       {
         "id": "leadership-2",
@@ -760,7 +784,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=leadership-2",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "leadership-3",
@@ -770,7 +794,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=leadership-3",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "leadership-4",
@@ -780,7 +804,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=leadership-4",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "leadership-5",
@@ -815,7 +839,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=operations-1",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "operations-2",
@@ -825,7 +849,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=operations-2",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "operations-3",
@@ -835,7 +859,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=operations-3",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "operations-4",
@@ -845,7 +869,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=operations-4",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "operations-5",
@@ -855,7 +879,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=operations-5",
         "note": null,
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       },
       {
         "id": "9m-process-assessment",
@@ -865,7 +889,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=9m-process-assessment",
         "note": "۴۵ معیار قابل ارزیابی، همراه با شواهد، داشبورد نه‌بُعدی و برنامه اصلاحی.",
         "status": "available",
-        "version": "1.0"
+        "version": "1.1"
       }
     ]
   }
