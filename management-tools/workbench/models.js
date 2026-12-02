@@ -446,13 +446,15 @@
       purpose:'خودارزیابی مدیرعامل در پنج حوزه برای گفت‌وگو با هیئت‌مدیره، منتور یا تیم ارشد. صد پرسش با حفظ ترتیب موضوعی تصویر ارسالی بازنویسی شده‌اند.',
       source:[['NIST — Baldrige Excellence Framework · مرجع مکمل','https://www.nist.gov/baldrige/about-baldrige-excellence-framework']],
       examples:['رشد بیمه‌گر منطقه‌ای','تحول تولیدکننده صنعتی','ارتقای مدیریت هتل'],
-      focus:['گزارش فصلی هیئت‌مدیره','صورت‌جلسه بازبینی فرایند','مصاحبه با تیم شیفت']
+      focus:['گزارش فصلی هیئت‌مدیره','صورت‌جلسه بازبینی فرایند','مصاحبه با تیم شیفت'],
+      profiles:[[4,3,2,4,3],[3,4,3,2,4],[4,2,4,4,2]]
     },
     '9m-process-assessment':{
       purpose:'ارزیابی ۴۵ معیار کیفی در ۹ بُعد فرایند. سه بُعد نگهداری، مدیریت و منابع مالی توسعه مشاوره‌ای چارچوب پایه‌اند.',
       source:[['ASQ — Fishbone Diagram · مبنای دسته‌های علل','https://asq.org/quality-resources/fishbone']],
       examples:['خط بسته‌بندی','کارگاه مونتاژ','انبار مواد اولیه'],
-      focus:['سابقه پایش خط','بازدید نمونه شیفت','برگه ردیابی مواد']
+      focus:['سابقه پایش خط','بازدید نمونه شیفت','برگه ردیابی مواد'],
+      profiles:[[4,3,4,2,3,3,2,4,3],[3,4,3,4,2,4,3,3,2],[4,2,5,3,4,2,3,3,4]]
     }
   };
   for (const [id, settings] of Object.entries(assessments)) {
@@ -474,7 +476,7 @@
       groups,
       examples:samples(settings.examples,settings.examples.map((_,sample)=>domains.map(([,questions],domain)=>[
         Object.fromEntries(questions.flatMap((__,i)=>[
-          ['q'+i,String(1+(2*sample+domain+i)%5)],
+          ['q'+i,String(Math.max(1,Math.min(5,settings.profiles[sample][domain]+(i%5===0?1:i%4===0?-1:0))))],
           ...(i===0?[['e0','شاهد فرضی آموزشی · '+settings.focus[sample]]]:[])
         ]))
       ]))),

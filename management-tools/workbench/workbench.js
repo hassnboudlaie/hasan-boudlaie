@@ -286,7 +286,7 @@
     for(const row of rows) {
       const tr=node('tr');
       row.forEach((v,i)=>{
-        const cell=node(i===0?'th':'td',v,i===0?{scope:'row'}:{});
+        const cell=node(i===0?'th':'td',typeof v==='number'?format(v):v,i===0?{scope:'row'}:{});
         if(meter?.column===i && Number.isFinite(Number(v))) {
           cell.append(node('meter',undefined,{min:0,max:meter.max,value:v,'aria-label':row[0]+' · '+columns[i]}));
         }
@@ -299,6 +299,7 @@
     return wrapper;
   }
   function analysis() {
+    if(project.name.trim()) stage.append(node('p','پروژه · '+project.name,{class:'muted'}));
     const missing=model.groups.filter((_,i)=>!validGroup(i)).length;
     if(missing) {
       stage.append(node('p',format(missing)+' بخش پرسشنامه نیاز به تکمیل یا اصلاح دارد. تحلیل از ردیف‌های معتبر استفاده می‌کند.',{class:'muted'}));

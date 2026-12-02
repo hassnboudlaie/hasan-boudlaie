@@ -13,7 +13,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-1",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "strategy-2",
@@ -23,7 +23,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-2",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "strategy-3",
@@ -33,7 +33,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-3",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "strategy-4",
@@ -43,7 +43,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-4",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "strategy-5",
@@ -53,7 +53,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-5",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "strategy-6",
@@ -63,7 +63,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-6",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "strategy-7",
@@ -73,7 +73,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-7",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "strategy-8",
@@ -83,7 +83,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-8",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "strategy-9",
@@ -93,7 +93,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-9",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "strategy-10",
@@ -103,7 +103,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-10",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "strategy-11",
@@ -113,7 +113,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-11",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "strategy-12",
@@ -132,7 +132,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-13",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "strategy-14",
@@ -142,7 +142,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-14",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "strategy-15",
@@ -152,7 +152,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-15",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "strategy-16",
@@ -162,7 +162,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-16",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "strategy-17",
@@ -172,7 +172,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=strategy-17",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "strategy-18",
@@ -227,7 +227,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=ceo-100-questions",
         "note": "۱۰۰ پرسش در پنج حوزه، بازنویسی‌شده از تصویر مرجع؛ همراه با شواهد، داشبورد و برنامه توسعه.",
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "four-golden-voices",
@@ -237,7 +237,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=four-golden-voices",
         "note": "چهار منظر با شاخص‌های قابل‌ویرایش، ثبت شواهد و تحلیل تعارض‌ها.",
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       }
     ]
   },
@@ -254,7 +254,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=growth-1",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "growth-2",
@@ -264,7 +264,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=growth-2",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "growth-3",
@@ -274,7 +274,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=growth-3",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "growth-4",
@@ -284,7 +284,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=growth-4",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "growth-5",
@@ -294,7 +294,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=growth-5",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "growth-6",
@@ -304,7 +304,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=growth-6",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "growth-7",
@@ -314,7 +314,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=growth-7",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "growth-8",
@@ -358,7 +358,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=marketing-1",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "marketing-2",
@@ -368,7 +368,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=marketing-2",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "marketing-3",
@@ -378,7 +378,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=marketing-3",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "marketing-4",
@@ -388,7 +388,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=marketing-4",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "marketing-5",
@@ -398,7 +398,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=marketing-5",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "marketing-6",
@@ -408,7 +408,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=marketing-6",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "marketing-7",
@@ -436,7 +436,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=marketing-9",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       }
     ]
   },
@@ -453,7 +453,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=brand-1",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "brand-2",
@@ -463,7 +463,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=brand-2",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "brand-3",
@@ -473,7 +473,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=brand-3",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "brand-4",
@@ -483,7 +483,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=brand-4",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "brand-5",
@@ -493,7 +493,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=brand-5",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "brand-6",
@@ -503,7 +503,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=brand-6",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "brand-7",
@@ -513,7 +513,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=brand-7",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "brand-8",
@@ -523,7 +523,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=brand-8",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "brand-9",
@@ -533,7 +533,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=brand-9",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "brand-10",
@@ -543,7 +543,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=brand-10",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "brand-11",
@@ -553,7 +553,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=brand-11",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "brand-12",
@@ -563,7 +563,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=brand-12",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       }
     ]
   },
@@ -580,7 +580,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=negotiation-1",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "negotiation-2",
@@ -590,7 +590,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=negotiation-2",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "negotiation-3",
@@ -600,7 +600,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=negotiation-3",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "negotiation-4",
@@ -610,7 +610,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=negotiation-4",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "negotiation-5",
@@ -620,7 +620,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=negotiation-5",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       }
     ]
   },
@@ -664,7 +664,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=finance-4",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "finance-5",
@@ -674,7 +674,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=finance-5",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       }
     ]
   },
@@ -691,7 +691,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=people-1",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "people-2",
@@ -701,7 +701,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=people-2",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "people-3",
@@ -747,7 +747,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=people-7",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "people-8",
@@ -757,7 +757,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=people-8",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       }
     ]
   },
@@ -774,7 +774,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=leadership-1",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "leadership-2",
@@ -784,7 +784,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=leadership-2",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "leadership-3",
@@ -794,7 +794,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=leadership-3",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "leadership-4",
@@ -804,7 +804,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=leadership-4",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "leadership-5",
@@ -839,7 +839,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=operations-1",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "operations-2",
@@ -849,7 +849,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=operations-2",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "operations-3",
@@ -859,7 +859,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=operations-3",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "operations-4",
@@ -869,7 +869,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=operations-4",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "operations-5",
@@ -879,7 +879,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=operations-5",
         "note": null,
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       },
       {
         "id": "9m-process-assessment",
@@ -889,7 +889,7 @@ window.HB_TOOL_CATALOG = [
         "href": "./workbench/?tool=9m-process-assessment",
         "note": "۴۵ معیار قابل ارزیابی، همراه با شواهد، داشبورد نه‌بُعدی و برنامه اصلاحی.",
         "status": "available",
-        "version": "1.1"
+        "version": "1.2"
       }
     ]
   }
