@@ -317,7 +317,10 @@ async function run(){
   assert.equal(await caseSection.locator('#caseIntegratedReport [data-case-complete]').getAttribute('data-case-complete'),'true');
   assert.equal(await caseSection.locator('[data-action="confirmCasePreview"]').isEnabled(),true);
   assert.equal(await caseSection.locator('[data-action="submitCase"]').count(),0);
-  await caseSection.locator('[data-action="confirmCasePreview"]').click();
+  const confirmPreview=caseSection.locator('[data-action="confirmCasePreview"]');
+  await confirmPreview.evaluate(el=>el.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"}));
+  await confirmPreview.click();
+  await sourcePage.getByText("روایت آزمایشی تأیید شد؛ هیچ تکلیفی ثبت نشد.").waitFor();
   assert.ok(await sourcePage.locator('a[href="./materials/original/session-03-robbins.ppt"][download]').count()>0,"Session 3 editor offers English source PPT download");
   assert.ok(await sourcePage.locator('a[href="./materials/readings/personality-session-03.pptx"][download]').count()>0,"Session 3 editor offers separate Persian PPTX");
   assert.ok(await sourcePage.locator('a[href="./materials/readings/personality-types-session-03.xls"][download]').count()>0,"Separate Session 3 personality XLS is downloadable");

@@ -309,3 +309,17 @@ html[data-theme=dark] .ob-device-dialog::backdrop{background:#02181ce0}
 html[data-theme=dark] .ob-device-head button{background:var(--soft);color:var(--text);border-color:var(--line)}
 html[data-theme=dark] .oba-student-row:hover{background:var(--soft)}
 html[data-theme=dark] .oba-tags span{background:var(--soft);border-color:var(--line);color:var(--text)}
+
+/* Keep the long case form clear of sticky navigation and let teacher controls wrap on narrow screens. */
+html:has(.case-linear-workspace){scroll-behavior:auto;scroll-padding-block:110px 110px}
+.case-linear-workspace :is(button,input,textarea,.gr-choice-option){scroll-margin-block:12px}
+.case-linear-workspace #caseSubmitStatus{display:grid;gap:12px;min-width:0;position:relative}
+.case-linear-workspace #caseSubmitStatus .case-submit-btn{width:100%;max-width:100%;white-space:normal;overflow-wrap:anywhere;position:relative}
+@media(max-width:600px){
+ html[data-access="teacher"] .mast{flex-wrap:wrap;gap:8px;min-width:0;max-width:100%}
+ html[data-access="teacher"] .mast .brand{flex:1 1 100%;min-width:0;max-width:100%}
+ html[data-access="teacher"] .mast .brand-copy{min-width:0;overflow-wrap:anywhere}
+ html[data-access="teacher"] .mast .header-actions{flex:1 1 100%;min-width:0;max-width:100%;flex-wrap:wrap;justify-content:flex-end}
+ .ob-teacher-console,.ob-teacher-console .card,.ob-teacher-console .btn-row{min-width:0;max-width:100%}
+ .ob-teacher-console .btn-row>.btn{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+}

@@ -229,8 +229,8 @@ async function verifyTeachingConsole(browser,name,width,height){
   assert.equal(await page.locator(".ob-console-row").count(),2,"Teacher home keeps the portfolio and discussion shortcuts");
   assert.equal(await page.locator('.ob-teacher-console [data-action="editSession"]').count(),16,"All sixteen sessions are directly accessible");
   assert.equal(await page.locator(".ob-teacher-hero").count(),0,"No obsolete pinned session card");
-  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
-  assert.ok(overflow<=2,name+" teacher "+width+" horizontal overflow: "+overflow);
+  const geometry=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,offenders:[...document.querySelectorAll("body *")].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+2||r.left< -2)}).slice(0,12).map(e=>({tag:e.tagName,cls:String(e.className),width:e.getBoundingClientRect().width}))}));
+  assert.ok(geometry.overflow<=2,name+" teacher "+width+" horizontal overflow: "+JSON.stringify(geometry));
   if(name==="chromium")await page.screenshot({path:path.join(OUTPUT,"academic-teacher-"+width+".png"),fullPage:true});
   await page.locator('a.ob-console-row[href="./participation.html?v=4"]').click();
   await page.locator("#portfolioControls select").selectOption({index:1});

@@ -19,7 +19,7 @@ const css=read('ob-mba-classroom/impeccable.css');
 const app=read('ob-mba-classroom/app.js');
 const mobile=read('ob-mba-classroom/mobile-experience.css');
 assert.ok(read('ob-mba-classroom/index.html').includes('./mobile-experience.css?v=3'),'Mobile-first CSS linked');
-assert.ok(read('ob-mba-classroom/index.html').includes('./academic-workspace.css?v=4'),'Structural academic redesign is linked');
+assert.ok(read('ob-mba-classroom/index.html').includes('./academic-workspace.css?v=5'),'Structural academic redesign is linked');
 assert.match(read('ob-mba-classroom/academic-workspace.css'),/\.ob-dashboard-layout/,'Student redesign has a distinct layout');
 assert.match(app,/ob-teacher-console/,'Instructor workspace rebuilt');
 assert.match(mobile,/\.entrance-card/,'Entrance supports mobile layout');
