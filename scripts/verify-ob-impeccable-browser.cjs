@@ -33,7 +33,7 @@ async function installAnalyticsFixture(context){
   const nativeFetch=window.fetch.bind(window);
   window.fetch=(input,init={})=>{
    const uri=typeof input==="string"?input:input?.url||"";
-   if(!/\/functions\/v1\/mba-ob-(learning-analytics|participation)$/.test(uri))return nativeFetch(input,init);
+   if(!/\/functions\/v1\/mba-ob-(learning-analytics|participation|acknowledgements)$/.test(uri))return nativeFetch(input,init);
    let args={};try{args=JSON.parse(init?.body||"{}")}catch{}
    const person={student_id:"00000000-0000-4000-8000-000000000001",name:"دانشجوی آزمایشی",student_number:"123456789",visits:3,active_seconds:210,activity_count:6,latest_at:new Date().toISOString()};
    const summary={visits:1,active_seconds:150,activity_count:4,latest_at:person.latest_at,by_area:{concepts:2}};
@@ -46,7 +46,7 @@ async function installAnalyticsFixture(context){
     ok:true,student:record,classroom:{quizzes:[],attendance:[],assignments:[],cases:[]},
     community:{topics:[],replies:[],votes:[],reviews:[]}
    };
-   return Promise.resolve(new Response(JSON.stringify(uri.endsWith("mba-ob-participation")?portfolio:result),{status:200,headers:{"Content-Type":"application/json"}}));
+   return Promise.resolve(new Response(JSON.stringify(uri.endsWith("mba-ob-acknowledgements")?{ok:true,items:[]}:uri.endsWith("mba-ob-participation")?portfolio:result),{status:200,headers:{"Content-Type":"application/json"}}));
   };
  });
 }

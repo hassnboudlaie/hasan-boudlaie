@@ -219,6 +219,39 @@ async function run(){
   await ctx.close();
   console.log("PASS "+config.name+": 7 concepts, chapter-aligned case, six-part submitted workbook, role-play, quiz, presentations, dark theme, RTL and overflow");
  }
+ // Two independent student browser sessions; shared synthetic API, no live student data.
+ const topics=[],replies=[],reviews=[],profiles={a:{role:"student",id:"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",name:"دانشجوی اول"},b:{role:"student",id:"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",name:"دانشجوی دوم"},teacher:{role:"teacher",id:null,name:"مدرس"}};
+ const fakeApi=async route=>{
+  const b=JSON.parse(route.request().postData()||"{}"),me=profiles[b.token],now=new Date().toISOString();
+  let data={ok:false,error:"unknown_action"};const t=topics.find(x=>x.id===(b.id||b.topic_id));
+  const card=x=>({...x,reply_count:replies.filter(r=>r.topic_id===x.id).length});
+  if(!me)data={ok:false,error:"session_expired"};
+  else if(b.action==="feed")data={ok:true,topics:topics.map(card),invited:[],grades:reviews.filter(r=>r.student_id===me.id),me};
+  else if(b.action==="create"&&me.role==="student"){const id="cccccccc-cccc-4ccc-8ccc-"+String(topics.length+1).padStart(12,"0");topics.push({id,kind:b.kind,title:b.title,body:b.body,question:b.question,category:b.category,session_no:b.session_no,author_student_id:me.id,author_name:me.name,teacher_post:false,demo:false,poll_options:b.poll_options,source_url:null,summary:null,created_at:now,last_activity_at:now});data={ok:true,id};}
+  else if(b.action==="view"&&t){const rs=replies.filter(r=>r.topic_id===t.id);const ids=[...new Set([t.author_student_id,...rs.map(r=>r.author_student_id)])];data={ok:true,topic:card(t),replies:rs,vote_totals:[],my_vote:null,contributors:me.role==="teacher"?ids.map(id=>({id,name:Object.values(profiles).find(p=>p.id===id).name,author:id===t.author_student_id,replies:rs.filter(r=>r.author_student_id===id).length,review:reviews.find(r=>r.topic_id===t.id&&r.student_id===id)||null})):[],my_review:reviews.find(r=>r.topic_id===t.id&&r.student_id===me.id)||null,me};}
+  else if(b.action==="reply"&&t){const id="dddddddd-dddd-4ddd-8ddd-"+String(replies.length+1).padStart(12,"0");replies.push({id,topic_id:t.id,author_student_id:me.id,author_name:me.name,teacher_post:false,demo:false,body:b.body,created_at:now,parent_reply_id:b.parent_reply_id||null});data={ok:true,id};}
+  else if(b.action==="summarize"&&t&&t.author_student_id===me.id){t.summary=b.summary;data={ok:true};}
+  else if(b.action==="review"&&t&&me.role==="teacher"){reviews.push({topic_id:t.id,student_id:b.student_id,score:b.score,feedback:b.feedback});data={ok:true};}
+  await route.fulfill({status:200,contentType:"application/json",headers:{"Access-Control-Allow-Origin":"*"},body:JSON.stringify(data)});
+ };
+ const contexts=[],communityErrors=[];
+ async function club(token,width){const ctx=await browser.newContext({viewport:{width,height:844},isMobile:width<500,hasTouch:width<500});contexts.push(ctx);await ctx.addInitScript(token=>localStorage.setItem("mba-ob-classroom-attendance-identity-v1",JSON.stringify({role:token==="teacher"?"teacher":"student",token})),token);await ctx.route("https://hxcjkewlaniahvuqwwbb.supabase.co/functions/v1/mba-ob-community",fakeApi);const page=await ctx.newPage();page.on("pageerror",err=>communityErrors.push(err.message));return page;}
+ async function create(page,kind,title){await page.goto(url+"community.html");await page.locator('button[data-action="new"][data-kind="'+kind+'"]').click();const form=page.locator('form[data-form="create"]');assert.equal(await form.locator(':required').count(),3,"Only three mandatory fields");assert.equal(await form.locator('details[open]').count(),0,"Optional settings stay collapsed");await form.locator('[name=title]').fill(title);await form.locator('[name=body]').fill("یک موقعیت سازمانی برای تحلیل رفتار و تصمیم‌گیری بر اساس شواهد مطرح می‌شود.");await form.locator('[name=question]').fill("برای تصمیم‌گیری بهتر چه شواهدی لازم است؟");await form.locator('button[type=submit]').click();await page.getByText("مسئولیت توسعه گفت‌وگو با شماست").waitFor();}
+ async function reply(page,topic,body){await page.goto(url+"community.html#topic/"+topic.id);const f=page.locator('form[data-form="reply"]');await f.locator('textarea').fill(body);await f.locator('button[type=submit]').click();await page.getByText(body,{exact:true}).waitFor();await noOverflow(page,"community participation");}
+ try{
+ const a=await club("a",390),b=await club("b",1440),teacher=await club("teacher",390);
+ await create(a,"case","کیس آزمایشی مدیریت عملکرد");await create(b,"wiki","دانشنامه آزمایشی عدالت سازمانی");
+ assert.deepEqual(topics.map(t=>t.kind),["case","wiki"]);
+ await reply(b,topics[0],"برای قضاوت باید شواهد رفتاری مستقل بررسی شوند.");
+ await reply(a,topics[1],"عدالت رویه‌ای نیز باید در تحلیل تصمیم مورد توجه قرار گیرد.");
+ await a.goto(url+"community.html#topic/"+topics[0].id);await a.locator('[data-action="replyTo"]').first().click();await a.locator('form[data-form="reply"] textarea').fill("از دیدگاه شما ممنونم. چه شاخصی برای سنجش پیشنهاد می‌کنید؟");await a.locator('form[data-form="reply"] button[type=submit]').click();await a.getByText("از دیدگاه شما ممنونم. چه شاخصی برای سنجش پیشنهاد می‌کنید؟",{exact:true}).waitFor();
+ assert.equal(replies[2].parent_reply_id,replies[0].id);assert.equal(replies[0].author_student_id,profiles.b.id);assert.equal(replies[1].author_student_id,profiles.a.id);
+ await a.locator('details summary').filter({hasText:"ثبت جمع‌بندی نویسنده"}).click();await a.locator('form[data-form="summary"] textarea').fill("نتیجه بحث نشان می‌دهد باید شواهد و عوامل موقعیتی را پیش از تصمیم بررسی کنیم.");await a.locator('form[data-form="summary"] button[type=submit]').click();await a.getByText("جمع‌بندی و یادگیری‌های این بحث").waitFor();
+ await teacher.goto(url+"community.html#topic/"+topics[0].id);const grade=teacher.locator('form[data-form="review"][data-student="'+profiles.b.id+'"]');await grade.locator('[name=score]').selectOption("8");await grade.locator('[name=feedback]').fill("استدلال مبتنی بر شواهد");await grade.locator('button[type=submit]').click();await teacher.waitForFunction(()=>document.querySelector('form[data-student="bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"] button')?.textContent.includes("به‌روزرسانی"));assert.equal(reviews[0].score,8);
+ await b.goto(url+"community.html#topic/"+topics[0].id);await b.getByText(/نمره مشارکت شما در این موضوع/).waitFor();
+ await noOverflow(a,"community mobile");await noOverflow(b,"community desktop");assert.deepEqual(communityErrors,[]);await save(a,"android-390-09-community");console.log("PASS community: two students, case and wiki, cross-student replies, nested reply, summary, teacher grading and private feedback");
+ }finally{await Promise.all(contexts.map(c=>c.close()))}
+
  // Access-gate approval flow: registration does not unlock lessons before teacher review.
  const pendingCtx=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
  let admitted=false;
@@ -278,7 +311,7 @@ async function run(){
   await caseSection.locator("summary").first().click();
   assert.equal(await caseSection.locator('.case-step').count(),6);
   assert.equal(await caseSection.locator('.case-step input[type="checkbox"]').count(),30);
-  for(const key of ["problem","evidence","levels","explain","intervention","measurement"])await caseSection.locator('input[data-guided-key="case-'+key+'"]').first().check();
+  for(const key of ["problem","evidence","levels","explain","intervention","measurement"]){const input=caseSection.locator('input[data-guided-key="case-'+key+'"]').first();await input.locator('..').locator('span').click();assert.ok(await input.isChecked(),"Teacher preview option selected through visible label: "+key);}
   assert.equal(await caseSection.locator('[data-action="confirmCasePreview"]').isDisabled(),true);
   await caseSection.locator('#caseNarrative').fill("مسئله کاهش کیفیت خدمت است. شواهد عملکرد و شرایط کارکنان را جداگانه بررسی می‌کنم و پس از آزمون فرضیه‌ها، اقدام اصلاحی را اجرا و با شاخص کیفیت ارزیابی می‌کنم.");
   assert.equal(await caseSection.locator('#caseIntegratedReport [data-case-complete]').getAttribute('data-case-complete'),'true');
@@ -374,38 +407,6 @@ async function run(){
  await cleanPage.getByRole("link",{name:"ورود با حساب کلاس"}).click();
  await cleanPage.waitForURL(u=>u.pathname.endsWith("/ob-mba-classroom/index.html")&&u.searchParams.get("next")==="club");
  await cleanCtx.close();
- // Two independent student browser sessions; shared synthetic API, no live student data.
- const topics=[],replies=[],reviews=[],profiles={a:{role:"student",id:"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",name:"دانشجوی اول"},b:{role:"student",id:"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",name:"دانشجوی دوم"},teacher:{role:"teacher",id:null,name:"مدرس"}};
- const fakeApi=async route=>{
-  const b=JSON.parse(route.request().postData()||"{}"),me=profiles[b.token],now=new Date().toISOString();
-  let data={ok:false,error:"unknown_action"};const t=topics.find(x=>x.id===(b.id||b.topic_id));
-  const card=x=>({...x,reply_count:replies.filter(r=>r.topic_id===x.id).length});
-  if(!me)data={ok:false,error:"session_expired"};
-  else if(b.action==="feed")data={ok:true,topics:topics.map(card),invited:[],grades:reviews.filter(r=>r.student_id===me.id),me};
-  else if(b.action==="create"&&me.role==="student"){const id="cccccccc-cccc-4ccc-8ccc-"+String(topics.length+1).padStart(12,"0");topics.push({id,kind:b.kind,title:b.title,body:b.body,question:b.question,category:b.category,session_no:b.session_no,author_student_id:me.id,author_name:me.name,teacher_post:false,demo:false,poll_options:b.poll_options,source_url:null,summary:null,created_at:now,last_activity_at:now});data={ok:true,id};}
-  else if(b.action==="view"&&t){const rs=replies.filter(r=>r.topic_id===t.id);const ids=[...new Set([t.author_student_id,...rs.map(r=>r.author_student_id)])];data={ok:true,topic:card(t),replies:rs,vote_totals:[],my_vote:null,contributors:me.role==="teacher"?ids.map(id=>({id,name:Object.values(profiles).find(p=>p.id===id).name,author:id===t.author_student_id,replies:rs.filter(r=>r.author_student_id===id).length,review:reviews.find(r=>r.topic_id===t.id&&r.student_id===id)||null})):[],my_review:reviews.find(r=>r.topic_id===t.id&&r.student_id===me.id)||null,me};}
-  else if(b.action==="reply"&&t){const id="dddddddd-dddd-4ddd-8ddd-"+String(replies.length+1).padStart(12,"0");replies.push({id,topic_id:t.id,author_student_id:me.id,author_name:me.name,teacher_post:false,demo:false,body:b.body,created_at:now,parent_reply_id:b.parent_reply_id||null});data={ok:true,id};}
-  else if(b.action==="summarize"&&t&&t.author_student_id===me.id){t.summary=b.summary;data={ok:true};}
-  else if(b.action==="review"&&t&&me.role==="teacher"){reviews.push({topic_id:t.id,student_id:b.student_id,score:b.score,feedback:b.feedback});data={ok:true};}
-  await route.fulfill({status:200,contentType:"application/json",headers:{"Access-Control-Allow-Origin":"*"},body:JSON.stringify(data)});
- };
- const contexts=[],communityErrors=[];
- async function club(token,width){const ctx=await browser.newContext({viewport:{width,height:844},isMobile:width<500,hasTouch:width<500});contexts.push(ctx);await ctx.addInitScript(token=>localStorage.setItem("mba-ob-classroom-attendance-identity-v1",JSON.stringify({role:token==="teacher"?"teacher":"student",token})),token);await ctx.route("https://hxcjkewlaniahvuqwwbb.supabase.co/functions/v1/mba-ob-community",fakeApi);const page=await ctx.newPage();page.on("pageerror",err=>communityErrors.push(err.message));return page;}
- async function create(page,kind,title){await page.goto(url+"community.html");await page.locator('button[data-action="new"][data-kind="'+kind+'"]').click();const form=page.locator('form[data-form="create"]');assert.equal(await form.locator(':required').count(),3,"Only three mandatory fields");assert.equal(await form.locator('details[open]').count(),0,"Optional settings stay collapsed");await form.locator('[name=title]').fill(title);await form.locator('[name=body]').fill("یک موقعیت سازمانی برای تحلیل رفتار و تصمیم‌گیری بر اساس شواهد مطرح می‌شود.");await form.locator('[name=question]').fill("برای تصمیم‌گیری بهتر چه شواهدی لازم است؟");await form.locator('button[type=submit]').click();await page.getByText("مسئولیت توسعه گفت‌وگو با شماست").waitFor();}
- async function reply(page,topic,body){await page.goto(url+"community.html#topic/"+topic.id);const f=page.locator('form[data-form="reply"]');await f.locator('textarea').fill(body);await f.locator('button[type=submit]').click();await page.getByText(body,{exact:true}).waitFor();await noOverflow(page,"community participation");}
- try{
- const a=await club("a",390),b=await club("b",1440),teacher=await club("teacher",390);
- await create(a,"case","کیس آزمایشی مدیریت عملکرد");await create(b,"wiki","دانشنامه آزمایشی عدالت سازمانی");
- assert.deepEqual(topics.map(t=>t.kind),["case","wiki"]);
- await reply(b,topics[0],"برای قضاوت باید شواهد رفتاری مستقل بررسی شوند.");
- await reply(a,topics[1],"عدالت رویه‌ای نیز باید در تحلیل تصمیم مورد توجه قرار گیرد.");
- await a.goto(url+"community.html#topic/"+topics[0].id);await a.locator('[data-action="replyTo"]').first().click();await a.locator('form[data-form="reply"] textarea').fill("از دیدگاه شما ممنونم. چه شاخصی برای سنجش پیشنهاد می‌کنید؟");await a.locator('form[data-form="reply"] button[type=submit]').click();await a.getByText("از دیدگاه شما ممنونم. چه شاخصی برای سنجش پیشنهاد می‌کنید؟",{exact:true}).waitFor();
- assert.equal(replies[2].parent_reply_id,replies[0].id);assert.equal(replies[0].author_student_id,profiles.b.id);assert.equal(replies[1].author_student_id,profiles.a.id);
- await a.locator('details summary').filter({hasText:"ثبت جمع‌بندی نویسنده"}).click();await a.locator('form[data-form="summary"] textarea').fill("نتیجه بحث نشان می‌دهد باید شواهد و عوامل موقعیتی را پیش از تصمیم بررسی کنیم.");await a.locator('form[data-form="summary"] button[type=submit]').click();await a.getByText("جمع‌بندی و یادگیری‌های این بحث").waitFor();
- await teacher.goto(url+"community.html#topic/"+topics[0].id);const grade=teacher.locator('form[data-form="review"][data-student="'+profiles.b.id+'"]');await grade.locator('[name=score]').selectOption("8");await grade.locator('[name=feedback]').fill("استدلال مبتنی بر شواهد");await grade.locator('button[type=submit]').click();await teacher.waitForFunction(()=>document.querySelector('form[data-student="bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb"] button')?.textContent.includes("به‌روزرسانی"));assert.equal(reviews[0].score,8);
- await b.goto(url+"community.html#topic/"+topics[0].id);await b.getByText(/نمره مشارکت شما در این موضوع/).waitFor();
- await noOverflow(a,"community mobile");await noOverflow(b,"community desktop");assert.deepEqual(communityErrors,[]);await save(a,"android-390-09-community");console.log("PASS community: two students, case and wiki, cross-student replies, nested reply, summary, teacher grading and private feedback");
- }finally{await Promise.all(contexts.map(c=>c.close()))}
 
  }finally{await browser.close();await new Promise(resolve=>server.close(resolve))}
 }
