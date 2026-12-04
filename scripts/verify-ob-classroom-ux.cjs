@@ -86,7 +86,7 @@ assert.ok(attendanceJs.includes('reviewGuest')&&attendanceJs.includes('revokeGue
 assert.ok(attendanceApi.includes('input.first_name')&&attendanceApi.includes('input.last_name')&&!attendanceApi.includes('input.guest_code'),'Server accepts first and family names without an invitation code');
 assert.ok(js.includes('guest-preview-banner')&&js.includes('isGuest()'),'Guest sees limited educational preview');
 assert.ok(caseJs.includes('window.OB_ACCESS?.role==="guest"'),'Guest cannot submit official assignments');
-assert.ok(gateJs.includes('course-content.js?v=7')&&sw.includes('course-content.js?v=7'),'Course content scripts load after approved access');
+assert.ok(Boolean(gateJs.match(/course-content\.js\?v=\d+/))&&gateJs.match(/course-content\.js\?v=\d+/)?.[0]===sw.match(/course-content\.js\?v=\d+/)?.[0],'Course content scripts load after approved access');
 const publicCourse={};new Function('window',courseScript)(publicCourse);new Function('window',enrichmentScript)(publicCourse);
 assert.ok(/lesson-enrichment\.js\?v=\d+/.test(gateJs)&&gateJs.match(/lesson-enrichment\.js\?v=\d+/)?.[0]===sw.match(/lesson-enrichment\.js\?v=\d+/)?.[0],'Current lesson-enrichment version is loaded and cached');
 assert.ok(/guided-learning\.js\?v=\d+/.test(gateJs)&&gateJs.match(/guided-learning\.js\?v=\d+/)?.[0]===sw.match(/guided-learning\.js\?v=\d+/)?.[0],'Current guided-learning version is loaded and cached');
@@ -186,8 +186,14 @@ for(const id of [1,2,3]){
  assert.ok(!pending.includes('class="case-narrative"')&&pending.includes('0 از ۶ گام'));
  for(let n=1;n<6;n++){const partial={guidedAnswers:Object.fromEntries(Object.entries(work.guidedAnswers).filter(([k])=>!k.endsWith('-note')).slice(0,n))};assert.ok(!caseModel.OB_GUIDED.casePage(x,partial).includes('class="case-narrative"'))}
 
- assert.ok(final.includes('caseIntegratedReport')&&final.includes('گام 6')&&final.includes('توضیح تکمیلی آزمایشی'),'Complete narrative is automatic on the final screen');
- for(const step of result.rows)for(const answer of step.answer.split('\n'))assert.ok(final.includes(answer),'Chosen answer appears unchanged in the integrated report');
+ assert.ok(final.includes('caseIntegratedReport')&&final.includes('id="caseNarrative"')&&final.includes('توضیح تکمیلی آزمایشی'),'Six answers and independent narrative editor are present');
+ assert.equal(result.ready,false,'Six selections alone cannot be submitted');
+ work.guidedAnswers['case-narrative']="مسئله کاهش کیفیت خدمت است. شواهد عملکرد و شرایط کارکنان را جداگانه بررسی می‌کنم و پس از آزمون فرضیه‌ها، اقدام اصلاحی را اجرا و با شاخص کیفیت ارزیابی می‌کنم.";
+ const independent=caseModel.OB_CASE_EXPORT.build(id,x,work);
+ assert.equal(independent.ready,true);
+ const report=caseModel.OB_CASE_EXPORT.reportHTML(independent);
+ assert.ok(report.includes('۳. روایت مستقل دانشجو')&&report.includes(work.guidedAnswers['case-narrative']));
+ for(const step of result.rows)for(const answer of step.answer.split('\n'))assert.ok(report.includes(answer),'Chosen answer appears unchanged in final report');
  const incomplete=caseModel.OB_CASE_EXPORT.build(id,x,{guidedAnswers:{'case-problem':'پاسخ متنی نامعتبر'}});
  assert.equal(incomplete.completed,0,'Old free text is not counted as a selected option');
  const stored={answers:Object.fromEntries(result.rows.map(r=>[r.key,r.answer]))};

@@ -227,7 +227,8 @@ async function verifyTeachingConsole(browser,name,width,height){
   await page.goto(base,{waitUntil:"domcontentloaded"});
   await page.locator(".ob-teacher-console").waitFor({timeout:18000});
   assert.equal(await page.locator(".ob-console-row").count(),2,"Teacher home keeps the portfolio and discussion shortcuts");
-  assert.equal(await page.locator(".ob-teacher-actions .btn").count(),2,"Teacher home highlights the current session actions");
+  assert.equal(await page.locator('.ob-teacher-console [data-action="editSession"]').count(),16,"All sixteen sessions are directly accessible");
+  assert.equal(await page.locator(".ob-teacher-hero").count(),0,"No obsolete pinned session card");
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
   assert.ok(overflow<=2,name+" teacher "+width+" horizontal overflow: "+overflow);
   if(name==="chromium")await page.screenshot({path:path.join(OUTPUT,"academic-teacher-"+width+".png"),fullPage:true});
