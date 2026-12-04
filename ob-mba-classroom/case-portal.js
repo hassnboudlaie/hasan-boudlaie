@@ -7,6 +7,7 @@ const API="https://hxcjkewlaniahvuqwwbb.supabase.co/functions/v1/mba-ob-attendan
 const KEY="mba-ob-classroom-attendance-identity-v1";
 const fields=["problem","evidence","levels","explain","intervention","measurement"];
 const errorNames={case_deadline_passed:"مهلت ثبت کیس این جلسه به پایان رسیده است.",approval_required:"عضویت شما هنوز تأیید نشده است.",case_already_submitted:"این تکلیف قبلاً ارسال شده است.",
+ incomplete_case_narrative:"روایت مستقل را در یک پاراگراف (حداقل ۸۰ نویسه) بنویسید.",
  incomplete_case_answer:"یکی از شش بخش تحلیل ناقص است.",invalid_case_answers:"پاسخ‌ها را در هر شش بخش کامل کنید.",
  invalid_case_review:"نمره یا توضیح ارزیابی معتبر نیست.",session_expired:"دوباره وارد حساب خود شوید.",
  case_submission_failed:"ثبت پاسخ در سرور انجام نشد.",case_review_failed:"ثبت نمره انجام نشد.",
@@ -39,7 +40,7 @@ function statusHTML(lesson){
  const state=my.get(lesson);
  if(!state)return '<p class="case-network-status">در حال بررسی وضعیت تکلیف…</p>';
  const rec=state.submission;
- if(!rec)return '<span class="case-status-pill">پیش‌نویس · ارسال‌نشده</span><p class="case-hint">پس از تکمیل شش مرحله، تکلیف را برای ارزیابی مدرس ارسال کنید.</p><button type="button" class="case-submit-btn" data-action="submitCase">تأیید روایت و ارسال برای استاد</button>';
+ if(!rec)return '<span class="case-status-pill">پیش‌نویس · ارسال‌نشده</span><p class="case-hint">پس از تکمیل شش مرحله و روایت مستقل، تکلیف را برای ارزیابی مدرس ارسال کنید.</p><button type="button" class="case-submit-btn" data-action="submitCase">تأیید روایت و ارسال برای استاد</button>';
  const history=(state.history||[]).map(h=>'<li><strong>'+esc(h.decision==="reviewed"?"ارزیابی شده":"نیازمند اصلاح")+'</strong> · '+date(h.reviewed_at)+(h.score!==null?' · '+digit(h.score)+' از ۲۰':"")+'<p>'+esc(h.feedback)+'</p></li>').join("");
  const common='<span class="case-status-pill '+(rec.status==="reviewed"?"approved":rec.status==="revision_requested"?"revision":"pending")+'">'+esc(rec.status==="reviewed"?"ارزیابی‌شده":rec.status==="revision_requested"?"نیازمند اصلاح":"ارسال‌شده · در انتظار ارزیابی")+'</span><p class="case-hint">ثبت در سرور: '+date(rec.submitted_at)+'</p>';
  const feedback=rec.feedback?'<div class="case-feedback"><strong>بازخورد مدرس</strong><p>'+esc(rec.feedback)+'</p>'+(rec.score!==null?'<strong>نمره: '+digit(rec.score)+' از ۲۰</strong>':"")+'</div>':"";
@@ -53,8 +54,9 @@ function syncSubmitButton(lesson){
  const fieldsNode=document.getElementById("caseQuestionFields");
  if(!fieldsNode||!target||Number(target.dataset.session)!==Number(lesson))return;
  const complete=fields.every(key=>{const picked=Array.from(fieldsNode.querySelectorAll('input[data-guided-key="case-'+key+'"]:checked')).map(el=>el.value);return window.OB_CASE_SELECTIONS.valid(lesson,key,picked.join("\n"))});
- if(btn){btn.disabled=!complete;btn.setAttribute("aria-disabled",String(!complete))}
- const testBtn=target.querySelector('[data-action="confirmCasePreview"]');if(testBtn)testBtn.disabled=!complete;
+ const narrative=document.getElementById("caseNarrative"),readyToSubmit=complete&&String(narrative?.value||"").trim().length>=80;
+ if(btn){btn.disabled=!readyToSubmit;btn.setAttribute("aria-disabled",String(!readyToSubmit))}
+ const testBtn=target.querySelector('[data-action="confirmCasePreview"]');if(testBtn)testBtn.disabled=!readyToSubmit;
  const ready=document.querySelector("#caseIntegratedReport [data-case-complete]");
  const reportComplete=ready?.dataset.caseComplete==="true";
  document.querySelectorAll(".case-result .gr-report-actions button").forEach(el=>{el.disabled=!reportComplete;el.setAttribute("aria-disabled",String(!reportComplete))});
@@ -64,6 +66,7 @@ function drawStudent(lesson){
  if(target&&Number(target.dataset.session)===lesson)target.innerHTML=statusHTML(lesson);
  const report=document.getElementById("caseIntegratedReport"),rec=submittedReport(lesson);
  if(report&&Number(report.dataset.session)===lesson&&rec&&window.OB_CASE_EXPORT){
+  const narrative=document.getElementById("caseNarrative");if(narrative){narrative.value=rec.answers?.narrative||"";narrative.readOnly=true;narrative.placeholder="در نسخه قبلی سامانه روایت مستقل دریافت نشده است."; }
   const enrichment=window.OB_LESSON_ENRICHMENT?.sessions?.find(x=>x.id===lesson);
   if(enrichment)report.innerHTML=window.OB_CASE_EXPORT.inlineReport(window.OB_CASE_EXPORT.build(lesson,enrichment,{},rec));
   const fieldset=document.getElementById("caseQuestionFields");
@@ -97,7 +100,10 @@ async function submitCase(lesson,work){
    values[key]=value+(note?"\n\nتوضیح تکمیلی: "+note:"");
   }else values[key]=value;
  }
- if(!confirm("آیا روایت شش‌مرحله‌ای خود را تأیید می‌کنید و برای استاد می‌فرستید؟"))return false;
+ const narrative=String(work?.guidedAnswers?.["case-narrative"]||"").trim().replace(/\s+/g," ");
+ if(narrative.length<80||narrative.length>3500){if(node)node.insertAdjacentHTML("afterbegin",'<p class="case-error">روایت مستقل را در یک پاراگراف، حداقل ۸۰ نویسه بنویسید.</p>');return false}
+ values.narrative=narrative;
+ if(!confirm("آیا پاسخ‌ها و روایت مستقل خود را برای استاد ارسال می‌کنید؟"))return false;
  if(node){node.innerHTML='<p class="case-network-status">در حال ارسال پاسخ به سرور…</p>'}
  try{
   await request("caseSubmit",{session:Number(lesson),answers:values});
@@ -112,7 +118,9 @@ const frameworkFor=id=>(window.OB_LESSON_ENRICHMENT?.sessions||[]).find(s=>s.id=
 const studentFields=item=>{
  const steps=frameworkFor(item.session_no);
  const enrichment=window.OB_LESSON_ENRICHMENT?.sessions?.find(s=>s.id===Number(item.session_no));const exp=window.OB_CASE_EXPORT;
- return (enrichment&&exp?exp.inlineReport(exp.build(item.session_no,enrichment,{},item)):"")+'<div class="case-response-list">'+steps.map(s=>'<div class="case-response-row"><strong>'+esc(s.title)+'</strong><p style="white-space:pre-wrap">'+esc(item.answers?.[s.key]||"—")+'</p><small>'+esc(s.rubric||"")+' · '+s.points+' امتیاز</small></div>').join("")+'</div>';
+ const source=String(item.answers?._source_pdf?.url||"");
+ const archive=/^https:\/\/drive\.google\.com\/file\/d\/[A-Za-z0-9_-]+\/view(?:\?[^\s]*)?$/.test(source)?'<p><a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">مشاهده فایل اصلی دریافتی (PDF)</a></p>':"";
+ return (enrichment&&exp?exp.reportHTML(exp.build(item.session_no,enrichment,{},item)):"")+archive;
 };
 function drawTeacher(){
  const target=document.querySelector("#caseTeacherRoot");if(!target)return;
@@ -143,9 +151,9 @@ async function refreshTeacher(lesson=teacherSession){
  const filter=document.querySelector("#caseLessonSelect");if(filter)filter.value=String(teacherSession);
 }
 function csv(){
- const cols=[["جلسه","نام","کد دانشجویی","نسخه","وضعیت","نمره از ۲۰","تاریخ ارسال","بازخورد مدرس","تعریف مسئله","شواهد و فرضیه‌ها","مفاهیم/سطوح","تبیین","مداخله","سنجش"]];
+ const cols=[["جلسه","نام","کد دانشجویی","نسخه","وضعیت","نمره از ۲۰","تاریخ ارسال","بازخورد مدرس","تعریف مسئله","شواهد و فرضیه‌ها","مفاهیم/سطوح","تبیین","مداخله","سنجش","روایت مستقل"]];
  const clean=x=>{let v=String(x??"");if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
- for(const x of teacherItems)cols.push([x.session_no,x.student_name,x.student_number,x.revision_no,x.status,x.score??"",x.submitted_at,x.feedback||"",...fields.map(k=>x.answers?.[k]||"")]);
+ for(const x of teacherItems)cols.push([x.session_no,x.student_name,x.student_number,x.revision_no,x.status,x.score??"",x.submitted_at,x.feedback||"",...fields.map(k=>x.answers?.[k]||""),x.answers?.narrative||""]);
  const uri=URL.createObjectURL(new Blob(["\ufeff"+cols.map(r=>r.map(clean).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
  const el=document.createElement("a");el.href=uri;el.download="MBA-OB-Case-Reviews-"+(teacherSession||"all")+".csv";el.click();
  setTimeout(()=>URL.revokeObjectURL(uri),3000);
