@@ -61,18 +61,19 @@ function topicCard(t){
  '<div class="card-footer"><span>'+esc(t.author_name)+' · '+fmt(t.created_at)+'</span><span>'+Number(t.reply_count||0).toLocaleString("fa-IR")+' نظر و پاسخ</span></div></button>';
 }
 function feedHTML(){
- const visible=topics.filter(t=>filter==="all"||(filter==="mine"&&owned(t))||(filter==="invited"&&invited.has(t.id)));
- return '<section class="hero"><span class="eyebrow">فضای گفت‌وگوی علمی کلاس</span><h1>باشگاه اندیشه رفتار سازمانی</h1><p>یک مسئله مطرح کنید، دانشی به اشتراک بگذارید و همکلاسی‌ها را به گفت‌وگو دعوت کنید. نویسنده هر موضوع مسئول پیگیری و جمع‌بندی بحث است.</p></section>'+
+ const visible=topics.filter(t=>!t.demo&&(filter==="all"||(filter==="mine"&&owned(t))||(filter==="invited"&&invited.has(t.id))));
+ const samples=topics.filter(t=>t.demo);
+ return '<section class="hero"><span class="eyebrow">فضای گفت‌وگوی علمی کلاس</span><h1>باشگاه اندیشه رفتار سازمانی</h1><p>یک کیس یا دانشنامه ثبت کنید؛ یا به دیدگاه همکلاسی‌ها پاسخ دهید.</p></section>'+
  '<div class="actions"><a class="btn" href="'+(location.pathname.includes("/ob-mba-club/")?"../ob-mba-classroom/participation.html?v=4":"./participation.html?v=4")+'">'+(isTeacher()?"پرونده مشارکت دانشجویان":"پرونده مشارکت من")+'</a></div>'+
- '<div class="section-head"><h2>می‌خواهید چه چیزی ثبت کنید؟</h2></div>'+
+ '<div class="section-head"><h2>ثبت موضوع جدید</h2></div>'+
  '<div class="choice-grid">'+
- '<button class="choice" data-action="new" data-kind="case" type="button"><span class="choice-icon" aria-hidden="true">◇</span><span><strong>کیس مدیریتی</strong><small>یک موقعیت واقعی یا فرضی، همراه با مسئله و پرسش برای تصمیم‌گیری</small></span></button>'+
- '<button class="choice" data-action="new" data-kind="wiki" type="button"><span class="choice-icon" aria-hidden="true">▤</span><span><strong>دانشنامه</strong><small>یک مفهوم رفتار سازمانی، همراه با توضیح، مثال و دعوت به تکمیل</small></span></button></div>'+
+ '<button class="choice" data-action="new" data-kind="case" type="button"><span class="choice-icon" aria-hidden="true">◇</span><span><strong>+ ثبت کیس</strong><small>طرح یک مسئله مدیریتی</small></span></button>'+
+ '<button class="choice" data-action="new" data-kind="wiki" type="button"><span class="choice-icon" aria-hidden="true">▤</span><span><strong>+ ثبت دانشنامه</strong><small>اشتراک یک مفهوم یا تجربه علمی</small></span></button></div>'+
  '<div class="section-head"><h2>گفت‌وگوهای کلاس</h2>'+filtersHTML()+'</div>'+
  '<div class="list">'+(visible.length?visible.map(topicCard).join(""):'<div class="empty">هنوز موضوعی در این بخش وجود ندارد. از یکی از دو قالب بالا شروع کنید.</div>')+'</div>'+
  (isStudent()&&grades.length?'<section class="grade" style="margin-top:16px">نمره‌های تأییدشده شما در باشگاه: '+grades.length.toLocaleString("fa-IR")+' مشارکت ارزیابی‌شده · میانگین '+(grades.reduce((a,g)=>a+Number(g.score||0),0)/grades.length).toFixed(1)+' از ۱۰. برای مشاهده بازخورد، موضوع مربوط را باز کنید.</section>':"")+
  (isTeacher()?'<details class="extra"><summary>گزارش نمرات مشارکت کلاس</summary><p>فقط برای مدرس قابل مشاهده است؛ نمره هر دانشجو به تفکیک موضوع ثبت شده است.</p><button type="button" class="btn sm" data-action="loadGrades">نمایش نمرات</button><div id="gradeReport" aria-live="polite"></div></details>':"")+
- '<p class="note">نمونه‌های آموزشی با برچسب «فرضی» مشخص‌اند. نظرسنجی و کامنت‌های نمونه در نمره دانشجویان لحاظ نمی‌شوند.</p>';
+ ''+(samples.length&&filter==="all"?'<details class="extra"><summary>نمونه‌های آموزشی (اختیاری)</summary><div class="list">'+samples.map(topicCard).join("")+'</div><p class="note">نمونه‌ها در نمره دانشجویان لحاظ نمی‌شوند.</p></details>':"")+'';
 }
 function categories(){
  let html='<option value="">موضوع آزاد / موضوع دیگر</option>';
@@ -82,15 +83,15 @@ function categories(){
 function formHTML(){
  return crumb()+'<div class="hero"><span class="eyebrow">مشارکت تازه</span><h1>ثبت '+kindName(kind)+'</h1><p>'+(kind==="case"?"یک مسئله مطرح کنید؛ هدف یافتن راه‌حل از راه تحلیل و گفت‌وگوست.":"یک مفهوم را ساده توضیح دهید و از دیگران برای تکمیل آن کمک بگیرید.")+'</p></div>'+
  '<form class="card" data-form="create">'+
- '<label class="field"><span>حوزه موضوع</span><select name="category" id="categorySelect">'+categories()+'</select><small>انتخاب موضوع اختیاری است؛ می‌توانید موضوع تازه‌ای مطرح کنید.</small></label>'+
+ ''+
  '<label class="field"><span>عنوان '+(kind==="case"?"کیس":"دانشنامه")+'</span><input type="text" name="title" minlength="6" maxlength="150" required placeholder="'+(kind==="case"?"مثلاً: چرا مدیر درباره عملکرد زود قضاوت کرد؟":"مثلاً: آیا نگرش مثبت همیشه به رفتار مثبت منجر می‌شود؟")+'"></label>'+
  '<label class="field"><span>'+(kind==="case"?"چه اتفاقی افتاده است؟":"این مفهوم را به زبان ساده توضیح دهید")+'</span><textarea name="body" minlength="20" maxlength="5000" rows="5" required placeholder="'+(kind==="case"?"موقعیت، افراد و شواهد موجود را بدون افشای اطلاعات محرمانه بنویسید.":"معنا، مثال و کاربرد مفهوم را بنویسید.")+'"></textarea></label>'+
  '<label class="field"><span>چه پرسشی برای گفت‌وگو دارید؟</span><textarea name="question" minlength="8" maxlength="900" rows="2" required placeholder="یک سؤال باز و قابل بحث مطرح کنید."></textarea></label>'+
- '<details class="extra"><summary>افزودن نظرسنجی چندگزینه‌ای (اختیاری)</summary><p>اگر می‌خواهید همکلاسی‌ها انتخاب کنند، دست‌کم دو گزینه قابل دفاع بنویسید. پرسش باز بالا همچنان باقی می‌ماند.</p>'+
- [0,1,2,3].map(i=>'<label class="field"><span>گزینه '+(i+1).toLocaleString("fa-IR")+'</span><input type="text" name="poll_'+i+'" maxlength="180" placeholder="پاسخ یا رویکرد پیشنهادی"></label>').join("")+'</details>'+
- '<details class="extra"><summary>افزودن لینک و منبع (اختیاری)</summary><label class="field"><span>آدرس لینک</span><input type="url" name="source_url" maxlength="500" dir="ltr" placeholder="https://..."></label><label class="field"><span>عنوان منبع</span><input name="source_label" maxlength="140" placeholder="مثلاً: فصل دوم کتاب رابینز"></label></details>'+
- '<p class="note">موضوع بلافاصله به نام شما منتشر می‌شود. مسئولیت دعوت، پاسخ به دیدگاه‌ها، پرسیدن سؤال تکمیلی و جمع‌بندی با شماست.</p>'+
- '<div class="actions"><button type="submit" class="btn primary">انتشار موضوع</button><button type="button" class="btn" data-action="feed">انصراف</button></div></form>';
+ '<details class="extra"><summary>تنظیمات اختیاری: موضوع، نظرسنجی و منبع</summary><label class="field"><span>حوزه موضوع</span><select name="category" id="categorySelect">'+categories()+'</select><small>انتخاب موضوع اختیاری است؛ می‌توانید موضوع تازه‌ای مطرح کنید.</small></label><p>نظرسنجی (اختیاری): حداقل دو گزینه در صورت استفاده.</p>'+
+ [0,1,2,3].map(i=>'<label class="field"><span>گزینه '+(i+1).toLocaleString("fa-IR")+'</span><input type="text" name="poll_'+i+'" maxlength="180" placeholder="پاسخ یا رویکرد پیشنهادی"></label>').join("")+
+ '<p>منبع (اختیاری)</p><label class="field"><span>آدرس لینک</span><input type="url" name="source_url" maxlength="500" dir="ltr" placeholder="https://..."></label><label class="field"><span>عنوان منبع</span><input name="source_label" maxlength="140" placeholder="مثلاً: فصل دوم کتاب رابینز"></label></details>'+
+ '<p class="note">پس از انتشار، همه همکلاسی‌ها می‌توانند پاسخ دهند. پیگیری و جمع‌بندی گفت‌وگو با شماست.</p>'+
+ '<div class="actions"><button type="submit" class="btn primary">ثبت و انتشار</button><button type="button" class="btn" data-action="feed">انصراف</button></div></form>';
 }
 function pollHTML(data){
  const t=data.topic,opts=Array.isArray(t.poll_options)?t.poll_options:[];
@@ -110,7 +111,7 @@ function responseHTML(data){
  '<article class="reply"><div class="reply-head"><strong>'+esc(r.author_name)+(r.author_student_id&&r.author_student_id===data.topic.author_student_id?' · نویسنده موضوع':'')+'</strong><span class="meta">'+fmt(r.created_at)+'</span></div>'+
  (r.parent_reply_id?'<div class="reply-parent">در پاسخ به '+esc(lookup.get(r.parent_reply_id)||"دیدگاه قبلی")+'</div>':"")+
  '<p>'+esc(r.body)+'</p><div class="actions">'+(r.demo?'<span class="pill demo">گفت‌وگوی فرضی</span>':"")+
- (isStudent()||isTeacher()?'<button type="button" class="btn link sm" data-action="replyTo" data-id="'+esc(r.id)+'" data-name="'+esc(r.author_name)+'">پاسخ به این دیدگاه</button>':"")+
+ (isStudent()||isTeacher()?'<button type="button" class="btn link sm" data-action="replyTo" data-id="'+esc(r.id)+'" data-name="'+esc(r.author_name)+'">پاسخ</button>':"")+
  (isTeacher()&&!r.demo?'<button type="button" class="btn danger sm" data-action="hideReply" data-id="'+esc(r.id)+'">پنهان‌کردن</button>':"")+'</div></article>'
  ).join(""):'<div class="empty">هنوز پاسخی ثبت نشده است. اولین دیدگاه را شما بنویسید.</div>')+'</section>';
 }
@@ -133,17 +134,16 @@ function detailHTML(data){
  '<button type="button" class="btn sm" data-action="share">کپی لینک بحث</button>'+
  (isTeacher()&&!t.demo?'<button type="button" class="btn danger sm" data-action="hideTopic">پنهان‌کردن موضوع</button>':"")+'</div>'+
  '<div id="inviteArea" class="hidden" style="margin-top:12px"></div></section>'+
- (isOwner?'<div class="owner-note" style="margin:15px 0"><strong>مسئولیت توسعه گفت‌وگو با شماست</strong><p>به نظرات پاسخ دهید، یک پرسش پیگیری مطرح کنید، دیگران را دعوت کنید و برداشت نهایی را ثبت کنید.'+(isStudent()?' پاسخ‌های شما تاکنون: '+actual.toLocaleString("fa-IR"):"")+'</p></div>':"")+
+ (isOwner?'<div class="owner-note" style="margin:15px 0"><strong>مسئولیت توسعه گفت‌وگو با شماست</strong><p>به دیدگاه‌ها پاسخ دهید و در پایان بحث را جمع‌بندی کنید.'+(isStudent()?' پاسخ‌های شما تاکنون: '+actual.toLocaleString("fa-IR"):"")+'</p></div>':"")+
  (isOwner&&t.kind==="wiki"?'<details class="extra"><summary>توسعه متن دانشنامه با استفاده از نظر دیگران</summary><form data-form="editWiki"><label class="field"><span>متن به‌روزشده دانشنامه</span><textarea name="body" rows="6" minlength="20" maxlength="5000" required>'+esc(t.body)+'</textarea></label><p class="note">نظرهای همکلاسی‌ها در پایین صفحه حفظ می‌شوند؛ متن اصلی را با استفاده از پیشنهادهای معتبر غنی‌تر کنید.</p><button class="btn primary sm" type="submit">ذخیره نسخه تکمیل‌شده</button></form></details>':"")+
  (t.summary?'<section class="summary"><strong>جمع‌بندی و یادگیری‌های این بحث</strong><p class="detail-text">'+esc(t.summary)+'</p></section>':"")+
  (isOwner?'<details class="extra"><summary>'+(t.summary?"ویرایش جمع‌بندی نویسنده":"ثبت جمع‌بندی نویسنده")+'</summary><form data-form="summary"><label class="field"><span>از این گفت‌وگو چه آموختیم؟</span><textarea name="summary" rows="4" minlength="30" maxlength="3000" required placeholder="دیدگاه‌های متفاوت، نتیجه و پرسش بازمانده را بنویسید.">'+esc(t.summary||"")+'</textarea></label><button type="submit" class="btn primary sm">ذخیره جمع‌بندی</button></form></details>':"")+
  '<div style="margin:18px 0">'+pollHTML(data)+'</div>'+
- responseHTML(data)+
- '<section class="card" style="margin-top:18px"><h2 style="margin-top:0">به گفت‌وگو بپیوندید</h2>'+
+ '<section class="card" style="margin-top:18px"><h2 style="margin-top:0">دیدگاه خود را بنویسید</h2>'+
  '<p class="note">'+(isOwner?"به دیدگاه‌ها پاسخ بدهید و با یک پرسش تازه بحث را جلو ببرید.":"دیدگاه خود را همراه با دلیل، مثال یا پرسش تکمیلی بنویسید.")+'</p>'+
- '<form data-form="reply"><div id="replyingTo" class="meta"></div><label class="field"><span>دیدگاه یا پرسش شما</span><textarea name="body" rows="3" maxlength="2500" minlength="3" required placeholder="چه نکته‌ای به تحلیل دیگران اضافه می‌کنید؟"></textarea></label><div class="actions"><button class="btn primary" type="submit">ثبت پاسخ</button><button type="button" class="btn sm hidden" data-action="clearReply" id="clearReply">لغو پاسخ به دیدگاه</button></div></form></section>'+
+ '<form data-form="reply"><div id="replyingTo" class="meta"></div><label class="field"><span>دیدگاه یا پرسش شما</span><textarea name="body" rows="3" maxlength="2500" minlength="3" required placeholder="چه نکته‌ای به تحلیل دیگران اضافه می‌کنید؟"></textarea></label><div class="actions"><button class="btn primary" type="submit">ارسال دیدگاه</button><button type="button" class="btn sm hidden" data-action="clearReply" id="clearReply">لغو پاسخ به دیدگاه</button></div></form></section>'+
  (data.my_review?'<p class="grade">نمره مشارکت شما در این موضوع: <strong>'+Number(data.my_review.score).toLocaleString("fa-IR")+' از ۱۰</strong>'+(data.my_review.feedback?' · بازخورد مدرس: '+esc(data.my_review.feedback):"")+'</p>':"")+
- reviewHTML(data);
+ responseHTML(data)+reviewHTML(data);
 }
 async function feed(changeUrl=true){
  loading();try{
