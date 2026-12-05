@@ -209,7 +209,15 @@ let selectedSession3Case=3;
 const activeCaseKey=s=>Number(s.id)===3?selectedSession3Case:Number(s.id);
 const activeCaseData=s=>window.OB_EXTRA_CASES?.[activeCaseKey(s)]||enriched(s);
 const activeCaseWork=(s,preview=false)=>preview?caseWorkForPreview(activeCaseKey(s)):studentWork({id:activeCaseKey(s)});
-function casePicker(s){if(Number(s.id)!==3)return '';const items=[[3,'۱. تناسب نقش یا برچسب شخصیت؟'],[31,'۲. مقصر شرایط است یا ما؟'],[32,'۳. لبخندی که هزینه دارد']];return '<section class="card stack"><h3>انتخاب کیس جلسه سوم</h3><p>هر کیس تحلیل و ثبت مستقل دارد. یکی را باز کنید و پس از تکمیل، به کیس بعدی بروید.</p><div class="btn-row">'+items.map(([id,title])=>button(title,'selectSessionCase',activeCaseKey(s)===id?'btn':'btn secondary','data-case-key="'+id+'"'+(activeCaseKey(s)===id?' aria-current="true"':''))).join('')+'</div></section>'}
+function casePicker(s){
+ if(Number(s.id)!==3)return '';
+ const items=[
+  [3,'۱. تناسب نقش یا برچسب شخصیت؟','پنج عامل بزرگ شخصیت (Big Five)، تناسب فرد و شغل (Person–Job Fit)','مدل رغبت‌های شغلی هالند (RIASEC)، تناسب فرد و سازمان (Person–Organization Fit)'],
+  [31,'۲. مقصر شرایط است یا ما؟','منبع کنترل راتر (Locus of Control)، تعامل فرد و موقعیت (Person × Situation)','الگوی رفتاری نوع A، فرهنگ سازمانی، امنیت روانی (Psychological Safety)'],
+  [32,'۳. لبخندی که هزینه دارد','کار هیجانی (Emotional Labor)، مدل توانشی هوش هیجانی (Ability Model of EI)','ابراز سطحی و تنظیم عمیق (Surface / Deep Acting)، قواعد ابراز هیجان (Display Rules)، کلیشه‌های جنسیتی']
+ ];
+ return '<section class="card stack"><h3>انتخاب کیس جلسه سوم</h3><p>هر کیس تحلیل و ثبت مستقل دارد. یکی را باز کنید و پس از تکمیل، به کیس بعدی بروید.</p><div class="stack" style="gap:10px">'+items.map(([id,title,main,extra])=>button('<span style="display:block;font-weight:700">'+esc(title)+'</span><span style="display:block;font-size:.81em;font-weight:400;line-height:1.75;margin-top:5px"><strong>اصلی:</strong> '+esc(main)+'</span><span style="display:block;font-size:.81em;font-weight:400;line-height:1.75;margin-top:2px"><strong>مکمل:</strong> '+esc(extra)+'</span>','selectSessionCase',activeCaseKey(s)===id?'btn':'btn secondary','style="display:block;width:100%;text-align:start;white-space:normal;height:auto;min-height:0;padding:12px 14px" data-case-key="'+id+'"'+(activeCaseKey(s)===id?' aria-current="true"':''))).join('')+'</div></section>'
+}
 function caseWorkspace(s,x){
  const assignment=(kind,existingOnly=false)=>isGuest()?"":(window.OB_ASSIGNMENTS?.studentHTML(s.id,kind,{existingOnly})||"");
  if(x?.caseStudy&&x.caseFramework){
