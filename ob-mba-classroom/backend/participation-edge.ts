@@ -52,7 +52,7 @@ async function all<T>(page: (start: number, end: number) => PromiseLike<{ data: 
 const topicJoin = "topic:mba_ob_community_topics!inner(id,title)";
 const graded = "session_no,status,score,feedback,submitted_at";
 async function portfolio(studentId: string, instructor: boolean) {
-  const [topics, replies, votes, reviews, invites, attempts, entries, windows, questions, attendance, assignments, cases] =
+  const [topics, replies, votes, reviews, invites, attempts, entries, windows, questions, attendance, assignments, cases, participation] =
     await Promise.all([
       all((from, to) => db.from("mba_ob_community_topics").select("id,title,kind,summary,created_at")
         .eq("author_student_id", studentId).is("hidden_at", null).order("created_at", { ascending: false }).order("id").range(from, to)),
@@ -71,7 +71,8 @@ async function portfolio(studentId: string, instructor: boolean) {
       rows(db.from("mba_ob_quiz_questions").select("session_no")),
       rows(db.from("mba_ob_attendance").select("session_no,status,checked_at").eq("student_id", studentId)),
       rows(db.from("mba_ob_assignments").select("kind," + graded).eq("student_id", studentId)),
-      rows(db.from("mba_ob_case_submissions").select(graded).eq("student_id", studentId)),
+      rows(db.from("mba_ob_case_submissions").select("case_no,case_title,"+graded).eq("student_id", studentId)),
+      rows(db.from("mba_ob_class_participation").select("session_no,score,feedback,recoverable,recorded_at").eq("student_id", studentId).order("session_no")),
     ]);
 
   const inviteCount = new Map<string, number>();
@@ -96,7 +97,7 @@ async function portfolio(studentId: string, instructor: boolean) {
     const entry = entryBySession.get(session);
     if (entry) return { session, status: "started_no_submission", started_at: entry.started_at };
     let status = "not_ready";
-    if (questionsBySession.get(session) === 10) {
+    if (questionsBySession.get(session) === (session===3?30:10)) {
       status = !window ? "unscheduled" : now < Date.parse(window.opens_at) ? "upcoming"
         : now >= Date.parse(window.closes_at) ? "missed" : "open";
     }
@@ -104,7 +105,7 @@ async function portfolio(studentId: string, instructor: boolean) {
   });
   return {
     community: { topics: topics.map(topic => ({ ...topic, invites: inviteCount.get(topic.id) ?? 0 })), replies, votes, reviews },
-    classroom: { quizzes, attendance, assignments, cases },
+    classroom: { quizzes, attendance, assignments, cases, participation },
   };
 }
 
