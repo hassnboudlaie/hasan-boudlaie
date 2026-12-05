@@ -91,7 +91,7 @@
       if (!records.length) return '<div class="portfolio-session"><div class="portfolio-line"><strong>تحلیل کیس جلسه ' +
         digits.format(session) + '</strong><span>هنوز ثبت نشده</span></div></div>';
       return records.map(item => '<div class="portfolio-session"><div class="portfolio-line"><strong>تحلیل کیس جلسه ' +
-        digits.format(session) + '</strong><span style="font-weight:700;color:#08776b">' +
+        digits.format(session) + (item.case_no ? ' · کیس ' + digits.format(item.case_no) + ' · ' + escape(item.case_title || '') : '') + '</strong><span style="font-weight:700;color:#08776b">' +
         escape(item.status === "submitted" ? "ثبت نهایی شد · در انتظار ارزیابی" : (classroomStatus[item.status] || "ثبت‌شده")) +
         (item.score == null ? "" : " · " + digits.format(item.score) + " از ۲۰") +
         '</span></div><p class="portfolio-meta">ثبت نهایی ' + date(item.submitted_at) + '</p>' +
