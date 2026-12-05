@@ -27,6 +27,7 @@ async function windowFor(session:number){
 }
 const publicQuestions=(q:any[])=>q.map(x=>({no:x.question_no,text:x.prompt,options:x.options}));
 const grade=(q:any[],answers:number[])=>q.reduce((n,x,i)=>n+(Number(x.correct_index)===answers[i]?1:0),0);
+const expectedCount=(session:number)=>session===3?30:10;
 const singleEntry=(session:number)=>session===1||session===2;
 const reviewReleased=(closes:number)=>Number.isFinite(closes)&&closes>0&&Date.now()>=closes;
 async function entryFor(session:number,studentId:string){
@@ -41,10 +42,10 @@ async function responseForStudent(session:number,user:Ident){
  const {data:attempt,error:attemptError}=await db.from("mba_ob_quiz_attempts").select("id,submitted_at,score,correct_count,answers").eq("student_id",user.id).eq("session_no",session).maybeSingle();
  if(attemptError)throw Error("attempt_lookup_failed");
  const now=Date.now(),opens=window?Date.parse(window.opens_at):0,closes=window?Date.parse(window.closes_at):0;
- const isReady=questions.length===10;
+ const isReady=questions.length===expectedCount(session);
  const status=!isReady?"not_ready":!window?"unscheduled":now<opens?"upcoming":now>=closes?"closed":entry&&!attempt?"entry_used":"open";
  const showReview=Boolean(attempt&&window&&reviewReleased(closes));
- return reply({ok:true,session,status,opens_at:window?.opens_at||null,closes_at:window?.closes_at||null,
+ return reply({ok:true,session,status,question_count:expectedCount(session),opens_at:window?.opens_at||null,closes_at:window?.closes_at||null,
   single_entry:singleEntry(session),questions:status==="open"&&!attempt&&!singleEntry(session)?publicQuestions(questions):[],
   attempt:attempt?{id:attempt.id,submitted_at:attempt.submitted_at,score:attempt.score,correct_count:attempt.correct_count,review_released:showReview,review:showReview?questions.map((q,i)=>({no:q.question_no,answer:Number(attempt.answers[i]),correct_index:q.correct_index,text:q.prompt,options:q.options,explanation:q.explanation})):[]}:null});
 }
@@ -80,7 +81,7 @@ async function route(body:Record<string,unknown>){
   if(!w)return fail("unscheduled",403);
   const now=Date.now();
   if(now<Date.parse(w.opens_at)||now>=Date.parse(w.closes_at))return fail("quiz_closed",403);
-  if(questions.length!==10)return fail("question_bank_incomplete",409);
+  if(questions.length!==expectedCount(session))return fail("question_bank_incomplete",409);
   const key=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,"0")).join("");
   const {error}=await db.from("mba_ob_quiz_entries").insert({student_id:u.id,session_no:session,key_hash:await sha256(key)});
   if(error?.code==="23505")return fail("entry_used",409);
@@ -94,7 +95,7 @@ async function route(body:Record<string,unknown>){
   if(singleEntry(session))return fail("fixed_schedule",409);
   const start=String(body.opens_at||""),moment=Date.parse(start);
   if(!/\d{4}-\d{2}-\d{2}T/.test(start)||!Number.isFinite(moment)||moment<Date.now()-2592000000||moment>Date.now()+31536000000)return fail("invalid_time");
-  const q=await bank(session);if(q.length!==10)return fail("question_bank_incomplete",409);
+  const q=await bank(session);if(q.length!==expectedCount(session))return fail("question_bank_incomplete",409);
   const {count,error:countErr}=await db.from("mba_ob_quiz_attempts").select("id",{count:"exact",head:true}).eq("session_no",session);
   if(countErr)throw Error("attempt_count_failed");if(count&&count>0)return fail("schedule_locked_after_attempt",409);
   const opens=new Date(moment).toISOString(),closes=new Date(moment+86400000).toISOString();
@@ -105,7 +106,7 @@ async function route(body:Record<string,unknown>){
  if(action==="submit"){
   if(u.role!=="student")return fail("student_only",403);
   const answers=body.answers;
-  if(!Array.isArray(answers)||answers.length!==10||answers.some(x=>!Number.isInteger(x)||x<0||x>3))return fail("invalid_answers");
+  if(!Array.isArray(answers)||answers.length!==expectedCount(session)||answers.some(x=>!Number.isInteger(x)||x<0||x>3))return fail("invalid_answers");
   const w=await windowFor(session),now=Date.now();if(!w)return fail("unscheduled",403);
   if(now<Date.parse(w.opens_at)||now>=Date.parse(w.closes_at))return fail("quiz_closed",403);
   if(singleEntry(session)){
@@ -113,8 +114,8 @@ async function route(body:Record<string,unknown>){
    if(!entry||typeof key!=="string"||!/^[a-f0-9]{64}$/.test(key)||await sha256(key)!==entry.key_hash)
     return fail("entry_required",403);
   }
-  const q=await bank(session);if(q.length!==10)return fail("question_bank_incomplete",409);
-  const correct=grade(q,answers),score=correct*2;
+  const q=await bank(session);if(q.length!==expectedCount(session))return fail("question_bank_incomplete",409);
+  const correct=grade(q,answers),score=Math.round(correct*200/q.length)/10;
   const {data,error}=await db.from("mba_ob_quiz_attempts").insert({student_id:u.id,session_no:session,answers,correct_count:correct,score}).select("id,submitted_at").single();
   if(error){if(error.code==="23505")return fail("already_submitted",409);if(error.message==="quiz_closed")return fail("quiz_closed",403);throw Error("attempt_save_failed")}
   return reply({ok:true,receipt:{id:data.id,submitted_at:data.submitted_at,session},message:"ثبت نهایی شد. نمره قطعی هم‌اکنون و پاسخنامه تشریحی پس از پایان مهلت عمومی آزمون قابل مشاهده است."});
