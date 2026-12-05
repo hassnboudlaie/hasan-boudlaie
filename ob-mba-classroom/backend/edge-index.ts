@@ -165,19 +165,20 @@ async function actionRouter(input:Record<string,unknown>){
   if(!student)return fail("session_expired",401);
   if(student.approval_status!=="approved")return fail("approval_required",403);
   const lesson=Number(input.session);
-  if(![1,2,3].includes(lesson))return fail("case_not_published");
+  const caseNo=Number(input.case_no??1);
+  if(![1,2,3].includes(lesson)||!Number.isInteger(caseNo)||caseNo<1||caseNo>(lesson===3?3:1))return fail("case_not_published");
   if(action==="caseSubmit"){
    const answers=input.answers;
    if(!answers||typeof answers!=="object"||Array.isArray(answers))return fail("invalid_case_answers");
    const {data,error}=await supabase.rpc("mba_ob_submit_case",{
-    p_student_id:student.student_id,p_session_no:lesson,p_answers:answers
+    p_student_id:student.student_id,p_session_no:lesson,p_answers:answers,p_case_no:caseNo
    });
    if(error)throw new Error("case_submission_failed");
    return result(data as Record<string,unknown>,data?.ok?200:409);
   }
   const {data:submission,error}=await supabase.from("mba_ob_case_submissions")
-   .select("id,session_no,case_title,answers,status,score,feedback,submitted_at,reviewed_at,revision_no")
-   .eq("student_id",student.student_id).eq("session_no",lesson).maybeSingle();
+   .select("id,session_no,case_no,case_title,answers,status,score,feedback,submitted_at,reviewed_at,revision_no")
+   .eq("student_id",student.student_id).eq("session_no",lesson).eq("case_no",caseNo).maybeSingle();
   if(error)throw new Error("case_lookup_failed");
   let history:unknown[]=[];
   if(submission){
@@ -221,9 +222,9 @@ async function actionRouter(input:Record<string,unknown>){
  }
  if(action==="caseList"){
   const lesson=Number(input.session)||0;
-  if(lesson!==0&&![1,2].includes(lesson))return fail("case_not_published");
+  if(lesson!==0&&![1,2,3].includes(lesson))return fail("case_not_published");
   let query=supabase.from("mba_ob_case_submissions")
-   .select("id,student_id,session_no,case_title,answers,status,score,feedback,submitted_at,reviewed_at,revision_no")
+   .select("id,student_id,session_no,case_no,case_title,answers,status,score,feedback,submitted_at,reviewed_at,revision_no")
    .order("submitted_at",{ascending:false}).limit(500);
   if(lesson)query=query.eq("session_no",lesson);
   const [cases,students]=await Promise.all([
