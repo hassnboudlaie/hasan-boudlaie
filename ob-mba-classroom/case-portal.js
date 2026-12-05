@@ -15,6 +15,7 @@ const errorNames={case_deadline_passed:"مهلت ثبت کیس این جلسه �
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=v=>v?new Intl.DateTimeFormat("fa-IR",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Tehran"}).format(new Date(v)):"—";
 const digit=n=>Number(n).toLocaleString("fa-IR",{maximumFractionDigits:1});
+const caseSession=id=>[31,32].includes(Number(id))?3:Number(id),caseNo=id=>Number(id)===31?2:Number(id)===32?3:1,caseKey=(session,no)=>Number(session)===3&&Number(no)>1?29+Number(no):Number(session);
 let my=new Map(),teacherItems=[],teacherSession=0,teacherBusy=false;
 function credential(){
  try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch{return null}
@@ -44,9 +45,9 @@ function statusHTML(lesson){
  const history=(state.history||[]).map(h=>'<li><strong>'+esc(h.decision==="reviewed"?"ارزیابی شده":"نیازمند اصلاح")+'</strong> · '+date(h.reviewed_at)+(h.score!==null?' · '+digit(h.score)+' از ۲۰':"")+'<p>'+esc(h.feedback)+'</p></li>').join("");
  const common='<span class="case-status-pill '+(rec.status==="reviewed"?"approved":rec.status==="revision_requested"?"revision":"pending")+'">'+esc(rec.status==="reviewed"?"ارزیابی‌شده":rec.status==="revision_requested"?"نیازمند اصلاح":"ارسال‌شده · در انتظار ارزیابی")+'</span><p class="case-hint">ثبت در سرور: '+date(rec.submitted_at)+'</p>';
  const feedback=rec.feedback?'<div class="case-feedback"><strong>بازخورد مدرس</strong><p>'+esc(rec.feedback)+'</p>'+(rec.score!==null?'<strong>نمره: '+digit(rec.score)+' از ۲۰</strong>':"")+'</div>':"";
- const emailUrl="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent("hasanboudlaie@gmail.com")+"&su="+encodeURIComponent("تحلیل شش‌مرحله‌ای رفتار سازمانی — جلسه "+lesson)+"&body="+encodeURIComponent("استاد محترم،\\nتحلیل شش‌مرحله‌ای این جلسه در سامانه ثبت شد.\\nشناسه ثبت: "+rec.id+"\\nدر صورت نیاز، فایل Word یا PDF دریافت‌شده را به ایمیل پیوست کرده و سپس Send را بزنید.");
+ const emailUrl="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent("hasanboudlaie@gmail.com")+"&su="+encodeURIComponent("تحلیل شش‌مرحله‌ای رفتار سازمانی — جلسه "+caseSession(lesson)+" — کیس "+caseNo(lesson))+"&body="+encodeURIComponent("استاد محترم،\\nتحلیل شش‌مرحله‌ای این جلسه در سامانه ثبت شد.\\nشناسه ثبت: "+rec.id+"\\nدر صورت نیاز، فایل Word یا PDF دریافت‌شده را به ایمیل پیوست کرده و سپس Send را بزنید.");
  const email='<div class="case-email-followup"><strong>ارسال رسید به استاد</strong><p>تحلیل شما قبلاً در سامانه خصوصی استاد ثبت شده است. برای ارسال نسخه فایل، ابتدا Word/PDF را دریافت کنید، سپس پیش‌نویس Gmail را باز کنید، فایل را پیوست کنید و خودتان Send را بزنید.</p><a class="case-submit-btn case-email-link" href="'+esc(emailUrl)+'" target="_blank" rel="noopener noreferrer">ارسال رسید در Gmail استاد</a></div>';
- return common+feedback+email+(rec.status==="revision_requested"?'<p class="case-hint">شش پاسخ را اصلاح کنید و نسخه جدید را بفرستید.</p><button type="button" class="case-submit-btn" data-action="submitCase">ارسال نسخه اصلاح‌شده</button>':"")+(history?'<details class="case-history"><summary>سوابق ارزیابی</summary><ol>'+history+'</ol></details>':"");
+ return common+feedback+(rec.status==="revision_requested"?'<p class="case-hint">شش پاسخ را اصلاح کنید و نسخه جدید را بفرستید.</p><button type="button" class="case-submit-btn" data-action="submitCase">ارسال نسخه اصلاح‌شده</button>':"")+(history?'<details class="case-history"><summary>سوابق ارزیابی</summary><ol>'+history+'</ol></details>':"");
 }
 function submittedReport(lesson){const rec=my.get(Number(lesson))?.submission;return rec&&rec.status!=="revision_requested"&&rec.answers?rec:null}
 function syncSubmitButton(lesson){
@@ -67,7 +68,7 @@ function drawStudent(lesson){
  const report=document.getElementById("caseIntegratedReport"),rec=submittedReport(lesson);
  if(report&&Number(report.dataset.session)===lesson&&rec&&window.OB_CASE_EXPORT){
   const narrative=document.getElementById("caseNarrative");if(narrative){narrative.value=rec.answers?.narrative||"";narrative.readOnly=true;narrative.placeholder="در نسخه قبلی سامانه روایت مستقل دریافت نشده است."; }
-  const enrichment=window.OB_LESSON_ENRICHMENT?.sessions?.find(x=>x.id===lesson);
+  const enrichment=window.OB_EXTRA_CASES?.[lesson]||window.OB_LESSON_ENRICHMENT?.sessions?.find(x=>x.id===lesson);
   if(enrichment)report.innerHTML=window.OB_CASE_EXPORT.inlineReport(window.OB_CASE_EXPORT.build(lesson,enrichment,{},rec));
   const fieldset=document.getElementById("caseQuestionFields");
   if(fieldset){
@@ -82,10 +83,10 @@ function drawStudent(lesson){
 }
 async function refreshStudent(lesson,force=false){
   if(window.OB_ACCESS?.role==="guest"){drawStudent(Number(lesson));return;}
- if(![1,2,3].includes(Number(lesson)))return;
+ if(![1,2,3,31,32].includes(Number(lesson)))return;
  if(!force&&my.has(lesson)){drawStudent(lesson);return}
- try{const response=await request("caseMy",{session:Number(lesson)});my.set(Number(lesson),response);drawStudent(Number(lesson))}
- catch(e){const elem=document.querySelector("#caseSubmitStatus");if(elem)elem.textContent=explain(e)}
+ try{const response=await request("caseMy",{session:caseSession(lesson),case_no:caseNo(lesson)});my.set(Number(lesson),response);drawStudent(Number(lesson))}
+ catch(e){const elem=document.querySelector("#caseSubmitStatus");if(elem&&Number(elem.dataset.session)===Number(lesson))elem.textContent=explain(e)}
 }
 async function submitCase(lesson,work){
   if(window.OB_ACCESS?.role!=="student")return false;
@@ -106,7 +107,7 @@ async function submitCase(lesson,work){
  if(!confirm("آیا پاسخ‌ها و روایت مستقل خود را برای استاد ارسال می‌کنید؟"))return false;
  if(node){node.innerHTML='<p class="case-network-status">در حال ارسال پاسخ به سرور…</p>'}
  try{
-  await request("caseSubmit",{session:Number(lesson),answers:values});
+  await request("caseSubmit",{session:caseSession(lesson),case_no:caseNo(lesson),answers:values});
   await refreshStudent(lesson,true);return true;
  }catch(e){
   if(node){node.innerHTML='<p class="case-error">'+esc(explain(e))+'</p><button type="button" class="case-submit-btn" data-action="submitCase">تلاش مجدد</button>';syncSubmitButton(lesson)}
@@ -117,10 +118,10 @@ const teacherHTML=()=>'<section class="page case-review-page"><div class="page-h
 const frameworkFor=id=>(window.OB_LESSON_ENRICHMENT?.sessions||[]).find(s=>s.id===id)?.caseFramework?.steps||[];
 const studentFields=item=>{
  const steps=frameworkFor(item.session_no);
- const enrichment=window.OB_LESSON_ENRICHMENT?.sessions?.find(s=>s.id===Number(item.session_no));const exp=window.OB_CASE_EXPORT;
+ const key=caseKey(item.session_no,item.case_no||1),enrichment=window.OB_EXTRA_CASES?.[key]||window.OB_LESSON_ENRICHMENT?.sessions?.find(s=>s.id===key);const exp=window.OB_CASE_EXPORT;
  const source=String(item.answers?._source_pdf?.url||"");
  const archive=/^https:\/\/drive\.google\.com\/file\/d\/[A-Za-z0-9_-]+\/view(?:\?[^\s]*)?$/.test(source)?'<p><a href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">مشاهده فایل اصلی دریافتی (PDF)</a></p>':"";
- return (enrichment&&exp?exp.reportHTML(exp.build(item.session_no,enrichment,{},item)):"")+archive;
+ return (enrichment&&exp?exp.reportHTML(exp.build(key,enrichment,{},item)):"")+archive;
 };
 function drawTeacher(){
  const target=document.querySelector("#caseTeacherRoot");if(!target)return;
@@ -132,7 +133,7 @@ function drawTeacher(){
  const head='<div class="case-grade-summary"><span>کل پاسخ‌ها: '+rows.length+'</span><span>در انتظار بررسی: '+submitted+'</span><span>ارزیابی‌شده: '+reviewed+'</span></div>';
  const entries=rows.map(x=>{
   const label=x.status==="reviewed"?"ارزیابی‌شده":x.status==="revision_requested"?"در انتظار اصلاح":"منتظر ارزیابی";
-  return '<details class="case-student-record" data-submission="'+esc(x.id)+'"><summary><span><strong>'+esc(x.student_name)+'</strong><small>کد دانشجویی: '+esc(x.student_number||"—")+' · جلسه '+x.session_no+' · نسخه '+x.revision_no+'</small></span><span class="case-grade-chip">'+esc(label)+(x.score!==null?" · "+digit(x.score)+"/۲۰":"")+'</span></summary><div class="case-student-record-inner"><p class="case-submission-date">ارسال: '+date(x.submitted_at)+'</p>'+studentFields(x)+
+  return '<details class="case-student-record" data-submission="'+esc(x.id)+'"><summary><span><strong>'+esc(x.student_name)+'</strong><small>کد دانشجویی: '+esc(x.student_number||"—")+' · جلسه '+x.session_no+' · کیس '+digit(x.case_no||1)+' · '+esc(x.case_title||"")+' · نسخه '+x.revision_no+'</small></span><span class="case-grade-chip">'+esc(label)+(x.score!==null?" · "+digit(x.score)+"/۲۰":"")+'</span></summary><div class="case-student-record-inner"><p class="case-submission-date">ارسال: '+date(x.submitted_at)+'</p>'+studentFields(x)+
   '<form class="case-review-form" data-case-review="'+esc(x.id)+'"><h4>ارزیابی مدرس</h4><label>نتیجه<select name="decision" required><option value="reviewed">ثبت نمره</option><option value="revision_requested">درخواست اصلاح</option></select></label><label>نمره از ۲۰<input type="number" name="score" min="0" max="20" step="0.5" value="'+(x.score??"")+'" placeholder="۰ تا ۲۰" required></label><label>بازخورد استاد<textarea name="feedback" rows="4" minlength="8" maxlength="3000" required>'+esc(x.feedback||"")+'</textarea></label><button type="submit" class="btn gold">ثبت در سوابق</button></form><button class="case-history-btn" data-case-action="history" data-id="'+esc(x.id)+'" type="button">سوابق قبلی این دانشجو</button><div id="caseHistory-'+esc(x.id)+'" class="case-history-content"></div></div></details>';
  }).join("");
  target.innerHTML=head+entries;
@@ -151,9 +152,9 @@ async function refreshTeacher(lesson=teacherSession){
  const filter=document.querySelector("#caseLessonSelect");if(filter)filter.value=String(teacherSession);
 }
 function csv(){
- const cols=[["جلسه","نام","کد دانشجویی","نسخه","وضعیت","نمره از ۲۰","تاریخ ارسال","بازخورد مدرس","تعریف مسئله","شواهد و فرضیه‌ها","مفاهیم/سطوح","تبیین","مداخله","سنجش","روایت مستقل"]];
+ const cols=[["جلسه","شماره کیس","عنوان کیس","نام","کد دانشجویی","نسخه","وضعیت","نمره از ۲۰","تاریخ ارسال","بازخورد مدرس","تعریف مسئله","شواهد و فرضیه‌ها","مفاهیم/سطوح","تبیین","مداخله","سنجش","روایت مستقل"]];
  const clean=x=>{let v=String(x??"");if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
- for(const x of teacherItems)cols.push([x.session_no,x.student_name,x.student_number,x.revision_no,x.status,x.score??"",x.submitted_at,x.feedback||"",...fields.map(k=>x.answers?.[k]||""),x.answers?.narrative||""]);
+ for(const x of teacherItems)cols.push([x.session_no,x.case_no||1,x.case_title||"",x.student_name,x.student_number,x.revision_no,x.status,x.score??"",x.submitted_at,x.feedback||"",...fields.map(k=>x.answers?.[k]||""),x.answers?.narrative||""]);
  const uri=URL.createObjectURL(new Blob(["\ufeff"+cols.map(r=>r.map(clean).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
  const el=document.createElement("a");el.href=uri;el.download="MBA-OB-Case-Reviews-"+(teacherSession||"all")+".csv";el.click();
  setTimeout(()=>URL.revokeObjectURL(uri),3000);
