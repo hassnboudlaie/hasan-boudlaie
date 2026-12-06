@@ -379,11 +379,11 @@ window.OB_COURSE_CONTENT={
           "sourceEnTitle": "Behavioral Strategy: Exploring Microfoundations of Competitive Advantage",
           "author": "نیکولای فاس، آمبرا ماتزلی و لیبی وبر · Cambridge University Press · ۲۰۲۴ · ۹۸ صفحه",
           "url": "https://doi.org/10.1017/9781009566759",
-          "downloadUrl": "https://assets.cambridge.org/97810095/66773/excerpt/9781009566773_excerpt.pdf",
-          "downloadLabel": "نمونهٔ رایگان ناشر (PDF)",
+          "downloadUrl": "https://hassnboudlaie.github.io/hasan-boudlaie/ob-mba-classroom/materials/readings/behavioral-strategy-cambridge-excerpt.pdf",
+          "downloadLabel": "دانلود نمونهٔ ۱۰صفحه‌ای (PDF)",
           "topic": "عقلانیت محدود، شناخت مدیران و تصمیم‌گیری راهبردی",
           "note": "این مرور دانشگاهی توضیح می‌دهد که قضاوت، تصمیم و تعامل افراد و تیم‌ها چگونه بر انتخاب‌های راهبردی شرکت اثر می‌گذارند و می‌توانند به تفاوت عملکرد و مزیت رقابتی بنگاه‌ها بینجامند. برای مطالعهٔ تکمیلی و پژوهش در مدیریت استراتژیک مناسب است.",
-          "accessNote": "کمبریج نمونهٔ رایگان کتاب را منتشر کرده است. دسترسی رایگان عمومی به متن کامل ۹۸صفحه‌ای تأیید نشده است."
+          "accessNote": "فایل PDF، نمونهٔ انگلیسی کمبریج و شامل صفحات ۱ تا ۱۰ کتاب است. دسترسی رایگان عمومی به متن کامل ۹۸صفحه‌ای تأیید نشده است."
         }
       ]
     }
