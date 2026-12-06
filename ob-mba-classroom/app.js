@@ -1,7 +1,13 @@
 (()=>{"use strict";
 const KEY="ob-mba-classroom-demo-v1";const ss=n=>({id:n,title:"",outcomes:"",theory:"",model:"",slides:"",caseText:"",caseQuestion:"",roleplay:"",reflection:"",quizQuestion:"",quizOptions:["","","",""],quizAnswer:0,published:false,resources:[]});
 const courseBundle=window.OB_COURSE_CONTENT&&Array.isArray(window.OB_COURSE_CONTENT.sessions)?window.OB_COURSE_CONTENT:{version:1,sessions:[]};
-const seedLesson=n=>{const source=courseBundle.sessions.find(x=>x.id===n);return {...ss(n),...(source||{}),id:n}};
+const seedLesson=n=>{
+ const source=courseBundle.sessions.find(x=>x.id===n);
+ const supplement=courseBundle.supplementarySessions?.[n];
+ const lesson={...ss(n),...supplement,...source,id:n};
+ if(supplement&&source?.resources)lesson.resources=[...source.resources,...supplement.resources];
+ return lesson;
+};
 const fresh=()=>({version:10,sessions:Array.from({length:16},(_,i)=>seedLesson(i+1)),active:1,poll:{question:"",options:["",""],open:false,show:false,votes:[]},attendance:{code:"",session:1,requests:[]},weights:[20,30,30,20],grades:{"demo-1":[null,null,null,null]},gradesPublished:false,groups:[],feedback:[],studentWork:{},projector:"poll"});
 const locallyEdited=x=>Boolean(x&&(x.title||x.outcomes||x.theory||x.model||x.slides||x.caseText||x.caseQuestion||x.roleplay||x.reflection||x.quizQuestion||x.published));
 function load(){const base=fresh();try{const raw=JSON.parse(localStorage.getItem(KEY));if(!raw||!Array.isArray(raw.sessions)||raw.sessions.length!==16)return base;
@@ -237,7 +243,7 @@ function sessionStudent(){const s=current(),x=enriched(s),hasSlides=Array.isArra
 const tabs=sessionTabs.filter(([id])=>(id!=="album"||Number(s.id)===3)&&(!isGuest()||id!=="finalQuiz"));
 if(!s.published){
  if(seedLesson(s.id).resources.length){
-  return '<section class="page lesson-page ob-reading-workspace"><header class="ob-lesson-header"><div><span class="ob-lesson-session-number">جلسه '+pf(s.id)+' از ۱۶</span><h2>'+esc(s.title||seedLesson(s.id).title)+'</h2></div>'+button("جلسات درس","backSessions","btn secondary")+'</header>'+sessionResources(s)+'</section>';
+  return '<section class="page lesson-page ob-reading-workspace"><header class="ob-lesson-header"><div><span class="ob-lesson-session-number">جلسه '+pf(s.id)+' از ۱۶</span><h2>'+esc(s.title||seedLesson(s.id).title)+'</h2></div>'+button("جلسات درس","backSessions","btn secondary")+'</header><div class="ob-unpublished-panel"><p>منابع تکمیلی این جلسه در دسترس است. محتوای اصلی جلسه بعداً منتشر می‌شود.</p></div>'+sessionResources(s)+'</section>';
  }
  return '<section class="page ob-unpublished-session"><header class="ob-workspace-head"><div class="ob-workspace-title"><h2>جلسه '+pf(s.id)+'</h2><p>'+esc(titleOf(s))+'</p></div></header><div class="ob-unpublished-panel"><h3>محتوای این جلسه هنوز منتشر نشده است</h3><p>می‌توانید تا زمان انتشار به طرح درس مراجعه کنید یا از جلسه‌های آماده مطالعه استفاده کنید.</p><div class="btn-row">'+button("بازگشت به جلسات","backSessions","btn secondary")+button("مشاهده طرح درس","navigate","btn",'data-page="syllabus"')+'</div></div></section>';
 }
