@@ -354,6 +354,37 @@ window.OB_COURSE_CONTENT={
       ],
       "caseSource": "",
       "caseSourceLabel": ""
+    },
+    {
+      "id": 4,
+      "title": "ادراک و تصمیم‌گیری فردی",
+      "resources": [
+        {
+          "id": "michael-beer-fit-to-compete",
+          "type": "book",
+          "optional": true,
+          "title": "آمادگی برای رقابت",
+          "sourceEnTitle": "Fit to Compete: Why Honest Conversations About Your Company’s Capabilities Are the Key to a Winning Strategy",
+          "author": "مایکل بیر · Harvard Business Review Press · ۲۰۲۰ · ۳۰۴ صفحه",
+          "url": "https://store.hbr.org/product/fit-to-compete-why-honest-conversations-about-your-company-s-capabilities-are-the-key-to-a-winning-strategy/10077",
+          "topic": "ادراک مدیران، کیفیت بازخورد و تصمیم‌گیری در اجرای استراتژی",
+          "note": "مایکل بیر نشان می‌دهد چگونه تیم ارشد می‌تواند با گفت‌وگوی صریح با افراد درگیر اجرا، موانع واقعی اجرای استراتژی را شناسایی کند. کتاب با نمونه‌های سازمانی توضیح می‌دهد چرا اولویت‌های متعارض، ضعف هماهنگی میان واحدها و بازخورد ناقص ممکن است در گزارش‌های معمول دیده نشوند. مناسب مدیران و مشاوران توسعهٔ سازمانی است."
+        },
+        {
+          "id": "foss-mazzelli-weber-behavioral-strategy",
+          "type": "book",
+          "optional": true,
+          "title": "استراتژی رفتاری و مبانی خردِ مزیت رقابتی",
+          "sourceEnTitle": "Behavioral Strategy: Exploring Microfoundations of Competitive Advantage",
+          "author": "نیکولای فاس، آمبرا ماتزلی و لیبی وبر · Cambridge University Press · ۲۰۲۴ · ۹۸ صفحه",
+          "url": "https://doi.org/10.1017/9781009566759",
+          "downloadUrl": "https://assets.cambridge.org/97810095/66773/excerpt/9781009566773_excerpt.pdf",
+          "downloadLabel": "نمونهٔ رایگان ناشر (PDF)",
+          "topic": "عقلانیت محدود، شناخت مدیران و تصمیم‌گیری راهبردی",
+          "note": "این مرور دانشگاهی توضیح می‌دهد که قضاوت، تصمیم و تعامل افراد و تیم‌ها چگونه بر انتخاب‌های راهبردی شرکت اثر می‌گذارند و می‌توانند به تفاوت عملکرد و مزیت رقابتی بنگاه‌ها بینجامند. برای مطالعهٔ تکمیلی و پژوهش در مدیریت استراتژیک مناسب است.",
+          "accessNote": "کمبریج نمونهٔ رایگان کتاب را منتشر کرده است. دسترسی رایگان عمومی به متن کامل ۹۸صفحه‌ای تأیید نشده است."
+        }
+      ]
     }
   ]
 };
