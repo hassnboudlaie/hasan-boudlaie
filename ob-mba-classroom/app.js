@@ -63,7 +63,7 @@ const button=(label,action,cl="btn secondary",attrs="")=>'<button type="button" 
 const saved=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));return true}catch{toast("ذخیره محلی در این مرورگر ممکن نشد.");return false}};
 const toast=message=>{const e=document.querySelector("#toast");e.textContent=message;e.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.hidden=true,3600)};
 const visualIcon=kind=>kind==="concept"?'<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 49C22 43 15 43 8 45V16c9-3 17-1 24 5 7-6 15-8 24-5v29c-7-2-14-2-24 4Z" stroke="currentColor" stroke-width="3.8" stroke-linejoin="round"/><path d="M32 21v28M14 23c5-1 10 0 13 3M37 26c4-3 9-4 13-3M14 32c5-1 10 0 13 3M37 35c4-3 9-4 13-3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>':'<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M24 43h16m-15 6h14m-12 6h10M23 37c-2-4-9-8-9-17a18 18 0 0 1 36 0c0 9-7 13-9 17l-2 6H25l-2-6Z" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 13v13m-7-6 7 6 7-6" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const sessionTiles=(teacher=false)=>'<div class="session-accordion">'+Array.from({length:4},(_,g)=>{const begin=g*4+1,end=begin+3,selected=(teacher?ui.session:state.active);return '<details class="session-section" '+(selected>=begin&&selected<=end?'open':'')+'><summary><span>جلسات '+pf(begin)+' تا '+pf(end)+'</span><small>برای نمایش جلسات باز کنید</small></summary><div class="disclosure-body"><div class="session-grid">'+state.sessions.slice(g*4,g*4+4).map(s=>'<button class="session-tile '+(s.published?"published":"")+'" data-action="'+(teacher?"editSession":"openSession")+'" data-id="'+s.id+'"><span class="num">'+pf(s.id)+'</span><small>'+(teacher?(s.published?"منتشرشده":isReady(s)?"پیش‌نویس":"خالی"):(s.published?"مشاهده جلسه":"در انتظار مدرس"))+'</small></button>').join("")+'</div></div></details>'}).join("")+'</div>';
+const sessionTiles=(teacher=false)=>'<div class="session-accordion">'+Array.from({length:4},(_,g)=>{const begin=g*4+1,end=begin+3,selected=(teacher?ui.session:state.active);return '<details class="session-section" '+(selected>=begin&&selected<=end?'open':'')+'><summary><span>جلسات '+pf(begin)+' تا '+pf(end)+'</span><small>برای نمایش جلسات باز کنید</small></summary><div class="disclosure-body"><div class="session-grid">'+state.sessions.slice(g*4,g*4+4).map(s=>'<button class="session-tile '+(s.published?"published":"")+'" data-action="'+(teacher?"editSession":"openSession")+'" data-id="'+s.id+'"><span class="num">'+pf(s.id)+'</span><small>'+(teacher?(s.published?"منتشرشده":isReady(s)?"پیش‌نویس":"خالی"):(s.published?"مشاهده جلسه":seedLesson(s.id).resources.length?"مشاهده منابع تکمیلی":"در انتظار مدرس"))+'</small></button>').join("")+'</div></div></details>'}).join("")+'</div>';
 function homeStudent(){
  const guest=isGuest();
  return '<div class="page home-page student-redesign ob-workspace">'
@@ -155,7 +155,7 @@ const resourceLinks=x=>{
  const url=safeResourceURL(x.url),fa=safeResourceURL(x.urlFa),dl=safeResourceURL(x.downloadUrl),info=safeResourceURL(x.infoUrl);
  const match=dl&&dl.match(/^https:\/\/hassnboudlaie\.github\.io\/hasan-boudlaie\/ob-mba-classroom\/materials\/readings\/([a-z0-9_-]+\.(?:pdf|pptx))$/i);
  const localDownload=Boolean(match),fileName=match?match[1]:"";
- const isPptx=/\.pptx(?:$|[?#])/i.test(dl),downloadLabel=isPptx?"دانلود PowerPoint":"دانلود خلاصه PDF";
+ const isPptx=/\.pptx(?:$|[?#])/i.test(dl),downloadLabel=x.downloadLabel?esc(x.downloadLabel):isPptx?"دانلود PowerPoint":"دانلود خلاصه PDF";
  const controls=(href,openLabel,copyLabel,file="")=>'<span class="resource-link-pair"><a class="btn secondary resource-open" href="'+esc(href)+'" '+(file?'download="'+esc(file)+'"':'target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"')+'>'+openLabel+' <span aria-hidden="true">↗</span></a>'+button(copyLabel,"copyResourceUrl","btn secondary resource-copy",'data-url="'+esc(href)+'"')+'</span>';
  const download=dl?controls(dl,downloadLabel,"کپی لینک دانلود",localDownload?fileName:""):"";
  return '<div class="resource-actions" aria-label="لینک‌های فعال منبع">'+download
@@ -236,6 +236,9 @@ function caseWorkspace(s,x){
 function sessionStudent(){const s=current(),x=enriched(s),hasSlides=Array.isArray(s.presentation)&&s.presentation.length>0;
 const tabs=sessionTabs.filter(([id])=>(id!=="album"||Number(s.id)===3)&&(!isGuest()||id!=="finalQuiz"));
 if(!s.published){
+ if(seedLesson(s.id).resources.length){
+  return '<section class="page lesson-page ob-reading-workspace"><header class="ob-lesson-header"><div><span class="ob-lesson-session-number">جلسه '+pf(s.id)+' از ۱۶</span><h2>'+esc(s.title||seedLesson(s.id).title)+'</h2></div>'+button("جلسات درس","backSessions","btn secondary")+'</header>'+sessionResources(s)+'</section>';
+ }
  return '<section class="page ob-unpublished-session"><header class="ob-workspace-head"><div class="ob-workspace-title"><h2>جلسه '+pf(s.id)+'</h2><p>'+esc(titleOf(s))+'</p></div></header><div class="ob-unpublished-panel"><h3>محتوای این جلسه هنوز منتشر نشده است</h3><p>می‌توانید تا زمان انتشار به طرح درس مراجعه کنید یا از جلسه‌های آماده مطالعه استفاده کنید.</p><div class="btn-row">'+button("بازگشت به جلسات","backSessions","btn secondary")+button("مشاهده طرح درس","navigate","btn",'data-page="syllabus"')+'</div></div></section>';
 }
 if(["reflection","activity"].includes(ui.tab))ui.tab="case";
