@@ -354,9 +354,10 @@ window.OB_COURSE_CONTENT={
       ],
       "caseSource": "",
       "caseSourceLabel": ""
-    },
-    {
-      "id": 4,
+    }
+  ],
+  "supplementarySessions": {
+    "4": {
       "title": "ادراک و تصمیم‌گیری فردی",
       "resources": [
         {
@@ -386,7 +387,7 @@ window.OB_COURSE_CONTENT={
         }
       ]
     }
-  ]
+  }
 };
 
 /* Official complementary resource, shared by all approved classroom visitors. */
