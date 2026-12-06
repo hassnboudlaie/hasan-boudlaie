@@ -1,60 +1,14 @@
-/* Scoped exclusively to /hasan-boudlaie/alborz-communication-skills/.
- * No shared cache names, site-root interception, or other app storage mutations. */
-const CACHE_NAME = 'alborz-communication-academy-v2-20261129-s5-persian-writing';
-const CACHE_PREFIX = 'alborz-communication-academy-';
-const SCOPE_PATH = new URL(self.registration.scope).pathname;
-const SHELL = [
-  './', './index.html', './session2-demo.html',
-  // Sessions 3–5 are routed from index.html; these assets should survive offline reload.
-  './session3-listening-lab.js?v=20261108-r6-six-roles',
-  './session3-impeccable-journey.js?v=20261115-suite-r1',
-  './session4-speaking-lab.js?v=20261122-oral-communication-v3',
-  './session4-final-quiz-data.js?v=20261122-oral-communication-v3',
-  './session4-final-exam.js?v=20261122-oral-communication-v3',
-  './session4-ob-mba-theme.js?v=20261122-oral-communication-v3',
-  './session4-ob-mba-theme.css?v=20261114-impeccable-r1',
-  './session4-mobile-first-20261115.css?v=1',
-  './session5-lessons.js?v=20261129-s5-persian-writing',
-  './session5-cases.js?v=20261129-s5-persian-writing',
-  './session5-employee-app.js?v=20261129-s5-persian-writing',
-  './session5-employee-app.css?v=20261129-s5-persian-writing',
-  './alborz-impeccable.css?v=20261115-suite-r1',
-  './manifest.webmanifest', './icon-192.png', './icon-512.png'
-];
-self.addEventListener('install', event => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    await Promise.allSettled(SHELL.map(path => cache.add(new URL(path, self.registration.scope))));
-    await self.skipWaiting();
-  })());
-});
-self.addEventListener('activate', event => {
-  event.waitUntil((async () => {
-    const names = await caches.keys();
-    await Promise.all(names.filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME).map(name => caches.delete(name)));
-    await self.clients.claim();
-  })());
-});
+/* Retirement notice for this Alborz-only service-worker scope. No storage is changed. */
+const PAGE = "<!doctype html>\n<html lang=\"fa\" dir=\"rtl\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <meta name=\"robots\" content=\"noindex,nofollow,noarchive\">\n  <meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'\">\n  <title>اپ بیمه البرز غیرفعال است</title>\n  <style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:1.25rem;background:#f3f6f7;color:#173247;font:1rem/1.9 Tahoma,Arial,sans-serif}main{width:min(100%,36rem);padding:clamp(1.25rem,5vw,2.5rem);border:1px solid #d5e0e5;border-radius:1rem;background:#fff}h1{font-size:clamp(1.3rem,5vw,1.8rem);margin:0 0 .5rem}p{margin:0}</style>\n</head>\n<body><main><h1>اپ بیمه البرز غیرفعال است</h1><p>این اپ دیگر در دسترس نیست.</p></main></body>\n</html>\n";
+const SCOPE = new URL(self.registration.scope);
+self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
+self.addEventListener('activate', event => event.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET') return;
-  const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin || !url.pathname.startsWith(SCOPE_PATH)) return;
-  event.respondWith((async () => {
-    const cache = await caches.open(CACHE_NAME);
-    try {
-      const response = await fetch(event.request);
-      if (response.ok && response.type === 'basic') {
-        await cache.put(event.request, response.clone()).catch(() => {});
-      }
-      return response;
-    } catch (error) {
-      const saved = await cache.match(event.request);
-      if (saved) return saved;
-      if (event.request.mode === 'navigate') {
-        const offline = await cache.match(new URL('./index.html', self.registration.scope));
-        if (offline) return offline;
-      }
-      throw error;
-    }
-  })());
+  const request = event.request;
+  if (request.method !== 'GET' || request.mode !== 'navigate') return;
+  const url = new URL(request.url);
+  if (url.origin !== SCOPE.origin || !url.pathname.startsWith(SCOPE.pathname)) return;
+  event.respondWith(Promise.resolve(new Response(PAGE, {
+    headers: {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'}
+  })));
 });
