@@ -561,3 +561,46 @@ window.OB_COURSE_CONTENT={
    accessNote:"فایل قابل دانلود با فرمت PowerPoint است؛ ۴۱ اسلاید آموزشی و تصاویر موجود در نسخه اصلی حفظ شده‌اند."
  });
 })();
+
+/* Session 4 — Locke & Latham (2020), instructor-provided study resources. */
+(function(){const s=window.OB_COURSE_CONTENT.supplementarySessions[4];const resources=[
+  {
+    "id": "locke-latham-2020-review-fa-pdf",
+    "type": "document",
+    "title": "مرور تحلیلی نظریهٔ هدف‌گذاری — نسخهٔ فارسی PDF",
+    "sourceEnTitle": "Goal-Setting Theory | Locke & Latham (2020)",
+    "author": "جزوهٔ آموزشی جلسهٔ چهارم · بر اساس مقالهٔ لاک و لاتام (۲۰۲۰)",
+    "downloadUrl": "https://hassnboudlaie.github.io/hasan-boudlaie/ob-mba-classroom/materials/readings/locke-latham-2020-review-fa.pdf",
+    "downloadLabel": "دانلود جزوهٔ فارسی (PDF)",
+    "fileType": "PDF",
+    "pages": 8,
+    "topic": "انگیزش، هدف‌گذاری، میانجی‌ها و تعدیل‌کننده‌ها",
+    "note": "مرور تصویری مقاله، مفاهیم اصلی، توسعه‌های نظریه و مدل سال ۲۰۰۲. نمودارهای بازطراحی‌شده از شکل اصلی نویسندگان متمایز شده‌اند."
+  },
+  {
+    "id": "locke-latham-2020-review-fa-docx",
+    "type": "document",
+    "title": "مرور تحلیلی نظریهٔ هدف‌گذاری — نسخهٔ فارسی Word",
+    "sourceEnTitle": "Goal-Setting Theory | Persian study guide",
+    "author": "جزوهٔ آموزشی جلسهٔ چهارم",
+    "downloadUrl": "https://hassnboudlaie.github.io/hasan-boudlaie/ob-mba-classroom/materials/readings/locke-latham-2020-review-fa.docx",
+    "downloadLabel": "دانلود جزوهٔ فارسی (Word)",
+    "fileType": "Word (.docx)",
+    "topic": "انگیزش و نظریهٔ هدف‌گذاری",
+    "note": "نسخهٔ قابل ویرایش همان جزوهٔ فارسی، همراه با جدول‌ها و نمودارهای آموزشی."
+  },
+  {
+    "id": "locke-latham-2020-original-en",
+    "type": "article",
+    "title": "مقالهٔ اصلی لاک و لاتام — نسخهٔ انگلیسی",
+    "sourceEnTitle": "Building a Theory by Induction: The Example of Goal Setting Theory",
+    "author": "Edwin A. Locke & Gary P. Latham · Organizational Psychology Review · 2020",
+    "url": "https://doi.org/10.1177/2041386620921931",
+    "downloadUrl": "https://hassnboudlaie.github.io/hasan-boudlaie/ob-mba-classroom/materials/readings/locke-latham-2020-original-en.pdf",
+    "downloadLabel": "دانلود اصل مقاله (PDF انگلیسی)",
+    "fileType": "PDF",
+    "pages": 17,
+    "topic": "توسعهٔ نظریهٔ هدف‌گذاری و نظریه‌پردازی استقرایی",
+    "note": "متن اصلی مقالهٔ سال ۲۰۲۰؛ برای مطالعهٔ مستقیم مبانی نظری، شرایط مرزی و سازوکارهای هدف‌گذاری."
+  }
+];s.resources=[...resources,...s.resources.filter(r=>!resources.some(x=>x.id===r.id))];})();
