@@ -2658,3 +2658,117 @@ window.OB_EXTRA_CASES=Object.freeze({...window.OB_EXTRA_CASES,...{
     }
   }
 }});
+
+/* Independent visual bulletin; translated slide-review images remain in the repository. */
+window.OB_MOTIVATION_ALBUMS = {
+  "4": [
+    {
+      "title": "جلد بولتن؛ تحول مباحث انگیزش",
+      "src": "./materials/album/motivation-update/01-cover.png",
+      "alt": "جلد مجموعه تصویری به‌روزرسانی نظریه‌ها و کاربردهای انگیزش",
+      "width": 1024,
+      "height": 1447
+    },
+    {
+      "title": "نقشه نظریه‌های معاصر انگیزش",
+      "src": "./materials/album/motivation-update/02-theory-map.png",
+      "alt": "طبقه‌بندی محتوا، زمینه و فرایند و عدالت سازمانی",
+      "note": "خودهمخوانی اهداف در چارچوب نظریه خودتعیین‌گری بررسی می‌شود؛ نظریه مستقلِ هم‌سطح طبقه‌بندی نیست.",
+      "width": 1024,
+      "height": 1447
+    },
+    {
+      "title": "کانون تنظیمی، جهت‌گیری و تعارض اهداف",
+      "src": "./materials/album/motivation-update/03-goals.png",
+      "alt": "پیشرفت و پیشگیری؛ جهت‌گیری یادگیری، اثبات و اجتناب؛ تعارض اهداف",
+      "width": 1024,
+      "height": 1447
+    },
+    {
+      "title": "خودتعیین‌گری و سه نیاز روان‌شناختی",
+      "src": "./materials/album/motivation-update/04-sdt.png",
+      "alt": "اختیار، شایستگی، تعلق؛ انگیزش خودمختارانه و کنترل‌شده؛ خودهمخوانی و ارزیابی شناختی",
+      "width": 1024,
+      "height": 1447
+    },
+    {
+      "title": "چهار بعد عدالت سازمانی",
+      "src": "./materials/album/motivation-update/05-justice.png",
+      "alt": "عدالت توزیعی، رویه‌ای، بین‌فردی، اطلاعاتی و واکنش ناظران",
+      "width": 1024,
+      "height": 1447
+    },
+    {
+      "title": "اشتیاق شغلی و اخلاق هدف‌گذاری",
+      "src": "./materials/album/motivation-update/06-engagement.png",
+      "alt": "سرمایه‌گذاری شناختی، عاطفی و جسمانی؛ مخاطرات اهداف افراطی",
+      "width": 1024,
+      "height": 1447
+    },
+    {
+      "title": "ترمینولوژی دوزبانه جلسات ۴ و ۵",
+      "src": "./materials/album/motivation-update/08-terminology.png",
+      "alt": "مرور مفاهیم و کاربردهای انگیزش به زبان فارسی و انگلیسی",
+      "width": 1024,
+      "height": 1447
+    }
+  ],
+  "5": [
+    {
+      "title": "جلد بولتن؛ تحول مباحث انگیزش",
+      "src": "./materials/album/motivation-update/01-cover.png",
+      "alt": "جلد مجموعه تصویری به‌روزرسانی نظریه‌ها و کاربردهای انگیزش",
+      "width": 1024,
+      "height": 1447
+    },
+    {
+      "title": "طراحی شغل؛ از نظریه تا کاربرد",
+      "src": "./materials/album/motivation-update/07-job-design.png",
+      "alt": "بازآفرینی و طراحی رابطه‌محور شغل، غنی‌سازی، انعطاف و قدردانی",
+      "width": 1024,
+      "height": 1447
+    },
+    {
+      "title": "مدل ویژگی‌های شغل و امتیاز MPS",
+      "src": "./materials/album/motivation-update/09-jcm-mps.svg",
+      "alt": "پنج ویژگی شغل، حالات روان‌شناختی، پیامدها و فرمول MPS",
+      "width": 1200,
+      "height": 940
+    },
+    {
+      "title": "سه مسیر بازآفرینی شغل",
+      "src": "./materials/album/motivation-update/10-job-crafting.svg",
+      "alt": "بازآفرینی وظیفه، رابطه و شناخت؛ حدود مسئولیت",
+      "width": 1200,
+      "height": 940
+    },
+    {
+      "title": "طراحی رابطه‌محور و معناداری",
+      "src": "./materials/album/motivation-update/11-relational-design.svg",
+      "alt": "پیوند وظیفه با ذی‌نفع و تجربه معناداری",
+      "width": 1200,
+      "height": 940
+    },
+    {
+      "title": "دورکاری و نیازهای روان‌شناختی",
+      "src": "./materials/album/motivation-update/12-flexible-work.svg",
+      "alt": "موازنه خودمختاری، تعلق و الگوی ترکیبی",
+      "width": 1200,
+      "height": 940
+    },
+    {
+      "title": "پاداش درونی و بیرونی",
+      "src": "./materials/album/motivation-update/13-rewards.svg",
+      "alt": "ترکیب پاداش و قدردانی با محافظ کیفیت و اخلاق",
+      "width": 1200,
+      "height": 940
+    },
+    {
+      "title": "ترمینولوژی دوزبانه جلسات ۴ و ۵",
+      "src": "./materials/album/motivation-update/08-terminology.png",
+      "alt": "مرور مفاهیم و کاربردهای انگیزش به زبان فارسی و انگلیسی",
+      "width": 1024,
+      "height": 1447
+    }
+  ]
+};
