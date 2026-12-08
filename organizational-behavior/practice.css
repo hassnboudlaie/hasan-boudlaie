@@ -1,0 +1,15 @@
+.case-picker { max-width: 32rem; }
+.model-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; align-items: start; }
+.model-controls label { display: grid; gap: .2rem; }
+.model-controls small { font-weight: 400; color: var(--muted); }
+.model-options { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: .85rem; }
+.model-options button[aria-pressed=true] { background: var(--green); color: #fffaf1; }
+.model-options button bdi { font-size: .85em; }
+#explorer .state p:last-child { margin-bottom: 0; }
+.trait-level { max-width: 25rem; }
+.competencies { display: grid; gap: .35rem; padding-inline-start: 1.4rem; }
+.practice-case { border: 1px solid var(--line); border-radius: .75rem; padding: .8rem 1rem; margin-block: .65rem 1rem; }
+.practice-case p:last-child, .feedback p:last-child { margin-bottom: 0; }
+.practice-evidence { margin-block: .8rem; }
+.practice-actions { margin-top: .8rem; }
+.practice-source { text-align: center; padding: 1rem 0; }

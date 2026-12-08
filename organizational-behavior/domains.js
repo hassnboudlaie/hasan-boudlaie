@@ -8,6 +8,9 @@
     ['motivation', ['#motivation', 'انگیزش']],
     ['flow', ['flow/', 'غرقگی']],
     ['perception', ['perception/', 'ادراک']],
+    ['attribution', ['attribution/', 'نظریهٔ اسناد']],
+    ['personality', ['personality/', 'شخصیت و مدل پنج عامل بزرگ']],
+    ['emotional-intelligence', ['emotional-intelligence/', 'هوش هیجانی گلمن']],
   ]);
   const select = document.createElement('select');
   const label = document.createElement('label');
