@@ -5,7 +5,7 @@ const API="https://hxcjkewlaniahvuqwwbb.supabase.co/functions/v1/mba-ob-quizzes"
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>c==="&"?"&amp;":c==="<"?"&lt;":c===">"?"&gt;":c==='"'?"&quot;":"&#39;");
 const digits=n=>Number(n).toLocaleString("fa-IR");
 const date=t=>t?new Intl.DateTimeFormat("fa-IR",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Tehran"}).format(new Date(t)):"—";
-const expectedCount=session=>({3:30,4:20,5:20}[Number(session)]||10);
+const expectedCount=session=>({3:30,4:35,5:35}[Number(session)]||10);
 const singleEntry=session=>Number(session)===1||Number(session)===2;
 const lastMinute=(session,t)=>t&&singleEntry(session)?new Date(Date.parse(t)-1).toISOString():t;
 const local=t=>{if(!t)return "";const d=new Date(t),pad=x=>String(x).padStart(2,"0");return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+"T"+pad(d.getHours())+":"+pad(d.getMinutes())};
