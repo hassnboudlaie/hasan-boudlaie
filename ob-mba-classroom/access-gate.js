@@ -158,9 +158,9 @@ function unlock(role){
  (async()=>{
   for(const src of scripts)await loadScript(src);
   await optionalReady;
-  await loadScript("./motivation-content.js?v=5");
+  await loadScript("./motivation-content.js?v=6");
   await loadScript("./session-terminology.js?v=1");
-  await loadScript("./app.js?v=74");
+  await loadScript("./app.js?v=75");
  })().catch(()=>{loaded=false;error="server_error";present()});
 }
 async function check(){
