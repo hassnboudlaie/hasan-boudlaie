@@ -1,0 +1,22 @@
+.ob-domains {
+  display: grid;
+  max-width: 24rem;
+  gap: .3rem;
+  margin-block: 1rem .5rem;
+}
+.ob-domains label { font-weight: 750; }
+.ob-domains select {
+  min-height: 48px;
+  width: 100%;
+  margin: 0;
+  padding: .5rem .75rem;
+  border: 1px solid #799389;
+  border-radius: .65rem;
+  background: #fffdfa;
+  color: #233b30;
+  font: inherit;
+  font-weight: 650;
+}
+@media print {
+  .ob-domains { display: none; }
+}

@@ -1,0 +1,21 @@
+.case-picker { max-width: 32rem; }
+.progress-label { margin-bottom: .6rem; font-variant-numeric: tabular-nums; }
+.scene {
+  margin-block: .8rem 1rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+}
+.scene blockquote {
+  margin: .55rem 0 0;
+  padding: .4rem .7rem;
+  border-inline-start: .22rem solid var(--accent);
+}
+.question-step { color: var(--muted); font-weight: 750; margin-top: 1rem; }
+.feedback strong { display: block; margin-bottom: .25rem; }
+.feedback p:last-child { margin-bottom: 0; }
+.evidence-reveal { margin: 1rem 0; }
+.references { margin-top: 1rem; }
+.bias-glossary p { margin: 0; }
+.bias-glossary summary bdi { color: var(--muted); font-size: .85em; }
+#exercise .actions { margin-top: .8rem; }
