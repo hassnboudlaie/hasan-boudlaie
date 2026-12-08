@@ -133,6 +133,19 @@ window.OB_MOTIVATION_SESSIONS = {
         "author": "Stephen P. Robbins & Timothy A. Judge",
         "topic": "انگیزش، از مفهوم تا کاربرد",
         "note": "برای مطالعه تکمیلی به فصل 8 در هر دو کتاب Essentials of Organizational Behavior و Organizational Behavior مراجعه کنید."
+      },
+      {
+        "id": "sdt-meta-analysis-2021",
+        "type": "document",
+        "title": "فراتر از انگیزش درونی و بیرونی · اصل مقاله فراتحلیل ۲۰۲۱",
+        "sourceEnTitle": "Beyond intrinsic and extrinsic motivation: A meta-analysis on self-determination theory’s multidimensional conceptualization of work motivation",
+        "author": "Van den Broeck, Howard, Van Vaerenbergh, Leroy & Gagné (2021) · Organizational Psychology Review, 11(3), 240–273",
+        "url": "https://selfdeterminationtheory.org/wp-content/uploads/2023/10/2021_VandenBroeckEtAl_Beyond.pdf",
+        "fileType": "PDF انگلیسی",
+        "pages": 34,
+        "topic": "نظریه خودتعیین‌گری، شش نوع انگیزش و سیزده پیامد شغلی",
+        "note": "اصل مقاله در وب‌سایت SDT. جداول ۱ تا ۳ مبنای آزمایشگاه تعاملی پژوهش انگیزش جلسه ۵ هستند. DOI: 10.1177/20413866211006173",
+        "accessNote": "لینک مستقیم به نسخه کامل PDF در منبع اصلی؛ بدون نیاز به بارگذاری فایل در سامانه."
       }
     ]
   }
