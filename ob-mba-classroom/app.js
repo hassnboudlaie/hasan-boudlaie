@@ -4,11 +4,12 @@ const courseBundle=window.OB_COURSE_CONTENT&&Array.isArray(window.OB_COURSE_CONT
 const seedLesson=n=>{
  const source=courseBundle.sessions.find(x=>x.id===n);
  const supplement=courseBundle.supplementarySessions?.[n];
- const lesson={...ss(n),...supplement,...source,id:n};
- if(supplement&&source?.resources)lesson.resources=[...source.resources,...supplement.resources];
+ const motivation=window.OB_MOTIVATION_SESSIONS?.[n];
+ const lesson={...ss(n),...supplement,...source,...motivation,id:n};
+ if(supplement&&(motivation||source?.resources))lesson.resources=[...(motivation?.resources||source.resources),...supplement.resources];
  return lesson;
 };
-const fresh=()=>({version:10,sessions:Array.from({length:16},(_,i)=>seedLesson(i+1)),active:1,poll:{question:"",options:["",""],open:false,show:false,votes:[]},attendance:{code:"",session:1,requests:[]},weights:[20,30,30,20],grades:{"demo-1":[null,null,null,null]},gradesPublished:false,groups:[],feedback:[],studentWork:{},projector:"poll"});
+const fresh=()=>({version:11,sessions:Array.from({length:16},(_,i)=>seedLesson(i+1)),active:1,poll:{question:"",options:["",""],open:false,show:false,votes:[]},attendance:{code:"",session:1,requests:[]},weights:[20,30,30,20],grades:{"demo-1":[null,null,null,null]},gradesPublished:false,groups:[],feedback:[],studentWork:{},projector:"poll"});
 const locallyEdited=x=>Boolean(x&&(x.title||x.outcomes||x.theory||x.model||x.slides||x.caseText||x.caseQuestion||x.roleplay||x.reflection||x.quizQuestion||x.published));
 function load(){const base=fresh();try{const raw=JSON.parse(localStorage.getItem(KEY));if(!raw||!Array.isArray(raw.sessions)||raw.sessions.length!==16)return base;
 const sessions=raw.sessions.map((old,i)=>{const n=i+1,seed=seedLesson(n);if(n<=2&&Number(raw.version||1)<2&&!locallyEdited(old))return seed;if(n===3&&Number(raw.version||1)<9&&!locallyEdited(old))return seed;const merged={...seed,...old,id:n};
@@ -16,6 +17,9 @@ const seedResources=Array.isArray(seed.resources)?seed.resources:[];
 const oldResources=(Array.isArray(old.resources)?old.resources:[]).filter(r=>n!==2||!(r?.id==="armin-trost-ebnmlfrdy6m"||/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/embed\/)EBnmLFRdy6M(?:[&#?\/]|$)/i.test(String(r?.url||""))));
 merged.resources=[...seedResources,...oldResources.filter(x=>!seedResources.some(y=>y.id===x?.id||(y.url&&y.url===x?.url)))];
 if(seed.published)merged.published=true;
+if(window.OB_MOTIVATION_SESSIONS?.[n]&&Number(raw.version||1)<11){
+ for(const key of ["title","outcomes","presentation","originalUrl","sourceLabel"])merged[key]=seed[key];
+}
 if(n===3&&Number(raw.version||1)<10){
  merged.originalUrl=seed.originalUrl;
  merged.sourceLabel=seed.sourceLabel;
@@ -26,7 +30,7 @@ if(n<=2&&Number(raw.version||1)<3){
  for(const key of managed)merged[key]=seed[key];
 }
 return merged});
-return {...base,...raw,version:10,sessions,poll:{...base.poll,...(raw.poll||{})},attendance:{...base.attendance,...(raw.attendance||{})},weights:Array.isArray(raw.weights)&&raw.weights.length===4?raw.weights:base.weights,feedback:Array.isArray(raw.feedback)?raw.feedback:[],studentWork:raw.studentWork&&typeof raw.studentWork==="object"?raw.studentWork:{}}}catch{return base}}
+return {...base,...raw,version:11,sessions,poll:{...base.poll,...(raw.poll||{})},attendance:{...base.attendance,...(raw.attendance||{})},weights:Array.isArray(raw.weights)&&raw.weights.length===4?raw.weights:base.weights,feedback:Array.isArray(raw.feedback)?raw.feedback:[],studentWork:raw.studentWork&&typeof raw.studentWork==="object"?raw.studentWork:{}}}catch{return base}}
 let state=load();let ui={role:window.OB_ACCESS?.role==="teacher"?"teacher":"student",page:"home",session:1,tab:"theory",track:"concepts",edit:false,theme:localStorage.getItem("ob-mba-theme")==="dark"?"dark":"light",quizChoice:-1,quizIndex:0,slideIndex:0,presentationVariant:"fa",activityMode:"group"};
 const requestedSession=Number(new URLSearchParams(typeof location!=="undefined"?location.search:"").get("lesson"));
 if(Number.isInteger(requestedSession)&&requestedSession>=1&&requestedSession<=16&&window.OB_ACCESS?.role==="student"){
@@ -42,7 +46,7 @@ try{
   ui.session=sid;
   if(params.get("view")==="edit"&&window.OB_ACCESS?.role==="teacher"){ui.page="edit";}
   else if(params.get("tab")==="slides"||params.get("tab")==="case"){ui.page=window.OB_ACCESS?.role==="teacher"?"edit":"session";ui.tab=params.get("tab");}
-  else if(params.get("tab")==="album"&&(sid===3||sid===4)){ui.page=window.OB_ACCESS?.role==="teacher"?"edit":"session";ui.tab="album";}
+  else if(params.get("tab")==="album"&&[3,4,5].includes(sid)){ui.page=window.OB_ACCESS?.role==="teacher"?"edit":"session";ui.tab="album";}
   else if(params.get("tab")==="resources"){
    ui.page=window.OB_ACCESS?.role==="teacher"?"resources":"session";
    ui.tab="resources";
@@ -50,7 +54,7 @@ try{
    ui.page="session";
    ui.tab="finalQuiz";
    ui.track="practice";
-  }else if(sid===4&&!params.has("tab")&&!params.has("view")){
+  }else if([4,5].includes(sid)&&!params.has("tab")&&!params.has("view")){
    ui.page=window.OB_ACCESS?.role==="teacher"?"edit":"session";
   }
  }
@@ -91,6 +95,8 @@ const syllabusRender=()=>window.OB_SYLLABUS?.render()||'<section class="page"><h
 function sessionsStudent(){return '<section class="page ob-session-catalog"><header class="ob-workspace-head"><div class="ob-workspace-title"><h2>جلسات درس</h2><p>چهار بخش پیوسته · ۱۶ جلسه سه‌ساعته</p></div>'+button("طرح درس ۴۸ ساعته","navigate","btn secondary",'data-page="syllabus"')+'</header><section class="ob-session-directory"><p class="ob-directory-guidance">هر بخش را باز کنید و جلسه موردنظر را انتخاب کنید. جلسه‌های منتشرنشده با عنوان «در انتظار مدرس» مشخص‌اند.</p>'+sessionTiles()+'</section></section>'}
 const session3Album=[{"name":"01-concept-map","title":"نقشه مفهومی جلسه سوم"},{"name":"02-mbti","title":"چهار ترجیح اصلی MBTI"},{"name":"03-big-five","title":"پنج عامل بزرگ شخصیت (Big Five)"},{"name":"04-other-traits","title":"سایر ویژگی‌های شخصیت"},{"name":"05-holland","title":"تناسب شخصیت و شغل؛ هالند (RIASEC)"},{"name":"06-affect-emotion-mood","title":"عاطفه، هیجان و خلق"},{"name":"07-emotional-labor","title":"کار هیجانی (Emotional Labor)"},{"name":"08-felt-displayed","title":"هیجان تجربه‌شده و ابرازشده"},{"name":"09-basic-emotions-ei","title":"شش هیجان پایه، فرهنگ، جنسیت و هوش هیجانی"}];
 function sessionAlbum(s){
+ const items=window.OB_MOTIVATION_ALBUMS?.[s.id];
+ if(items)return '<section class="card stack" aria-label="آلبوم تصاویر جلسه '+esc(s.id)+'"><h3>آلبوم تصاویر</h3><div class="ob-motivation-album">'+items.map(item=>'<figure><figcaption>'+esc(item.title)+'</figcaption><a href="'+esc(item.src)+'" target="_blank" rel="noopener"><img src="'+esc(item.src)+'" width="1080" height="940" loading="lazy" decoding="async" alt="'+esc(item.alt)+'"></a></figure>').join("")+'</div></section>';
  if(Number(s.id)!==3)return '';
  const correction={ "04-other-traits":"نکته علمی: در ردیف منبع کنترل، «درون‌گرا» را «دارای منبع کنترل درونی» بخوانید؛ این مفهوم با درون‌گرایی متفاوت است.", "05-holland":"نکته علمی: تناسب رغبت با محیط شغلی می‌تواند رضایت را تقویت کند؛ تضمین عملکرد یا ترک خدمت کمتر نیست.", "09-basic-emotions-ei":"نکته علمی: عبارت قدیمی Emotionless People را معادل فقدان هیجان ندانید؛ کم‌ابرازی هیجان با نداشتن احساس یکسان نیست." };
  return '<section class="card stack" aria-label="آلبوم تصاویر جلسه سوم" dir="rtl"><h3>آلبوم تصاویر</h3><p class="section-note">۹ تصویر آموزشی به ترتیب مجموعه؛ برای مشاهده جزئیات، روی هر تصویر بزنید.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;align-items:start">'+session3Album.map((item,i)=>{const src="./materials/album/session-03/"+item.name+".png";return '<figure style="margin:0;border:1px solid #8796a744;border-radius:12px;padding:10px;min-width:0"><figcaption style="font-weight:700;margin-bottom:8px">'+(i+1).toLocaleString("fa-IR")+'. '+esc(item.title)+'</figcaption><a href="'+src+'" target="_blank" rel="noopener" aria-label="مشاهده تصویر در اندازه اصلی: '+esc(item.title)+'" style="display:block"><img src="'+src+'" alt="'+esc(item.title)+'" width="941" height="1672" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:8px"></a>'+(correction[item.name]?'<p class="section-note" style="margin:8px 0 0">'+esc(correction[item.name])+'</p>':'')+'</figure>'}).join('')+'</div></section>';
@@ -120,13 +126,13 @@ const session03Paths={
  assessment:"./materials/readings/personality-types-session-03.xls"
 };
 const fileAnchor=(href,label,download=false)=>'<a class="resource-link ob-session3-link" href="'+href+'" '+(download?'download':'target="_blank" rel="noopener noreferrer"')+'>'+label+'</a>';
-const knownLectureFiles=s=>[1,2,3].includes(s.id);
+const knownLectureFiles=s=>[1,2,3,4,5].includes(s.id);
 const lectureFileCards=s=>{
  if(!knownLectureFiles(s))return '<section class="card ob-session3-source-files"><h3>اسلایدهای تدریس</h3><div class="ob-session3-files-grid"><div class="ob-session3-source-card"><h4>فارسی</h4><p>هنوز بارگذاری نشده است.</p></div><div class="ob-session3-source-card"><h4>انگلیسی</h4><p>هنوز بارگذاری نشده است.</p></div></div></section>';
- const n=pf(s.id),count={1:16,2:14,3:13}[s.id],faCount=s.id===3?51:count,fa=s.id===3?"./materials/readings/personality-session-03":"./materials/session-"+n+"-robbins",en="./materials/original/session-"+n;
+ const n=pf(s.id),count={1:16,2:14,3:13,4:13,5:11}[s.id],faCount=s.id===3?51:count,fa=s.id===3?"./materials/readings/personality-session-03":"./materials/session-"+n+"-robbins",en="./materials/original/session-"+n;
  return '<section class="card ob-session3-source-files" aria-label="فایل‌های تدریس جلسه '+n+'" data-slide-session="'+s.id+'"><div class="ob-session3-source-head"><h3>فایل‌های تدریس جلسه '+n+'</h3></div><div class="ob-session3-files-grid">'+
  '<div class="ob-session3-source-card english-version"><h4>انگلیسی اصلی · Robbins</h4><p>'+count+' اسلاید</p><div class="ob-session3-actions">'+button("نمایش اسلایدهای انگلیسی","openOriginalEnglish","btn secondary")+fileAnchor(en+".pdf","باز کردن PDF انگلیسی")+fileAnchor(en+".pdf","دانلود PDF انگلیسی",true)+fileAnchor(en+"-robbins.ppt","دانلود PowerPoint اصلی انگلیسی",true)+'</div></div>'+
- '<div class="ob-session3-source-card persian-version"><h4>اسلایدهای فارسی'+(s.id===3?' · فایل تکمیلی مدرس':'')+'</h4><p>'+faCount+' اسلاید</p><div class="ob-session3-actions">'+button("نمایش اسلایدهای فارسی","viewPresentation","btn")+fileAnchor(fa+".pdf","باز کردن PDF فارسی")+fileAnchor(fa+".pdf","دانلود PDF فارسی",true)+fileAnchor(fa+".pptx","دانلود PowerPoint فارسی",true)+'</div></div></div>'+
+ (s.id>=4?'<div class="ob-session3-source-card persian-version"><h4>مرور فارسی مفاهیم</h4><div class="ob-session3-actions">'+button("نمایش مرور فارسی","viewPresentation","btn")+'</div></div></div>': '<div class="ob-session3-source-card persian-version"><h4>اسلایدهای فارسی'+(s.id===3?' · فایل تکمیلی مدرس':'')+'</h4><p>'+faCount+' اسلاید</p><div class="ob-session3-actions">'+button("نمایش اسلایدهای فارسی","viewPresentation","btn")+fileAnchor(fa+".pdf","باز کردن PDF فارسی")+fileAnchor(fa+".pdf","دانلود PDF فارسی",true)+fileAnchor(fa+".pptx","دانلود PowerPoint فارسی",true)+'</div></div></div>')+
  ([2,3].includes(s.id)?'<p>'+fileAnchor('./materials/readings/session-'+n+'-student-handout.docx','دانلود جزوه تکمیلی (Word)',true)+'</p>':'')+'</section>';
 };
 const originalEnglish=s=>s.originalUrl||s.id===3?'<section class="language-version english-version"><div class="version-label"><span class="version-tag">EN</span><h3>انگلیسی'+(s.id===3?' · فایل اصلی (۱۳ اسلاید)':'')+'</h3></div>'+button("نمایش اسلایدهای انگلیسی","openOriginalEnglish","btn secondary")+(s.id===3?'<div class="lecture-downloads">'+fileAnchor(session03Paths.english.pdf,"PDF اصلی")+fileAnchor(session03Paths.english.ppt,"دانلود PPT",true)+'</div>':"")+'</section>':"";
@@ -162,7 +168,8 @@ const resourceImageURL=value=>{
 const resourceLinks=x=>{
  const url=safeResourceURL(x.url),fa=safeResourceURL(x.urlFa),dl=safeResourceURL(x.downloadUrl),info=safeResourceURL(x.infoUrl);
  const match=dl&&dl.match(/^https:\/\/hassnboudlaie\.github\.io\/hasan-boudlaie\/ob-mba-classroom\/materials\/readings\/([a-z0-9_-]+\.(?:pdf|pptx))$/i);
- const localDownload=Boolean(match),fileName=match?match[1]:"";
+ const sourceDeck=dl&&dl.match(/^https:\/\/hassnboudlaie\.github\.io\/hasan-boudlaie\/ob-mba-classroom\/materials\/original\/(session-0[45]-robbins\.ppt)$/i);
+ const localDownload=Boolean(match||sourceDeck),fileName=(match||sourceDeck)?.[1]||"";
  const isPptx=/\.pptx(?:$|[?#])/i.test(dl),downloadLabel=x.downloadLabel?esc(x.downloadLabel):isPptx?"دانلود PowerPoint":"دانلود خلاصه PDF";
  const controls=(href,openLabel,copyLabel,file="")=>'<span class="resource-link-pair"><a class="btn secondary resource-open" href="'+esc(href)+'" '+(file?'download="'+esc(file)+'"':'target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"')+'>'+openLabel+' <span aria-hidden="true">↗</span></a>'+button(copyLabel,"copyResourceUrl","btn secondary resource-copy",'data-url="'+esc(href)+'"')+'</span>';
  const download=dl?controls(dl,downloadLabel,"کپی لینک دانلود",localDownload?fileName:""):"";
@@ -220,18 +227,19 @@ function teacherResources(){
  +'<details class="disclosure"><summary>ویرایش منبع</summary><div class="disclosure-body"><form data-form="resource" data-index="'+i+'" class="stack">'+resourceFields(r)+'<button type="submit" class="btn">ذخیره تغییرات</button></form></div></details></div>').join(""):'<p>هنوز منبعی ثبت نشده است.</p>')+'</section></div>';
 }
 
-let selectedSession3Case=3;
-const activeCaseKey=s=>Number(s.id)===3?selectedSession3Case:Number(s.id);
+const selectedCases=new Map();
+const activeCaseKey=s=>selectedCases.get(Number(s.id))??Number(s.id);
 const activeCaseData=s=>window.OB_EXTRA_CASES?.[activeCaseKey(s)]||enriched(s);
 const activeCaseWork=(s,preview=false)=>preview?caseWorkForPreview(activeCaseKey(s)):studentWork({id:activeCaseKey(s)});
-function casePicker(s){
- if(Number(s.id)!==3)return '';
- const items=[
+const caseItems=s=>window.OB_MOTIVATION_CASES?.[s.id]||(Number(s.id)===3?[
   [3,'۱. تناسب نقش یا برچسب شخصیت؟','پنج عامل بزرگ شخصیت (Big Five)، تناسب فرد و شغل (Person–Job Fit)','مدل رغبت‌های شغلی هالند (RIASEC)، تناسب فرد و سازمان (Person–Organization Fit)'],
   [31,'۲. مقصر شرایط است یا ما؟','منبع کنترل راتر (Locus of Control)، تعامل فرد و موقعیت (Person × Situation)','الگوی رفتاری نوع A، فرهنگ سازمانی، امنیت روانی (Psychological Safety)'],
   [32,'۳. لبخندی که هزینه دارد','کار هیجانی (Emotional Labor)، مدل توانشی هوش هیجانی (Ability Model of EI)','ابراز سطحی و تنظیم عمیق (Surface / Deep Acting)، قواعد ابراز هیجان (Display Rules)، کلیشه‌های جنسیتی']
- ];
- return '<section class="card stack"><h3>انتخاب کیس جلسه سوم</h3><p>هر کیس تحلیل و ثبت مستقل دارد. یکی را باز کنید و پس از تکمیل، به کیس بعدی بروید.</p><div class="stack" style="gap:10px">'+items.map(([id,title,main,extra])=>button('<span style="display:block;font-weight:700">'+esc(title)+'</span><span style="display:block;font-size:.81em;font-weight:400;line-height:1.75;margin-top:5px"><strong>اصلی:</strong> '+esc(main)+'</span><span style="display:block;font-size:.81em;font-weight:400;line-height:1.75;margin-top:2px"><strong>مکمل:</strong> '+esc(extra)+'</span>','selectSessionCase',activeCaseKey(s)===id?'btn':'btn secondary','style="display:block;width:100%;text-align:start;white-space:normal;height:auto;min-height:0;padding:12px 14px" data-case-key="'+id+'"'+(activeCaseKey(s)===id?' aria-current="true"':''))).join('')+'</div></section>'
+]:[]);
+function casePicker(s){
+ const items=caseItems(s);
+ if(!items.length)return '';
+ return '<section class="card stack"><h3>انتخاب کیس جلسه '+esc(Number(s.id).toLocaleString("fa-IR"))+'</h3><p>هر کیس تحلیل و ثبت مستقل دارد. یکی را باز کنید و پس از تکمیل، به کیس بعدی بروید.</p><div class="stack" style="gap:10px">'+items.map(([id,title,main,extra],i)=>button('<span style="display:block;font-weight:700">'+esc(s.id===3?title:(i+1).toLocaleString('fa-IR')+'. '+title)+'</span><span style="display:block;font-size:.81em;font-weight:400;line-height:1.75;margin-top:5px"><strong>اصلی:</strong> '+esc(main)+'</span><span style="display:block;font-size:.81em;font-weight:400;line-height:1.75;margin-top:2px"><strong>مکمل:</strong> '+esc(extra)+'</span>','selectSessionCase',activeCaseKey(s)===id?'btn':'btn secondary','style="display:block;width:100%;text-align:start;white-space:normal;height:auto;min-height:0;padding:12px 14px" data-case-key="'+id+'"'+(activeCaseKey(s)===id?' aria-current="true"':''))).join('')+'</div></section>'
 }
 function caseWorkspace(s,x){
  const assignment=(kind,existingOnly=false)=>isGuest()?"":(window.OB_ASSIGNMENTS?.studentHTML(s.id,kind,{existingOnly})||"");
@@ -256,7 +264,7 @@ function sessionFourPreview(s){
   +sections.filter(([id])=>!isGuest()||id!=="finalQuiz").map(([id,label,body])=>sessionDisclosure(label,body,ui.tab===id&&id!=="theory")).join("")+'</section>';
 }
 function sessionStudent(){const s=current(),x=enriched(s),hasSlides=Array.isArray(s.presentation)&&s.presentation.length>0;
-const tabs=sessionTabs.filter(([id])=>(id!=="album"||Number(s.id)===3)&&(!isGuest()||id!=="finalQuiz"));
+const tabs=sessionTabs.filter(([id])=>(id!=="album"||[3,4,5].includes(Number(s.id)))&&(!isGuest()||id!=="finalQuiz"));
 if(!s.published){
  if(isSessionFourDraft(s))return sessionFourPreview(s);
  if(seedLesson(s.id).resources.length){
@@ -312,16 +320,15 @@ const teacherCaseData=s=>{
 function teacherEditor(){
  const s=current(),draft=isSessionFourDraft(s),section=sessionDisclosure;
  const fld=(label,name,value,rows=0,help="")=>'<div class="field"><label for="e-'+name+'">'+label+'</label>'+(rows?'<textarea id="e-'+name+'" name="'+name+'" rows="'+rows+'">'+esc(value)+'</textarea>':'<input id="e-'+name+'" name="'+name+'" class="input" value="'+esc(value)+'">')+(help?'<small>'+help+'</small>':"")+'</div>';
- const album=Number(s.id)===3?section("آلبوم تصاویر",sessionAlbum(s),ui.tab==="album")
-  :Number(s.id)===4?section("آلبوم تصاویر",'<p>هنوز تصویری اضافه نشده است.</p>',ui.tab==="album"):"";
+ const album=[3,4,5].includes(Number(s.id))?section("آلبوم تصاویر",sessionAlbum(s)||'<p>هنوز تصویری اضافه نشده است.</p>',ui.tab==="album"):"";
  const caseContent=enriched(s)?.caseFramework
   ?(casePicker(s)+window.OB_GUIDED?.casePage?.(activeCaseData(s),activeCaseWork(s,true),true)||'<p>پیش‌نمایش کیس بارگذاری نشد.</p>')
   :teacherCaseData(s)+fld("متن کیس","caseText",s.caseText,4)+fld("پرسش‌های تحلیل کیس","caseQuestion",s.caseQuestion,2);
- const quizContent=draft?'<p>آزمون این جلسه هنوز آماده نشده است.</p>':'<div class="teacher-inline-quiz"><div class="teacher-inline-quiz-intro"><strong>آزمون '+pf(Number(s.id)===3?30:10)+' سؤالی جلسه '+pf(s.id)+'</strong><p>این بخش مخصوص مدرس است؛ سؤال‌ها، چهار گزینه هر سؤال، پاسخ صحیح و توضیح علمی مستقیماً از بانک امن آزمون دریافت می‌شوند. دانشجو تنها در مسیر «آزمون پایان جلسه» و در بازه تعیین‌شده آزمون را انجام می‌دهد.</p></div><div data-quiz-teacher-preview="'+s.id+'" class="quiz-teacher-preview"><p>در حال دریافت آزمون از بانک سؤالات مدرس…</p></div><div class="btn-row">'+button("مدیریت زمان و مشاهده پاسخ دانشجویان","openSessionQuizAdmin","btn secondary")+'</div></div>';
+ const quizContent=draft?'<p>آزمون این جلسه هنوز آماده نشده است.</p>':'<div class="teacher-inline-quiz"><div class="teacher-inline-quiz-intro"><strong>آزمون '+pf(window.OB_QUIZ?.expectedCount?.(s.id)||10)+' سؤالی جلسه '+pf(s.id)+'</strong><p>این بخش مخصوص مدرس است؛ سؤال‌ها، چهار گزینه هر سؤال، پاسخ صحیح و توضیح علمی مستقیماً از بانک امن آزمون دریافت می‌شوند. دانشجو تنها در مسیر «آزمون پایان جلسه» و در بازه تعیین‌شده آزمون را انجام می‌دهد.</p></div><div data-quiz-teacher-preview="'+s.id+'" class="quiz-teacher-preview"><p>در حال دریافت آزمون از بانک سؤالات مدرس…</p></div><div class="btn-row">'+button("مدیریت زمان و مشاهده پاسخ دانشجویان","openSessionQuizAdmin","btn secondary")+'</div></div>';
  return '<div class="page"><div class="page-head"><div><h2>ویرایش جلسه '+pf(s.id)+'</h2><small class="app-release">نسخه ۸۸</small></div>'+tip(s)+'</div><form class="editor-form" data-form="session">'
   +section("عنوان و اهداف یادگیری",fld("عنوان جلسه","title",s.title)+fld("اهداف یادگیری","outcomes",s.outcomes,3),!draft)
   +section("اسلایدهای تدریس",lectureFileCards(s),!draft||ui.tab==="slides")
-  +album+section("کیس، تحلیل و ثبت تکلیف",caseContent,draft&&ui.tab==="case")
+  +album+section("کیس، تحلیل و ثبت تکلیف",caseContent,ui.tab==="case")
   +section("آزمون جلسه "+pf(s.id),quizContent,!draft)
   +section("منابع تکمیلی",sessionResources(s)+'<div class="btn-row">'+button("مدیریت منابع همین جلسه","manageResources","btn secondary")+'</div>',draft&&ui.tab==="resources")
   +'<div class="card stack"><div class="btn-row"><button type="submit" class="btn">ذخیره همه تغییرات</button>'+button("جلسه جاری","setActiveSession","btn secondary")+button("بازگشت به جلسات","backTeacherSessions")+'</div></div></form></div>';
@@ -465,7 +472,7 @@ else if(a==="guidedExport"){const ss=current(),w=studentWork(ss),data=w.guidedAn
  const url=URL.createObjectURL(new Blob(["\ufeff"+content],{type:"text/plain;charset=utf-8"}));
  const link=document.createElement("a");link.href=url;link.download="ob-mba-session-"+pf(ss.id)+"-workbook.txt";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }else if(["casePreview","caseDownloadWord","casePrintPDF"].includes(a)){const s=current(),key=activeCaseKey(s),x=activeCaseData(s),preview=ui.role==="teacher"&&ui.page==="edit",w=activeCaseWork(s,preview),mod=window.OB_CASE_EXPORT;if(!mod||!x){toast("گزارش در دسترس نیست.");return}const report=mod.build(key,x,w,preview?null:window.OB_CASE?.submittedReport?.(key));if(!report.ready){toast("شش گام و روایت مستقل خود را کامل کنید.");return}if(a==="casePreview")mod.preview(report);else if(a==="caseDownloadWord")mod.downloadWord(report);else mod.printPDF(report);
-}else if(a==="vote"){if(!state.poll.open)return;state.poll.votes=state.poll.votes.filter(v=>v.student!=="demo-1");state.poll.votes.push({student:"demo-1",choice:idx});saved();render();toast("رأی آزمایشی ثبت شد.")}else if(a==="generateCode"){const bytes=new Uint32Array(1);crypto.getRandomValues(bytes);state.attendance.code=String(1000+bytes[0]%9000);state.attendance.session=state.active;state.attendance.requests=[];saved();render();toast("کد آزمایشی جلسه ایجاد شد.")}else if(a==="approveAttendance"){if(state.attendance.requests[idx]){state.attendance.requests[idx].status="approved";saved();render()}}else if(a==="deleteGroup"){state.groups.splice(idx,1);saved();render()}else if(a==="showProjector"||a==="showJoinQR"){state.projector="join";saved();switchRole("projector")}else if(a==="projectJoinQR"){state.projector="join";saved();render()}else if(a==="copyClassLink"){navigator.clipboard?.writeText(joinLink).then(()=>toast("لینک کلاس کپی شد.")).catch(()=>toast("کپی لینک در دسترس نیست."))}else if(a==="openSessionQuizAdmin"){window.OB_QUIZ?.setTeacherSession?.(ui.session);navigate("quizAdmin")}else if(a==="selectSessionCase"){if(Number(current().id)===3&&[3,31,32].includes(Number(b.dataset.caseKey))){selectedSession3Case=Number(b.dataset.caseKey);render();const src=document.querySelector(".case-source");src?.closest("details")?.setAttribute("open","");src?.scrollIntoView({block:"start"});}}else if(a==="openCaseReviews"){if(ui.role!=="teacher"||window.OB_ACCESS?.role!=="teacher")return;window.OB_CASE?.setTeacherSession?.(ui.page==="edit"?ui.session:0);navigate("caseReviews")}else if(a==="confirmCasePreview"){if(ui.role==="teacher")toast("روایت آزمایشی تأیید شد؛ هیچ تکلیفی ثبت نشد.")}else if(a==="submitCase"){if(ui.role!=="student"||isGuest())return;const session=current(),work=activeCaseWork(session);window.OB_CASE?.submitCase(activeCaseKey(session),work).then(ok=>{if(ok)toast("تحلیل کیس برای استاد ثبت شد.")})}else if(a==="projectLesson"){state.projector="lesson";saved();render()}else if(a==="projectPoll"){state.projector="poll";saved();render()}else if(a==="toggleResults"){state.poll.show=!state.poll.show;saved();render()}else if(a==="fullscreenProjector"){const el=document.querySelector(".projector-wrap");if(el&&el.requestFullscreen)el.requestFullscreen().catch(()=>toast("نمای تمام‌صفحه در این مرورگر در دسترس نیست."));else toast("مرورگر از حالت تمام‌صفحه پشتیبانی نمی‌کند.")}else if(a==="reset"){if(confirm("آیا مطمئنید تمام داده‌های آزمایشی همین مرورگر حذف شود؟")){state=fresh();saved();navigate("home");toast("داده‌های نمایشی بازنشانی شدند.")}}else if(a==="export"){const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="ob-mba-classroom-demo.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}});
+}else if(a==="vote"){if(!state.poll.open)return;state.poll.votes=state.poll.votes.filter(v=>v.student!=="demo-1");state.poll.votes.push({student:"demo-1",choice:idx});saved();render();toast("رأی آزمایشی ثبت شد.")}else if(a==="generateCode"){const bytes=new Uint32Array(1);crypto.getRandomValues(bytes);state.attendance.code=String(1000+bytes[0]%9000);state.attendance.session=state.active;state.attendance.requests=[];saved();render();toast("کد آزمایشی جلسه ایجاد شد.")}else if(a==="approveAttendance"){if(state.attendance.requests[idx]){state.attendance.requests[idx].status="approved";saved();render()}}else if(a==="deleteGroup"){state.groups.splice(idx,1);saved();render()}else if(a==="showProjector"||a==="showJoinQR"){state.projector="join";saved();switchRole("projector")}else if(a==="projectJoinQR"){state.projector="join";saved();render()}else if(a==="copyClassLink"){navigator.clipboard?.writeText(joinLink).then(()=>toast("لینک کلاس کپی شد.")).catch(()=>toast("کپی لینک در دسترس نیست."))}else if(a==="openSessionQuizAdmin"){window.OB_QUIZ?.setTeacherSession?.(ui.session);navigate("quizAdmin")}else if(a==="selectSessionCase"){if(caseItems(current()).some(([key])=>key===Number(b.dataset.caseKey))){selectedCases.set(Number(current().id),Number(b.dataset.caseKey));render();const src=document.querySelector(".case-source");src?.closest("details")?.setAttribute("open","");src?.scrollIntoView({block:"start"});}}else if(a==="openCaseReviews"){if(ui.role!=="teacher"||window.OB_ACCESS?.role!=="teacher")return;window.OB_CASE?.setTeacherSession?.(ui.page==="edit"?ui.session:0);navigate("caseReviews")}else if(a==="confirmCasePreview"){if(ui.role==="teacher")toast("روایت آزمایشی تأیید شد؛ هیچ تکلیفی ثبت نشد.")}else if(a==="submitCase"){if(ui.role!=="student"||isGuest())return;const session=current(),work=activeCaseWork(session);window.OB_CASE?.submitCase(activeCaseKey(session),work).then(ok=>{if(ok)toast("تحلیل کیس برای استاد ثبت شد.")})}else if(a==="projectLesson"){state.projector="lesson";saved();render()}else if(a==="projectPoll"){state.projector="poll";saved();render()}else if(a==="toggleResults"){state.poll.show=!state.poll.show;saved();render()}else if(a==="fullscreenProjector"){const el=document.querySelector(".projector-wrap");if(el&&el.requestFullscreen)el.requestFullscreen().catch(()=>toast("نمای تمام‌صفحه در این مرورگر در دسترس نیست."));else toast("مرورگر از حالت تمام‌صفحه پشتیبانی نمی‌کند.")}else if(a==="reset"){if(confirm("آیا مطمئنید تمام داده‌های آزمایشی همین مرورگر حذف شود؟")){state=fresh();saved();navigate("home");toast("داده‌های نمایشی بازنشانی شدند.")}}else if(a==="export"){const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="ob-mba-classroom-demo.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}});
 function handleGuidedInput(e){
  const t=e.target;
  if(!t?.matches?.("[data-guided-key]")||(t.type==="radio"&&!t.checked))return;

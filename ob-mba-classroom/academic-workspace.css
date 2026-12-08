@@ -323,3 +323,8 @@ html:has(.case-linear-workspace){scroll-behavior:auto;scroll-padding-block:110px
  .ob-teacher-console,.ob-teacher-console .card,.ob-teacher-console .btn-row{min-width:0;max-width:100%}
  .ob-teacher-console .btn-row>.btn{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 }
+
+.ob-motivation-album{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.ob-motivation-album figure{margin:0;padding:10px;border:1px solid #8796a744;border-radius:12px}
+.ob-motivation-album figcaption{font-weight:700;margin-bottom:8px}
+.ob-motivation-album img{display:block;width:100%;height:auto;border-radius:8px}

@@ -7,8 +7,8 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const html=read('ob-mba-classroom/index.html'),js=read('ob-mba-classroom/app.js'),css=read('ob-mba-classroom/style.css'),sw=read('ob-mba-classroom/sw.js'),courseScript=read('ob-mba-classroom/course-content.js'),enrichmentScript=read('ob-mba-classroom/lesson-enrichment.js'),guidedJs=read('ob-mba-classroom/guided-learning.js'),guidedCss=read('ob-mba-classroom/guided-learning.css'),gateJs=read('ob-mba-classroom/access-gate.js'),gateCss=read('ob-mba-classroom/access-gate.css'),caseJs=read('ob-mba-classroom/case-portal.js'),caseCss=read('ob-mba-classroom/case-portal.css'),caseSchema=read('ob-mba-classroom/backend/mba_ob_case_assessments_v1.sql'),qrSvg=read('ob-mba-classroom/join-qr.svg'),approvalSql=read('ob-mba-classroom/backend/mba_ob_identity_approval_v2.sql'),presenterJs=read('ob-mba-classroom/presenter-player.js'),presenterCss=read('ob-mba-classroom/presenter-player.css'),sourceManifest=JSON.parse(read('ob-mba-classroom/materials/original/manifest.json'));
 const mobileCss=read('ob-mba-classroom/mobile-experience.css');
 assert.ok(html.includes('./mobile-experience.css?v=3'),'Mobile UX CSS is loaded after core styles');
-assert.ok(html.includes('./academic-workspace.css?v=5'),'Academic workspace layout is loaded after mobile styles');
-assert.ok(sw.includes('./academic-workspace.css?v=5'),'PWA caches new academic workspace');
+assert.ok(html.includes('./academic-workspace.css?v=6'),'Academic workspace layout is loaded after mobile styles');
+assert.ok(sw.includes('./academic-workspace.css?v=6'),'PWA caches new academic workspace');
 assert.ok(js.includes('ob-dashboard-layout')&&js.includes('ob-teacher-console')&&js.includes('ob-reading-layout'),'Student, instructor and reading structures are actually redesigned');
 for(const file of ['learning-analytics.js','learning-journey.js','student-devices.js'])assert.doesNotThrow(()=>new Function(read('ob-mba-classroom/'+file)),file+' is valid JavaScript');
 const deviceSql=read('ob-mba-classroom/backend/mba_ob_student_cross_device_v1.sql');
@@ -205,7 +205,7 @@ const originalView=playerWindow.OB_PRESENTER.render({session:thirdCourse,variant
 const persianView=playerWindow.OB_PRESENTER.render({session:thirdCourse,variant:'fa',index:0});
 assert.ok(originalView.includes('session-03/slide-01.webp')&&originalView.includes('13 slides')&&originalView.includes('session-03-robbins.ppt'),'English original Session 03 renders and downloads the uploaded PPT');
 assert.ok(persianView.includes('session-03-fa/slide-01.webp')&&persianView.includes('۵۱ اسلاید')&&persianView.includes('personality-session-03.pptx'),'Persian supplementary Session 03 renders all 51 slides');
-assert.ok(js.includes('section("اسلایدهای تدریس",lectureFileCards(s),true)')&&js.includes('personality-types-session-03.xls'),'All teacher editors use the same bilingual source deck layout; Session 3 keeps separate XLS');
+assert.ok(js.includes('section("اسلایدهای تدریس",lectureFileCards(s),')&&js.includes('personality-types-session-03.xls'),'All teacher editors use the same bilingual source deck layout; Session 3 keeps separate XLS');
 
 assert.ok(js.includes('href="./install.html"'),'App must link its installer within the classroom');
 assert.ok(sw.includes('./install.html')&&sw.includes('./install.js?v=2')&&sw.includes('./install.css?v=3'),'Install page must be cached by the PWA');
@@ -268,7 +268,7 @@ click('openResources');
 assert.ok(app.innerHTML.includes('id="sectionSelect"')&&app.innerHTML.includes('value="resources" selected'),'The learning journey links directly to current session resources');
 click('navigate',{page:'sessions'});
 assert.ok(app.innerHTML.includes('جلسات 01 تا 04'),'16 sessions grouped in four accordions');
-click('openSession',{id:'4'});
+click('openSession',{id:'6'});
 assert.ok(app.innerHTML.includes('ob-unpublished-panel'),'Unpublished lesson offers clear recovery instead of inactive controls');
 assert.ok(!app.innerHTML.includes('sectionSelect'),'Do not show empty lesson tabs for unpublished material');
 click('openSession',{id:'1'});

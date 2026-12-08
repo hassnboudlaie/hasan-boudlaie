@@ -10,8 +10,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "ob-mba-classroom" / "materials" / "original"
-MANIFEST = {"version":1,"source":"Uploaded original PowerPoint decks (publisher slides, 2000)","sessions":{}}
-for session,expected in [(1,16),(2,14)]:
+MANIFEST = {"version":2,"source":"Uploaded original PowerPoint decks (publisher slides, 2000)","sessions":{}}
+for session,expected in [(1,16),(2,14),(4,13),(5,11)]:
     stem=f"session-{session:02d}"
     ppt=SOURCE/(stem+"-robbins.ppt")
     if not ppt.exists(): raise RuntimeError(f"Missing original PPT {ppt}")

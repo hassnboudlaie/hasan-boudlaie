@@ -68,7 +68,7 @@
     return '<div class="portfolio-session"><div class="portfolio-line"><strong>جلسه ' +
       digits.format(quiz.session) + '</strong><span>' +
       (quiz.score == null ? quizStatus[quiz.status] : digits.format(quiz.score) + ' از ۲۰ · ' +
-        digits.format(quiz.correct_count) + ' پاسخ درست از ' + digits.format(Number(quiz.session)===3?30:10)) +
+        digits.format(quiz.correct_count) + ' پاسخ درست از ' + digits.format(({3:30,4:20,5:20}[Number(quiz.session)]||10))) +
       '</span></div>' + (quiz.submitted_at ? '<p class="portfolio-meta">ثبت نهایی ' + date(quiz.submitted_at) + '</p>' : '') +
       (quiz.started_at ? '<p class="portfolio-meta">شروع آزمون ' + date(quiz.started_at) + '</p>' : '') + review + '</div>';
   }

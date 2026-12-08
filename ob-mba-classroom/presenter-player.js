@@ -4,7 +4,7 @@
    No dependency on Drive login, iframe controls, paid APIs or browser PPT plugins. */
 (()=>{
 "use strict";
-const originals={1:16,2:14,3:13};
+const originals={1:16,2:14,3:13,4:13,5:11};
 const originalPersian={3:51};
 const enc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const two=x=>String(x).padStart(2,"0");
@@ -36,6 +36,7 @@ function downloads(s,variant){
  }
  const no=two(s.id);
  const b="./materials/session-"+no+"-robbins",o="./materials/original/session-"+no;
+ if(s.id>=4&&variant==="fa")return '<details class="presenter-files"><summary>دریافت فایل ارائه</summary><div class="presenter-files-links"><a href="'+o+'-robbins.ppt" download>پاورپوینت اصلی انگلیسی</a></div></details>';
  const links=variant==="en"&&supportsOriginal(s)
  ?'<a href="'+o+'.pdf" target="_blank" rel="noopener noreferrer">PDF اصلی ↗</a><a href="'+o+'-robbins.ppt" download>PowerPoint اصلی ↓</a>'
  :'<a href="'+b+'.pdf" target="_blank" rel="noopener noreferrer">PDF فارسی ↗</a><a href="'+b+'.pptx" download>PowerPoint فارسی ↓</a>';

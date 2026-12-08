@@ -15,7 +15,9 @@ const errorNames={case_deadline_passed:"مهلت ثبت کیس این جلسه �
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=v=>v?new Intl.DateTimeFormat("fa-IR",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Tehran"}).format(new Date(v)):"—";
 const digit=n=>Number(n).toLocaleString("fa-IR",{maximumFractionDigits:1});
-const caseSession=id=>[31,32].includes(Number(id))?3:Number(id),caseNo=id=>Number(id)===31?2:Number(id)===32?3:1,caseKey=(session,no)=>Number(session)===3&&Number(no)>1?29+Number(no):Number(session);
+const caseSession=id=>Number(id)>=30?Math.floor(Number(id)/10):Number(id);
+const caseNo=id=>Number(id)>=30?Number(id)%10+1:1;
+const caseKey=(session,no)=>Number(no)>1?Number(session)*10+Number(no)-1:Number(session);
 let my=new Map(),teacherItems=[],teacherSession=0,teacherBusy=false;
 function credential(){
  try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch{return null}
@@ -83,7 +85,7 @@ function drawStudent(lesson){
 }
 async function refreshStudent(lesson,force=false){
   if(window.OB_ACCESS?.role==="guest"){drawStudent(Number(lesson));return;}
- if(![1,2,3,31,32].includes(Number(lesson)))return;
+ if(!window.OB_CASE_CHOICES?.[Number(lesson)])return;
  if(!force&&my.has(lesson)){drawStudent(lesson);return}
  try{const response=await request("caseMy",{session:caseSession(lesson),case_no:caseNo(lesson)});my.set(Number(lesson),response);drawStudent(Number(lesson))}
  catch(e){const elem=document.querySelector("#caseSubmitStatus");if(elem&&Number(elem.dataset.session)===Number(lesson))elem.textContent=explain(e)}
@@ -114,7 +116,7 @@ async function submitCase(lesson,work){
   return false;
  }
 }
-const teacherHTML=()=>'<section class="page case-review-page"><div class="page-head"><div><h2>ارزیابی تحلیل کیس‌ها</h2><p>ثبت رسمی تکلیف و نمره هر دانشجو</p></div></div><div class="case-teacher-toolbar"><label for="caseLessonSelect">جلسه</label><select id="caseLessonSelect"><option value="0">همه جلسات</option><option value="1">جلسه ۱</option><option value="2">جلسه ۲</option><option value="3">جلسه ۳</option></select><button type="button" class="btn secondary" data-case-action="refresh">تازه‌سازی</button><button type="button" class="btn secondary" data-case-action="download">خروجی CSV</button></div><div id="caseTeacherRoot" class="case-review-list"><p class="case-network-status">در حال دریافت تکالیف…</p></div></section>';
+const teacherHTML=()=>'<section class="page case-review-page"><div class="page-head"><div><h2>ارزیابی تحلیل کیس‌ها</h2><p>ثبت رسمی تکلیف و نمره هر دانشجو</p></div></div><div class="case-teacher-toolbar"><label for="caseLessonSelect">جلسه</label><select id="caseLessonSelect"><option value="0">همه جلسات</option><option value="1">جلسه ۱</option><option value="2">جلسه ۲</option><option value="3">جلسه ۳</option><option value="4">جلسه ۴</option><option value="5">جلسه ۵</option></select><button type="button" class="btn secondary" data-case-action="refresh">تازه‌سازی</button><button type="button" class="btn secondary" data-case-action="download">خروجی CSV</button></div><div id="caseTeacherRoot" class="case-review-list"><p class="case-network-status">در حال دریافت تکالیف…</p></div></section>';
 const frameworkFor=id=>(window.OB_LESSON_ENRICHMENT?.sessions||[]).find(s=>s.id===id)?.caseFramework?.steps||[];
 const studentFields=item=>{
  const steps=frameworkFor(item.session_no);
@@ -192,5 +194,5 @@ document.addEventListener("click",async e=>{
   }catch(err){alert(explain(err))}
  }
 });
-window.OB_CASE={refreshStudent,submitCase,teacherHTML,refreshTeacher,submittedReport,syncSubmitButton,setTeacherSession:n=>{teacherSession=[1,2,3].includes(Number(n))?Number(n):0},studentStatusMarkup:statusHTML};
+window.OB_CASE={refreshStudent,submitCase,teacherHTML,refreshTeacher,submittedReport,syncSubmitButton,setTeacherSession:n=>{teacherSession=[1,2,3,4,5].includes(Number(n))?Number(n):0},studentStatusMarkup:statusHTML};
 })();
