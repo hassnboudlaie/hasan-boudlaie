@@ -21,3 +21,49 @@
   .hb-floating-nav svg { display:block; inline-size:23px; block-size:23px; max-inline-size:100% }
   .hb-floating-nav-label { position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
 }
+
+/* Large mobile typography and navigation for HB public web and installed Hub. */
+@media screen and (max-width:1024px),screen and (max-width:1366px) and (pointer:coarse) and (hover:none){
+ html:has(body.hb-dock-enabled){font-size:20px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ body.hb-dock-enabled.hb-unified{font-size:22px;line-height:1.65}
+ .hb-dock-enabled.hb-unified .container{width:min(1170px,calc(100% - 28px))}
+ .hb-dock-enabled.hb-unified .hb-shell-header .brand-info strong{font-size:17px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+ .hb-dock-enabled.hb-unified .hb-shell-header .topnav a,.hb-dock-enabled.hb-unified .hb-shell-header .hb-more summary{font-size:20px;line-height:1.5;min-height:48px}
+ .hb-dock-enabled.hb-unified .hb-shell-header .lang-toggle button{font-size:15px;min-height:44px}
+ .hb-dock-enabled.hb-unified .hb-welcome-copy h1,.hb-dock-enabled.hb-unified .hb-welcome-hub .hb-welcome-copy h1{font-size:clamp(32px,5.6vw,48px);line-height:1.4}
+ .hb-dock-enabled.hb-unified main h2,.hb-dock-enabled.hb-unified .hub-heading,.hb-dock-enabled.hb-unified .hb-welcome-next h2{font-size:clamp(27px,4.4vw,36px);line-height:1.45}
+ .hb-dock-enabled.hb-unified main h3,.hb-dock-enabled.hb-unified .super-group-head h3{font-size:25px;line-height:1.45}
+ .hb-dock-enabled.hb-unified main p,.hb-dock-enabled.hb-unified .hb-welcome-copy p,.hb-dock-enabled.hb-unified .hb-welcome-next p,.hb-dock-enabled.hb-unified .hub-directory-help,.hb-dock-enabled.hb-unified .hub-hint{font-size:22px;line-height:1.65;overflow-wrap:anywhere}
+ .hb-dock-enabled.hb-unified .hb-welcome-actions a,.hb-dock-enabled.hb-unified .hb-welcome-proof a,.hb-dock-enabled.hb-unified .hb-welcome-small-link,.hb-dock-enabled.hb-unified .hb-install-link,.hb-dock-enabled.hb-unified .super-reset{font-size:20px;line-height:1.5;min-height:50px;white-space:normal}
+ .hb-dock-enabled.hb-unified .hb-welcome-tile strong,.hb-dock-enabled.hb-unified .hb-welcome-hub .hb-welcome-tile strong{font-size:19px;line-height:1.45;overflow-wrap:anywhere}
+ .hb-dock-enabled.hb-unified .hb-welcome-tile,.hb-dock-enabled.hb-unified .hb-welcome-hub .hb-welcome-tile{min-height:112px;padding:12px 8px;gap:7px}
+ .hb-dock-enabled.hb-unified .hb-welcome-tile svg,.hb-dock-enabled.hb-unified .hb-welcome-hub .hb-welcome-tile svg{width:32px;height:32px}
+ .hb-dock-enabled.hb-unified .super-app-meta strong,.hb-dock-enabled.hb-unified .hub-quick-meta strong{font-size:22px;line-height:1.45;overflow-wrap:anywhere}
+ .hb-dock-enabled.hb-unified .super-app-meta small,.hb-dock-enabled.hb-unified .hub-quick-meta small{display:block;font-size:18px;line-height:1.55;overflow-wrap:anywhere}
+ .hb-dock-enabled.hb-unified .super-app-entry{min-height:112px}
+ .hb-dock-enabled.hb-unified .super-app-link{min-height:108px;min-width:0}
+ .hb-dock-enabled.hb-unified .super-app-media{width:58px;height:58px;min-width:58px}
+ .hb-dock-enabled.hb-unified .super-favorite{width:48px;height:48px}
+ .hb-dock-enabled.hb-unified .super-search input,.hb-dock-enabled.hb-unified .hb-hub-filterbar select,.hb-dock-enabled.hb-unified .hb-hub-filterbar .hb-hub-field,.hb-dock-enabled.hb-unified .super-filters button{font-size:20px;line-height:1.5;min-height:48px}
+ .hb-dock-enabled.hb-unified .super-group-head .group-count,.hb-dock-enabled.hb-unified .super-results-count,.hb-dock-enabled.hb-unified .hub-recent-heading button,.hb-dock-enabled.hb-unified .install-feedback{font-size:18px;line-height:1.5}
+ .hb-dock-enabled.hb-unified .hb-shell-footer strong,.hb-dock-enabled.hb-unified .hb-shell-footer a,.hb-dock-enabled.hb-unified .hb-shell-footer p{font-size:19px;line-height:1.6}
+}
+@media screen and (max-width:780px),screen and (max-width:1024px) and (pointer:coarse) and (hover:none){
+ html:has(body.hb-dock-enabled){scroll-padding-block-end:calc(106px + env(safe-area-inset-bottom,0px))}
+ body.hb-dock-enabled{padding-block-end:calc(106px + env(safe-area-inset-bottom,0px))}
+ .hb-dock-enabled .hb-floating-nav{inline-size:min(640px,calc(100% - 12px));padding:6px;gap:2px;border-radius:38px}
+ .hb-dock-enabled .hb-floating-nav .hb-floating-link{min-block-size:70px;font-size:clamp(15px,4.2vw,19px);font-weight:800;line-height:1.25;gap:5px;padding:5px 1px}
+ .hb-dock-enabled .hb-floating-nav svg{inline-size:32px;block-size:32px}
+ .hb-dock-enabled.hb-unified .super-grid,.hb-dock-enabled.hb-unified .hub-quick-grid{grid-template-columns:minmax(0,1fr)}
+ .hb-dock-enabled.hb-unified .hb-welcome-actions{flex-wrap:wrap}
+ .hb-dock-enabled.hb-unified .hb-welcome-actions a{flex:1 1 135px}
+ .hb-dock-enabled.hb-unified .hb-welcome-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+}
+@media(max-width:380px){
+ .hb-dock-enabled.hb-unified .hb-welcome-tile strong,.hb-dock-enabled.hb-unified .hb-welcome-hub .hb-welcome-tile strong{font-size:17px}
+ .hb-dock-enabled.hb-unified .super-app-media{width:48px;height:48px;min-width:48px}
+}
+@media(max-height:420px) and (orientation:landscape) and (max-width:780px){
+ .hb-dock-enabled .hb-floating-nav .hb-floating-link{min-block-size:58px}
+ .hb-dock-enabled .hb-floating-nav svg{inline-size:28px;block-size:28px}
+}
