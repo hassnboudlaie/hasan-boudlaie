@@ -184,10 +184,24 @@ const resourceCovers=x=>{
  const image=(src,label)=>'<figure class="resource-cover"><img src="'+esc(src)+'" alt="'+esc(label+" — "+x.title)+'" loading="lazy" decoding="async"><figcaption>'+esc(label)+'</figcaption></figure>';
  return '<div class="resource-covers" aria-label="تصاویر جلد کتاب">'+(fa?image(fa,"جلد ترجمه فارسی"):"")+(en?image(en,"جلد نسخه اصلی انگلیسی"):"")+'</div>';
 };
+const terminologyPanel=sessionId=>{
+ const glossary=window.OB_SESSION_TERMINOLOGY?.[sessionId];
+ if(!glossary)return "";
+ const terms=glossary.terms.map(([english,persian,definition])=>
+  '<div class="resource-item"><dt><bdi lang="en" dir="ltr">'+esc(english)+'</bdi> · '+esc(persian)+'</dt>'
+  +'<dd class="resource-note">'+esc(definition)+'</dd></div>'
+ ).join("");
+ const links=(glossary.links||[]).map(([label,url])=>'<li>'+fileAnchor(esc(url),esc(label))+'</li>').join("");
+ return '<details class="disclosure resource-terminology"><summary><span>واژه‌نامهٔ دوزبانه · <bdi lang="en">Terminology</bdi></span>'
+  +'<small>'+pf(glossary.terms.length)+' اصطلاح</small></summary>'
+  +'<div class="disclosure-body"><dl class="resource-list">'+terms+'</dl>'
+  +'<div class="resource-note"><strong>منابع واژه‌نامه</strong><p>'+esc(glossary.sources)+'</p>'
+  +(links?'<ul>'+links+'</ul>':"")+'</div></div></details>';
+};
 const resourcePanel=s=>{
  const list=resourcesOf(s);
  return '<section class="card resource-panel" aria-label="منابع تکمیلی جلسه"><div class="resource-panel-head"><div><span class="resource-caption">Additional Resources</span><h3>منابع تکمیلی جلسه '+pf(s.id)+'</h3><p>منابع انتخابی مدرس، همراه با ارتباط آن‌ها با مباحث درس</p></div><span class="pill">'+list.length+' منبع</span></div>'
- +(list.length?'<div class="resource-list">'+list.map(x=>
+ +terminologyPanel(s.id)+(list.length?'<div class="resource-list">'+list.map(x=>
  '<article class="resource-item"><div class="resource-item-top"><span class="resource-kind">'+esc(resourceType(x.type))+'</span>'+(x.optional?'<span class="pill">اختیاری · Optional</span>':"")+(x.duration?'<span class="resource-duration">'+esc(x.duration)+'</span>':"")+'</div>'
  +'<h4>'+esc(x.title)+'</h4>'+(x.sourceEnTitle?'<p class="resource-original-title" lang="en" dir="ltr">'+esc(x.sourceEnTitle)+'</p>':"")
  +(x.author?'<p class="resource-author">'+esc(x.author)+'</p>':"")+resourceCovers(x)
@@ -220,6 +234,7 @@ function teacherResources(){
  if(window.OB_ACCESS?.role!=="teacher")return '<section class="page"><h2>دسترسی مخصوص مدرس</h2></section>';
  const s=current(),list=resourcesOf(s);
  return '<div class="page resource-management"><div class="page-head"><div><span class="resource-caption">Resource Library</span><h2>منابع تکمیلی جلسه '+pf(s.id)+'</h2><p>'+esc(titleOf(s))+'</p></div>'+button("بازگشت به ویرایش جلسه","backToEditor","btn secondary")+'</div>'
+ +terminologyPanel(s.id)
  +(s.id===3?'<section class="card stack"><h4>فایل تکمیلی ارزیابی تیپ شخصیت</h4>'+fileAnchor(session03Paths.assessment,"دانلود فایل XLS",true)+'</section>':"")
  +'<section class="card stack"><h3>افزودن کتاب، ویدئو، PowerPoint، مقاله یا لینک</h3><p class="section-note resource-warning">منابع جدیدی که از فرم مدرس اضافه می‌کنید فعلاً فقط روی همین مرورگر ذخیره می‌شوند. منابع رسمی منتشرشده برای همه، مانند ویدئوی Trost و کتاب دنهارت، به صورت مستقل در محتوای عمومی اپ قرار گرفته‌اند.</p><form data-form="resource" data-index="-1" class="stack">'+resourceFields({})+'<button type="submit" class="btn gold">افزودن منبع</button></form></section>'
  +'<section class="card stack"><h3>منابع ثبت‌شده ('+list.length+')</h3>'+(list.length?list.map((r,i)=>'<div class="resource-admin-item"><div class="page-head"><div><strong>'+esc(r.title)+'</strong><p>'+esc(resourceType(r.type))+' · '+esc(r.topic||"بدون مبحث")+'</p></div>'+button("حذف","deleteResource","btn danger sm",'data-index="'+i+'"')+'</div>'
