@@ -1,7 +1,7 @@
 /* HB Hub v3. Offline shell only; no child-app API, state or navigation interception. */
-const NAME='hb-executive-hub-shell-v26-20261208';
+const NAME='hb-executive-hub-shell-v27-20261208';
 const FILES=['./','./index.html','./catalog.css?v=2','./catalog.js?v=8','./impeccable.css?v=20261115','./icon.svg','./icon-192.png','./icon-512.png','./manifest.webmanifest?v=1',
-'../hb-contacts.css?v=1','../hb-contacts.js?v=1','../hb-unified.css?v=1','../hb-product-experience.css?v=3','../hb-champagne.css?v=4','../hb-public-ia.css?v=1','../hb-shell.css?v=1','../hb-welcome.css?v=1','../hb-mobile-dock.css?v=1','../assets/gallery/ministry-workshop.jpg','../assets/hb-profile-portrait.jpg','../discovery.css?v=1','../experience.css?v=2.0','../experience.js?v=2.1','../assets/fonts/Vazirmatn.woff2'];
+'../hb-contacts.css?v=1','../hb-contacts.js?v=1','../hb-unified.css?v=1','../hb-product-experience.css?v=3','../hb-champagne.css?v=4','../hb-public-ia.css?v=1','../hb-shell.css?v=1','../hb-welcome.css?v=1','../hb-mobile-dock.css?v=2','../assets/gallery/ministry-workshop.jpg','../assets/hb-profile-portrait.jpg','../discovery.css?v=1','../experience.css?v=2.0','../experience.js?v=2.1','../assets/fonts/Vazirmatn.woff2'];
 const SCOPE=new URL(self.registration.scope);
 const ALLOWED=new Set(FILES.map(p=>new URL(p,SCOPE).pathname));
 self.addEventListener('install',event=>event.waitUntil(caches.open(NAME).then(cache=>cache.addAll(FILES.map(p=>new URL(p,SCOPE).href))).then(()=>self.skipWaiting())));
