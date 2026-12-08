@@ -37,7 +37,12 @@ if(Number.isInteger(requestedSession)&&requestedSession>=1&&requestedSession<=16
  ui.page="session";ui.session=requestedSession;ui.tab="theory";
 }
 
-/* Auth-gated deep links to a session resource library or student quiz. */
+const sessionPodcasts={
+ 4:{title:"نظریه‌های معاصر انگیزش",duration:"۸ دقیقه و ۴۱ ثانیه",file:"Allameh_OB_S04_Contemporary_Motivation.mp3"},
+ 5:{title:"کاربرد نظریه‌های انگیزش",duration:"۸ دقیقه و ۲۷ ثانیه",file:"Allameh_OB_S05_Motivation_in_Practice.mp3"}
+};
+
+/* Auth-gated deep links to session content. */
 try{
  const params=new URLSearchParams(window.location.search);
  if(params.get("view")==="caseReviews" && window.OB_ACCESS?.role==="teacher") ui.page="caseReviews";
@@ -47,6 +52,7 @@ try{
   if(params.get("view")==="edit"&&window.OB_ACCESS?.role==="teacher"){ui.page="edit";}
   else if(params.get("tab")==="slides"||params.get("tab")==="case"){ui.page=window.OB_ACCESS?.role==="teacher"?"edit":"session";ui.tab=params.get("tab");}
   else if(params.get("tab")==="album"&&[3,4,5].includes(sid)){ui.page=window.OB_ACCESS?.role==="teacher"?"edit":"session";ui.tab="album";}
+  else if(params.get("tab")==="podcast"&&sessionPodcasts[sid]){ui.page=window.OB_ACCESS?.role==="teacher"?"edit":"session";ui.tab="podcast";}
   else if(params.get("tab")==="resources"){
    ui.page=window.OB_ACCESS?.role==="teacher"?"resources":"session";
    ui.tab="resources";
@@ -101,7 +107,16 @@ function sessionAlbum(s){
  const correction={ "04-other-traits":"نکته علمی: در ردیف منبع کنترل، «درون‌گرا» را «دارای منبع کنترل درونی» بخوانید؛ این مفهوم با درون‌گرایی متفاوت است.", "05-holland":"نکته علمی: تناسب رغبت با محیط شغلی می‌تواند رضایت را تقویت کند؛ تضمین عملکرد یا ترک خدمت کمتر نیست.", "09-basic-emotions-ei":"نکته علمی: عبارت قدیمی Emotionless People را معادل فقدان هیجان ندانید؛ کم‌ابرازی هیجان با نداشتن احساس یکسان نیست." };
  return '<section class="card stack" aria-label="آلبوم تصاویر جلسه سوم" dir="rtl"><h3>آلبوم تصاویر</h3><p class="section-note">۹ تصویر آموزشی به ترتیب مجموعه؛ برای مشاهده جزئیات، روی هر تصویر بزنید.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px;align-items:start">'+session3Album.map((item,i)=>{const src="./materials/album/session-03/"+item.name+".png";return '<figure style="margin:0;border:1px solid #8796a744;border-radius:12px;padding:10px;min-width:0"><figcaption style="font-weight:700;margin-bottom:8px">'+(i+1).toLocaleString("fa-IR")+'. '+esc(item.title)+'</figcaption><a href="'+src+'" target="_blank" rel="noopener" aria-label="مشاهده تصویر در اندازه اصلی: '+esc(item.title)+'" style="display:block"><img src="'+src+'" alt="'+esc(item.title)+'" width="941" height="1672" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:8px"></a>'+(correction[item.name]?'<p class="section-note" style="margin:8px 0 0">'+esc(correction[item.name])+'</p>':'')+'</figure>'}).join('')+'</div></section>';
 }
-const sessionTabs=[["theory","مفاهیم"],["slides","اسلایدها"],["album","آلبوم تصاویر"],["resources","منابع تکمیلی"],["examples","مثال‌ها"],["case","کیس، تحلیل و ثبت تکلیف"],["finalQuiz","آزمون پایان جلسه"]];
+function sessionPodcast(s){
+ const episode=sessionPodcasts[s.id];
+ if(!episode)return "";
+ const src="./materials/podcasts/"+episode.file;
+ return '<section class="card stack" aria-label="پادکست جلسه '+esc(s.id)+'"><h3>'+esc(episode.title)+'</h3>'
+  +'<p class="section-note">'+esc(episode.duration)+'</p>'
+  +'<audio controls preload="none" style="width:100%" aria-label="پخش '+esc(episode.title)+'"><source src="'+esc(src)+'" type="audio/mpeg"></audio>'
+  +'<div>'+fileAnchor(src,"دانلود فایل صوتی MP3",true)+'</div></section>';
+}
+const sessionTabs=[["theory","مفاهیم"],["slides","اسلایدها"],["album","آلبوم تصاویر"],["podcast","پادکست"],["resources","منابع تکمیلی"],["examples","مثال‌ها"],["case","کیس، تحلیل و ثبت تکلیف"],["finalQuiz","آزمون پایان جلسه"]];
 const studentWork=s=>{state.studentWork=state.studentWork||{};if(!state.studentWork[s.id])state.studentWork[s.id]={quizAnswers:{},case:"",reflection:""};return state.studentWork[s.id]};
 const formattedLessonLine=line=>{const t=String(line).trim();const m=t.match(/^([۰-۹0-9]+[.)-])\s*(.+)$/);if(m)return '<p class="lesson-line"><strong class="lesson-order">'+esc(m[1])+'</strong> '+esc(m[2])+'</p>';const pos=t.indexOf(":");if(pos>0&&pos<43)return '<p class="lesson-line"><strong>'+esc(t.slice(0,pos+1))+'</strong> '+esc(t.slice(pos+1).trim())+'</p>';return '<p class="lesson-line">'+esc(t)+'</p>'};
 const lessonSection=(heading,value,opened=false)=>value?'<details class="lesson-panel" '+(opened?'open':'')+'><summary><strong>'+esc(heading)+'</strong></summary><div class="lesson-panel-body">'+String(value).split("\n").filter(Boolean).map(formattedLessonLine).join("")+'</div></details>':"";
@@ -271,6 +286,7 @@ function sessionFourPreview(s){
   ["theory","عنوان و اهداف یادگیری",'<p>اهداف یادگیری هنوز منتشر نشده‌اند.</p>'],
   ["slides","اسلایدهای تدریس",lectureFileCards(s)],
   ["album","آلبوم تصاویر",'<p>هنوز تصویری اضافه نشده است.</p>'],
+  ["podcast","پادکست",sessionPodcast(s)],
   ["case","کیس، تحلیل و ثبت تکلیف",'<p>کیس و تکلیف این جلسه هنوز منتشر نشده‌اند.</p>'],
   ["finalQuiz","آزمون جلسه "+pf(s.id),'<p>آزمون این جلسه هنوز منتشر نشده است.</p>'],
   ["resources","منابع تکمیلی",sessionResources(s)]
@@ -279,7 +295,7 @@ function sessionFourPreview(s){
   +sections.filter(([id])=>!isGuest()||id!=="finalQuiz").map(([id,label,body])=>sessionDisclosure(label,body,ui.tab===id&&id!=="theory")).join("")+'</section>';
 }
 function sessionStudent(){const s=current(),x=enriched(s),hasSlides=Array.isArray(s.presentation)&&s.presentation.length>0;
-const tabs=sessionTabs.filter(([id])=>(id!=="album"||[3,4,5].includes(Number(s.id)))&&(!isGuest()||id!=="finalQuiz"));
+const tabs=sessionTabs.filter(([id])=>(id!=="album"||[3,4,5].includes(Number(s.id)))&&(id!=="podcast"||sessionPodcasts[s.id])&&(!isGuest()||id!=="finalQuiz"));
 if(!s.published){
  if(isSessionFourDraft(s))return sessionFourPreview(s);
  if(seedLesson(s.id).resources.length){
@@ -295,6 +311,7 @@ else if(ui.tab==="theory"){c=x?lessonSection("اهداف یادگیری",s.outco
 else if(ui.tab==="resources")c=sessionResources(s);
 else if(ui.tab==="slides")c=lectureFileCards(s);
 else if(ui.tab==="album")c=sessionAlbum(s);
+else if(ui.tab==="podcast")c=sessionPodcast(s);
 else if(ui.tab==="examples")c=x?guidedPanel(s,x,"examples"):lessonSection("مثال‌ها",s.model);
 else if(ui.tab==="case")c=caseWorkspace(s,x);
 else if(ui.tab==="finalQuiz")c=window.OB_QUIZ?.studentHTML(s.id)||'<p role="alert">بخش آزمون بارگذاری نشد. پیش از شروع آزمون، صفحه را دوباره باز کنید.</p>';
@@ -343,7 +360,8 @@ function teacherEditor(){
  return '<div class="page"><div class="page-head"><div><h2>ویرایش جلسه '+pf(s.id)+'</h2><small class="app-release">نسخه ۸۸</small></div>'+tip(s)+'</div><form class="editor-form" data-form="session">'
   +section("عنوان و اهداف یادگیری",fld("عنوان جلسه","title",s.title)+fld("اهداف یادگیری","outcomes",s.outcomes,3),!draft)
   +section("اسلایدهای تدریس",lectureFileCards(s),!draft||ui.tab==="slides")
-  +album+section("کیس، تحلیل و ثبت تکلیف",caseContent,ui.tab==="case")
+  +album+(sessionPodcasts[s.id]?section("پادکست",sessionPodcast(s),ui.tab==="podcast"):"")
+  +section("کیس، تحلیل و ثبت تکلیف",caseContent,ui.tab==="case")
   +section("آزمون جلسه "+pf(s.id),quizContent,!draft)
   +section("منابع تکمیلی",sessionResources(s)+'<div class="btn-row">'+button("مدیریت منابع همین جلسه","manageResources","btn secondary")+'</div>',draft&&ui.tab==="resources")
   +'<div class="card stack"><div class="btn-row"><button type="submit" class="btn">ذخیره همه تغییرات</button>'+button("جلسه جاری","setActiveSession","btn secondary")+button("بازگشت به جلسات","backTeacherSessions")+'</div></div></form></div>';
