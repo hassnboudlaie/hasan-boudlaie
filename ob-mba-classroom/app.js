@@ -32,9 +32,16 @@ if(n<=2&&Number(raw.version||1)<3){
 return merged});
 return {...base,...raw,version:11,sessions,poll:{...base.poll,...(raw.poll||{})},attendance:{...base.attendance,...(raw.attendance||{})},weights:Array.isArray(raw.weights)&&raw.weights.length===4?raw.weights:base.weights,feedback:Array.isArray(raw.feedback)?raw.feedback:[],studentWork:raw.studentWork&&typeof raw.studentWork==="object"?raw.studentWork:{}}}catch{return base}}
 let state=load();let ui={role:window.OB_ACCESS?.role==="teacher"?"teacher":"student",page:"home",session:1,tab:"theory",track:"concepts",edit:false,theme:localStorage.getItem("ob-mba-theme")==="dark"?"dark":"light",quizChoice:-1,quizIndex:0,slideIndex:0,presentationVariant:"fa",activityMode:"group"};
-const requestedSession=Number(new URLSearchParams(typeof location!=="undefined"?location.search:"").get("lesson"));
-if(Number.isInteger(requestedSession)&&requestedSession>=1&&requestedSession<=16&&window.OB_ACCESS?.role==="student"){
- ui.page="session";ui.session=requestedSession;ui.tab=requestedSession===5&&new URLSearchParams(location.search).get("tab")==="sdtLab"?"sdtLab":"theory";
+const requestedLesson=new URLSearchParams(typeof location!=="undefined"?location.search:"");
+const requestedSession=Number(requestedLesson.get("lesson"));
+const requestedTab=requestedLesson.get("tab");
+const requestedFlowLab=requestedSession===5&&requestedTab==="flowLab";
+if(requestedFlowLab&&window.OB_ACCESS?.role==="teacher"){
+ ui.page="edit";ui.session=5;ui.tab="flowLab";
+}else if(Number.isInteger(requestedSession)&&requestedSession>=1&&requestedSession<=16&&
+ (window.OB_ACCESS?.role==="student"||(requestedFlowLab&&window.OB_ACCESS?.role==="guest"))){
+ ui.page="session";ui.session=requestedSession;
+ ui.tab=requestedSession===5&&["sdtLab","flowLab"].includes(requestedTab)?requestedTab:"theory";
 }
 
 const sessionPodcasts={
@@ -117,7 +124,8 @@ function sessionPodcast(s){
   +'<div>'+fileAnchor(src,"دانلود فایل صوتی MP3",true)+'</div></section>';
 }
 const sessionSDTLab=s=>Number(s.id)!==5?"":'<section class="card stack"><span class="resource-caption">Research & Decision Lab · Van den Broeck et al. (2021)</span><h3>فراتر از انگیزش درونی و بیرونی</h3><p>درس‌نامه علمی و کاربردی نظریه خودتعیین‌گری؛ ۶ نوع انگیزش، ۱۳ پیامد، ماتریس روابط، تحلیل وزن نسبی و ۹ کیس مدیریتی با بازخورد تمرینی.</p><div class="btn-row"><a class="btn" href="./materials/readings/session-05-sdt-lab.html" target="_blank" rel="noopener noreferrer">ورود به آزمایشگاه تعاملی پژوهش</a></div><p class="section-note">تمرین مستقل بدون نمره رسمی · متن اصلی مقاله در منابع تکمیلی جلسه ۵</p></section>';
-const sessionTabs=[["theory","مفاهیم"],["slides","اسلایدها"],["album","آلبوم تصاویر"],["podcast","پادکست"],["resources","منابع تکمیلی"],["examples","مثال‌ها"],["sdtLab","آزمایشگاه تعاملی پژوهش انگیزش"],["case","کیس، تحلیل و ثبت تکلیف"],["finalQuiz","آزمون پایان جلسه"]];
+const sessionFlowLab=()=>'<section class="card stack"><h3>غرقگی و نقشهٔ ۹ وضعیت تجربهٔ کاری</h3><p>چالش و مهارت را تغییر دهید، تجربهٔ احتمالی فرد را ببینید و تصمیم خود را در کیس‌های بیمه، معدن، دانشگاه و محیط‌های کاری دیگر امتحان کنید.</p><div class="btn-row"><a class="btn" href="../organizational-behavior/flow/?view=classroom">باز کردن آزمایشگاه غرقگی</a></div><p class="section-note">تمرین یادگیری بدون نمرهٔ رسمی</p></section>';
+const sessionTabs=[["theory","مفاهیم"],["slides","اسلایدها"],["album","آلبوم تصاویر"],["podcast","پادکست"],["resources","منابع تکمیلی"],["examples","مثال‌ها"],["sdtLab","آزمایشگاه تعاملی پژوهش انگیزش"],["flowLab","غرقگی و نقشهٔ تجربهٔ کاری"],["case","کیس، تحلیل و ثبت تکلیف"],["finalQuiz","آزمون پایان جلسه"]];
 const studentWork=s=>{state.studentWork=state.studentWork||{};if(!state.studentWork[s.id])state.studentWork[s.id]={quizAnswers:{},case:"",reflection:""};return state.studentWork[s.id]};
 const formattedLessonLine=line=>{const t=String(line).trim();const m=t.match(/^([۰-۹0-9]+[.)-])\s*(.+)$/);if(m)return '<p class="lesson-line"><strong class="lesson-order">'+esc(m[1])+'</strong> '+esc(m[2])+'</p>';const pos=t.indexOf(":");if(pos>0&&pos<43)return '<p class="lesson-line"><strong>'+esc(t.slice(0,pos+1))+'</strong> '+esc(t.slice(pos+1).trim())+'</p>';return '<p class="lesson-line">'+esc(t)+'</p>'};
 const lessonSection=(heading,value,opened=false)=>value?'<details class="lesson-panel" '+(opened?'open':'')+'><summary><strong>'+esc(heading)+'</strong></summary><div class="lesson-panel-body">'+String(value).split("\n").filter(Boolean).map(formattedLessonLine).join("")+'</div></details>':"";
@@ -296,7 +304,7 @@ function sessionFourPreview(s){
   +sections.filter(([id])=>!isGuest()||id!=="finalQuiz").map(([id,label,body])=>sessionDisclosure(label,body,ui.tab===id&&id!=="theory")).join("")+'</section>';
 }
 function sessionStudent(){const s=current(),x=enriched(s),hasSlides=Array.isArray(s.presentation)&&s.presentation.length>0;
-const tabs=sessionTabs.filter(([id])=>(id!=="sdtLab"||Number(s.id)===5)&&(id!=="album"||[3,4,5].includes(Number(s.id)))&&(id!=="podcast"||sessionPodcasts[s.id])&&(!isGuest()||id!=="finalQuiz"));
+const tabs=sessionTabs.filter(([id])=>(!["sdtLab","flowLab"].includes(id)||Number(s.id)===5)&&(id!=="album"||[3,4,5].includes(Number(s.id)))&&(id!=="podcast"||sessionPodcasts[s.id])&&(!isGuest()||id!=="finalQuiz"));
 if(!s.published){
  if(isSessionFourDraft(s))return sessionFourPreview(s);
  if(seedLesson(s.id).resources.length){
@@ -314,6 +322,7 @@ else if(ui.tab==="slides")c=lectureFileCards(s);
 else if(ui.tab==="album")c=sessionAlbum(s);
 else if(ui.tab==="podcast")c=sessionPodcast(s);
 else if(ui.tab==="sdtLab")c=sessionSDTLab(s);
+else if(ui.tab==="flowLab")c=sessionFlowLab();
 else if(ui.tab==="examples")c=x?guidedPanel(s,x,"examples"):lessonSection("مثال‌ها",s.model);
 else if(ui.tab==="case")c=caseWorkspace(s,x);
 else if(ui.tab==="finalQuiz")c=window.OB_QUIZ?.studentHTML(s.id)||'<p role="alert">بخش آزمون بارگذاری نشد. پیش از شروع آزمون، صفحه را دوباره باز کنید.</p>';
@@ -364,6 +373,7 @@ function teacherEditor(){
   +section("اسلایدهای تدریس",lectureFileCards(s),!draft||ui.tab==="slides")
   +album+(sessionPodcasts[s.id]?section("پادکست",sessionPodcast(s),ui.tab==="podcast"):"")
   +(Number(s.id)===5?section("آزمایشگاه تعاملی پژوهش انگیزش",sessionSDTLab(s),true):"")
+  +(Number(s.id)===5?section("غرقگی و نقشهٔ تجربهٔ کاری",sessionFlowLab(),ui.tab==="flowLab"):"")
   +section("کیس، تحلیل و ثبت تکلیف",caseContent,ui.tab==="case")
   +section("آزمون جلسه "+pf(s.id),quizContent,!draft)
   +section("منابع تکمیلی",sessionResources(s)+'<div class="btn-row">'+button("مدیریت منابع همین جلسه","manageResources","btn secondary")+'</div>',draft&&ui.tab==="resources")

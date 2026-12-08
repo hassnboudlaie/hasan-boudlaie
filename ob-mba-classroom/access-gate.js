@@ -160,7 +160,7 @@ function unlock(role){
   await optionalReady;
   await loadScript("./motivation-content.js?v=6");
   await loadScript("./session-terminology.js?v=1");
-  await loadScript("./app.js?v=75");
+  await loadScript("./app.js?v=76");
  })().catch(()=>{loaded=false;error="server_error";present()});
 }
 async function check(){

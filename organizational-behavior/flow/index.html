@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193c31">
+  <meta name="description" content="نقشهٔ تعاملی چالش و مهارت، کیس‌های سازمانی و طراحی تجربهٔ کار">
+  <title>آزمایشگاه غرقگی | Flow Lab</title>
+  <link rel="icon" href="../../hub/icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="content.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">رفتن به محتوا</a>
+  <header class="hero">
+    <div class="wrap">
+      <a id="back" class="back" href="../">↗ بازگشت به آزمایشگاه رفتار سازمانی</a>
+      <p class="eyebrow" id="context">آزمایشگاه رفتار سازمانی / انگیزش</p>
+      <h1 id="page-title">آزمایشگاه غرقگی <bdi>Flow Lab</bdi></h1>
+      <p>یک فعالیت را در نظر بگیرید. چالش و مهارت ادراک‌شده را تغییر دهید و ببینید تجربهٔ فرد و تصمیم شما چه تغییری می‌کند.</p>
+      <nav aria-label="بخش‌های آزمایشگاه">
+        <a href="#map">نقشهٔ تجربه</a><a href="#concept">مفهوم غرقگی</a><a href="#cases">کیس‌ها</a><a href="#practice">آزمون تمرینی</a><a id="real-link" href="#real">کیس من</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="panel" id="map" aria-labelledby="map-title">
+      <h2 id="map-title">نقشهٔ ۹ وضعیت تجربهٔ کاری</h2>
+      <p>سطح چالش و مهارت را انتخاب کنید یا مستقیم روی یکی از خانه‌ها بزنید.</p>
+      <div class="map-layout">
+        <div>
+          <div class="controls">
+            <label for="challenge">چالش فعالیت <bdi>Challenge</bdi><select id="challenge"><option value="0">کم</option><option value="1" selected>متوسط</option><option value="2">زیاد</option></select></label>
+            <label for="skill">مهارت فرد <bdi>Skill</bdi><select id="skill"><option value="0">کم</option><option value="1" selected>متوسط</option><option value="2">زیاد</option></select></label>
+          </div>
+          <table class="matrix">
+            <caption>چالش در ردیف‌ها · مهارت در ستون‌ها</caption>
+            <thead><tr><th scope="col">چالش</th><th scope="col">مهارت کم</th><th scope="col">مهارت متوسط</th><th scope="col">مهارت زیاد</th></tr></thead>
+            <tbody id="matrix"></tbody>
+          </table>
+        </div>
+        <div id="state" class="state"></div>
+        <p id="state-status" class="sr-only" role="status"></p>
+      </div>
+    </section>
+    <section class="panel" id="concept">
+      <h2>غرقگی چیست؟</h2>
+      <p>غرقگی تجربهٔ جذب عمیق در یک فعالیت است. توجه روی کار می‌ماند، گذر زمان ممکن است کمتر احساس شود و خودِ انجام کار می‌تواند لذت‌بخش باشد. چالش و مهارت بالا، همراه با هدف روشن و بازخورد قابل‌فهم، زمینهٔ آن را فراهم می‌کنند.</p>
+      <p class="callout"><strong>مثال بیمه.</strong> کارشناس باتجربه‌ای باید علت اختلاف دو برآورد خسارت را پیدا کند. معیارهای بررسی روشن‌اند، دسترسی به مدارک دارد و می‌تواند بدون وقفه روی پرونده کار کند. وقتی الگوی اختلاف را پیدا می‌کند، متوجه می‌شود مدت زیادی با تمرکز مشغول بوده است.</p>
+      <div class="comparison">
+        <div><h3>غرقگی <bdi>Flow</bdi></h3><p>تجربه‌ای موقعیتی، هنگام انجام یک فعالیت مشخص. مدرس ممکن است در یک گفت‌وگوی کلاسی عمیقاً جذب بحث شود.</p></div>
+        <div><h3>اشتیاق شغلی <bdi>Work Engagement</bdi></h3><p>تجربه‌ای گسترده‌تر و نسبتاً پایدار در رابطه با کار، همراه با سرزندگی، وقف‌شدگی و جذب‌شدگی. یک مدرس مشتاق ممکن است بعضی درس‌ها را کاملاً عادی تجربه کند.</p></div>
+      </div>
+      <details id="evidence">
+        <summary>پشتوانهٔ علمی و شیوهٔ خواندن نقشه</summary>
+        <p>نقشهٔ سه‌درسه یک اقتباس آموزشی از مدل هشت‌کانالهٔ تجربه است. «درگیری متعادل» در خانهٔ مرکزی به‌عنوان یک برچسب آموزشی برای ترکیب متوسط–متوسط اضافه شده است. سطح‌ها تقریبی‌اند و به برداشت فرد دربارهٔ همین فعالیت در همین موقعیت وابسته‌اند. نتیجه، فرضیه‌ای برای گفت‌وگو و مشاهده است.</p>
+        <ul>
+          <li><a href="https://doi.org/10.1017/CBO9780511621956.016"><bdi>Massimini &amp; Carli · The Systematic Assessment of Flow in Daily Experience</bdi></a></li>
+          <li><a href="https://doi.org/10.1093/OSO/9780195135336.003.0007"><bdi>Nakamura &amp; Csikszentmihalyi · The Concept of Flow</bdi></a></li>
+          <li><a href="https://doi.org/10.1177/0013164405282471"><bdi>Schaufeli, Bakker &amp; Salanova · The Measurement of Work Engagement</bdi></a></li>
+        </ul>
+      </details>
+    </section>
+    <section class="panel" id="cases">
+      <h2>کیس‌های تصمیم‌گیری</h2>
+      <p>برای هر موقعیت تصمیم بگیرید، بازخورد را بخوانید و ترکیب چالش و مهارت را روی نقشه ببینید.</p>
+      <div id="case-list" class="case-list"></div>
+    </section>
+    <section class="panel" id="practice">
+      <h2>آزمون تمرینی</h2>
+      <p>پس از بررسی هر پاسخ، دلیل آن را می‌بینید. این تمرین برای بازخورد شخصی است و نمرهٔ رسمی ندارد.</p>
+      <div id="quiz"></div>
+    </section>
+    <section class="panel" id="real" aria-labelledby="real-title">
+      <h2 id="real-title">کیس واقعی من</h2>
+      <p>شرح و شواهد در همین صفحه و تا زمان بستن آن می‌مانند. از نام و اطلاعات قابل‌شناسایی استفاده نکنید.</p>
+      <form id="case-form">
+        <label>موقعیت کاری<textarea name="context" required maxlength="600" placeholder="فرد یا تیم مشغول انجام چه فعالیتی است؟"></textarea></label>
+        <label>نشانهٔ رفتاری یا گفتهٔ فرد<textarea name="evidence" required maxlength="600" placeholder="چه چیزی دیده یا شنیده‌اید؟"></textarea></label>
+        <div class="controls">
+          <label>چالش از دید فرد<select name="challenge" required></select></label>
+          <label>مهارت از دید فرد<select name="skill" required></select></label>
+        </div>
+        <label>هدف مدیریتی
+          <select name="goal" required>
+            <option value="">هدف را انتخاب کنید</option>
+            <option value="quality">بهبود کیفیت</option>
+            <option value="learning">تقویت یادگیری</option>
+            <option value="focus">بهبود تمرکز</option>
+            <option value="pressure">کاهش فشار ادراک‌شده</option>
+          </select>
+        </label>
+        <div class="actions"><button class="primary" type="submit">ساخت برنامهٔ اقدام</button><button type="reset">پاک‌کردن فرم</button></div>
+      </form>
+      <section id="report" class="state" tabindex="-1" hidden></section>
+    </section>
+  </main>
+</body>
+</html>
