@@ -67,3 +67,12 @@
  .hb-dock-enabled .hb-floating-nav .hb-floating-link{min-block-size:58px}
  .hb-dock-enabled .hb-floating-nav svg{inline-size:28px;block-size:28px}
 }
+
+/* Let the brand, not the language or menu buttons, shrink on very narrow screens. */
+@media(max-width:380px){
+ .hb-dock-enabled.hb-unified .hb-shell-header .nav-wrap{width:calc(100% - 24px);min-inline-size:0}
+ .hb-dock-enabled.hb-unified .hb-shell-header .brand{min-inline-size:0;flex:0 1 auto}
+ .hb-dock-enabled.hb-unified .hb-shell-header .brand-info{min-inline-size:0}
+ .hb-dock-enabled.hb-unified .hb-shell-header .brand-info small{white-space:normal;overflow-wrap:anywhere}
+ .hb-dock-enabled.hb-unified .hb-shell-header .header-actions{flex:0 0 auto}
+}
