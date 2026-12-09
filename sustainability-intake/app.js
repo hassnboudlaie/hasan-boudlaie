@@ -6,7 +6,13 @@ const questions = [...form.querySelectorAll('fieldset[data-question]')];
 const formatNumber = new Intl.NumberFormat('fa-IR');
 const result = byId('result');
 const status = byId('status');
+const sendButton = byId('send-report');
+const deliveryStatus = byId('delivery-status');
+const deliveryUrl = 'https://hxcjkewlaniahvuqwwbb.supabase.co/rest/v1/rpc/hb_submit_sustainability_report';
+// Public browser key. Only the submission function is available for this report table.
+const publishableKey = 'sb_publishable_KpklYvrvXyorJVy4gQOWAw_SA8zaQy6';
 let output = '';
+let submission = null;
 
 function readAnswer(question) {
   return {
@@ -26,6 +32,10 @@ function updateProgress() {
 
 function invalidateReview() {
   output = '';
+  submission = null;
+  sendButton.disabled = false;
+  sendButton.textContent = 'ارسال گزارش به دکتر بودلایی';
+  deliveryStatus.textContent = '';
   result.hidden = true;
   status.textContent = '';
   updateProgress();
@@ -123,6 +133,43 @@ form.addEventListener('submit', event => {
   result.hidden = false;
   status.textContent = 'پاسخ‌ها برای مرور و دریافت فایل آماده‌اند.';
   byId('result-title').focus();
+});
+
+sendButton.addEventListener('click', async () => {
+  if (!output || sendButton.disabled) return;
+  submission ??= { receipt: crypto.randomUUID(), report: output };
+  const pending = submission;
+  sendButton.disabled = true;
+  sendButton.textContent = 'در حال ثبت گزارش…';
+  deliveryStatus.textContent = '';
+
+  let accepted = false;
+  try {
+    const response = await fetch(deliveryUrl, {
+      method: 'POST',
+      headers: { apikey: publishableKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_receipt: pending.receipt, p_report: pending.report }),
+      signal: AbortSignal.timeout(15000)
+    });
+    accepted = response.ok && await response.json() === pending.receipt;
+  } catch {
+    // The same receipt is reused if the network fails after the server saves the report.
+  }
+
+  if (submission !== pending) return;
+  sendButton.disabled = accepted;
+  sendButton.textContent = accepted ? 'گزارش ثبت شد' : 'تلاش دوباره برای ثبت گزارش';
+  if (!accepted) {
+    deliveryStatus.textContent = 'ثبت گزارش تأیید نشد. دوباره تلاش کنید یا فایل را از طریق ایمیل بفرستید.';
+    return;
+  }
+
+  const receipt = document.createElement('bdi');
+  receipt.textContent = pending.receipt;
+  deliveryStatus.replaceChildren(
+    'گزارش ثبت شد و در صف تحویل به ایمیل دکتر بودلایی قرار گرفت. شمارهٔ پیگیری ',
+    receipt
+  );
 });
 
 byId('download').addEventListener('click', () => {
