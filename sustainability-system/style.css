@@ -262,7 +262,7 @@ html { scroll-padding-block-end: calc(var(--dock-space) + env(safe-area-inset-bo
   .road-step summary::after { grid-column: 3; grid-row: 1; }
   .step-index { min-width: 48px; min-height: 48px; }
   .drawer-header button { min-width: 44px; height: auto; line-height: 1.05; }
-  .bottom-inner { width: calc(100% - 14px); gap: 2px; }
+  .bottom-inner { width: calc(100% - 14px); gap: 2px; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1.22fr) minmax(0,1fr); }
   .trend-row { grid-template-columns: minmax(0,1fr); }
   .trend-number { text-align: start; }
 }
