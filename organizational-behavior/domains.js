@@ -11,6 +11,7 @@
     ['attribution', ['attribution/', 'نظریهٔ اسناد']],
     ['personality', ['personality/', 'شخصیت و مدل پنج عامل بزرگ']],
     ['emotional-intelligence', ['emotional-intelligence/', 'هوش هیجانی گلمن']],
+    ['johari', ['johari/', 'پنجرهٔ جوهری']],
   ]);
   const select = document.createElement('select');
   const label = document.createElement('label');
