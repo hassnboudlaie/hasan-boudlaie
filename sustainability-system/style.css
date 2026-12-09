@@ -412,3 +412,10 @@ body { background: radial-gradient(ellipse at 86% 22%,#c9efeb 0,transparent 52%)
   .cycle-panel .cycle li:is(:nth-child(4),:nth-child(5))::after { inset-inline-start:-20px; transform:rotate(-45deg); }
 }
 @media print { .cycle-panel .cycle li { color:#222; background:#fff; } }
+
+/* Measurement context remains readable before the first approved record. */
+.dashboard-charts .chart-meta { display:flex; flex-wrap:wrap; gap:4px 12px; margin:4px 0 15px; color:#61431d; font-size:24px; line-height:1.55; }
+.dashboard-charts .chart-meta span { min-width:0; max-width:100%; overflow-wrap:anywhere; }
+.dashboard-charts .trend-panel .chart-meta { color:#e4edf9; }
+@media (max-width:520px) { .dashboard-charts .chart-meta { display:grid; gap:2px; } }
+@media print { .dashboard-charts .trend-panel .chart-meta { color:#231f49; } }

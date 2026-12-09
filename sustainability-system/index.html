@@ -7,7 +7,7 @@
   <meta name="description" content="سامانهٔ یکپارچهٔ پایداری وزارت تعاون، کار و رفاه اجتماعی با نقشهٔ راه، داشبورد و شناسنامهٔ شاخص‌ها.">
   <title>سامانهٔ یکپارچهٔ پایداری وزارت تعاون، کار و رفاه اجتماعی | HB Hub</title>
   <link rel="icon" href="../sustainability-intake/ministry-profile.jpg">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
   <script type="module" src="app.js?v=6"></script>
 </head>
 <body>
@@ -86,12 +86,14 @@
         </div>
         <div class="score-grid" id="scores" aria-live="polite"></div>
         <div class="overview-grid dashboard-charts">
-          <section class="panel trend-panel" aria-labelledby="trend-title">
+          <section class="panel trend-panel" aria-labelledby="trend-title" aria-describedby="trend-meta">
             <div class="panel-head"><div><h3 id="trend-title">روند ایندکس پایداری</h3></div><span class="chart-glyph" aria-hidden="true">↗</span></div>
+            <p class="chart-meta" id="trend-meta"><span>واحد: امتیاز از ۱۰۰</span><span>دوره و منبع: ارزیابی‌های تأییدشده</span></p>
             <div id="trend"></div>
           </section>
-          <section class="panel coverage-panel" aria-labelledby="coverage-title">
+          <section class="panel coverage-panel" aria-labelledby="coverage-title" aria-describedby="coverage-meta">
             <div class="panel-head"><div><h3 id="coverage-title">پوشش داده</h3><p>شاخص‌های دارای شاهد معتبر</p></div></div>
+            <p class="chart-meta" id="coverage-meta"><span>واحد: درصد شاخص‌ها</span><span>دوره و منبع: شواهد معتبر دورهٔ منتخب</span></p>
             <div id="coverage-chart"></div>
           </section>
         </div>
