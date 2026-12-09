@@ -328,3 +328,8 @@ html:has(.case-linear-workspace){scroll-behavior:auto;scroll-padding-block:110px
 .ob-motivation-album figure{margin:0;padding:10px;border:1px solid #8796a744;border-radius:12px}
 .ob-motivation-album figcaption{font-weight:700;margin-bottom:8px}
 .ob-motivation-album img{display:block;width:100%;height:auto;border-radius:8px}
+
+/* Reading and keyboard focus for the album cards in content sessions 3–5 only. */
+:is([aria-label="آلبوم تصاویر جلسه سوم"],[aria-label="آلبوم تصاویر جلسه 4"],[aria-label="آلبوم تصاویر جلسه 5"]) figcaption{font-size:clamp(1.0625rem,1rem + .35vw,1.25rem);line-height:1.75;overflow-wrap:anywhere}
+:is([aria-label="آلبوم تصاویر جلسه سوم"],[aria-label="آلبوم تصاویر جلسه 4"],[aria-label="آلبوم تصاویر جلسه 5"]) figure a{display:block;border-radius:8px}
+:is([aria-label="آلبوم تصاویر جلسه سوم"],[aria-label="آلبوم تصاویر جلسه 4"],[aria-label="آلبوم تصاویر جلسه 5"]) figure a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
