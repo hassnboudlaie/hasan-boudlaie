@@ -1,5 +1,5 @@
-import { periods, missions, dimensions, indicators, roadmap } from './data.js?v=2';
-import { normalize, calculateIndex } from './model.js?v=2';
+import { periods, missions, dimensions, indicators, roadmap } from './data.js?v=3';
+import { normalize, calculateIndex } from './model.js?v=3';
 
 const byId = id => document.getElementById(id);
 const number = new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 1 });
@@ -73,7 +73,7 @@ function renderAttention() {
   }
   const alerts = indicators.flatMap(item => {
     const score = normalize(item.values?.[periodIndex] ?? null, item.weak, item.target);
-    if (score === null) return [{ item, text: item.criticalBelow ? 'دادهٔ حیاتی در دسترس نیست' : 'دادهٔ ناکافی', style: 'unavailable' }];
+    if (score === null) return [{ item, text: Number.isFinite(item.criticalBelow) ? 'دادهٔ حیاتی در دسترس نیست' : 'دادهٔ ناکافی', style: 'unavailable' }];
     if (Number.isFinite(item.criticalBelow) && score < item.criticalBelow) return [{ item, text: 'هشدار خدمت', style: 'alert' }];
     return [];
   });
@@ -100,11 +100,18 @@ function definitionList(fields, className) {
   return list;
 }
 
+function searchKey(value) {
+  return value.normalize('NFKC').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک')
+    .replace(/[\u200c\u200d]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+
 function renderIndicators() {
   const mission = byId('mission').value;
   const dimension = byId('dimension').value;
+  const query = searchKey(byId('indicator-search').value);
   const items = indicators.filter(item => (mission === 'all' || item.mission === mission) &&
-    (dimension === 'all' || item.dimension === dimension));
+    (dimension === 'all' || item.dimension === dimension) &&
+    searchKey([item.title, item.definition, missions[item.mission], dimensions[item.dimension]].join(' ')).includes(query));
   byId('indicator-period').textContent = periods[periodIndex]?.label ?? 'شناسنامه‌های پیشنهادی';
   byId('indicator-count').textContent = `${whole.format(items.length)} شاخص`;
   byId('indicator-list').replaceChildren(...items.map(item => {
@@ -112,16 +119,20 @@ function renderIndicators() {
     details.name = 'indicator';
     const value = item.values?.[periodIndex] ?? null;
     const summary = element('summary');
-    summary.append(element('strong', '', item.title), element('span', 'metric-value', metricText(value, item.unit)));
+    const title = element('span', 'indicator-name');
+    title.append(element('strong', '', item.title), element('small', '', `${missions[item.mission]} · ${dimensions[item.dimension]}`));
+    summary.append(title, element('span', 'metric-value', metricText(value, item.unit)));
     const body = element('div', 'indicator-body');
     body.append(definitionList([
-      ['مأموریت و بُعد', `${missions[item.mission]} · ${dimensions[item.dimension]}`],
+      ['مبنای نیازسنجی', `سؤال‌های ${item.questions} · چارچوب سنجش پروپوزال`],
       ['تعریف سنجش', item.definition],
       ['واحد سنجش', item.unit],
+      ['خط مبنا و دورهٔ پایش', 'در انتظار تأیید متولی و دادهٔ معتبر'],
       ['حد و هدف سنجش', Number.isFinite(item.weak) && Number.isFinite(item.target)
         ? `${metricText(item.weak, item.unit)} · ${metricText(item.target, item.unit)}` : 'در انتظار تأیید'],
       ['امتیاز از ۱۰۰', scoreText(normalize(value, item.weak, item.target))],
       ['منبع پیشنهادی', item.source],
+      ['اطمینان به شاهد', value === null ? 'پس از بررسی داده تعیین می‌شود' : 'در انتظار بازبینی شاهد'],
       ['نقش مسئول', item.owner],
       ['اقدام قابل بررسی', item.action]
     ], 'sheet'));
@@ -149,46 +160,57 @@ function renderRoadmap() {
   }));
 }
 
-const tabs = [...document.querySelectorAll('[role="tab"]')];
-const sectionIds = tabs.map(tab => tab.getAttribute('aria-controls'));
+const views = new Set(['roadmap', 'overview', 'indicators']);
+const sections = { scope: 'roadmap', method: 'overview' };
+const destinations = [...document.querySelectorAll('[data-view]')];
+const drawer = byId('mobile-menu');
+const menuButton = byId('open-menu');
 
-function openTab(requested, { focus = false, updateUrl = false } = {}) {
-  const active = sectionIds.includes(requested) ? requested : 'overview';
-  for (const tab of tabs) {
-    const id = tab.getAttribute('aria-controls');
-    const selected = id === active;
-    tab.setAttribute('aria-selected', String(selected));
-    tab.tabIndex = selected ? 0 : -1;
-    byId(id).hidden = !selected;
-    if (selected && focus) tab.focus();
+function showRoute(hash, moveFocus = false) {
+  const section = Object.hasOwn(sections, hash) ? sections[hash] : null;
+  const active = section ?? (views.has(hash) ? hash : 'roadmap');
+
+  for (const id of views) byId(id).hidden = id !== active;
+  for (const link of destinations) {
+    if (link.dataset.view === active) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
   }
-  if (updateUrl && location.hash !== '#' + active) history.pushState(null, '', '#' + active);
+
+  if (section) byId(hash).open = true;
+  if (!moveFocus) return;
+  const target = section ? byId(hash).querySelector('summary') : byId(active + '-title');
+  target.focus({ preventScroll: true });
+  if (section) target.scrollIntoView({ block: 'start' });
+  else window.scrollTo({ top: 0 });
 }
 
-for (const tab of tabs) {
-  tab.addEventListener('click', () => openTab(tab.getAttribute('aria-controls'), { updateUrl: true }));
-}
-
-document.querySelector('.tabs').addEventListener('keydown', event => {
-  const index = tabs.indexOf(event.target);
-  if (index < 0) return;
-  const next = {
-    ArrowLeft: (index + 1) % tabs.length,
-    ArrowRight: (index + tabs.length - 1) % tabs.length,
-    Home: 0, End: tabs.length - 1
-  }[event.key];
-  if (next === undefined) return;
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  const route = link.hash.slice(1);
+  if (!views.has(route) && !Object.hasOwn(sections, route)) return;
   event.preventDefault();
-  openTab(sectionIds[next], { focus: true, updateUrl: true });
+  if (drawer.open) drawer.close();
+  if (link.hash !== location.hash) history.pushState(null, '', link.hash);
+  showRoute(route, true);
 });
 
-document.querySelector('[data-open-tab]').addEventListener('click', event => {
-  openTab(event.currentTarget.dataset.openTab, { focus: true, updateUrl: true });
+window.addEventListener('hashchange', () => {
+  const route = location.hash.slice(1);
+  if (route !== 'main') showRoute(route, true);
 });
 
-window.addEventListener('hashchange', () => openTab(location.hash.slice(1)));
+menuButton.addEventListener('click', () => {
+  drawer.showModal();
+  menuButton.setAttribute('aria-expanded', 'true');
+});
+byId('close-menu').addEventListener('click', () => drawer.close());
+drawer.addEventListener('close', () => menuButton.setAttribute('aria-expanded', 'false'));
+const desktop = matchMedia('(min-width: 801px)');
+desktop.addEventListener('change', event => { if (event.matches && drawer.open) drawer.close(); });
 
 function renderPeriod() {
+  byId('overview-status').textContent = periods[periodIndex]?.label ?? 'در انتظار نخستین سنجش';
   renderScores();
   renderAttention();
   renderIndicators();
@@ -206,6 +228,10 @@ periodSelect.addEventListener('change', () => {
   renderPeriod();
 });
 for (const key of ['mission', 'dimension']) byId(key).addEventListener('change', renderIndicators);
+byId('indicator-search').addEventListener('input', renderIndicators);
 renderRoadmap();
 renderPeriod();
-openTab(location.hash.slice(1));
+showRoute(location.hash.slice(1));
+if (Object.hasOwn(sections, location.hash.slice(1))) {
+  requestAnimationFrame(() => byId(location.hash.slice(1))?.scrollIntoView({ block: 'start' }));
+}
