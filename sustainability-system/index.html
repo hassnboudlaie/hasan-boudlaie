@@ -7,14 +7,14 @@
   <meta name="description" content="سامانهٔ پایداری وزارت تعاون، کار و رفاه اجتماعی با نقشهٔ راه، داشبورد و شناسنامهٔ شاخص‌ها.">
   <title>سامانهٔ پایداری وزارت تعاون، کار و رفاه اجتماعی | HB Hub</title>
   <link rel="icon" href="../sustainability-intake/ministry-profile.jpg">
-  <link rel="stylesheet" href="style.css?v=7">
-  <script type="module" src="app.js?v=4"></script>
+  <link rel="stylesheet" href="style.css?v=8">
+  <script type="module" src="app.js?v=5"></script>
 </head>
 <body>
   <a class="skip" href="#main">رفتن به محتوا</a>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="#roadmap" aria-label="سامانهٔ پایداری وزارت تعاون، کار و رفاه اجتماعی؛ نقشهٔ راه">
+      <a class="brand" href="#home" aria-label="سامانهٔ پایداری وزارت تعاون، کار و رفاه اجتماعی؛ خانه">
         <span class="brand-copy"><strong>سامانهٔ پایداری</strong><span>وزارت تعاون، کار و رفاه اجتماعی</span></span>
         <span class="brand-mark"><img src="../sustainability-intake/ministry-profile.jpg" width="92" height="92" alt="نشان وزارت تعاون، کار و رفاه اجتماعی"></span>
       </a>
@@ -25,7 +25,8 @@
     <aside class="sidebar" aria-label="دسترسی‌های سامانه">
       <div class="workspace-label">راهبری پایداری</div>
       <nav class="side-nav" aria-label="مسیرهای اصلی">
-        <a href="#roadmap" data-view="roadmap" aria-current="page"><span class="nav-icon route" aria-hidden="true"></span>نقشهٔ راه</a>
+        <a href="#home" data-view="home" aria-current="page"><span class="nav-icon house" aria-hidden="true"></span>خانه</a>
+        <a href="#roadmap" data-view="roadmap"><span class="nav-icon route" aria-hidden="true"></span>نقشهٔ راه</a>
         <a href="#overview" data-view="overview"><span class="nav-icon grid" aria-hidden="true"></span>داشبورد</a>
         <a href="#indicators" data-view="indicators"><span class="nav-icon list" aria-hidden="true"></span>شاخص‌ها</a>
       </nav>
@@ -37,7 +38,15 @@
     </aside>
     <main class="shell" id="main">
       <noscript><p class="notice">برای دیدن بخش‌های تعاملی، جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
-      <section id="roadmap" class="view" aria-labelledby="roadmap-title">
+      <section id="home" class="view home-view" aria-labelledby="home-title">
+        <div class="home-welcome">
+          <p class="eyebrow">فضای راهبری پروژه</p>
+          <h1 id="home-title" tabindex="-1">ارزیابی و پایش پایداری</h1>
+          <p>مراحل پروژه و شاخص‌های سنجش را ببینید. یافته‌ها پس از سنجش در داشبورد نمایش داده می‌شوند.</p>
+          <a class="home-start" href="#roadmap">مشاهدهٔ نقشهٔ راه <span aria-hidden="true">←</span></a>
+        </div>
+      </section>
+      <section id="roadmap" class="view" aria-labelledby="roadmap-title" hidden>
         <div class="view-hero">
           <div class="view-copy">
             <p class="eyebrow">برنامهٔ ارزیابی</p>
@@ -63,6 +72,7 @@
               <div><dt>تحویل‌دادنی‌ها</dt><dd>الگو و نقشهٔ اختیارات، گزارش مدیریتی وضع موجود، و بستهٔ داشبورد و پایش آزمایشی.</dd></div>
               <div><dt>مبنای این بخش</dt><dd>بخش‌های دامنه، الگو و زمان‌بندی پروپوزال. پرسشنامه، سؤال‌های ۱ تا ۵ و ۲۶ تا ۲۸.</dd></div>
             </dl>
+            <a class="text-button" href="../sustainability-intake/">پرسشنامهٔ نیازسنجی <span aria-hidden="true">↗</span></a>
           </div>
         </details>
       </section>
@@ -128,25 +138,12 @@
 
   <nav class="bottom-nav" aria-label="نوار ثابت سامانه">
     <div class="bottom-inner">
-      <a href="#roadmap" data-view="roadmap" aria-current="page" aria-label="نقشهٔ راه"><span class="nav-icon route" aria-hidden="true"></span><span>نقشه</span></a>
+      <a href="#home" data-view="home" aria-current="page"><span class="nav-icon house" aria-hidden="true"></span><span>خانه</span></a>
+      <a href="#roadmap" data-view="roadmap" aria-label="نقشهٔ راه"><span class="nav-icon route" aria-hidden="true"></span><span>نقشه</span></a>
       <a href="#overview" data-view="overview" aria-label="داشبورد پایش"><span class="nav-icon grid" aria-hidden="true"></span><span>پایش</span></a>
       <a href="#indicators" data-view="indicators" aria-label="شاخص‌ها و شناسنامه‌ها"><span class="nav-icon list" aria-hidden="true"></span><span>شاخص</span></a>
-      <button id="open-menu" type="button" aria-haspopup="dialog" aria-controls="mobile-menu" aria-expanded="false"><span class="nav-icon menu" aria-hidden="true"></span><span>منو</span></button>
     </div>
   </nav>
 
-  <dialog id="mobile-menu" aria-labelledby="menu-title">
-    <div class="drawer-header"><h2 id="menu-title">دسترسی‌های سامانه</h2><button type="button" id="close-menu" aria-label="بستن منو" autofocus>×</button></div>
-    <nav class="side-nav" aria-label="مسیرهای اصلی تلفن همراه">
-      <a href="#roadmap" data-view="roadmap"><span class="nav-icon route" aria-hidden="true"></span>نقشهٔ راه</a>
-      <a href="#overview" data-view="overview"><span class="nav-icon grid" aria-hidden="true"></span>داشبورد</a>
-      <a href="#indicators" data-view="indicators"><span class="nav-icon list" aria-hidden="true"></span>شاخص‌ها</a>
-    </nav>
-    <div class="side-secondary">
-      <a href="#scope">دامنه و چارچوب پروژه</a>
-      <a href="#method">روش محاسبهٔ ایندکس</a>
-      <a href="../sustainability-intake/">پرسشنامهٔ نیازسنجی <span aria-hidden="true">↗</span></a>
-    </div>
-  </dialog>
 </body>
 </html>

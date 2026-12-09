@@ -178,15 +178,13 @@ function renderRoadmap() {
   }));
 }
 
-const views = new Set(['roadmap', 'overview', 'indicators']);
+const views = new Set(['home', 'roadmap', 'overview', 'indicators']);
 const sections = { scope: 'roadmap', method: 'overview' };
 const destinations = [...document.querySelectorAll('[data-view]')];
-const drawer = byId('mobile-menu');
-const menuButton = byId('open-menu');
 
 function showRoute(hash, moveFocus = false) {
   const section = Object.hasOwn(sections, hash) ? sections[hash] : null;
-  const active = section ?? (views.has(hash) ? hash : 'roadmap');
+  const active = section ?? (views.has(hash) ? hash : 'home');
 
   for (const id of views) byId(id).hidden = id !== active;
   for (const link of destinations) {
@@ -208,7 +206,6 @@ document.addEventListener('click', event => {
   const route = link.hash.slice(1);
   if (!views.has(route) && !Object.hasOwn(sections, route)) return;
   event.preventDefault();
-  if (drawer.open) drawer.close();
   if (link.hash !== location.hash) history.pushState(null, '', link.hash);
   if (route === 'indicators' && (link.dataset.missionFilter || link.closest('#overview'))) {
     byId('mission').value = Object.hasOwn(missions, link.dataset.missionFilter) ? link.dataset.missionFilter : 'all';
@@ -224,14 +221,6 @@ window.addEventListener('hashchange', () => {
   if (route !== 'main') showRoute(route, true);
 });
 
-menuButton.addEventListener('click', () => {
-  drawer.showModal();
-  menuButton.setAttribute('aria-expanded', 'true');
-});
-byId('close-menu').addEventListener('click', () => drawer.close());
-drawer.addEventListener('close', () => menuButton.setAttribute('aria-expanded', 'false'));
-const desktop = matchMedia('(min-width: 801px)');
-desktop.addEventListener('change', event => { if (event.matches && drawer.open) drawer.close(); });
 
 function renderPeriod() {
   byId('overview-status').textContent = periods[periodIndex]?.label ?? 'در انتظار نخستین سنجش';
