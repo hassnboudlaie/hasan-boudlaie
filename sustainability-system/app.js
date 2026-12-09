@@ -1,0 +1,187 @@
+import { periods, missions, dimensions, indicators, roadmap } from './data.js';
+import { normalize, calculateIndex } from './model.js';
+
+const byId = id => document.getElementById(id);
+const number = new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 1 });
+const whole = new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 0 });
+const allScores = periods.map((_, index) => calculateIndex(indicators, index));
+const periodSelect = byId('period');
+let periodIndex = periods.length - 1;
+
+function element(tag, classes, content) {
+  const node = document.createElement(tag);
+  if (classes) node.className = classes;
+  if (content !== undefined) node.textContent = content;
+  return node;
+}
+
+const scoreText = score => score === null ? 'دادهٔ ناکافی' : whole.format(score);
+const metricText = (value, unit) => value === null ? 'دادهٔ ناکافی' : `${number.format(value)} ${unit}`;
+
+function scoreCard(title, value, note, primary = false) {
+  const card = element('article', primary ? 'score primary' : 'score');
+  const label = element('strong', value === null ? 'empty' : '', scoreText(value));
+  card.append(element('h3', '', title), label, element('p', '', note));
+  return card;
+}
+
+function renderScores() {
+  const score = allScores[periodIndex];
+  const count = part => `${whole.format(part.present)} از ${whole.format(part.count)} شاخص دارای داده`;
+  byId('scores').replaceChildren(
+    scoreCard('ایندکس پایداری', score.score, 'امتیاز نمونه از ۱۰۰', true),
+    scoreCard(dimensions.internal, score.internal.score, count(score.internal)),
+    scoreCard(dimensions.outcomes, score.outcomes.score, count(score.outcomes)),
+    scoreCard('پوشش داده', score.count ? 100 * score.present / score.count : null, `درصد · ${count(score)}`)
+  );
+  byId('trend').replaceChildren(...periods.map((period, index) => {
+    const row = element('div', 'trend-row');
+    if (index === periodIndex) row.setAttribute('aria-current', 'true');
+    const track = element('div', 'bar-track');
+    track.setAttribute('aria-hidden', 'true');
+    const bar = element('span');
+    bar.style.width = `${allScores[index].score ?? 0}%`;
+    track.append(bar);
+    row.append(element('span', '', period.label), track,
+      element('span', 'trend-number', scoreText(allScores[index].score)));
+    return row;
+  }));
+}
+
+function renderAttention() {
+  const alerts = indicators.flatMap(item => {
+    const score = normalize(item.values[periodIndex], item.weak, item.target);
+    if (score === null) return [{ item, text: item.criticalBelow ? 'دادهٔ حیاتی در دسترس نیست' : 'دادهٔ ناکافی', style: 'unavailable' }];
+    if (Number.isFinite(item.criticalBelow) && score < item.criticalBelow) return [{ item, text: 'هشدار خدمت', style: 'alert' }];
+    return [];
+  });
+  const host = byId('attention');
+  if (!alerts.length) {
+    host.replaceChildren(element('p', 'quiet', 'در این دورهٔ نمونه، هشدار یا خلأ دادهٔ قابل پیگیری ثبت نشده است.'));
+    return;
+  }
+  host.replaceChildren(...alerts.map(({ item, text, style }) => {
+    const row = element('article', 'attention-item');
+    const title = element('strong', '', item.title);
+    title.append(element('span', `status-pill ${style}`, text));
+    row.append(title, element('p', '', item.action));
+    return row;
+  }));
+}
+
+function definitionList(fields, className) {
+  const list = element('dl', className);
+  for (const [label, value] of fields) {
+    const item = element('div');
+    item.append(element('dt', '', label), element('dd', '', value));
+    list.append(item);
+  }
+  return list;
+}
+
+function renderIndicators() {
+  const mission = byId('mission').value;
+  const dimension = byId('dimension').value;
+  const items = indicators.filter(item => (mission === 'all' || item.mission === mission) &&
+    (dimension === 'all' || item.dimension === dimension));
+  byId('indicator-period').textContent = periods[periodIndex].label;
+  byId('indicator-count').textContent = `${whole.format(items.length)} شاخص`;
+  byId('indicator-list').replaceChildren(...items.map(item => {
+    const details = element('details', 'indicator');
+    details.name = 'indicator';
+    const value = item.values[periodIndex];
+    const summary = element('summary');
+    summary.append(element('strong', '', item.title), element('span', 'metric-value', metricText(value, item.unit)));
+    const body = element('div', 'indicator-body');
+    body.append(definitionList([
+      ['مأموریت و بُعد', `${missions[item.mission]} · ${dimensions[item.dimension]}`],
+      ['تعریف سنجش', item.definition],
+      ['حد ضعیف و هدف نمونه', `${metricText(item.weak, item.unit)} · ${metricText(item.target, item.unit)}`],
+      ['امتیاز از ۱۰۰', scoreText(normalize(value, item.weak, item.target))],
+      ['منبع پیشنهادی', item.source],
+      ['نقش مسئول', item.owner],
+      ['اقدام قابل بررسی', item.action]
+    ], 'sheet'));
+    details.append(summary, body);
+    return details;
+  }));
+  if (!items.length) byId('indicator-list').append(element('p', 'notice', 'با این ترکیب فیلتر، شاخصی برای نمایش وجود ندارد.'));
+}
+
+function renderRoadmap() {
+  byId('roadmap-steps').replaceChildren(...roadmap.map((phase, index) => {
+    const details = element('details', 'road-step');
+    details.name = 'roadmap';
+    details.open = index === 0;
+    const summary = element('summary');
+    summary.append(element('span', 'step-index', whole.format(index + 1)),
+      element('strong', 'road-title', phase.title), element('span', 'road-time', phase.time));
+    const body = element('div', 'road-body');
+    body.append(element('p', '', phase.description), definitionList([
+      ['مسئول پیشنهادی', phase.owner], ['خروجی', phase.output],
+      ['معیار عبور', phase.gate], ['پیش‌نیاز', phase.dependency]
+    ], 'road-fields'));
+    details.append(summary, body);
+    return details;
+  }));
+}
+
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const sectionIds = tabs.map(tab => tab.getAttribute('aria-controls'));
+
+function openTab(requested, { focus = false, updateUrl = false } = {}) {
+  const active = sectionIds.includes(requested) ? requested : 'overview';
+  for (const tab of tabs) {
+    const id = tab.getAttribute('aria-controls');
+    const selected = id === active;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    byId(id).hidden = !selected;
+    if (selected && focus) tab.focus();
+  }
+  if (updateUrl && location.hash !== '#' + active) history.pushState(null, '', '#' + active);
+}
+
+for (const tab of tabs) {
+  tab.addEventListener('click', () => openTab(tab.getAttribute('aria-controls'), { updateUrl: true }));
+}
+
+document.querySelector('.tabs').addEventListener('keydown', event => {
+  const index = tabs.indexOf(event.target);
+  if (index < 0) return;
+  const next = {
+    ArrowLeft: (index + 1) % tabs.length,
+    ArrowRight: (index + tabs.length - 1) % tabs.length,
+    Home: 0, End: tabs.length - 1
+  }[event.key];
+  if (next === undefined) return;
+  event.preventDefault();
+  openTab(sectionIds[next], { focus: true, updateUrl: true });
+});
+
+document.querySelector('[data-open-tab]').addEventListener('click', event => {
+  openTab(event.currentTarget.dataset.openTab, { focus: true, updateUrl: true });
+});
+
+window.addEventListener('hashchange', () => openTab(location.hash.slice(1)));
+
+function renderPeriod() {
+  renderScores();
+  renderAttention();
+  renderIndicators();
+}
+
+for (const period of periods) {
+  const option = element('option', '', period.label);
+  option.value = period.id;
+  periodSelect.append(option);
+}
+periodSelect.value = periods[periodIndex].id;
+periodSelect.addEventListener('change', () => {
+  periodIndex = periods.findIndex(period => period.id === periodSelect.value);
+  renderPeriod();
+});
+for (const key of ['mission', 'dimension']) byId(key).addEventListener('change', renderIndicators);
+renderRoadmap();
+renderPeriod();
+openTab(location.hash.slice(1));

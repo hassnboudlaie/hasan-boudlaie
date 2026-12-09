@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122b2b">
+  <meta name="description" content="پیش‌نمایش سامانهٔ پایداری وزارت تعاون، کار و رفاه اجتماعی با داشبورد، شناسنامهٔ شاخص‌ها و نقشهٔ راه اجرا.">
+  <title>سامانهٔ پایداری وزارت | HB Hub</title>
+  <link rel="icon" href="../hub/icon.svg">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script type="module" src="app.js?v=1"></script>
+</head>
+<body>
+  <a class="skip" href="#main">رفتن به محتوا</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="../hub/" aria-label="بازگشت به HB Hub"><span class="brand-mark" dir="ltr">HB</span><span dir="ltr">HB Hub</span></a>
+      <a class="back" href="../">وب‌سایت حسن بودلایی <span aria-hidden="true">↖</span></a>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="ministry">وزارت تعاون، کار و رفاه اجتماعی</p>
+        <h1 id="title">سامانهٔ پایداری وزارت</h1>
+        <p>وضعیت پایداری را ببینید، به شواهد هر شاخص برسید و مسیر بهبود را دنبال کنید.</p>
+        <span class="demo"><span aria-hidden="true"></span> پیش‌نمایش با داده‌های نمونه</span>
+      </div>
+      <div class="hero-mark" aria-hidden="true">
+        <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
+        <span class="orbit orbit-three"></span><span class="orbit-core"></span>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="بخش‌های سامانه" role="tablist">
+      <button id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="overview">داشبورد</button>
+      <button id="tab-indicators" type="button" role="tab" aria-selected="false" aria-controls="indicators" tabindex="-1">شاخص‌ها</button>
+      <button id="tab-roadmap" type="button" role="tab" aria-selected="false" aria-controls="roadmap" tabindex="-1">نقشهٔ راه</button>
+    </nav>
+
+    <noscript><p class="notice">برای دیدن داشبورد و شاخص‌های تعاملی، جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
+    <section id="overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
+      <div class="section-head">
+        <div><h2>وضعیت در یک نگاه</h2><p>دامنهٔ پیش‌نمایش، ستاد و مراکز مستقل وزارتخانه است.</p></div>
+        <label class="filter"><span>دورهٔ نمونه</span><select id="period"></select></label>
+      </div>
+      <div class="score-grid" id="scores" aria-live="polite"></div>
+      <div class="overview-grid">
+        <section class="panel" aria-labelledby="trend-title">
+          <div class="panel-head"><div><h3 id="trend-title">روند ایندکس پایداری</h3><p>مقیاس صفر تا صد · داده‌های نمونه</p></div></div>
+          <div id="trend"></div>
+        </section>
+        <section class="panel" aria-labelledby="attention-title">
+          <div class="panel-head"><div><h3 id="attention-title">نیازمند پیگیری</h3><p>از وضعیت شاخص تا اقدام بعدی</p></div></div>
+          <div id="attention"></div>
+          <button class="text-button" type="button" data-open-tab="indicators">مشاهدهٔ شاخص‌ها <span aria-hidden="true">←</span></button>
+        </section>
+      </div>
+      <details class="method">
+        <summary>امتیاز و پوشش داده چطور محاسبه می‌شوند؟</summary>
+        <div>
+          <p>هر شاخص بر اساس فاصلهٔ مقدار مشاهده‌شده از حد عملکرد ضعیف و هدف مطلوب، امتیازی بین صفر تا صد می‌گیرد. در شاخص‌هایی مانند مدت اختلال، مقدار کمتر امتیاز بالاتری دارد.</p>
+          <p>ایندکس، میانگین دو زیرامتیاز پایداری درونی و پایداری نتایج است. هر زیرامتیاز در این پیش‌نمایش به دادهٔ معتبر برای دست‌کم ۸۰٪ وزن شاخص‌ها و همهٔ شاخص‌های حیاتی نیاز دارد. هشدار خدمت حیاتی جداگانه دیده می‌شود.</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="indicators" role="tabpanel" aria-labelledby="tab-indicators" tabindex="0" hidden>
+      <div class="section-head"><div><h2>شاخص‌ها و شناسنامه‌ها</h2><p>برای دیدن روش سنجش، منبع و اقدام بعدی، هر شاخص را باز کنید.</p></div><span class="context" id="indicator-period"></span></div>
+      <div class="filters">
+        <label class="filter"><span>مأموریت</span><select id="mission"><option value="all">همهٔ مأموریت‌ها</option><option value="work">کار و اشتغال</option><option value="coop">تعاون</option><option value="welfare">رفاه و تأمین اجتماعی</option><option value="shared">محورهای مشترک ستاد</option></select></label>
+        <label class="filter"><span>بُعد پایداری</span><select id="dimension"><option value="all">همهٔ ابعاد</option><option value="internal">پایداری درونی</option><option value="outcomes">پایداری نتایج</option></select></label>
+      </div>
+      <p class="count" id="indicator-count" aria-live="polite"></p>
+      <div class="indicator-list" id="indicator-list"></div>
+    </section>
+
+    <section id="roadmap" role="tabpanel" aria-labelledby="tab-roadmap" tabindex="0" hidden>
+      <div class="section-head"><div><h2>نقشهٔ راه اجرا</h2><p>زمان‌بندی پیشنهادی از زمان تأیید دامنه و دسترسی به داده.</p></div><span class="context">پایلوت ۱۰ هفته‌ای</span></div>
+      <div class="roadmap" id="roadmap-steps"></div>
+      <section class="panel cycle-panel" aria-labelledby="cycle-title">
+        <h3 id="cycle-title">چرخهٔ بهبود بعد از راه‌اندازی</h3>
+        <ol class="cycle"><li>تعریف شاخص</li><li>آزمون داده</li><li>سنجش پایه</li><li>اقدام اصلاحی</li><li>سنجش دوباره</li><li>بازنگری شاخص</li></ol>
+        <p>پایش عملیاتی ماهانه، مرور اقدام‌ها فصلی و بازنگری شناسنامه‌ها هر شش ماه پیشنهاد شده است.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer class="shell footer"><span>پیش‌نمایش مشاوره‌ای <bdi>HB Hub</bdi></span><a href="../sustainability-intake/">پرسشنامهٔ نیازسنجی پایداری <span aria-hidden="true">←</span></a></footer>
+</body>
+</html>
