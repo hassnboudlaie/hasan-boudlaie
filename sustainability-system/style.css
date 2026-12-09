@@ -271,3 +271,48 @@ html { scroll-padding-block-end: calc(var(--dock-space) + env(safe-area-inset-bo
   .bottom-inner [data-view="indicators"] > span:last-child { white-space: nowrap; letter-spacing: -.038em; }
 }
 @media print { body { padding: 0; background: white; } }
+
+/* Dashboard graphics: a frame and an unsegmented ring do not imply values. */
+#overview .view-hero { background: radial-gradient(ellipse at 86% 0%,#24798e 0,transparent 58%),linear-gradient(128deg,#145b86,#0d3056 77%); }
+#overview .view-hero h1 { line-height: 1.17; }
+#overview .score { border-radius: 17px; }
+.dashboard-charts { grid-template-columns: minmax(0,1.52fr) minmax(0,1fr); margin-block: 18px; }
+.dashboard-charts > .panel { position: relative; overflow: clip; }
+.dashboard-charts .trend-panel { color: #eaf5ff; background: linear-gradient(155deg,#153f69,#102d51 75%); border-color: #244b74; }
+.dashboard-charts .trend-panel h3 { color: #fff; }
+.dashboard-charts .trend-panel .panel-head p { color: #d3ecf8; }
+.dashboard-charts .trend-panel .chart-glyph { color: #d4fffc; background: #255975; }
+.chart-glyph { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 14px; font-size: 30px; line-height: 1; background: #dbeff6; color: #175873; }
+.chart-placeholder { position: relative; min-height: 237px; display: grid; place-items: center; text-align: center; padding: 18px; background: #122e50; border: 1px solid #6889aa; color: #e4f0fa; }
+.chart-grid { position: absolute; inset: 14px; border-inline-start: 2px solid #7d9bb9; border-block-end: 2px solid #7d9bb9; opacity: .7;
+  background: repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),#6282a75e calc(25% - 1px) 25%),
+              repeating-linear-gradient(to left,transparent 0 calc(25% - 1px),#6282a744 calc(25% - 1px) 25%); }
+.chart-message { position: relative; background: #102c4cf5; border: 1px solid #416284; border-radius: 14px; padding: 12px 14px; max-width: 430px; }
+#overview .chart-placeholder strong { color: #fff; }
+.chart-placeholder p { margin-block-start: 6px; }
+.coverage-panel { background: linear-gradient(160deg,#fff,#edf8f7); }
+#coverage-chart { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.coverage-ring { width: clamp(119px,16vw,172px); aspect-ratio: 1; border-radius: 50%; border: 15px solid #b5cdd7; box-shadow: 0 0 0 5px #e0edf1 inset; }
+.coverage-ring.measured { border: 0; background: conic-gradient(#146e63 0 var(--coverage),#b5cdd7 var(--coverage) 100%); position: relative; }
+.coverage-ring.measured::after { content: ""; position: absolute; inset: 15px; border-radius: 50%; background: #f0f9f8; }
+.coverage-caption strong { color: var(--teal-text); }
+.coverage-caption p { color: var(--muted); font-size: 26px; }
+.mission-panel { margin-block-end: 18px; }
+.mission-tiles { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.mission-tile { min-width: 0; display: grid; justify-items: start; align-content: start; gap: 8px; padding: 15px; border-radius: 15px; border: 1px solid #bad7e5; border-block-start: 4px solid #478bba; color: #174e74; background: #e9f4fc; line-height: 1.45; }
+.mission-tile > span:not(.chart-glyph) { font-size: 26px; }
+.mission-tile.coop { color: var(--teal-text); background: var(--teal-paper); border-color: #a4cebd; border-block-start-color: #358d74; }
+.mission-tile.welfare { color: var(--violet-text); background: var(--violet-paper); border-color: #cbbce4; border-block-start-color: #8663b3; }
+.mission-tile.coop .chart-glyph { background: #c6e8d8; color: var(--teal-text); }
+.mission-tile.welfare .chart-glyph { background: #e3d8f6; color: var(--violet-text); }
+.mission-action { font-weight: 780; text-decoration: underline; text-underline-offset: .17em; }
+#overview .attention-panel { border-inline-start: 5px solid #c69346; background: #fffaf0; }
+@media (max-width: 1120px) { .mission-tiles { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 800px) { .dashboard-charts { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 520px) {
+  .chart-placeholder { padding: 13px; }
+  .chart-message { padding: 8px; }
+  .dashboard-charts .chart-glyph { display: none; }
+}
+
+@media (min-width: 1130px) { #overview .score-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }

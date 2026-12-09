@@ -7,8 +7,8 @@
   <meta name="description" content="سامانهٔ پایداری وزارت تعاون، کار و رفاه اجتماعی با نقشهٔ راه، داشبورد و شناسنامهٔ شاخص‌ها.">
   <title>سامانهٔ پایداری وزارت | HB Hub</title>
   <link rel="icon" href="../sustainability-intake/ministry-profile.jpg">
-  <link rel="stylesheet" href="style.css?v=5">
-  <script type="module" src="app.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=6">
+  <script type="module" src="app.js?v=4"></script>
 </head>
 <body>
   <a class="skip" href="#main">رفتن به محتوا</a>
@@ -78,17 +78,29 @@
           <label class="filter" id="period-filter" hidden><span>دورهٔ سنجش</span><select id="period"></select></label>
         </div>
         <div class="score-grid" id="scores" aria-live="polite"></div>
-        <div class="overview-grid">
+        <div class="overview-grid dashboard-charts">
           <section class="panel trend-panel" aria-labelledby="trend-title">
-            <div class="panel-head"><div><h3 id="trend-title">روند ایندکس پایداری</h3><p>مقیاس صفر تا صد</p></div></div>
+            <div class="panel-head"><div><h3 id="trend-title">روند ایندکس پایداری</h3><p>مقایسهٔ دوره‌های سنجش</p></div><span class="chart-glyph" aria-hidden="true">↗</span></div>
             <div id="trend"></div>
           </section>
-          <section class="panel attention-panel" aria-labelledby="attention-title">
-            <div class="panel-head"><div><h3 id="attention-title">نیازمند پیگیری</h3><p>آمادگی داده و تداوم خدمات حیاتی</p></div></div>
-            <div id="attention"></div>
-            <a class="text-button" href="#indicators">مشاهدهٔ شاخص‌ها <span aria-hidden="true">←</span></a>
+          <section class="panel coverage-panel" aria-labelledby="coverage-title">
+            <div class="panel-head"><div><h3 id="coverage-title">پوشش داده</h3><p>شاخص‌های دارای شاهد معتبر</p></div></div>
+            <div id="coverage-chart"></div>
           </section>
         </div>
+        <section class="panel mission-panel" aria-labelledby="mission-title">
+          <div class="panel-head"><div><h3 id="mission-title">سه مأموریت وزارتخانه</h3><p>برای دیدن شناسنامه‌های هر حوزه، همان کارت را انتخاب کنید.</p></div></div>
+          <div class="mission-tiles">
+              <a class="mission-tile work" href="#indicators" data-mission-filter="work"><span class="chart-glyph" aria-hidden="true">◈</span><strong>کار و اشتغال</strong><span>تداوم خدمات کار و پیامدهای اشتغال و ایمنی</span><span class="mission-action">مشاهدهٔ شاخص‌ها <span aria-hidden="true">←</span></span></a>
+              <a class="mission-tile coop" href="#indicators" data-mission-filter="coop"><span class="chart-glyph" aria-hidden="true">◇</span><strong>تعاون</strong><span>دوام فعالیت تعاونی‌ها و دسترسی به خدمات</span><span class="mission-action">مشاهدهٔ شاخص‌ها <span aria-hidden="true">←</span></span></a>
+              <a class="mission-tile welfare" href="#indicators" data-mission-filter="welfare"><span class="chart-glyph" aria-hidden="true">✦</span><strong>رفاه و تأمین اجتماعی</strong><span>تداوم خدمات و پوشش حمایت اجتماعی</span><span class="mission-action">مشاهدهٔ شاخص‌ها <span aria-hidden="true">←</span></span></a>
+          </div>
+        </section>
+        <section class="panel attention-panel" aria-labelledby="attention-title">
+          <div class="panel-head"><div><h3 id="attention-title">نیازمند پیگیری</h3><p>آمادگی داده و تداوم خدمات حیاتی</p></div></div>
+          <div id="attention"></div>
+          <a class="text-button" href="#indicators">مشاهدهٔ همهٔ شاخص‌ها <span aria-hidden="true">←</span></a>
+        </section>
         <details class="method" id="method">
           <summary>روش سنجش ایندکس و کفایت داده</summary>
           <div>

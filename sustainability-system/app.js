@@ -25,18 +25,37 @@ function scoreCard(title, value, note, primary = false) {
   return card;
 }
 
+function renderCoverage(score) {
+  const panel = byId('coverage-chart');
+  const percent = score?.count ? 100 * score.present / score.count : null;
+  const ring = element('div', 'coverage-ring');
+  ring.setAttribute('aria-hidden', 'true');
+  if (percent !== null) {
+    ring.classList.add('measured');
+    ring.style.setProperty('--coverage', `${percent}%`);
+  }
+  const caption = element('div', 'coverage-caption');
+  caption.append(element('strong', '', percent === null ? 'سنجش نشده' : `${whole.format(percent)}٪`),
+    element('p', '', percent === null ? 'پس از ثبت یک دورهٔ سنجش نمایش داده می‌شود.' : `${whole.format(score.present)} از ${whole.format(score.count)} شاخص دارای داده`));
+  panel.replaceChildren(ring, caption);
+}
+
 function renderScores() {
   const score = allScores[periodIndex];
+  renderCoverage(score);
   if (!score) {
     byId('scores').replaceChildren(
       scoreCard('ایندکس پایداری', null, 'در انتظار دادهٔ معتبر', true),
       scoreCard(dimensions.internal, null, 'منابع و تداوم خدمات'),
-      scoreCard(dimensions.outcomes, null, 'نتایج و دسترسی به خدمات'),
-      scoreCard('پوشش داده', null, 'دورهٔ سنجش ثبت نشده است')
+      scoreCard(dimensions.outcomes, null, 'نتایج و دسترسی به خدمات')
     );
-    const message = element('div', 'empty-trend');
-    message.append(element('strong', '', 'روند هنوز در دسترس نیست'),
+    const message = element('div', 'empty-trend chart-placeholder');
+    const plot = element('div', 'chart-grid');
+    plot.setAttribute('aria-hidden', 'true');
+    const text = element('div', 'chart-message');
+    text.append(element('strong', '', 'هنوز داده‌ای ثبت نشده'),
       element('p', '', 'روند پس از ثبت سنجش‌های قابل مقایسه نمایش داده می‌شود.'));
+    message.append(plot, text);
     byId('trend').replaceChildren(message);
     return;
   }
@@ -44,8 +63,7 @@ function renderScores() {
   byId('scores').replaceChildren(
     scoreCard('ایندکس پایداری', score.score, 'امتیاز از ۱۰۰', true),
     scoreCard(dimensions.internal, score.internal.score, count(score.internal)),
-    scoreCard(dimensions.outcomes, score.outcomes.score, count(score.outcomes)),
-    scoreCard('پوشش داده', score.count ? 100 * score.present / score.count : null, `درصد · ${count(score)}`)
+    scoreCard(dimensions.outcomes, score.outcomes.score, count(score.outcomes))
   );
   byId('trend').replaceChildren(...periods.map((period, index) => {
     const row = element('div', 'trend-row');
@@ -192,6 +210,12 @@ document.addEventListener('click', event => {
   event.preventDefault();
   if (drawer.open) drawer.close();
   if (link.hash !== location.hash) history.pushState(null, '', link.hash);
+  if (route === 'indicators' && (link.dataset.missionFilter || link.closest('#overview'))) {
+    byId('mission').value = Object.hasOwn(missions, link.dataset.missionFilter) ? link.dataset.missionFilter : 'all';
+    byId('dimension').value = 'all';
+    byId('indicator-search').value = '';
+    renderIndicators();
+  }
   showRoute(route, true);
 });
 
