@@ -21,7 +21,8 @@ const metricText = (value, unit) => Number.isFinite(value) ? `${number.format(va
 function scoreCard(title, value, note, primary = false) {
   const card = element('article', primary ? 'score primary' : 'score');
   const label = element('strong', value === null ? 'empty' : '', value === null && periodIndex >= 0 ? 'دادهٔ ناکافی' : scoreText(value));
-  card.append(element('h3', '', title), label, element('p', '', note));
+  card.append(element('h3', '', title), label);
+  if (note) card.append(element('p', '', note));
   return card;
 }
 
@@ -35,8 +36,8 @@ function renderCoverage(score) {
     ring.style.setProperty('--coverage', `${percent}%`);
   }
   const caption = element('div', 'coverage-caption');
-  caption.append(element('strong', '', percent === null ? 'سنجش نشده' : `${whole.format(percent)}٪`),
-    element('p', '', percent === null ? 'پس از ثبت یک دورهٔ سنجش نمایش داده می‌شود.' : `${whole.format(score.present)} از ${whole.format(score.count)} شاخص دارای داده`));
+  caption.append(element('strong', '', percent === null ? 'سنجش نشده' : `${whole.format(percent)}٪`));
+  if (percent !== null) caption.append(element('p', '', `${whole.format(score.present)} از ${whole.format(score.count)} شاخص دارای داده`));
   panel.replaceChildren(ring, caption);
 }
 
@@ -45,7 +46,7 @@ function renderScores() {
   renderCoverage(score);
   if (!score) {
     byId('scores').replaceChildren(
-      scoreCard('ایندکس پایداری', null, 'در انتظار دادهٔ معتبر', true),
+      scoreCard('ایندکس پایداری', null, '', true),
       scoreCard(dimensions.internal, null, 'منابع و تداوم خدمات'),
       scoreCard(dimensions.outcomes, null, 'نتایج و دسترسی به خدمات')
     );
@@ -53,8 +54,7 @@ function renderScores() {
     const plot = element('div', 'chart-grid');
     plot.setAttribute('aria-hidden', 'true');
     const text = element('div', 'chart-message');
-    text.append(element('strong', '', 'هنوز داده‌ای ثبت نشده'),
-      element('p', '', 'روند پس از ثبت سنجش‌های قابل مقایسه نمایش داده می‌شود.'));
+    text.append(element('strong', '', 'هنوز داده‌ای ثبت نشده'));
     message.append(plot, text);
     byId('trend').replaceChildren(message);
     return;
@@ -96,7 +96,7 @@ function renderAttention() {
     return [];
   });
   if (!alerts.length) {
-    host.replaceChildren(element('p', 'quiet', 'در این دوره، هشدار یا خلأ دادهٔ قابل پیگیری ثبت نشده است.'));
+    host.replaceChildren(element('p', 'quiet', 'هشدار یا خلأ داده ثبت نشده.'));
     return;
   }
   host.replaceChildren(...alerts.map(({ item, text, style }) => {
@@ -157,7 +157,7 @@ function renderIndicators() {
     details.append(summary, body);
     return details;
   }));
-  if (!items.length) byId('indicator-list').append(element('p', 'notice', 'با این ترکیب فیلتر، شاخصی برای نمایش وجود ندارد.'));
+  if (!items.length) byId('indicator-list').append(element('p', 'notice', 'شاخصی با این فیلتر پیدا نشد.'));
 }
 
 function renderRoadmap() {
@@ -169,9 +169,11 @@ function renderRoadmap() {
     summary.append(element('span', 'step-index', whole.format(index + 1)),
       element('strong', 'road-title', phase.title), element('span', 'road-time', phase.time));
     const body = element('div', 'road-body');
-    body.append(element('p', '', phase.description), definitionList([
+    body.append(definitionList([
       ['مسئول پیشنهادی', phase.owner], ['خروجی', phase.output],
-      ['معیار عبور', phase.gate], ['پیش‌نیاز', phase.dependency]
+      ['معیار عبور', phase.gate], ['پیش‌نیاز', phase.dependency],
+      ...(index === 1 ? [['کنترل داده', 'کامل‌بودن، اعتبار و مقایسه‌پذیری']] : []),
+      ...(index === 3 ? [['کنترل پایلوت', 'حساسیت وزن‌ها، کیفیت داده و آزمون با کاربران منتخب']] : [])
     ], 'road-fields'));
     details.append(summary, body);
     return details;
@@ -223,7 +225,7 @@ window.addEventListener('hashchange', () => {
 
 
 function renderPeriod() {
-  byId('overview-status').textContent = periods[periodIndex]?.label ?? 'در انتظار نخستین سنجش';
+  byId('overview-status').textContent = periods[periodIndex]?.label ?? 'در انتظار سنجش';
   renderScores();
   renderAttention();
   renderIndicators();
