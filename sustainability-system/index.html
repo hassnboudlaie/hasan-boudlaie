@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#122b2b">
+  <meta name="theme-color" content="#07335c">
   <meta name="description" content="پیش‌نمایش سامانهٔ پایداری وزارت تعاون، کار و رفاه اجتماعی با داشبورد، شناسنامهٔ شاخص‌ها و نقشهٔ راه اجرا.">
   <title>سامانهٔ پایداری وزارت | HB Hub</title>
   <link rel="icon" href="../hub/icon.svg">
-  <link rel="stylesheet" href="style.css?v=1">
-  <script type="module" src="app.js?v=1"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script type="module" src="app.js?v=2"></script>
 </head>
 <body>
   <a class="skip" href="#main">رفتن به محتوا</a>
@@ -24,11 +24,10 @@
         <p class="ministry">وزارت تعاون، کار و رفاه اجتماعی</p>
         <h1 id="title">سامانهٔ پایداری وزارت</h1>
         <p>وضعیت پایداری را ببینید، به شواهد هر شاخص برسید و مسیر بهبود را دنبال کنید.</p>
-        <span class="demo"><span aria-hidden="true"></span> پیش‌نمایش با داده‌های نمونه</span>
+        <span class="hero-status"><span aria-hidden="true"></span> در انتظار نخستین سنجش</span>
       </div>
-      <div class="hero-mark" aria-hidden="true">
-        <span class="orbit orbit-one"></span><span class="orbit orbit-two"></span>
-        <span class="orbit orbit-three"></span><span class="orbit-core"></span>
+      <div class="hero-identity">
+        <img src="../sustainability-intake/ministry-profile.jpg" width="136" height="136" alt="نشان وزارت تعاون، کار و رفاه اجتماعی">
       </div>
     </section>
 
@@ -41,17 +40,17 @@
     <noscript><p class="notice">برای دیدن داشبورد و شاخص‌های تعاملی، جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
     <section id="overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
       <div class="section-head">
-        <div><h2>وضعیت در یک نگاه</h2><p>دامنهٔ پیش‌نمایش، ستاد و مراکز مستقل وزارتخانه است.</p></div>
-        <label class="filter"><span>دورهٔ نمونه</span><select id="period"></select></label>
+        <div><h2>وضعیت در یک نگاه</h2><p>دامنهٔ سامانه، ستاد و مراکز مستقل وزارتخانه است.</p></div>
+        <label class="filter" id="period-filter" hidden><span>دورهٔ سنجش</span><select id="period"></select></label>
       </div>
       <div class="score-grid" id="scores" aria-live="polite"></div>
       <div class="overview-grid">
         <section class="panel" aria-labelledby="trend-title">
-          <div class="panel-head"><div><h3 id="trend-title">روند ایندکس پایداری</h3><p>مقیاس صفر تا صد · داده‌های نمونه</p></div></div>
+          <div class="panel-head"><div><h3 id="trend-title">روند ایندکس پایداری</h3><p>مقیاس صفر تا صد</p></div></div>
           <div id="trend"></div>
         </section>
         <section class="panel" aria-labelledby="attention-title">
-          <div class="panel-head"><div><h3 id="attention-title">نیازمند پیگیری</h3><p>از وضعیت شاخص تا اقدام بعدی</p></div></div>
+          <div class="panel-head"><div><h3 id="attention-title">نیازمند پیگیری</h3><p>اقدام‌های لازم برای آماده‌سازی داده و پایش</p></div></div>
           <div id="attention"></div>
           <button class="text-button" type="button" data-open-tab="indicators">مشاهدهٔ شاخص‌ها <span aria-hidden="true">←</span></button>
         </section>
@@ -60,7 +59,7 @@
         <summary>امتیاز و پوشش داده چطور محاسبه می‌شوند؟</summary>
         <div>
           <p>هر شاخص بر اساس فاصلهٔ مقدار مشاهده‌شده از حد عملکرد ضعیف و هدف مطلوب، امتیازی بین صفر تا صد می‌گیرد. در شاخص‌هایی مانند مدت اختلال، مقدار کمتر امتیاز بالاتری دارد.</p>
-          <p>ایندکس، میانگین دو زیرامتیاز پایداری درونی و پایداری نتایج است. هر زیرامتیاز در این پیش‌نمایش به دادهٔ معتبر برای دست‌کم ۸۰٪ وزن شاخص‌ها و همهٔ شاخص‌های حیاتی نیاز دارد. هشدار خدمت حیاتی جداگانه دیده می‌شود.</p>
+          <p>ایندکس، میانگین دو زیرامتیاز پایداری درونی و پایداری نتایج است. طبق قاعدهٔ پیشنهادی، هر زیرامتیاز به دادهٔ معتبر برای دست‌کم ۸۰٪ وزن شاخص‌ها و همهٔ شاخص‌های حیاتی نیاز دارد. حدها، هدف‌ها و شاخص‌های حیاتی باید در مرحلهٔ طراحی سنجش تأیید شوند.</p>
         </div>
       </details>
     </section>
@@ -86,6 +85,6 @@
     </section>
   </main>
 
-  <footer class="shell footer"><span>پیش‌نمایش مشاوره‌ای <bdi>HB Hub</bdi></span><a href="../sustainability-intake/">پرسشنامهٔ نیازسنجی پایداری <span aria-hidden="true">←</span></a></footer>
+  <footer class="shell footer"><span>نسخهٔ اولیهٔ سامانه · <bdi>HB Hub</bdi></span><a href="../sustainability-intake/">پرسشنامهٔ نیازسنجی پایداری <span aria-hidden="true">←</span></a></footer>
 </body>
 </html>

@@ -5,7 +5,7 @@ export function normalize(value, weak, target) {
 
 function summarize(items, periodIndex) {
   const valid = items.map(item => ({
-    score: normalize(item.values[periodIndex], item.weak, item.target),
+    score: normalize(item.values?.[periodIndex] ?? null, item.weak, item.target),
     critical: Number.isFinite(item.criticalBelow)
   }));
   const present = valid.filter(item => item.score !== null);

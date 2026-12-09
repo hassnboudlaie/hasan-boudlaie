@@ -1,5 +1,5 @@
-import { periods, missions, dimensions, indicators, roadmap } from './data.js';
-import { normalize, calculateIndex } from './model.js';
+import { periods, missions, dimensions, indicators, roadmap } from './data.js?v=2';
+import { normalize, calculateIndex } from './model.js?v=2';
 
 const byId = id => document.getElementById(id);
 const number = new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 1 });
@@ -15,21 +15,34 @@ function element(tag, classes, content) {
   return node;
 }
 
-const scoreText = score => score === null ? 'دادهٔ ناکافی' : whole.format(score);
-const metricText = (value, unit) => value === null ? 'دادهٔ ناکافی' : `${number.format(value)} ${unit}`;
+const scoreText = score => score === null ? 'سنجش نشده' : whole.format(score);
+const metricText = (value, unit) => Number.isFinite(value) ? `${number.format(value)} ${unit}` : 'ثبت نشده';
 
 function scoreCard(title, value, note, primary = false) {
   const card = element('article', primary ? 'score primary' : 'score');
-  const label = element('strong', value === null ? 'empty' : '', scoreText(value));
+  const label = element('strong', value === null ? 'empty' : '', value === null && periodIndex >= 0 ? 'دادهٔ ناکافی' : scoreText(value));
   card.append(element('h3', '', title), label, element('p', '', note));
   return card;
 }
 
 function renderScores() {
   const score = allScores[periodIndex];
+  if (!score) {
+    byId('scores').replaceChildren(
+      scoreCard('ایندکس پایداری', null, 'در انتظار دادهٔ معتبر', true),
+      scoreCard(dimensions.internal, null, 'منابع و تداوم خدمات'),
+      scoreCard(dimensions.outcomes, null, 'نتایج و دسترسی به خدمات'),
+      scoreCard('پوشش داده', null, 'دورهٔ سنجش ثبت نشده است')
+    );
+    const message = element('div', 'empty-trend');
+    message.append(element('strong', '', 'روند هنوز در دسترس نیست'),
+      element('p', '', 'روند پس از ثبت سنجش‌های قابل مقایسه نمایش داده می‌شود.'));
+    byId('trend').replaceChildren(message);
+    return;
+  }
   const count = part => `${whole.format(part.present)} از ${whole.format(part.count)} شاخص دارای داده`;
   byId('scores').replaceChildren(
-    scoreCard('ایندکس پایداری', score.score, 'امتیاز نمونه از ۱۰۰', true),
+    scoreCard('ایندکس پایداری', score.score, 'امتیاز از ۱۰۰', true),
     scoreCard(dimensions.internal, score.internal.score, count(score.internal)),
     scoreCard(dimensions.outcomes, score.outcomes.score, count(score.outcomes)),
     scoreCard('پوشش داده', score.count ? 100 * score.present / score.count : null, `درصد · ${count(score)}`)
@@ -43,21 +56,29 @@ function renderScores() {
     bar.style.width = `${allScores[index].score ?? 0}%`;
     track.append(bar);
     row.append(element('span', '', period.label), track,
-      element('span', 'trend-number', scoreText(allScores[index].score)));
+      element('span', 'trend-number', allScores[index].score === null ? 'دادهٔ ناکافی' : scoreText(allScores[index].score)));
     return row;
   }));
 }
 
 function renderAttention() {
+  const host = byId('attention');
+  if (periodIndex < 0) {
+    const list = element('ul', 'data-prereq');
+    for (const step of ['تأیید شناسنامه و متولی هر شاخص', 'تعیین دورهٔ پایه و دسترسی به دادهٔ معتبر']) {
+      list.append(element('li', '', step));
+    }
+    host.replaceChildren(element('strong', '', 'پیش‌نیازهای نخستین سنجش'), list);
+    return;
+  }
   const alerts = indicators.flatMap(item => {
-    const score = normalize(item.values[periodIndex], item.weak, item.target);
+    const score = normalize(item.values?.[periodIndex] ?? null, item.weak, item.target);
     if (score === null) return [{ item, text: item.criticalBelow ? 'دادهٔ حیاتی در دسترس نیست' : 'دادهٔ ناکافی', style: 'unavailable' }];
     if (Number.isFinite(item.criticalBelow) && score < item.criticalBelow) return [{ item, text: 'هشدار خدمت', style: 'alert' }];
     return [];
   });
-  const host = byId('attention');
   if (!alerts.length) {
-    host.replaceChildren(element('p', 'quiet', 'در این دورهٔ نمونه، هشدار یا خلأ دادهٔ قابل پیگیری ثبت نشده است.'));
+    host.replaceChildren(element('p', 'quiet', 'در این دوره، هشدار یا خلأ دادهٔ قابل پیگیری ثبت نشده است.'));
     return;
   }
   host.replaceChildren(...alerts.map(({ item, text, style }) => {
@@ -84,19 +105,21 @@ function renderIndicators() {
   const dimension = byId('dimension').value;
   const items = indicators.filter(item => (mission === 'all' || item.mission === mission) &&
     (dimension === 'all' || item.dimension === dimension));
-  byId('indicator-period').textContent = periods[periodIndex].label;
+  byId('indicator-period').textContent = periods[periodIndex]?.label ?? 'شناسنامه‌های پیشنهادی';
   byId('indicator-count').textContent = `${whole.format(items.length)} شاخص`;
   byId('indicator-list').replaceChildren(...items.map(item => {
     const details = element('details', 'indicator');
     details.name = 'indicator';
-    const value = item.values[periodIndex];
+    const value = item.values?.[periodIndex] ?? null;
     const summary = element('summary');
     summary.append(element('strong', '', item.title), element('span', 'metric-value', metricText(value, item.unit)));
     const body = element('div', 'indicator-body');
     body.append(definitionList([
       ['مأموریت و بُعد', `${missions[item.mission]} · ${dimensions[item.dimension]}`],
       ['تعریف سنجش', item.definition],
-      ['حد ضعیف و هدف نمونه', `${metricText(item.weak, item.unit)} · ${metricText(item.target, item.unit)}`],
+      ['واحد سنجش', item.unit],
+      ['حد و هدف سنجش', Number.isFinite(item.weak) && Number.isFinite(item.target)
+        ? `${metricText(item.weak, item.unit)} · ${metricText(item.target, item.unit)}` : 'در انتظار تأیید'],
       ['امتیاز از ۱۰۰', scoreText(normalize(value, item.weak, item.target))],
       ['منبع پیشنهادی', item.source],
       ['نقش مسئول', item.owner],
@@ -176,7 +199,8 @@ for (const period of periods) {
   option.value = period.id;
   periodSelect.append(option);
 }
-periodSelect.value = periods[periodIndex].id;
+byId('period-filter').hidden = !periods.length;
+if (periods.length) periodSelect.value = periods[periodIndex].id;
 periodSelect.addEventListener('change', () => {
   periodIndex = periods.findIndex(period => period.id === periodSelect.value);
   renderPeriod();
