@@ -1,4 +1,4 @@
-import { periods, missions, dimensions, indicators, roadmap } from './data.js?v=3';
+import { periods, missions, dimensions, indicators, roadmap } from './data.js?v=4';
 import { normalize, calculateIndex } from './model.js?v=3';
 
 const byId = id => document.getElementById(id);
@@ -145,7 +145,8 @@ function renderIndicators() {
       ['مبنای نیازسنجی', `سؤال‌های ${item.questions} · چارچوب سنجش پروپوزال`],
       ['تعریف سنجش', item.definition],
       ['واحد سنجش', item.unit],
-      ['خط مبنا و دورهٔ پایش', 'در انتظار تأیید متولی و دادهٔ معتبر'],
+      ...(item.method ? ['پرسش تصمیم', 'روش محاسبه', 'جهت و دورهٔ پیشنهادی', 'تفکیک', 'کفایت و مقایسه'].map((label, index) => [label, item.method[index]]) : []),
+      ['خط مبنا', 'در انتظار تأیید متولی و دادهٔ معتبر'],
       ['حد و هدف سنجش', Number.isFinite(item.weak) && Number.isFinite(item.target)
         ? `${metricText(item.weak, item.unit)} · ${metricText(item.target, item.unit)}` : 'در انتظار تأیید'],
       ['امتیاز از ۱۰۰', scoreText(normalize(value, item.weak, item.target))],
