@@ -1,4 +1,4 @@
-import { periods, missions, dimensions, indicators, roadmap } from './data.js?v=5';
+import { periods, missions, dimensions, indicators, roadmap } from './data.js?v=6';
 import { normalize, calculateIndex } from './model.js?v=3';
 
 const byId = id => document.getElementById(id);
