@@ -4,7 +4,7 @@ import { normalize, calculateIndex } from './model.js?v=3';
 const byId = id => document.getElementById(id);
 const number = new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 1 });
 const whole = new Intl.NumberFormat('fa-IR', { maximumFractionDigits: 0 });
-const allScores = periods.map((_, index) => calculateIndex(indicators, index));
+let allScores = periods.map((_, index) => calculateIndex(indicators, index));
 const periodSelect = byId('period');
 let periodIndex = periods.length - 1;
 
@@ -274,3 +274,15 @@ showRoute(location.hash.slice(1));
 if (Object.hasOwn(sections, location.hash.slice(1)) || indicatorRoutes.has(location.hash.slice(1))) {
   requestAnimationFrame(() => byId(location.hash.slice(1))?.scrollIntoView({ block: 'start' }));
 }
+
+window.addEventListener('hb-sus-central-values',event=>{
+ const d=event.detail;if(!d||!Array.isArray(d.periods)||!Array.isArray(d.values))return;
+ periods.splice(0,periods.length,...d.periods.map(p=>({id:p.id,label:p.label})));
+ for(const i of indicators){i.values=periods.map(p=>{const r=d.values.find(v=>v.period_id===p.id&&v.indicator_id===i.id);return r?Number(r.value):null});const first=d.values.find(v=>v.indicator_id===i.id);i.weak=first?Number(first.weak):undefined;i.target=first?Number(first.target):undefined;}
+ allScores=periods.map((_,index)=>calculateIndex(indicators,index));
+ periodIndex=periods.length-1;
+ periodSelect.replaceChildren(...periods.map(p=>{const o=element('option','',p.label);o.value=p.id;return o}));
+ byId('period-filter').hidden=!periods.length;
+ if(periods.length)periodSelect.value=periods[periodIndex].id;
+ renderPeriod();
+});
