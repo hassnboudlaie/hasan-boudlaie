@@ -114,6 +114,7 @@ select, input[type="search"] { width: 100%; min-height: 44px; padding: 7px 10px 
 .attention-item { border-block-end: 1px solid var(--line); padding-block: 7px; }
 .attention-item:last-child { border-block-end: 0; }
 .attention-item strong { display: block; font-size: 28px; font-weight: 780; }
+.attention-indicator { display: inline-flex; align-items: center; min-block-size: 44px; text-decoration: underline; text-underline-offset: .18em; }
 .attention-item p, .quiet { color: var(--muted); font-size: 26px; }
 .status-pill { display: inline-flex; padding: 2px 7px; margin-inline-start: 5px; background: var(--mint); color: var(--green); border-radius: 7px; font-size: 24px; font-weight: 700; }
 .status-pill.alert { background: var(--amber-bg); color: var(--amber); }

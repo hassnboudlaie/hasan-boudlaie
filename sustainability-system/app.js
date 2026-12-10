@@ -101,8 +101,10 @@ function renderAttention() {
   }
   host.replaceChildren(...alerts.map(({ item, text, style }) => {
     const row = element('article', 'attention-item');
-    const title = element('strong', '', item.title);
-    title.append(element('span', `status-pill ${style}`, text));
+    const title = element('strong');
+    const link = element('a', 'attention-indicator', item.title);
+    link.href = '#indicator-' + item.id;
+    title.append(link, element('span', `status-pill ${style}`, text));
     row.append(title, element('p', '', item.action));
     return row;
   }));
@@ -135,6 +137,7 @@ function renderIndicators() {
   byId('indicator-list').replaceChildren(...items.map(item => {
     const details = element('details', 'indicator');
     details.name = 'indicator';
+    details.id = 'indicator-' + item.id;
     const value = item.values?.[periodIndex] ?? null;
     const summary = element('summary');
     const title = element('span', 'indicator-name');
@@ -197,10 +200,12 @@ function renderRoadmap() {
 const views = new Set(['home', 'roadmap', 'overview', 'indicators']);
 const sections = { scope: 'roadmap', method: 'overview' };
 const destinations = [...document.querySelectorAll('[data-view]')];
+const indicatorRoutes = new Set(indicators.map(item => 'indicator-' + item.id));
 
 function showRoute(hash, moveFocus = false) {
   const section = Object.hasOwn(sections, hash) ? sections[hash] : null;
-  const active = section ?? (views.has(hash) ? hash : 'home');
+  const indicatorRoute = indicatorRoutes.has(hash);
+  const active = indicatorRoute ? 'indicators' : section ?? (views.has(hash) ? hash : 'home');
 
   for (const id of views) byId(id).hidden = id !== active;
   for (const link of destinations) {
@@ -208,11 +213,16 @@ function showRoute(hash, moveFocus = false) {
     else link.removeAttribute('aria-current');
   }
 
-  if (section) byId(hash).open = true;
+  if (indicatorRoute && !byId(hash)) {
+    byId('mission').value = byId('dimension').value = 'all';
+    byId('indicator-search').value = '';
+    renderIndicators();
+  }
+  if (section || indicatorRoute) byId(hash).open = true;
   if (!moveFocus) return;
-  const target = section ? byId(hash).querySelector('summary') : byId(active + '-title');
+  const target = section || indicatorRoute ? byId(hash).querySelector('summary') : byId(active + '-title');
   target.focus({ preventScroll: true });
-  if (section) target.scrollIntoView({ block: 'start' });
+  if (section || indicatorRoute) target.scrollIntoView({ block: 'start' });
   else window.scrollTo({ top: 0 });
 }
 
@@ -220,7 +230,7 @@ document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
   const route = link.hash.slice(1);
-  if (!views.has(route) && !Object.hasOwn(sections, route)) return;
+  if (!views.has(route) && !Object.hasOwn(sections, route) && !indicatorRoutes.has(route)) return;
   event.preventDefault();
   if (link.hash !== location.hash) history.pushState(null, '', link.hash);
   if (route === 'indicators' && (link.dataset.missionFilter || link.closest('#overview'))) {
@@ -261,6 +271,6 @@ byId('indicator-search').addEventListener('input', renderIndicators);
 renderRoadmap();
 renderPeriod();
 showRoute(location.hash.slice(1));
-if (Object.hasOwn(sections, location.hash.slice(1))) {
+if (Object.hasOwn(sections, location.hash.slice(1)) || indicatorRoutes.has(location.hash.slice(1))) {
   requestAnimationFrame(() => byId(location.hash.slice(1))?.scrollIntoView({ block: 'start' }));
 }
