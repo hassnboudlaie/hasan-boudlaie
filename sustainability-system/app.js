@@ -46,7 +46,7 @@ function renderScores() {
   renderCoverage(score);
   if (!score) {
     byId('scores').replaceChildren(
-      scoreCard('ایندکس پایداری', null, '', true),
+      scoreCard('شاخص ترکیبی پایداری', null, '', true),
       scoreCard(dimensions.internal, null, 'منابع و تداوم خدمات'),
       scoreCard(dimensions.outcomes, null, 'نتایج و دسترسی به خدمات')
     );
@@ -61,7 +61,7 @@ function renderScores() {
   }
   const count = part => `${whole.format(part.present)} از ${whole.format(part.count)} شاخص دارای داده`;
   byId('scores').replaceChildren(
-    scoreCard('ایندکس پایداری', score.score, 'امتیاز از ۱۰۰', true),
+    scoreCard('شاخص ترکیبی پایداری', score.score, 'امتیاز از ۱۰۰', true),
     scoreCard(dimensions.internal, score.internal.score, count(score.internal)),
     scoreCard(dimensions.outcomes, score.outcomes.score, count(score.outcomes))
   );
