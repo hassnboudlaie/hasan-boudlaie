@@ -425,3 +425,18 @@ body { background: radial-gradient(ellipse at 86% 22%,#c9efeb 0,transparent 52%)
   :root { --dock-space: 0px; }
   .bottom-nav { display:none; }
 }
+
+/* Indicator detail: preserve the definition-list relationships under short, semantic headings. */
+.indicator-body { display:grid; gap:12px; }
+.indicator-group { --group-ink:#3b255b; --group-tint:#f5eefc; --group-edge:#8765b5; border:1px solid var(--group-edge); border-radius:14px; min-width:0; overflow:hidden; }
+.indicator-evidence { --group-ink:#104e47; --group-tint:#e9f8f2; --group-edge:#4d9d89; }
+.indicator-action { --group-ink:#723817; --group-tint:#fff1df; --group-edge:#ba7a42; }
+.indicator-group h3 { margin:0; padding:6px 12px; font-size:clamp(26px,3vw,30px); line-height:1.55; color:var(--group-ink); background:var(--group-tint); }
+.indicator-group .sheet { padding:9px 12px 12px; }
+.indicator-group .sheet div { border-inline-start-color:var(--group-edge); min-width:0; }
+.indicator-group .sheet dt { color:var(--group-ink); }
+.indicator-group .sheet dd { overflow-wrap:anywhere; }
+@media (max-width:520px) {
+  .indicator-body { padding-inline:9px; }
+  .indicator-group .sheet { padding-inline:9px; }
+}

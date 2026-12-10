@@ -141,20 +141,33 @@ function renderIndicators() {
     title.append(element('strong', '', item.title), element('small', '', `${missions[item.mission]} · ${dimensions[item.dimension]}`));
     summary.append(title, element('span', 'metric-value', metricText(value, item.unit)));
     const body = element('div', 'indicator-body');
-    body.append(definitionList([
-      ['مبنای نیازسنجی', `سؤال‌های ${item.questions} · چارچوب سنجش پروپوزال`],
-      ['تعریف سنجش', item.definition],
-      ['واحد سنجش', item.unit],
-      ...(item.method ? ['پرسش تصمیم', 'روش محاسبه', 'جهت و دورهٔ پیشنهادی', 'تفکیک', 'کفایت و مقایسه'].map((label, index) => [label, item.method[index]]) : []),
-      ['خط مبنا', 'در انتظار تأیید متولی و دادهٔ معتبر'],
-      ['حد و هدف سنجش', Number.isFinite(item.weak) && Number.isFinite(item.target)
-        ? `${metricText(item.weak, item.unit)} · ${metricText(item.target, item.unit)}` : 'در انتظار تأیید'],
-      ['امتیاز از ۱۰۰', scoreText(normalize(value, item.weak, item.target))],
-      ['منبع پیشنهادی', item.source],
-      ['اطمینان به شاهد', value === null ? 'پس از بررسی داده تعیین می‌شود' : 'در انتظار بازبینی شاهد'],
-      ['نقش مسئول', item.owner],
-      ['اقدام قابل بررسی', item.action]
-    ], 'sheet'));
+    const section = (label, tone, fields) => {
+      const area = element('section', `indicator-group ${tone}`);
+      area.append(element('h3', '', label), definitionList(fields, 'sheet'));
+      return area;
+    };
+    body.append(
+      section('تعریف و روش', 'indicator-method', [
+        ['تعریف سنجش', item.definition],
+        ...(item.method ? [['روش محاسبه', item.method[1]], ['جهت و دورهٔ پیشنهادی', item.method[2]], ['تفکیک', item.method[3]]] : []),
+        ['واحد سنجش', item.unit],
+        ['مبنای نیازسنجی', `سؤال‌های ${item.questions} · چارچوب سنجش پروپوزال`]
+      ]),
+      section('شواهد و نتیجه', 'indicator-evidence', [
+        ['منبع پیشنهادی', item.source],
+        ...(item.method ? [['کفایت و مقایسه', item.method[4]]] : []),
+        ['خط مبنا', 'در انتظار تأیید متولی و دادهٔ معتبر'],
+        ['حد و هدف سنجش', Number.isFinite(item.weak) && Number.isFinite(item.target)
+          ? `${metricText(item.weak, item.unit)} · ${metricText(item.target, item.unit)}` : 'در انتظار تأیید'],
+        ['اطمینان به شاهد', value === null ? 'پس از بررسی داده تعیین می‌شود' : 'در انتظار بازبینی شاهد'],
+        ['امتیاز از ۱۰۰', scoreText(normalize(value, item.weak, item.target))]
+      ]),
+      section('تصمیم و اقدام', 'indicator-action', [
+        ...(item.method ? [['پرسش تصمیم', item.method[0]]] : []),
+        ['نقش مسئول', item.owner],
+        ['اقدام قابل بررسی', item.action]
+      ])
+    );
     details.append(summary, body);
     return details;
   }));
