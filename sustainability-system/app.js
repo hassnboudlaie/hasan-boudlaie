@@ -197,7 +197,7 @@ function renderRoadmap() {
   }));
 }
 
-const views = new Set(['home', 'roadmap', 'overview', 'indicators']);
+const views = new Set(['home', 'roadmap', 'overview', 'indicators', 'assessment']);
 const sections = { scope: 'roadmap', method: 'overview' };
 const destinations = [...document.querySelectorAll('[data-view]')];
 const indicatorRoutes = new Set(indicators.map(item => 'indicator-' + item.id));
