@@ -270,9 +270,19 @@ for (const key of ['mission', 'dimension']) byId(key).addEventListener('change',
 byId('indicator-search').addEventListener('input', renderIndicators);
 renderRoadmap();
 renderPeriod();
-showRoute(location.hash.slice(1));
-if (Object.hasOwn(sections, location.hash.slice(1)) || indicatorRoutes.has(location.hash.slice(1))) {
-  requestAnimationFrame(() => byId(location.hash.slice(1))?.scrollIntoView({ block: 'start' }));
+const initialRoute = location.hash.slice(1);
+showRoute(initialRoute);
+if (indicatorRoutes.has(initialRoute) || Object.hasOwn(sections, initialRoute)) {
+  const settleInitialFragment = () => requestAnimationFrame(() => {
+    if (location.hash.slice(1) !== initialRoute) return;
+    if (indicatorRoutes.has(initialRoute) && document.activeElement === document.body) {
+      showRoute(initialRoute, true);
+    } else {
+      byId(initialRoute)?.scrollIntoView({ block: 'start' });
+    }
+  });
+  if (document.readyState === 'complete') settleInitialFragment();
+  else window.addEventListener('load', settleInitialFragment, { once: true });
 }
 
 window.addEventListener('hb-sus-central-values',event=>{
