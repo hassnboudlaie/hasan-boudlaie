@@ -8,10 +8,10 @@
   <title>سامانهٔ یکپارچهٔ پایداری وزارت تعاون، کار و رفاه اجتماعی | HB Hub</title>
   <link rel="icon" href="../sustainability-intake/ministry-profile.jpg">
   <link rel="stylesheet" href="style.css?v=14">
-  <script type="module" src="app.js?v=11"></script>
+  <script type="module" src="app.js?v=12"></script>
 <script type="module">
 const local=new URLSearchParams(location.search).get('mode')==='local';
-import(local?'./assessment.js?v=4':'./central.js?v=1').catch(e=>{const n=document.getElementById('assessment-workspace');if(n){const p=document.createElement('p');p.textContent='ارتباط با ماژول ارزیابی برقرار نشد. صفحه را دوباره بارگذاری کنید.';n.append(p)}});
+import(local?'./assessment.js?v=4':'./central.js?v=3').catch(e=>{const n=document.getElementById('assessment-workspace');if(n){const p=document.createElement('p');p.textContent='ارتباط با ماژول ارزیابی برقرار نشد. صفحه را دوباره بارگذاری کنید.';n.append(p)}});
 </script>
 <style>
 .bottom-inner{grid-template-columns:repeat(5,minmax(0,1fr))!important}.bottom-inner a{font-size:clamp(11px,3vw,16px)!important}.aw-tabs,.aw-kpis{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.aw-btn{font:inherit;border:1px solid #b8cbd8;border-radius:12px;background:#edf5f9;color:#16405b;padding:10px 15px;cursor:pointer}.aw-btn[aria-pressed=true]{background:#176e64;color:white;border-color:#176e64}.aw-panel,#assessment-summary,#assessment-bank{border:1px solid #d6e2eb;border-radius:16px;background:#fff;padding:clamp(12px,2vw,24px);margin:18px 0;color:#163a52}.aw-storage{padding:10px 14px;border-right:4px solid #b98942;background:#fff5e3;color:#684e22;border-radius:8px}.aw-table-wrap{overflow:auto;max-width:100%;margin:12px 0}.aw-table{border-collapse:collapse;width:100%;min-width:680px;font-size:15px}.aw-table th,.aw-table td{text-align:right;padding:10px;border-bottom:1px solid #dce5ec;vertical-align:middle}.aw-table th{background:#16485d;color:white;white-space:nowrap}.aw-table tr:nth-child(even){background:#f4f8fa}.aw-panel input,.aw-panel select,#assessment-bank input,#assessment-bank select,#assessment-summary select{font:inherit;border:1px solid #bacbd8;background:white;color:#163a52;border-radius:8px;padding:8px;max-width:100%;min-width:110px}.aw-field{display:inline-flex;flex-direction:column;gap:5px;margin:8px;max-width:100%}.aw-kpi{flex:1 1 155px;border-radius:12px;padding:16px;background:#e8f4f1;border-right:5px solid #2e8b78;display:grid;gap:6px}.aw-kpi:nth-child(2){background:#e8f0fa;border-color:#3a76a8}.aw-kpi:nth-child(3){background:#f5eef9;border-color:#8c6ba9}.aw-kpi:nth-child(4){background:#fff3dd;border-color:#c0924c}.aw-kpi strong{font-size:clamp(20px,3vw,30px)}.aw-plot{position:relative;min-height:250px;max-width:550px;margin:14px auto;background:linear-gradient(to right,#ecf2f7 50%,transparent 50%),linear-gradient(to top,#f9eee0 50%,#e0f2e7 50%);border:1px solid #aebdcb;border-radius:12px;direction:ltr;display:grid;place-items:center}.aw-dot{position:absolute;background:#214d75;color:white;border-radius:50%;padding:5px;font-size:12px;transform:translate(-50%,50%)}@media(max-width:500px){.aw-btn{flex:1 1 42%;font-size:14px}.aw-kpi{flex-basis:40%}.aw-panel{padding:10px}}
@@ -36,16 +36,14 @@ import(local?'./assessment.js?v=4':'./central.js?v=1').catch(e=>{const n=documen
   <div class="workbench">
     <aside class="sidebar" aria-label="دسترسی‌های سامانه">
       <div class="workspace-label">راهبری پایداری</div>
-      <nav class="side-nav" aria-label="مسیرهای اصلی">
-        <a href="#home" data-view="home" aria-current="page"><span class="nav-icon house" aria-hidden="true"></span>خانه</a>
-        <a href="#roadmap" data-view="roadmap"><span class="nav-icon route" aria-hidden="true"></span>نقشهٔ راه</a>
-        <a href="#overview" data-view="overview"><span class="nav-icon grid" aria-hidden="true"></span>داشبورد</a>
-        <a href="#indicators" data-view="indicators"><span class="nav-icon list" aria-hidden="true"></span>شاخص‌ها</a>
-        <a href="#assessment" data-view="assessment"><span class="nav-icon list" aria-hidden="true"></span>مدیریت ارزیابی</a>
-      </nav>
+      <nav class="side-nav" aria-label="مسیرهای اصلی"><a href="#home" data-view="home" aria-current="page" aria-label="خانه"><span class="nav-icon house" aria-hidden="true"></span>خانه</a>
+<a href="#roadmap" data-view="roadmap"  aria-label="راهبری پروژه"><span class="nav-icon route" aria-hidden="true"></span>راهبری پروژه</a>
+<a href="#assessment" data-view="assessment"  aria-label="داده و شواهد"><span class="nav-icon list" aria-hidden="true"></span>داده و شواهد</a>
+<a href="#indicators" data-view="indicators"  aria-label="سنجش پایداری"><span class="nav-icon list" aria-hidden="true"></span>سنجش پایداری</a>
+<a href="#overview" data-view="overview"  aria-label="داشبورد مدیریتی"><span class="nav-icon grid" aria-hidden="true"></span>داشبورد مدیریتی</a></nav>
       <div class="side-secondary">
         <a href="#scope">دامنه و چارچوب پروژه</a>
-        <a href="#method">روش محاسبهٔ ایندکس</a>
+        <a href="#method">روش محاسبهٔ شاخص ترکیبی</a>
         <a href="../sustainability-intake/">پرسشنامهٔ نیازسنجی <span aria-hidden="true">↗</span></a>
       </div>
     </aside>
@@ -53,15 +51,15 @@ import(local?'./assessment.js?v=4':'./central.js?v=1').catch(e=>{const n=documen
       <noscript><p class="notice">برای دیدن بخش‌های تعاملی، جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
       <section id="home" class="view home-view" aria-labelledby="home-title">
         <div class="home-welcome">
-          <h1 id="home-title" tabindex="-1">ارزیابی و پایش پایداری</h1>
+          <h1 id="home-title" tabindex="-1">مدیریت پایداری وزارتخانه</h1>
           <p>ارزیابی توان خدمت‌رسانی وزارتخانه و ماندگاری نتایج آن.</p>
-          <a class="home-start" href="#roadmap">مشاهدهٔ نقشهٔ راه <span aria-hidden="true">←</span></a> <a class="home-start" href="#assessment">مدیریت ارزیابی <span aria-hidden="true">←</span></a>
-        </div>
+          <a class="home-start" href="#roadmap">راهبری پروژه <span aria-hidden="true">←</span></a> <a class="home-start" href="#assessment">داده و شواهد <span aria-hidden="true">←</span></a>
+        </div><section class="panel" style="padding:18px;margin-block:18px"><h2>مبنای پروژه و اسناد مرجع</h2><p>پرسشنامه، پیشنهاد فنی و سامانه یک چرخه مشترک دارند. نسخه پیشنهاد فنی ۰٫۲ برای بررسی و توافق است.</p><div class="aw-tabs"><a class="aw-btn" href="../sustainability-intake/">پرسشنامه نیازسنجی</a><a class="aw-btn" href="https://drive.google.com/open?id=1vj-RXX4NvmbOwSnR7ebLDXVGzkoMl12g">پیشنهاد فنی</a><a class="aw-btn" href="https://drive.google.com/open?id=14UX4Zl4_8-foor8hd-IBaB7BmI4_fhT2">گزارش تحلیل نیازسنجی</a><a class="aw-btn" href="framework.html">فرهنگ واژگان و ماتریس ردیابی</a></div><p>دو وجه سنجش: پایداری درونی و پایداری نتایج؛ سه مأموریت: کار و اشتغال، تعاون، رفاه و تأمین اجتماعی. دامنه: ستاد و مراکز مستقل؛ دوره: از شهریور ۱۴۰۳ تا تاریخ قطع مصوب.</p></section>
       </section>
       <section id="roadmap" class="view" aria-labelledby="roadmap-title" hidden>
         <div class="view-hero">
           <div class="view-copy">
-            <h1 id="roadmap-title" tabindex="-1">نقشهٔ راه پایداری</h1>
+            <h1 id="roadmap-title" tabindex="-1">راهبری پروژه</h1>
           </div>
         </div>
         <div class="section-head"><div><h2>مراحل و نقاط تأیید</h2><p>آغاز پس از تأیید دامنه و دسترسی به داده.</p></div><span class="context">پایلوت پیشنهادی · ۱۰ هفته</span></div>
@@ -90,7 +88,7 @@ import(local?'./assessment.js?v=4':'./central.js?v=1').catch(e=>{const n=documen
 
       <section id="overview" class="view" aria-labelledby="overview-title" hidden>
         <div class="view-hero">
-          <div class="view-copy"><h1 id="overview-title" tabindex="-1">داشبورد پایداری</h1></div>
+          <div class="view-copy"><h1 id="overview-title" tabindex="-1">داشبورد مدیریتی پایداری</h1></div>
           <span class="view-status" id="overview-status">در انتظار نخستین سنجش</span>
         </div>
         <div class="section-head">
@@ -100,7 +98,7 @@ import(local?'./assessment.js?v=4':'./central.js?v=1').catch(e=>{const n=documen
         <div class="score-grid" id="scores" aria-live="polite"></div><section id="assessment-summary" aria-label="داشبورد آمادگی داده"></section>
         <div class="overview-grid dashboard-charts">
           <section class="panel trend-panel" aria-labelledby="trend-title" aria-describedby="trend-meta">
-            <div class="panel-head"><div><h3 id="trend-title">روند ایندکس پایداری</h3></div><span class="chart-glyph" aria-hidden="true">↗</span></div>
+            <div class="panel-head"><div><h3 id="trend-title">روند شاخص ترکیبی پایداری</h3></div><span class="chart-glyph" aria-hidden="true">↗</span></div>
             <p class="chart-meta" id="trend-meta"><span>واحد: امتیاز از ۱۰۰</span><span>دوره و منبع: ارزیابی‌های تأییدشده</span></p>
             <div id="trend"></div>
           </section>
@@ -124,7 +122,7 @@ import(local?'./assessment.js?v=4':'./central.js?v=1').catch(e=>{const n=documen
           <a class="text-button" href="#indicators">مشاهدهٔ همهٔ شاخص‌ها <span aria-hidden="true">←</span></a>
         </section>
         <details class="method" id="method">
-          <summary>روش سنجش ایندکس و کفایت داده</summary>
+          <summary>روش سنجش شاخص ترکیبی و کفایت داده</summary>
           <div>
             <p>امتیاز صفر تا صد از فاصلهٔ مقدار مشاهده‌شده با حد ضعیف و هدف به دست می‌آید؛ جهت شاخص رعایت می‌شود.</p>
             <p>پایلوت: وزن برابر برای دو بُعد و شاخص‌های هر بُعد. حد نمایش هر زیرامتیاز: دادهٔ معتبر برای ۸۰٪ وزن و همهٔ شاخص‌های حیاتی. ایندکس کل به اعتبار هر دو زیرامتیاز وابسته است. هشدار خدمت حیاتی جداست.</p>
@@ -134,7 +132,7 @@ import(local?'./assessment.js?v=4':'./central.js?v=1').catch(e=>{const n=documen
 
       <section id="indicators" class="view" aria-labelledby="indicators-title" hidden>
         <div class="view-hero">
-          <div class="view-copy"><h1 id="indicators-title" tabindex="-1">شاخص‌ها و شناسنامه‌ها</h1></div>
+          <div class="view-copy"><h1 id="indicators-title" tabindex="-1">سنجش پایداری</h1></div>
           <span class="view-status" id="indicator-period">شناسنامه‌های پیشنهادی</span>
         </div>
         <div class="filters" aria-label="فیلترهای شاخص">
@@ -145,20 +143,16 @@ import(local?'./assessment.js?v=4':'./central.js?v=1').catch(e=>{const n=documen
         <p class="count" id="indicator-count" aria-live="polite"></p>
         <div class="indicator-list" id="indicator-list"></div><section id="assessment-bank" aria-label="تکمیل بانک شاخص"></section>
       </section>
-      <section id="assessment" class="view" aria-labelledby="assessment-title" hidden><div class="view-hero"><div class="view-copy"><h1 id="assessment-title" tabindex="-1">مدیریت ارزیابی پایداری</h1><p>شکاف‌ها، درخواست داده، مسئولیت، شواهد و اهمیت موضوعات</p></div></div><div id="assessment-workspace"></div></section>
+      <section id="assessment" class="view" aria-labelledby="assessment-title" hidden><div class="view-hero"><div class="view-copy"><h1 id="assessment-title" tabindex="-1">داده و شواهد</h1><p>گردآوری اطلاعات، مالکیت داده، اعتبارسنجی شواهد و کنترل کیفیت</p></div></div><div id="assessment-workspace"></div></section>
       <footer class="footer"><span>نسخهٔ اولیهٔ سامانه · <bdi>HB Hub</bdi></span><a href="../">وب‌سایت حسن بودلایی <span aria-hidden="true">↗</span></a></footer>
     </main>
   </div>
 
-  <nav class="bottom-nav" aria-label="نوار ثابت سامانه">
-    <div class="bottom-inner">
-      <a href="#home" data-view="home" aria-current="page"><span class="nav-icon house" aria-hidden="true"></span><span>خانه</span></a>
-      <a href="#roadmap" data-view="roadmap" aria-label="نقشهٔ راه"><span class="nav-icon route" aria-hidden="true"></span><span>نقشه</span></a>
-      <a href="#overview" data-view="overview" aria-label="داشبورد پایش"><span class="nav-icon grid" aria-hidden="true"></span><span>پایش</span></a>
-      <a href="#indicators" data-view="indicators" aria-label="شاخص‌ها و شناسنامه‌ها"><span class="nav-icon list" aria-hidden="true"></span><span>شاخص</span></a>
-      <a href="#assessment" data-view="assessment"><span class="nav-icon list" aria-hidden="true"></span><span>ارزیابی</span></a>
-    </div>
-  </nav>
+  <nav class="bottom-nav" aria-label="نوار ثابت سامانه"><div class="bottom-inner"><a href="#home" data-view="home" aria-current="page" aria-label="خانه"><span class="nav-icon house" aria-hidden="true"></span><span>خانه</span></a>
+<a href="#roadmap" data-view="roadmap"  aria-label="راهبری پروژه"><span class="nav-icon route" aria-hidden="true"></span><span>راهبری</span></a>
+<a href="#assessment" data-view="assessment"  aria-label="داده و شواهد"><span class="nav-icon list" aria-hidden="true"></span><span>داده و شواهد</span></a>
+<a href="#indicators" data-view="indicators"  aria-label="سنجش پایداری"><span class="nav-icon list" aria-hidden="true"></span><span>سنجش</span></a>
+<a href="#overview" data-view="overview"  aria-label="داشبورد مدیریتی"><span class="nav-icon grid" aria-hidden="true"></span><span>داشبورد</span></a></div></nav>
 
 </body>
 </html>
