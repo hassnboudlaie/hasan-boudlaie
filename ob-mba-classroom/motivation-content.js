@@ -60,11 +60,11 @@ window.OB_MOTIVATION_SESSIONS = {
       {
         "id": "robbins-textbook-4",
         "type": "book",
-        "title": "مطالعه پیشنهادی در کتاب‌های رابینز و جاج",
-        "sourceEnTitle": "Chapter 7 · Basic Motivation Concepts",
+        "title": "مطالعهٔ تکمیلی در کتاب‌های رابینز و جاج",
+        "sourceEnTitle": "Chapter 7 · Motivation Concepts",
         "author": "Stephen P. Robbins & Timothy A. Judge",
         "topic": "مبانی انگیزش",
-        "note": "برای مطالعه تکمیلی به فصل 7 در هر دو کتاب Essentials of Organizational Behavior و Organizational Behavior مراجعه کنید."
+        "note": "برای مطالعهٔ تکمیلی، فصل ۷ کتاب‌های رابینز و جاج را بخوانید؛ شمارهٔ فصل در اسلایدهای این جلسه ۴ است."
       }
     ]
   },
@@ -128,11 +128,11 @@ window.OB_MOTIVATION_SESSIONS = {
       {
         "id": "robbins-textbook-5",
         "type": "book",
-        "title": "مطالعه پیشنهادی در کتاب‌های رابینز و جاج",
+        "title": "مطالعهٔ تکمیلی در کتاب‌های رابینز و جاج",
         "sourceEnTitle": "Chapter 8 · Motivation: From Concepts to Applications",
         "author": "Stephen P. Robbins & Timothy A. Judge",
         "topic": "انگیزش، از مفهوم تا کاربرد",
-        "note": "برای مطالعه تکمیلی به فصل 8 در هر دو کتاب Essentials of Organizational Behavior و Organizational Behavior مراجعه کنید."
+        "note": "برای مطالعهٔ تکمیلی، فصل ۸ کتاب‌های رابینز و جاج را بخوانید؛ شمارهٔ فصل در اسلایدهای این جلسه ۵ است."
       },
       {
         "id": "sdt-meta-analysis-2021",
