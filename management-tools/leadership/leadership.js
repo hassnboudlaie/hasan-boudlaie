@@ -6,6 +6,10 @@ const params = new URLSearchParams(location.search);
 const bookId = params.get("book");
 if (library && Object.hasOwn(library, bookId)) {
 const book = library[bookId];
+if (bookId === "trost") {
+  document.body.dataset.book = "trost";
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#29292d");
+}
 $("book-directory").hidden = true;
 $("exercise").hidden = false;
 $("book-reference").hidden = false;

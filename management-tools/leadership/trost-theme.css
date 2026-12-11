@@ -1,0 +1,58 @@
+/* HB design: the author's charcoal web typography, the deck's white/green
+   working surfaces and selective burgundy emphasis; no external assets. */
+body[data-book=trost]{
+  --tr-paper:#fff;--tr-canvas:#f3f4f3;--tr-ink:#212227;--tr-muted:#484c51;
+  --tr-rule:#c9cecb;--tr-green:#086044;--tr-soft:#eaf4ef;
+  --tr-red:#841f30;--tr-red-soft:#fcf0f1;--tr-dark:#29292d;
+  color:var(--tr-ink);background:var(--tr-canvas);font-size:17px;line-height:1.75;
+}
+[data-book=trost] .wrap{max-inline-size:960px}
+[data-book=trost] header{background:var(--tr-dark);border-color:#58585e}
+[data-book=trost] .bar a{color:#fff;min-block-size:44px;display:inline-flex;align-items:center}
+[data-book=trost] .brand{font-family:Poppins,Arial,sans-serif;font-weight:650;letter-spacing:.04em}
+[data-book=trost] .intro{
+  background:var(--tr-paper);color:var(--tr-ink);border:1px solid var(--tr-rule);
+  border-radius:12px;padding:clamp(16px,4vw,36px);position:relative;
+}
+[data-book=trost] .intro::before{
+  content:"";display:block;width:40px;height:4px;background:var(--tr-green);margin-block-end:13px;
+}
+[data-book=trost] .intro h1{max-inline-size:25ch;font-size:clamp(32px,5.1vw,49px);line-height:1.32;font-weight:850;margin:0 0 .45rem}
+[data-book=trost] #subtitle{color:var(--tr-muted);font-family:Poppins,Arial,sans-serif;font-size:clamp(16px,2.1vw,19px);margin:0;text-align:right}
+[data-book=trost] #exercise,[data-book=trost] #result{background:var(--tr-paper);border-color:var(--tr-rule)}
+[data-book=trost] #exercise>label{margin-top:0;font-size:17px}
+[data-book=trost] input,[data-book=trost] select,[data-book=trost] textarea,[data-book=trost] button{
+  background:var(--tr-paper);color:var(--tr-ink);border-color:#737d78;font-size:16px;
+}
+[data-book=trost] input,[data-book=trost] select{min-block-size:46px}
+[data-book=trost] .lens,[data-book=trost] .role-matrix{
+  background:#f7f8f7;color:var(--tr-ink);border:1px solid var(--tr-rule);border-radius:10px;
+}
+[data-book=trost] .lens h2,[data-book=trost] .role-matrix h2,[data-book=trost] .trost-map h2{color:var(--tr-ink);font-weight:820}
+[data-book=trost] fieldset,[data-book=trost] details,[data-book=trost] #output section{border-color:var(--tr-rule)}
+[data-book=trost] a,[data-book=trost] .role-axis-x,[data-book=trost] .role-axis-y{color:var(--tr-green)}
+[data-book=trost] button.primary{background:var(--tr-green);color:#fff;border-color:var(--tr-green)}
+[data-book=trost] button.primary:hover{background:#064d37}
+[data-book=trost] :is(a,button,input,textarea,select,summary,[tabindex]):focus-visible{outline:3px solid var(--tr-red);outline-offset:3px}
+[data-book=trost] header a:focus-visible{outline-color:#a8e1c8}
+[data-book=trost] #case-link{display:inline-flex;align-items:center;min-block-size:44px}
+[data-book=trost] .trost-map{background:#f7f8f7;border-color:var(--tr-rule);border-radius:10px}
+[data-book=trost] .trost-map a[data-stage]{background:#fff;border-color:#a8b1ac;color:var(--tr-ink)}
+[data-book=trost] .trost-map a[data-stage]:hover{border-color:var(--tr-green)}
+[data-book=trost] .trost-map small{color:var(--tr-muted);font-size:15px}
+[data-book=trost] .trost-map a[data-state=filled]{background:var(--tr-soft);border-color:var(--tr-green)}
+[data-book=trost] .trost-map a[data-state=uncertain]{background:var(--tr-red-soft);border-color:var(--tr-red)}
+[data-book=trost] .trost-map a[data-state=uncertain] small,[data-book=trost] #status{color:var(--tr-red)}
+[data-book=trost] .map-icon{background:var(--tr-green)}
+[data-book=trost] .role-plot{background:#fff;border-color:#68746e}
+[data-book=trost] .role-cell{border-color:#7d8c84;color:var(--tr-ink);font-size:clamp(13px,3vw,15px)}
+[data-book=trost] .role-cell[data-slot="high-high"]{background:var(--tr-soft)}
+[data-book=trost] .role-cell[data-slot="high-low"]{background:#f1f5f2}
+[data-book=trost] .role-bubble{background:var(--tr-red);box-shadow:0 0 0 2px var(--tr-red)}
+[data-book=trost] .role-matrix details summary{min-block-size:44px}
+[data-book=trost] #book-reference{color:var(--tr-muted)}
+@media print{
+  body[data-book=trost]{background:#fff;color:#000}
+  [data-book=trost] #result{border:0}
+  [data-book=trost] #output section{break-inside:avoid}
+}
