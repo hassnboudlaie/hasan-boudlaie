@@ -96,9 +96,54 @@ function setupTrost(){
  const lbl=document.createElement("label"), choice=makeChoice("trost-module-choice",[]);
  lbl.id="trost-module-label";lbl.append("گزینهٔ نزدیک‌تر",choice);$("common").prepend(lbl);
 }
+function setupContext() {
+  const groups = [
+    ["افراد",[
+      ["فردیت","همنوایی","تنوع و فردیت"],["قدرشناسی","وابسته به مرتبه","افراد نزدیک به کار"],
+      ["نگاه به انسان","نیاز به کنترل","توان خودراه‌بری"],["وابستگی","فرد به کارفرما","کارفرما به تخصص فرد"]
+    ]],
+    ["کار",[
+      ["مسیر توسعه","بهبود تدریجی","تغییر جهشی"],["قطعیت کار","مسیر و نتیجه روشن","کشف مسیر در عمل"],
+      ["فکر و عمل","چرخهٔ بلند و جدا","چرخهٔ کوتاه و پیوسته"]
+    ]],
+    ["رهبری",[
+      ["محل تخصص تعیین‌کننده","مدیر","اعضای تیم"],["نقش غالب","رئیس","مربی / شریک / توانمندساز"],
+      ["اختیار و خودتنظیمی","دستور و استاندارد غالب","اختیار نزدیک به کار"]
+    ]],
+    ["سازمان",[
+      ["پویایی کار","تقسیم کار ثابت","کارهای وابسته و پویا"],
+      ["تعهد و پیامد","عمودی: مدیر","افقی: همکار و مشتری"]
+    ]]
+  ];
+  const host=$("tr-context-dimensions");
+  for(const [group, rows] of groups){
+    const wrapper=document.createElement("details"); wrapper.className="tr-context-group";
+    const title=document.createElement("summary"); title.textContent=group+" ("+new Intl.NumberFormat("fa-IR").format(rows.length)+")"; wrapper.append(title);
+    for(const [name,left,right] of rows){
+      const f=document.createElement("fieldset"); f.className="tr-context-row";f.dataset.contextName=group+" / "+name;
+      const legend=document.createElement("legend");legend.textContent=name;f.append(legend);
+      const grid=document.createElement("div");grid.className="grid";
+      for(const field of ["وضع موجود","وضع مطلوب"]){
+        const label=document.createElement("label"), choice=document.createElement("select");
+        choice.append(new Option("بدون انتخاب",""),...[left,right,"ترکیبی","نامشخص"].map(x=>new Option(x,x)));
+        label.append(field,choice);grid.append(label);
+      }
+      const e=document.createElement("label"), n=document.createElement("textarea");
+      n.rows=2;n.maxLength=280;e.className="full";e.append("شاهد یا نکتهٔ شما",n);grid.append(e);f.append(grid);wrapper.append(f);
+    }
+    host.append(wrapper);
+  }
+}
+function contextEvidence(){
+  return [...document.querySelectorAll(".tr-context-row")].map(row=>{
+    const [curr,target,note]=[...row.querySelectorAll("select,textarea")].map(el=>el.value.trim());
+    if(!curr&&!target&&!note)return "";
+    return row.dataset.contextName+" | موجود: "+(curr||"ثبت نشده")+"؛ مطلوب: "+(target||"ثبت نشده")+(note?"؛ شاهد: "+note:"");
+  }).filter(Boolean).join("\n");
+}
 function trostValue(id) {
  const f=guided.get(id);if(f){const picked=f.choice.value, free=value(id);return [picked==="__other"?"":picked,free].filter(Boolean).join("؛ ");}
- if(existingNotes.has(id)){const sel=$(id), picked=sel.value==="__other"?"":sel.selectedOptions[0]?.textContent;return [picked,value(id+"-note")].filter(Boolean).join("؛ ");}
+ if(existingNotes.has(id)){const sel=$(id), picked=!sel.value||sel.value==="__other"?"":sel.selectedOptions[0]?.textContent;return [picked,value(id+"-note")].filter(Boolean).join("؛ ");}
  return value(id);
 }
 function validateTrost(){
@@ -118,6 +163,7 @@ function validateTrost(){
 }
 if(bookId==="trost") {
   setupTrost();
+  setupContext();
   $("tr-show-slide").addEventListener("click", () => {
     const page=$("tr-slide").value;
     if (!["15","20","22","24"].includes(page)) return;
@@ -199,6 +245,8 @@ function rolePriority() {
 function hrStrategySections() {
   const role = $("leadership-role"), roleNote = value("leadership-role-note");
   const leadership = [role.value && role.value !== "__other" ? role.selectedOptions[0].textContent : "", roleNote].filter(Boolean).join("؛ ");
+  const context = contextEvidence();
+  const process = [value("tr-process") ? "فرایند: "+value("tr-process") : "", value("tr-delay") ? "گلوگاه فرایند: "+value("tr-delay") : ""].filter(Boolean).join("؛ ");
   const hrRole = [value("tr-hr-role"),value("tr-hr-evidence")].filter(Boolean).join("؛ ");
   const evidencePair = [
     value("tr-chosen-proof") ? "جهت انتخابی: "+value("tr-chosen-proof") : "",
@@ -206,11 +254,14 @@ function hrStrategySections() {
   ].filter(Boolean).join("\n");
   const implementation = [
     value("tr-owner") ? "مسئول: "+value("tr-owner") : "",
-    value("tr-metric") ? "خط مبنا و هدف: "+value("tr-metric") : ""
+    value("tr-metric") ? "خط مبنا و هدف: "+value("tr-metric") : "",
+    value("tr-review-date") ? "موعد بازبینی: "+value("tr-review-date") : ""
   ].filter(Boolean).join("\n");
   return [
     ["مبنای کسب‌وکار", [trostValue("purpose"), trostValue("advantage"), trostValue("business")].join("\n")],
     ...(hrRole ? [["جهت نقش منابع انسانی",hrRole]] : []),
+    ...(context ? [["کانتکست | موجود، مطلوب و شاهد",context]] : []),
+    ...(process ? [["فرایند کسب‌وکار | راهنمای HB",process]] : []),
     ["ارزیابی نقش", "اثر راهبردی: "+trostValue("relevance")+"\nدشواری تأمین: "+trostValue("scarcity")+"\nحجم نیاز: "+trostValue("volume")],
     ["اولویت نقش", trostValue("position") + " · " + rolePriority() + "\nشواهد: " + trostValue("role-proof")],
     ["چرا و چه چیزی؟", trostValue("hr-challenge") + "\nموضوع کلیدی HR: " + trostValue("hr-topic")],
@@ -255,6 +306,15 @@ $("exercise").addEventListener("submit", event => {
     ...(evp ? [["وعدهٔ کارفرما برای نقش", evp]] : []),
     ["سنجش", module.metric]
   ];
+  if(strategy){
+    const normalize = text => text.normalize("NFKC").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[\s\u200c،.;؛]+/g,"");
+    const gaps=[];
+    if(normalize(trostValue("selected"))===normalize(trostValue("alternative")))gaps.push("گزینهٔ جایگزین با جهت انتخابی یکسان است.");
+    if(["tr-chosen-proof","tr-alternate-proof"].some(id=>!value(id)||/نامشخص|فاقد شاهد|نداریم/.test(value(id))))gaps.push("برای هر دو گزینه هنوز شاهد قابل بررسی ثبت نشده است.");
+    if(["tr-owner","tr-metric","tr-review-date"].some(id=>!value(id)))gaps.push("مسئول، خط مبنا و هدف یا موعد بازبینی کامل نیست.");
+    $("outtitle").textContent=gaps.length?"پیش‌نویس تصمیم؛ نیازمند تکمیل":"پیشنهاد تصمیم برای بازبینی";
+    if(gaps.length)sections.unshift(["پیش از تصمیم چه کم داریم؟",gaps.join("\n")]);
+  }else $("outtitle").textContent="برنامهٔ اقدام";
   const output = $("output");
   output.replaceChildren();
   for (const [title, body] of sections) {
