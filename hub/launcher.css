@@ -1,0 +1,18 @@
+/* HB application directory: readable titles and independent touch targets. */
+#applications .hub-heading{font-size:clamp(25px,4vw,36px);line-height:1.55}
+body.hb-unified #superDirectory .hb-group-toggle{min-height:52px;font-size:19px;line-height:1.6}
+body.hb-unified #superDirectory .super-app-meta strong{font-size:20px;line-height:1.55;color:#28392e;font-weight:800}
+body.hb-unified #superDirectory .super-app-meta small{font-size:16px;line-height:1.6;color:#4a5b4f}
+body.hb-unified #superSearch,body.hb-unified #hubCategory{font-size:16px;min-height:48px}
+body.hb-unified .hb-hub-filterbar label{font-size:16px}
+body.hb-unified #superDirectory :is(.super-app-link,.super-favorite,.hb-group-toggle):focus-visible{outline:3px solid #914725;outline-offset:3px}
+body.hb-unified #superDirectory .super-app-entry{border-color:#d1d9cb}
+body.hb-unified #superDirectory .super-favorite{min-width:44px;min-height:44px}
+@media(max-width:680px){
+ body.hb-unified #superDirectory .super-app-meta strong{font-size:22px}
+ body.hb-unified #superDirectory .super-grid{grid-template-columns:1fr;gap:8px}
+ body.hb-unified #superDirectory .super-app-entry{grid-template-columns:minmax(0,1fr) 54px;min-height:68px}
+ body.hb-unified #superDirectory .super-app-link{flex-direction:row;align-items:center;gap:10px;min-height:66px;padding:8px 10px!important}
+ body.hb-unified #superDirectory .super-app-media{width:42px;height:42px;min-width:42px;border-radius:10px}
+ body.hb-unified #superDirectory .super-app-meta small{display:none}
+}
