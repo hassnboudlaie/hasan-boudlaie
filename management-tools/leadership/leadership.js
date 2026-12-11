@@ -345,7 +345,9 @@ $("exercise").addEventListener("submit", event => {
   ].filter(([, answer])=>answer) : [];
   const ceoHandoff = bookId==="ceo" && module.key==="winter" ? [
     ["مرحلهٔ انتقال",value("ceo-handoff-stage")],
-    ["مرز اختیار یا تصمیم باز",value("ceo-handoff-boundary")]
+    ["مرز اختیار یا تصمیم باز",value("ceo-handoff-boundary")],
+    ["بعد از مدیرعاملی | اولویت",value("ceo-next-value")],
+    ["بعد از مدیرعاملی | تجربه و معیار",value("ceo-next-pilot")]
   ].filter(([, answer])=>answer) : [];
   const evp = bookId==="trost" && module.key==="talent" ? [value("evp-choice"),value("evp-proof")].filter(Boolean).join("؛ ") : "";
   const sections = strategy ? hrStrategySections() : [
