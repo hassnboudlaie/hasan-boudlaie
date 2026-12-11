@@ -3,16 +3,15 @@
 const $ = id => document.getElementById(id);
 const library = window.HB_LEADERSHIP;
 const params = new URLSearchParams(location.search);
-const bookId = Object.hasOwn(library, params.get("book")) ? params.get("book") : "ceo";
+const bookId = params.get("book");
+if (library && Object.hasOwn(library, bookId)) {
 const book = library[bookId];
-
-for (const [id, item] of Object.entries(library)) {
-  const link = document.createElement("a");
-  link.href = "?book=" + id;
-  link.textContent = item.title;
-  if (id === bookId) link.setAttribute("aria-current", "page");
-  $("books").append(link);
-}
+$("book-directory").hidden = true;
+$("exercise").hidden = false;
+$("book-reference").hidden = false;
+$("subtitle").hidden = false;
+$("back-link").href = "./";
+$("back-link").textContent = "فهرست منابع ←";
 $("title").textContent = book.title;
 $("subtitle").textContent = book.en;
 document.title = book.title + " | HB Hub";
@@ -110,3 +109,5 @@ $("exercise").addEventListener("submit", event => {
 });
 $("print").addEventListener("click", () => window.print());
 showModule();
+
+}

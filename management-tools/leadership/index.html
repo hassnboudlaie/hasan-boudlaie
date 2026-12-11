@@ -4,21 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123c35">
-  <title>ابزارهای رهبری | HB Hub</title>
+  <title>رهبری و منابع انسانی | HB Hub</title>
   <link rel="stylesheet" href="../../your-case/case.css?v=1">
-  <link rel="stylesheet" href="leadership.css?v=1">
+  <link rel="stylesheet" href="leadership.css?v=2">
   <script defer src="library.js?v=1"></script>
-  <script defer src="leadership.js?v=1"></script>
+  <script defer src="leadership.js?v=2"></script>
 </head>
 <body>
-<header><div class="wrap bar"><a class="brand" href="../../hub/">HB HUB</a><a href="../?category=leadership">ابزارهای رهبری ←</a></div></header>
+<header><div class="wrap bar"><a class="brand" href="../../hub/">HB HUB</a><a id="back-link" href="../">همهٔ ابزارها ←</a></div></header>
 <main class="wrap">
   <section class="intro">
-    <h1 id="title">ابزارهای رهبری</h1>
-    <p id="subtitle" lang="en" dir="ltr"></p>
-    <nav id="books" aria-label="انتخاب منبع"></nav>
+    <h1 id="title">رهبری و منابع انسانی</h1>
+    <p id="subtitle" lang="en" dir="ltr" hidden></p>
   </section>
-  <form id="exercise">
+  <div id="book-directory" class="book-directory">
+    <section aria-labelledby="book-leadership"><h2 id="book-leadership">رهبری سازمان و تیم</h2><ul>
+      <li><a href="?book=ceo">چهار فصل مدیرعاملی <span aria-hidden="true">←</span></a></li>
+      <li><a href="?book=teamship">رهبری هم‌تیمی‌ها <span aria-hidden="true">←</span></a></li>
+    </ul></section>
+    <section aria-labelledby="book-public"><h2 id="book-public">بخش دولتی</h2><ul>
+      <li><a href="?book=public">رهبری و رفتار سازمانی در بخش دولتی <span aria-hidden="true">←</span></a></li>
+    </ul></section>
+    <section aria-labelledby="book-hr"><h2 id="book-hr">استراتژی منابع انسانی</h2><ul>
+      <li><a href="?book=trost">استراتژی منابع انسانی آرمین تروست <span aria-hidden="true">←</span></a></li>
+    </ul></section>
+  </div>
+  <form id="exercise" hidden>
     <label>انتخاب تمرین <select id="module"></select></label>
     <div class="lens">
       <h2 id="module-title"></h2>
@@ -62,7 +73,7 @@
     <div id="output"></div>
     <button id="print" type="button">چاپ یا ذخیره PDF</button>
   </section>
-  <footer><p id="source"></p></footer>
+  <footer id="book-reference" hidden><details><summary>منبع و ارجاع</summary><p id="source"></p></details></footer>
   <noscript><p>برای اجرای تمرین، جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
 </main>
 </body>
