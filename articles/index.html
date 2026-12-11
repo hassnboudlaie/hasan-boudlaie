@@ -20,14 +20,23 @@
 .readview .metric-card{background:#eef1fb;border:1px solid #cbd4ed;padding:16px}.metric-card figcaption{color:#223c6c}.metric-card .metric-track{height:19px;border:1px solid #d7dded;background:#fcfdff}.metric-card .metric-bar{background:#42659a}.metric-card .metric-track.after .metric-bar{background:#247256}.metric-card .metric-track{height:19px;border:1px solid #d7dded;background:#fcfdff}.metric-card .metric-bar{background:#42659a}
 .metric-scale{display:flex;justify-content:space-between;font-size:14px;color:#38517a;padding-block:4px}.metric-card .metric-bars:not(:empty){border-radius:8px;background:#fbfcff;padding:10px}
 @media(max-width:540px){.decision{grid-template-columns:1fr}.readview .reader-cover h1{font-size:clamp(23px,6.8vw,31px)}.reader-jump a{font-size:15px}.readview .reader-icon{width:30px;height:30px;font-size:17px}}
+
+[hidden]{display:none!important}.catalog-header{margin-block:22px 14px;padding:20px 24px;min-height:132px;border-radius:20px;background:#183f35;position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;overflow:hidden;color:#fff4db}.catalog-copy{position:relative;z-index:1}.catalog-header h1{font-size:clamp(28px,6.2vw,46px);margin:0;line-height:1.55}.catalog-header p{margin:0;color:#e3efdb;font-size:17px}.catalog-tag{font-size:14px;font-weight:800;color:#f5d485}.catalog-badge{height:56px;width:56px;display:grid;place-items:center;flex:none;border:3px solid #fff3cc;border-radius:50%;background:#ffc962;color:#1c4d41;font-size:34px;transform:rotate(-12deg);box-shadow:0 3px 0 #09291e}
+.category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.category-card{--bg:#edf3e6;--ink:#235241;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;min-width:0;min-height:84px;padding:12px;text-align:right;border-radius:14px;border:1px solid color-mix(in srgb,var(--ink) 32%,white);background:var(--bg);color:var(--ink);font-weight:850;font-size:clamp(15px,2.1vw,17px);line-height:1.45;box-shadow:0 2px 0 color-mix(in srgb,var(--ink) 15%,transparent);transition:transform .15s ease}.category-card:hover{transform:translateY(-2px)}.category-card[aria-pressed=true]{outline:2px solid currentColor;outline-offset:-3px}.category-card:focus-visible{outline:3px solid #a34a24;outline-offset:3px}.cat-icon{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:white;font-size:19px;box-shadow:0 1px 3px #0002;transform:rotate(-6deg)}.cat-arrow{font-size:17px}.category-card[data-category=ob]{--bg:#e9f4e3;--ink:#235339}.category-card[data-category=hr]{--bg:#f4e8fb;--ink:#603b79}.category-card[data-category=strategy]{--bg:#e1effc;--ink:#24577b}.category-card[data-category=startup]{--bg:#ffedd5;--ink:#7b421f}.category-card[data-category=marketing]{--bg:#fbe8e9;--ink:#873e59}.category-card[data-category=model]{--bg:#e1f4ef;--ink:#235c56}.category-card[data-category=change]{--bg:#f7ecd9;--ink:#6d4d1f}.category-card[data-category=ceo]{--bg:#e9e9f8;--ink:#463e79}
+.catalog-results{padding-block:20px 36px}.catalog-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.catalog-bar h2{margin:0;font-size:22px;scroll-margin-block-start:12px}.catalog-bar button{min-height:44px;background:#e4eddd;color:#215347;font-weight:800}.catalog-bar h2:focus-visible{outline:2px solid #a34a24;outline-offset:3px}.catalog-options{margin:8px 0;border:1px solid #c9d4c3;border-radius:10px;background:#fffdf6;padding:0 12px}.catalog-options summary{display:list-item;cursor:pointer;min-height:44px;padding-block:7px;color:#245747;font-weight:750}.catalog-options .filters{padding-top:5px}.catalog-results .group h2{font-size:18px;margin-block:10px 5px}
+.catalog-results .card{padding:0;overflow:hidden;border-inline-start:1px solid #ded5c4;box-shadow:0 2px 8px #183f350b}.catalog-results .card-link{display:flex;min-height:110px;flex-direction:column;justify-content:space-between;text-decoration:none;padding:12px 14px;color:#173c36;gap:6px}.catalog-results .card-link h3{line-height:1.5;margin:0;font-size:19px}.catalog-results .card-link:focus-visible{outline-offset:-4px}.catalog-results .card-action{font-weight:800;font-size:15px;color:#265f4b}.catalog-results .card-link:hover .card-action{text-decoration:underline}.catalog-results .card-source{font-size:14px;color:#456259}.reader-cover .byline bdi{direction:ltr;unicode-bidi:isolate}
+@media(max-width:850px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.catalog-header{margin-block:16px 10px;padding:13px 15px;min-height:110px;border-radius:15px}.catalog-header p{font-size:15px}.catalog-badge{width:43px;height:43px;font-size:25px}.category-grid{gap:7px}.category-card{padding:8px;min-height:64px;gap:5px;border-radius:10px;font-size:14.5px}.cat-icon{height:27px;width:27px;font-size:16px}.cat-arrow{font-size:13px}.catalog-results .card-link{min-height:94px}.catalog-results .catalog-bar h2{font-size:19px}}@media(prefers-reduced-motion:reduce){.category-card{transition:none}}
 </style>
 <header><div class="wrap bar"><a class="logo" href="../hub/" aria-label="بازگشت به اچ‌بی هاب"><b>HB</b> HUB</a><a href="../hub/">بازگشت به هاب ←</a></div></header>
-<main class="wrap"><div id="reading" class="readview" hidden></div><div id="catalog"><section class="intro"><h1>مقالات و کاربردها</h1><p>مطالب منتخب مدیریت، با خلاصهٔ فارسی و پیشنهاد اجرا در سازمان‌های ایران.</p></section>
-<section class="lead" aria-labelledby="featured"><div class="leadcopy"><div class="eyebrow">انتخاب سردبیر · گالوپ</div><h2 id="featured">پرورش نقاط قوت در کار روزمره</h2><p>مدیر چگونه به کارکنان کمک می‌کند توانایی‌هایشان را در کار به‌کار بگیرند؟</p><a id="featureLink" href="#strengths-manager">خواندن مطلب و مثال ایران ←</a></div>
-<div class="art" aria-hidden="true"><svg viewBox="0 0 280 150" fill="none"><circle cx="142" cy="73" r="64" stroke="#eac391" opacity=".58"/><circle cx="142" cy="73" r="48" stroke="#eac391" opacity=".3"/><path d="m51 101 49-28 41 23-49 29Z" fill="#dcaa77"/><path d="m92 125 49-29v17l-49 28-41-22v-18Z" fill="#9d6645"/><path d="m96 79 53-30 47 26-53 31Z" fill="#f3ce96"/><path d="m143 106 53-31v20l-53 30-47-27V79Z" fill="#b97b4c"/><path d="m146 52 51-30 44 24-51 30Z" fill="#f9deaa"/><path d="m190 76 51-30v21l-51 29-44-24V52Z" fill="#c99562"/><path d="m49 94 49-26 46 21 45-30 46-33" stroke="#ffedc8" stroke-width="2"/><g fill="#ffedc8"><circle cx="49" cy="94" r="3"/><circle cx="98" cy="68" r="3"/><circle cx="144" cy="89" r="3"/><circle cx="189" cy="59" r="3"/><circle cx="235" cy="26" r="4"/></g></svg></div></section>
-<section class="panel" aria-label="مرور مقالات"><div class="filters"><label>جست‌وجو<input id="q" type="search" placeholder="عنوان، موضوع یا ناشر"></label><label>شیوهٔ نمایش<select id="view"><option value="topic">بر اساس موضوع</option><option value="publisher">بر اساس ناشر</option><option value="all">همه، تازه‌ترین اول</option></select></label><label>موضوع<select id="topic"><option value="">همهٔ موضوع‌ها</option></select></label><label>ناشر<select id="publisher"><option value="">همهٔ ناشران</option></select></label></div>
-<p class="result" id="status" role="status">در حال بارگیری مطالب…</p><div id="entries"></div><button id="more" type="button" hidden>مطالب بیشتر</button><noscript>برای فعال شدن فهرست و فیلترها جاوااسکریپت مرورگر را روشن کنید.</noscript></section>
-<footer class="pagefoot">خلاصه‌ها و کاربردهای HB جای متن اصلی منبع نیستند. مثال‌های ایران فرضی‌اند.</footer></div></main>
+<main class="wrap"><div id="reading" class="readview" hidden></div><div id="catalog">
+<section class="catalog-header" aria-labelledby="catalog-title"><div class="catalog-copy"><div class="catalog-tag">کتابخانهٔ HB</div><h1 id="catalog-title">مقالات و کاربردها</h1><p>از کدام حوزه شروع می‌کنید؟</p></div><span class="catalog-badge" aria-hidden="true">✦</span></section>
+<nav id="category-grid" class="category-grid" aria-label="هشت حوزهٔ مقالات"></nav>
+<section id="catalog-results" class="catalog-results" aria-labelledby="results-title">
+<div class="catalog-bar"><h2 id="results-title" tabindex="-1">همهٔ مقالات</h2><button id="all-articles" type="button" class="catalog-all">تازه‌ترین‌ها ←</button></div>
+<details id="catalog-options" class="catalog-options"><summary>جست‌وجو و فیلتر</summary><div class="filters"><label>جست‌وجو<input id="q" type="search" placeholder="عنوان، نویسنده یا ناشر"></label><label>شیوهٔ نمایش<select id="view"><option value="topic">بر اساس موضوع</option><option value="publisher">بر اساس ناشر</option><option value="all">همه، تازه‌ترین اول</option></select></label><label>موضوع<select id="topic"><option value="">همهٔ موضوع‌ها</option></select></label><label>ناشر<select id="publisher"><option value="">همهٔ ناشران</option></select></label></div></details>
+<p class="result" id="status" role="status">در حال بارگیری مطالب…</p><div id="entries"></div><button id="more" type="button" hidden>مطالب بیشتر</button><noscript>برای فعال شدن فهرست، جاوااسکریپت مرورگر را روشن کنید.</noscript>
+</section>
+</div></main>
 <script>
 const T={ob:"رفتار سازمانی",hr:"منابع انسانی",strategy:"استراتژی",startup:"استارتاپ‌ها",marketing:"بازاریابی",model:"مدل کسب‌وکار",change:"توسعه و تحول مدیریت",ceo:"مدیران عامل و مالکان"};
 const $=id=>document.getElementById(id), E=(tag,txt)=>{const a=document.createElement(tag);if(txt)a.textContent=txt;return a};
@@ -36,17 +45,26 @@ const norm=s=>s.toLowerCase().replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/\
 const controls=["q","view","topic","publisher"];
 Object.entries(T).forEach(([id,label])=>$("topic").add(new Option(label,id)));
 let docs=[], limit=24;
+const icons={ob:"🧠",hr:"🤝",strategy:"🧭",startup:"🚀",marketing:"📣",model:"🧩",change:"🔄",ceo:"🎯"};
+function buildCategories(){
+ const frag=document.createDocumentFragment();
+ for(const [key,name] of Object.entries(T)){
+  const button=E("button");button.type="button";button.className="category-card";button.dataset.category=key;button.setAttribute("aria-controls","entries");
+  const mark=E("span",icons[key]), label=E("span",name), arrow=E("span","←");mark.className="cat-icon";mark.setAttribute("aria-hidden","true");arrow.className="cat-arrow";arrow.setAttribute("aria-hidden","true");
+  button.append(mark,label,arrow);button.addEventListener("click",()=>chooseCategory(key));frag.append(button);
+ }
+ $("category-grid").replaceChildren(frag);
+}
+function chooseCategory(key){
+ $("q").value="";$("publisher").value="";$("topic").value=key;$("view").value=key?"topic":"all";limit=24;render();
+ $("results-title").focus({preventScroll:true});$("results-title").scrollIntoView({block:"start"});
+}
 function card(d){
  const a=E("article");a.className="card";a.id=d.id;
- const meta=E("div");meta.className="meta";meta.append(E("bdi",d.publisher),E("span",d.type),E("span",T[d.topic]));a.append(meta,E("h3",d.title),E("p",d.summary));
- if(d.story){const l=E("a","خواندن مطلب ←");l.className="readlink";l.href="?read="+encodeURIComponent(d.id);a.append(l);}
- const de=E("details"),box=E("div"),src=E("a","مطالعهٔ منبع اصلی ←");
- box.className="example";box.append(E("b","کاربرد پیشنهادی HB در ایران"),E("p",d.iran));src.href=d.url;
- de.append(E("summary","کاربرد در ایران و منبع"),box,src);
- const ft=E("footer","تاریخ مطلب HB: ");const tm=E("time",fa(d.published));tm.dateTime=d.published;ft.append(tm,E("span",d.sourceDate?" · تاریخ منبع: "+fa(d.sourceDate):" · تاریخ منبع: درج نشده در این معرفی"));a.append(de,ft);return a;
+ const link=E("a");link.className="card-link";link.href=d.story?"?read="+encodeURIComponent(d.id):d.url;
+ const name=E("h3",d.title), meta=E("bdi",d.publisher), action=E("span",d.story?"خواندن مقاله ←":"مشاهدهٔ منبع اصلی ←");
+ meta.className="card-source";action.className="card-action";link.append(meta,name,action);a.append(link);return a;
 }
-
-
 function iconHeading(title, symbol, id){
  const h=E("h2"), icon=E("span",symbol);icon.className="reader-icon";icon.setAttribute("aria-hidden","true");h.append(icon,document.createTextNode(title));if(id){h.id=id;h.tabIndex=-1;}return h;
 }
@@ -102,34 +120,44 @@ function metricChart(v){
 function readStory(d){
  const b=$("reading"), back=E("a","بازگشت به مقالات ←");back.className="readlink";back.href="./#"+d.id;
  const article=E("article"), box=E("div");box.className="storybox";
- const by=E("p","برگرفته از "+d.publisher+" · "+fa(d.sourceDate||""));by.className="byline";
+ const by=E("p"), authors=Array.isArray(d.authors)?d.authors.filter(x=>typeof x==="string"&&x.trim()):[];by.className="byline";
+ if(authors.length){by.append("نوشتهٔ ");authors.forEach((name,i)=>{if(i)by.append("، ");by.append(E("bdi",name))});by.append(" · ");}
+ by.append(E("bdi",d.publisher));if(d.sourceDate)by.append(" · "+fa(d.sourceDate));if(d.type)by.append(" · "+d.type);
  const cover=E("div"), copy=E("div");cover.className="reader-cover";copy.append(E("h1",d.title),by);cover.append(copy,readerSticker());article.append(cover);
  if(d.story.lede){const glance=E("aside"),copy=E("div"),icon=E("span","💡");glance.className="reader-glance";icon.className="reader-icon";icon.setAttribute("aria-hidden","true");copy.append(E("strong","در یک نگاه"),E("p",d.story.lede));glance.append(icon,copy);article.append(glance)}
+ if(d.attention&&typeof d.attention.label==="string"&&/^https:\/\//.test(d.attention.url||"")){const note=E("p"),link=E("a",d.attention.label);link.href=d.attention.url;note.append(link);article.append(note);}
  article.append(readerJump(d),box);
- box.append(iconHeading("یک صبح آشنا","☕","read-story"),E("p",d.story.opening));box.append(iconHeading(d.story.decisions?"شما چه تصمیمی می‌گیرید؟":"حرف اصلی مقاله","🧭","read-decisions"));if(d.story.decisions)box.append(decisionLab(d));box.append(E("p",d.story.idea));
+ box.append(iconHeading(d.story.openingTitle||"یک موقعیت فرضی","☕","read-story"),E("p",d.story.opening));
+ box.append(iconHeading(authors.length===1?"نویسنده چه می‌گوید؟":authors.length>1?"نویسندگان چه می‌گویند؟":"حرف اصلی مقاله","💡"),E("p",d.story.idea));
+ box.append(iconHeading(d.story.decisions?"شما چه تصمیمی می‌گیرید؟":"تمرین تصمیم","🧭","read-decisions"));if(d.story.decisions)box.append(decisionLab(d));
  const table=E("table"), head=E("thead"), row=E("tr"), body=E("tbody");
  (d.story.columns||(d.id==="ceo-priorities"?["مسئولیت مدیرعامل","سؤال کاربردی برای مدیر"]:["موضوع","سؤال کاربردی"])).forEach(t=>{const cell=E("th",t);cell.scope="col";row.append(cell)});head.append(row);
  d.story.rows.forEach(([a,b])=>{const r=E("tr"),cell=E("th",a);cell.scope="row";r.append(cell,E("td",b));body.append(r)});table.append(head,body);const tableTitle=d.story.tableTitle||(d.id==="ceo-priorities"?"شش مسئولیت در یک جدول":"جدول کاربردی");table.setAttribute("aria-label",tableTitle);box.append(iconHeading(tableTitle,"▦","read-reference"),table);
- box.append(E("h2","کاربرد در ایران"),E("p",d.iran)); const fig=E("figure"), ol=E("ol");d.story.flow.forEach(t=>ol.append(E("li",t)));fig.append(E("figcaption","مسیر تصمیم: واگذار شود یا ارجاع؟"),ol);box.append(d.story.diagram?decisionDiagram(d.story.diagram):fig);
+ box.append(E("h2","کاربرد در ایران"),E("p",d.iran)); const fig=E("figure"), ol=E("ol");d.story.flow.forEach(t=>ol.append(E("li",t)));fig.append(E("figcaption",d.story.flowTitle||"مسیر تصمیم"),ol);box.append(d.story.diagram?decisionDiagram(d.story.diagram):fig);
  box.append(E("h2","از این هفته چه کار کنیم؟"),E("p",d.story.action),E("h2","از کجا بفهمیم جواب داده؟"),E("p",d.story.measure));
  if(d.story.metric)box.append(metricChart(d.story.metric));
- if(Array.isArray(d.story.questions)&&d.story.questions.length){const quiz=E("section");quiz.className="storyquestions";quiz.append(E("h2","شما چه تصمیمی می‌گیرید؟"));d.story.questions.forEach(({q,a})=>{if(typeof q!=="string"||typeof a!=="string")return;const item=E("details");item.append(E("summary",q),E("p",a));quiz.append(item)});box.append(quiz)}
+ if(Array.isArray(d.story.questions)&&d.story.questions.length){const quiz=E("section");quiz.className="storyquestions";quiz.append(E("h2","دو سؤال برای مرور"));d.story.questions.forEach(({q,a})=>{if(typeof q!=="string"||typeof a!=="string")return;const item=E("details");item.append(E("summary",q),E("p",a));quiz.append(item)});box.append(quiz)}
  if(d.story.takeaway){const closing=E("section");closing.className="storytakeaway";closing.append(iconHeading("جمع‌بندی","✓","read-takeaway"),E("p",d.story.takeaway));box.append(closing)}
  const source=E("a","خواندن مقالهٔ اصلی در "+d.publisher+" ←");source.className="readlink";source.href=d.url;box.append(source);
  b.replaceChildren(back,article);$("catalog").hidden=true;b.hidden=false;document.title=d.title+" | HB Hub";if(/^#read-/.test(location.hash))requestAnimationFrame(()=>$(location.hash.slice(1))?.scrollIntoView());
 }
 function render(){
  const kw=norm($("q").value), cat=$("topic").value, pub=$("publisher").value, mode=$("view").value;
- const all=docs.filter(d=>(!cat||d.topic===cat)&&(!pub||d.publisher===pub)&&(!kw||norm([d.title,d.summary,d.iran,d.publisher,T[d.topic]].join(" ")).includes(kw)));
+ $("results-title").textContent=cat?T[cat]:mode==="all"?"تازه‌ترین مقالات":"همهٔ مقالات";
+ $("all-articles").textContent=cat||pub||kw?"همهٔ مقالات ←":"تازه‌ترین‌ها ←";
+ $("all-articles").hidden=!cat&&!pub&&!kw&&mode==="all";
+ $("category-grid").querySelectorAll(".category-card").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.category===cat)));
+ const all=docs.filter(d=>(!cat||d.topic===cat)&&(!pub||d.publisher===pub)&&(!kw||norm([d.title,d.summary,d.iran,d.publisher,T[d.topic],...(Array.isArray(d.authors)?d.authors:[])].join(" ")).includes(kw)));
  $("status").textContent=all.length?fa(all.length)+" مطلب"+(all.length>limit?"؛ نمایش "+fa(limit)+" مطلب":""):"مطلبی با این انتخاب پیدا نشد.";
  const groups=new Map();
  all.slice(0,limit).forEach(d=>{const key=mode==="topic"?T[d.topic]:mode==="publisher"?d.publisher:"";if(!groups.has(key))groups.set(key,[]);groups.get(key).push(d)});
  const frag=document.createDocumentFragment();
- groups.forEach((list,key)=>{const g=E("section");g.className="group";if(key){const h=E("h2",key);h.dir="auto";g.append(h)}const c=E("div");c.className="cards";list.forEach(d=>c.append(card(d)));g.append(c);frag.append(g)});
+ groups.forEach((list,key)=>{const g=E("section");g.className="group";if(key&&!(cat&&mode==="topic")){const h=E("h2",key);h.dir="auto";g.append(h)}const c=E("div");c.className="cards";list.forEach(d=>c.append(card(d)));g.append(c);frag.append(g)});
  $("entries").replaceChildren(frag);$("more").hidden=all.length<=limit;
 }
-function reveal(id){const target=docs.find(d=>d.id===id);if(!target)return;controls.slice(2).forEach(k=>$(k).value="");$("q").value="";limit=Math.max(24,docs.indexOf(target)+1);render();const item=$(id);item.querySelector("details").open=true;item.tabIndex=-1;item.focus({preventScroll:true});item.scrollIntoView();}
-$("featureLink").addEventListener("click",e=>{if(!docs.length)return;e.preventDefault();history.pushState(null,"","#strengths-manager");reveal("strengths-manager")});
+function reveal(id){const target=docs.find(d=>d.id===id);if(!target)return;controls.slice(2).forEach(k=>$(k).value="");$("q").value="";limit=Math.max(24,docs.indexOf(target)+1);render();const item=$(id);if(!item)return;item.tabIndex=-1;item.focus({preventScroll:true});item.scrollIntoView();}
+buildCategories();
+$("all-articles").addEventListener("click",()=>chooseCategory(""));
 addEventListener("hashchange",()=>reveal(location.hash.slice(1)));
 controls.forEach(id=>$(id).addEventListener(id==="q"?"input":"change",()=>{limit=24;render()}));
 $("more").addEventListener("click",()=>{const before=$("entries").querySelectorAll(".card").length;limit+=24;render();const next=$("entries").querySelectorAll(".card")[before];if(next){next.tabIndex=-1;next.focus()}});
