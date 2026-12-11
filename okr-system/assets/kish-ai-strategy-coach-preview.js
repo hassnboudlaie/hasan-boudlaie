@@ -12,5 +12,7 @@ for (const nav of document.querySelectorAll(".section-navigation, #platformNav")
   const link = document.createElement("a");
   link.href = "../your-case/?from=app&tool=okr-system";
   link.textContent = document.documentElement.lang === "en" ? "Your case" : "مسئلهٔ شما";
-  nav.append(link);
+  link.className = "p-btn";
+  link.style.marginBlock = ".5rem";
+  nav.after(link);
 }
