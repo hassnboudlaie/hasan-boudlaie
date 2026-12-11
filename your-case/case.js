@@ -174,6 +174,7 @@ $("caseform").addEventListener("submit",e=>{
  e.preventDefault();
  const problem=clean("problem"),goal=clean("goal"),proof=clean("proof"),lim=clean("limit"),role=clean("role"),scope=clean("scope");
  if(problem.length<12&&!(goal.length>=8&&proof.length>=8)){
+  sections=[]; $("output").replaceChildren(); $("result").hidden=true;
   msg("message","برای ساخت پاسخ، مسئله را در یک جمله یا با دو فیلد «نتیجهٔ مطلوب» و «شاهد فعلی» توضیح دهید. برای ورودی صوتی، نخست متن را آماده و مرور کنید.");$("problem").focus();return;
  }
  msg("message","");
