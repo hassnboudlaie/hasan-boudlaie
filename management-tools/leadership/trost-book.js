@@ -4,7 +4,7 @@ if (params.get("book") === "trost" && params.has("chapter")) {
   try {
     const groups = await Promise.all([
       import("./trost-book-foundations.js?v=1"),
-      import("./trost-book-practices.js?v=3"),
+      import("./trost-book-practices.js?v=4"),
       import("./trost-book-operations.js?v=1"),
     ]);
     renderBook(groups.flatMap(group => group.default));
@@ -313,6 +313,20 @@ function renderBook(data) {
       field.append(select);
       form.append(field);
     }
+    if (unit.ref === "7.2") {
+      const field = node("label", "نوع توسعهٔ مدیران");
+      const select = node("select");
+      select.name = "developmentApproach";
+      const approaches = ["", "برنامهٔ سازمانی مبتنی بر شایستگی", "یادگیری همتا در تصمیم واقعی", "کوچینگ فردی با آزمون رفتار", "ترکیب روش‌ها یا گزینهٔ دیگر؛ شرح در کادر تصمیم", "هنوز شواهد کافی ندارم"];
+      for (const name of approaches) {
+        const option = node("option", name || "انتخاب نشده");
+        option.value = name;
+        select.append(option);
+      }
+      select.value = current.developmentApproach || "";
+      field.append(select);
+      form.append(field);
+    }
     const fields = [
       [unit.prompts[0], "evidence", true],
       [unit.prompts[1], "choice", true],
@@ -335,7 +349,7 @@ function renderBook(data) {
         const values = reportEntries[record.ref];
         if (!values) continue;
         lines.push("## " + record.ref + " · " + record.title, "",
-          "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), "تصمیم و دلیل", values.choice, "",
+          "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), "تصمیم و دلیل", values.choice, "",
           "مسئول و موعد", values.owner, "", "خط مبنا، هدف و سنجه", values.metric, "");
       }
       if (lines.length === 2) {
