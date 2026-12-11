@@ -97,6 +97,9 @@ function trostValue(id) {
  return value(id);
 }
 function validateTrost(){
+ if(value("leadership-role")==="__other"&&!value("leadership-role-note")){
+  $("status").textContent="برای نقش «سایر» پاسخ خود را بنویسید."; $("leadership-role-note").focus(); return false;
+ }
  for(const [id,f] of guided){
   if((f.choice.value==="__other"&&!value(id))||(f.required&&!trostValue(id))){
    $("status").textContent="برای «"+f.title+"» یک گزینه انتخاب کنید یا پاسخ خود را بنویسید.";
@@ -171,12 +174,15 @@ function rolePriority() {
 }
 
 function hrStrategySections() {
+  const role = $("leadership-role"), roleNote = value("leadership-role-note");
+  const leadership = [role.value && role.value !== "__other" ? role.selectedOptions[0].textContent : "", roleNote].filter(Boolean).join("؛ ");
   return [
     ["مبنای کسب‌وکار", [trostValue("purpose"), trostValue("advantage"), trostValue("business")].join("\n")],
     ["ارزیابی نقش", "اثر راهبردی: "+trostValue("relevance")+"\nدشواری تأمین: "+trostValue("scarcity")+"\nحجم نیاز: "+trostValue("volume")],
     ["اولویت نقش", trostValue("position") + " · " + rolePriority() + "\nشواهد: " + trostValue("role-proof")],
     ["چرا و چه چیزی؟", trostValue("hr-challenge") + "\nموضوع کلیدی HR: " + trostValue("hr-topic")],
     ["چگونه؟", "جهت انتخابی: " + trostValue("selected") + "\nگزینهٔ جایگزین: " + trostValue("alternative") + "\nزمینهٔ مطلوب: " + trostValue("orientation") + "\nدلیل تناسب: " + trostValue("rationale") + (trostValue("global") ? "\nحدود تصمیم ستاد و واحدها: " + trostValue("global") : "")],
+    ...(leadership ? [["اختیار و نقش رهبری", leadership]] : []),
     ["بازبینی", trostValue("review")]
   ];
 }

@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../../your-case/case.css?v=1">
   <link rel="stylesheet" href="leadership.css?v=4">
   <script defer src="library.js?v=3"></script>
-  <script defer src="leadership.js?v=5"></script>
+  <script defer src="leadership.js?v=6"></script>
 </head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="../../hub/">HB HUB</a><a id="back-link" href="../">همهٔ ابزارها ←</a></div></header>
@@ -85,6 +85,23 @@
           </div>
           <p>دامنهٔ کار را جدا بنویسید: یک فرایند کوتاه است یا پروژه‌ای چندواحدی؟ در مثال HB، کنترل کیفی قطعه با اجرای آزمایشی یک سامانهٔ جدید تأمین، یک شیوهٔ هدایت نمی‌خواهد.</p>
           <p><a href="https://doi.org/10.1007/978-3-030-30592-5_4">تروست، بخش ۴٫۳، شکل‌های ۴٫۹ و ۴٫۱۰</a>؛ گزینه‌ها و مثال، بازنمایی تألیفی HB هستند.</p>
+        </details>
+        <details id="trost-leadership-roles" class="role-matrix full">
+          <summary>در این تصمیم چه کسی اختیار دارد؟</summary>
+          <div class="grid">
+            <section><h3>مدیرِ تصمیم‌گیر</h3><p>مدیر تصمیم می‌گیرد و مسئولیت آن را می‌پذیرد.</p></section>
+            <section><h3>مربی</h3><p>مدیر با پرسش کمک می‌کند؛ تصمیم با کارمند یا تیم می‌ماند.</p></section>
+            <section><h3>شریک</h3><p>مدیر و تیم در یک سطح مسئله را بررسی می‌کنند و با هم تصمیم می‌گیرند.</p></section>
+            <section><h3>توانمندساز</h3><p>مدیر مانع، کمبود منابع یا محدودیت اختیار را برطرف می‌کند تا تیم کارش را انجام دهد.</p></section>
+          </div>
+          <p>مثال HB: در خرید یک قطعهٔ حساس، تصمیم دربارهٔ پذیرش ریسک می‌تواند با مدیر بماند؛ اما اگر تیم فنی اختیار بررسی گزینه‌ها را دارد و مشکلش دسترسی به آزمایشگاه است، نقش مدیر توانمندسازی است.</p>
+          <div class="grid">
+            <label>نقش مناسب برای همین تصمیم
+              <select id="leadership-role"><option value="">بدون انتخاب</option><option>مدیرِ تصمیم‌گیر</option><option>مربی</option><option>شریک</option><option>توانمندساز</option><option>واگذاری کامل به تیم</option><option>هنوز نامشخص</option><option value="__other">سایر؛ بنویسید</option></select>
+            </label>
+            <label>دلیل یا مرز اختیار <textarea id="leadership-role-note" rows="2" maxlength="400" placeholder="چه کسی تصمیم نهایی را می‌گیرد و چرا؟"></textarea></label>
+          </div>
+          <p><a href="https://doi.org/10.1007/978-3-030-30592-5_4">تروست، بخش ۴٫۴، شکل ۴٫۱۲</a>؛ واگذاری کامل، حالت جداگانه است و چهار عنوان بالا نقش‌های غالب‌اند. مثال و تمرین تألیفی HB است.</p>
         </details>
         <label class="full">شاهد ارزیابی نقش و زمینه <input id="role-proof" maxlength="450" required placeholder="مثلاً زمان پرشدن نقش، تعداد نیاز در ۱۲ ماه، اثر بر تعهد مشتری"></label>
         <figure id="trost-role-matrix" class="role-matrix full" aria-labelledby="role-matrix-title">
