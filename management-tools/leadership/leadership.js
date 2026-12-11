@@ -34,6 +34,8 @@ function showModule() {
   $("trost-strategy").hidden = !strategy;
   $("trost-strategy").disabled = !strategy;
   $("common").hidden = strategy;
+  $("trost-map").hidden = !strategy;
+  if (strategy) updateTrostMap();
   $("module-title").textContent = module.title;
   $("lens").textContent = module.lens;
   $("example").textContent = module.example;
@@ -44,6 +46,25 @@ function showModule() {
   $("status").textContent = "";
 }
 
+function updateTrostMap() {
+  for (const stage of $("trost-map").querySelectorAll("[data-stage]")) {
+    const values = stage.dataset.stage.split(" ").map(value);
+    const status = values.includes("unknown") ? "uncertain" : values.every(Boolean) ? "filled" : values.some(Boolean) ? "partial" : "empty";
+    stage.dataset.state = status;
+    stage.querySelector("small").textContent = { uncertain: "شاهد لازم است", filled: "تکمیل شد", partial: "در حال تکمیل", empty: "خالی" }[status];
+  }
+}
+$("trost-strategy").addEventListener("input", updateTrostMap);
+$("trost-strategy").addEventListener("change", updateTrostMap);
+$("trost-map").addEventListener("click", event => {
+  const jump = event.target.closest("[data-stage]");
+  if (!jump || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const first = $(jump.dataset.stage.split(" ")[0]);
+  if (!first) return;
+  event.preventDefault();
+  first.focus({preventScroll:true});
+  first.scrollIntoView({block:"center"});
+});
 function rolePriority() {
   const tags = [];
   if (value("relevance") === "high") tags.push("نقش کلیدی");
