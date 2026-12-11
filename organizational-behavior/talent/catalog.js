@@ -34,8 +34,9 @@
         "id": "consistency",
         "en": "Consistency",
         "fa": "یکسانی معیارها",
-        "description": "برای جلب انصاف و پیش‌بینی‌پذیری، دنبال رویه و قواعد روشنِ مشترک است.",
-        "example": "برای درخواست اضافه‌کاری، معیار یکسان و شیوهٔ بررسی استثناها را برای همه روشن می‌کند."
+        "description": "برای رفتار منصفانه، معیارهای روشن و مشترک می‌خواهد تا موقعیت‌های مشابه بدون رابطه و سلیقهٔ شخصی بررسی شوند. علاقه به نظم شخصی یا پایبندی به یک ارزش، به‌تنهایی این مضمون را نشان نمی‌دهد.",
+        "example": "مسئول شیفت یک نانوایی زنجیره‌ای می‌بیند اضافه‌کاری بیشتر به افراد نزدیک به سرپرست می‌رسد. معیار نوبت‌بندی و شرایط استثنا را پیشاپیش اعلام می‌کند و درخواست‌های مشابه را با همان معیار می‌سنجد. هدف فرصت منصفانه است، نه ساعت اضافه‌کاریِ یکسان برای همه.",
+        "source": "https://www.gallup.com/cliftonstrengths/en/252203/consistency-theme.aspx"
       },
       {
         "id": "deliberative",
@@ -320,7 +321,7 @@
     if(now.theme){
       const t=themes.get(now.theme)[1];
       const returnTo=(beforeTheme?.domain==="search"&&term)? "search" : d.id;
-      main='<article class="tl-detail tl-'+d.id+'"><p class="tl-kicker">'+esc(d.fa)+' <bdi lang="en">'+esc(d.en)+'</bdi></p><h2 tabindex="-1" id="tl-heading">'+esc(t.fa)+' <bdi lang="en">'+esc(t.en)+'</bdi></h2><p>'+esc(t.description)+'</p><div class="tl-example"><h3>در محیط کار</h3><p>'+esc(t.example)+'</p></div><h3>تمرین مشاهده و پرورش</h3><p>یک موقعیت واقعی شبیه مثال پیدا کنید. بنویسید دقیقاً چه کردید و چه نتیجه‌ای دیدید. سپس یک موقعیت مخالف را هم به یاد بیاورید: چه زمانی این رفتار کمکی نکرد یا اصلاً فرصت بروز نداشت؟ برای هفتهٔ بعد یک اقدام کوچک و نشانه‌ای قابل مشاهده برای نتیجه تعیین کنید.</p><div class="tl-actions"><a class="btn" data-catalog-link href="'+link(returnTo,null)+'">'+(returnTo==="search"?"بازگشت به نتایج جست‌وجو":"بازگشت به "+esc(d.fa))+'</a><a href="'+esc(d.source)+'" target="_blank" rel="noopener noreferrer">صفحهٔ رسمی حوزه در گالوپ</a></div></article>';
+      main='<article class="tl-detail tl-'+d.id+'"><p class="tl-kicker">'+esc(d.fa)+' <bdi lang="en">'+esc(d.en)+'</bdi></p><h2 tabindex="-1" id="tl-heading">'+esc(t.fa)+' <bdi lang="en">'+esc(t.en)+'</bdi></h2><p>'+esc(t.description)+'</p><div class="tl-example"><h3>در محیط کار</h3><p>'+esc(t.example)+'</p></div><h3>تمرین مشاهده و پرورش</h3><p>یک موقعیت واقعی شبیه مثال پیدا کنید. بنویسید دقیقاً چه کردید و چه نتیجه‌ای دیدید. سپس یک موقعیت مخالف را هم به یاد بیاورید: چه زمانی این رفتار کمکی نکرد یا اصلاً فرصت بروز نداشت؟ برای هفتهٔ بعد یک اقدام کوچک و نشانه‌ای قابل مشاهده برای نتیجه تعیین کنید.</p><div class="tl-actions"><a class="btn" data-catalog-link href="'+link(returnTo,null)+'">'+(returnTo==="search"?"بازگشت به نتایج جست‌وجو":"بازگشت به "+esc(d.fa))+'</a><a href="'+esc(t.source||d.source)+'" target="_blank" rel="noopener noreferrer">'+(t.source?"مرجع این مضمون در گالوپ":"صفحهٔ رسمی حوزه در گالوپ")+'</a></div></article>';
     }else if(d){
       main='<div class="tl-subhead tl-'+d.id+'"><h2 tabindex="-1" id="tl-heading">'+esc(d.fa)+' <bdi lang="en">'+esc(d.en)+'</bdi></h2><p>'+esc(d.description)+' <strong>'+digits.format(d.themes.length)+' مضمون</strong></p></div>'+list(d.themes.map(t=>[d,t]));
     }else if(now.domain==="search"){
