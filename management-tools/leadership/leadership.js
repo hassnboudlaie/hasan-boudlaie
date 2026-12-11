@@ -207,11 +207,16 @@ $("exercise").addEventListener("submit", event => {
     return;
   }
   if(strategy&&!validateTrost())return;
+  const ceoFirst = bookId==="ceo" && module.key==="summer" ? [
+    ["تصمیم بعدی",value("ceo-decision")],
+    ["شاهد مستقل یا زمان بازبینی",value("ceo-decision-proof")]
+  ].filter(([, answer])=>answer) : [];
   const evp = bookId==="trost" && module.key==="talent" ? [value("evp-choice"),value("evp-proof")].filter(Boolean).join("؛ ") : "";
   const sections = strategy ? hrStrategySections() : [
     ["صورت‌مسئله", [closed==="__other"?"":closed,value("evidence")].filter(Boolean).join("\n")],
     ["نتیجهٔ مورد انتظار", value("target") || "یک تغییر قابل مشاهده و زمان بازبینی تعیین کنید."],
     ["اقدام پیشنهادی", module.action],
+    ...ceoFirst,
     ...(evp ? [["وعدهٔ کارفرما برای نقش", evp]] : []),
     ["سنجش", module.metric]
   ];
