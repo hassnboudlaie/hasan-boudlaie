@@ -9,6 +9,17 @@
 .storyquestions details{border:1px solid #d5dacd;border-radius:10px;margin:9px 0;background:#f4f6ed}.storyquestions summary{font-weight:700;cursor:pointer;padding:9px 12px;min-height:44px}.storyquestions details[open] summary{border-bottom:1px solid #d5dacd}.storyquestions p{padding:0 12px}.storytakeaway{border-inline-start:4px solid #276554;background:#e8f0e5;border-radius:8px;padding:4px 13px;margin:16px 0}.storytakeaway h2{margin-top:5px}
 .decision details{background:#fffcf4;border:1px solid #d5dacd;border-radius:12px;margin:10px 0;padding-inline:12px}
 .decision summary{font-weight:750;cursor:pointer;min-height:44px;padding:8px 0}.decision fieldset{margin:0 0 10px;padding:0;border:0;min-width:0}.decision legend{font-weight:700;margin-bottom:8px}.decision label{display:flex;align-items:start;gap:8px;padding:8px;min-height:44px;cursor:pointer;border:1px solid #d5dacd;border-radius:8px;margin:6px 0;background:white}.decision label:has(input:checked){outline:2px solid #28715d;background:#ecf4e9}.decision input{accent-color:#205548;margin-top:8px;flex:none}.decision .choice-feedback{margin:0 0 8px;padding:10px;background:#e8f0e5;border-radius:8px}.diagram{display:grid;gap:8px}.diagram .node{padding:9px 13px;border-radius:8px;background:#fff;color:#264339}.diagram .rootnode{background:#204d40;color:#fff}.diagram .branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.diagram .branches strong{display:block;color:#205548}.metric-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric-inputs input{display:block;width:100%;height:44px;font:inherit;border:1px solid #778f83;border-radius:8px;background:#fff;padding-inline:8px}.metric-bars{margin-block:10px}.metric-track{height:14px;background:#fff;border-radius:8px;overflow:hidden}.metric-bar{height:100%;background:#286452}.metric-track.after .metric-bar{background:#985324}@media(max-width:480px){.metric-inputs{grid-template-columns:1fr}}
+
+.readview .reader-cover{display:grid;grid-template-columns:minmax(0,1fr) clamp(70px,19vw,145px);gap:clamp(10px,2.4vw,27px);align-items:center;margin-top:8px;padding:clamp(16px,3.8vw,33px);background:#173f34;color:#fff4dc;border-radius:20px;overflow:hidden}
+.readview .reader-cover h1{font-size:clamp(24px,5.7vw,44px);line-height:1.55}.readview .reader-cover .byline{color:#dceaD9;margin:6px 0 0}.reader-sticker{width:100%;height:auto;transform:rotate(-7deg);filter:drop-shadow(0 3px 4px #071e16a8)}
+.readview .reader-glance{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;margin-top:14px;border:1px solid #dbc38c;border-radius:13px;background:#fff0cd}.reader-glance strong{display:block;color:#53351c}.reader-glance p{margin:2px 0 0}.reader-icon{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;background:#eff4e9;border-radius:11px;font-size:20px;vertical-align:middle;margin-inline-end:7px}.reader-glance .reader-icon{background:#ffdf91;margin:0}
+.reader-jump{display:flex;flex-wrap:wrap;gap:8px;margin-block:13px}.reader-jump a{display:inline-flex;align-items:center;min-height:44px;padding:5px 12px;border:1px solid #b1c8b7;border-radius:11px;background:#f1f6ed;text-decoration:none;font-weight:700;color:#205548}.reader-jump a:hover{background:#e2edda}.readview [tabindex="-1"]:focus-visible{outline:2px solid #985324;outline-offset:3px}.readview [id^="read-"]{scroll-margin:20px}
+.readview .storybox{background:#fffdf9}.readview h2{color:#1d4d40}.readview thead{background:#215448;color:#fffaf0}.readview tbody tr:nth-child(even){background:#edf3e9}.readview table{border:1px solid #dcd5c6}.readview thead th:first-child{width:35%}
+.decision{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;counter-reset:reader-choice}.decision details{counter-increment:reader-choice;margin:0;background:#f2f6ec;border-color:#c3d6c6}.decision details[open]{grid-column:1/-1;background:#f7faf1}.decision summary{position:relative;padding-inline-start:32px;list-style:none}.decision summary::-webkit-details-marker{display:none}.decision summary::before{content:counter(reader-choice,decimal-leading-zero);position:absolute;inset-inline-start:0;top:10px;color:#36725d;font-size:14px}.decision summary::after{content:"＋";float:inline-end;color:#36725d;margin-inline-start:8px}.decision details[open] summary::after{content:"−"}.decision details[open] summary{border-bottom:1px solid #c3d6c6;margin-bottom:10px}
+.readview .diagram{border:1px solid #bdd4c5;background:#e8f3ec;padding:16px;gap:10px}.diagram .rootnode{max-width:440px;margin-inline:auto;border-radius:12px;text-align:center}.diagram-connectors{display:block;width:100%;height:28px;color:#36725d}.diagram .branches .node{border:1px solid #bfd1c3}.diagram .branches .node:last-child{background:#fff1d2;border-color:#dcc895}.diagram .branches .node strong{color:#254934}
+.readview .metric-card{background:#eef1fb;border:1px solid #cbd4ed;padding:16px}.metric-card figcaption{color:#223c6c}.metric-card .metric-track{height:19px;border:1px solid #d7dded;background:#fcfdff}.metric-card .metric-bar{background:#42659a}.metric-card .metric-track.after .metric-bar{background:#247256}.metric-card .metric-track{height:19px;border:1px solid #d7dded;background:#fcfdff}.metric-card .metric-bar{background:#42659a}
+.metric-scale{display:flex;justify-content:space-between;font-size:14px;color:#38517a;padding-block:4px}.metric-card .metric-bars:not(:empty){border-radius:8px;background:#fbfcff;padding:10px}
+@media(max-width:540px){.decision{grid-template-columns:1fr}.readview .reader-cover h1{font-size:clamp(23px,6.8vw,31px)}.reader-jump a{font-size:15px}.readview .reader-icon{width:30px;height:30px;font-size:17px}}
 </style>
 <header><div class="wrap bar"><a class="logo" href="../hub/" aria-label="بازگشت به اچ‌بی هاب"><b>HB</b> HUB</a><a href="../hub/">بازگشت به هاب ←</a></div></header>
 <main class="wrap"><div id="reading" class="readview" hidden></div><div id="catalog"><section class="intro"><h1>مقالات و کاربردها</h1><p>مطالب منتخب مدیریت، با خلاصهٔ فارسی و پیشنهاد اجرا در سازمان‌های ایران.</p></section>
@@ -35,6 +46,28 @@ function card(d){
  const ft=E("footer","تاریخ مطلب HB: ");const tm=E("time",fa(d.published));tm.dateTime=d.published;ft.append(tm,E("span",d.sourceDate?" · تاریخ منبع: "+fa(d.sourceDate):" · تاریخ منبع: درج نشده در این معرفی"));a.append(de,ft);return a;
 }
 
+
+function iconHeading(title, symbol, id){
+ const h=E("h2"), icon=E("span",symbol);icon.className="reader-icon";icon.setAttribute("aria-hidden","true");h.append(icon,document.createTextNode(title));if(id){h.id=id;h.tabIndex=-1;}return h;
+}
+function readerSticker(){
+ const ns="http://www.w3.org/2000/svg", svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 144 144");svg.setAttribute("class","reader-sticker");svg.setAttribute("aria-hidden","true");
+ for(const [tag,attrs] of [
+ ["circle",{cx:72,cy:72,r:63,fill:"#f2cb77",stroke:"#fff2c3","stroke-width":5}],
+ ["path",{d:"M72 22l13 36 37 14-37 13-13 37-13-37-37-13 37-14Z",fill:"#fff5d5",stroke:"#214f42","stroke-width":3,"stroke-linejoin":"round"}],
+ ["path",{d:"M72 72l19-23-8 29-20 18z",fill:"#a84d2b",stroke:"#653c24","stroke-width":2,"stroke-linejoin":"round"}],
+ ["circle",{cx:72,cy:72,r:5,fill:"#214f42"}],
+ ["circle",{cx:44,cy:40,r:4,fill:"#214f42"}],
+ ["circle",{cx:104,cy:108,r:4,fill:"#214f42"}]
+ ]){const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,String(v)));svg.append(el)}return svg;
+}
+function readerJump(d){
+ const n=E("nav");n.className="reader-jump";n.setAttribute("aria-label","پرش به بخش مقاله");
+ [["✦ شروع","read-story"],["تمرین تصمیم","read-decisions"],["جدول و کاربرد","read-reference"],...(d.story.metric?[["نمودار شما","read-metric"]]:[]),...(d.story.takeaway?[["جمع‌بندی","read-takeaway"]]:[])].forEach(([label,id])=>{
+ const l=E("a",label);l.href="#"+id;l.addEventListener("click",ev=>{const el=$(id);if(!el)return;ev.preventDefault();history.replaceState(null,"","#"+id);el.focus({preventScroll:true});el.scrollIntoView({block:"start"});});n.append(l);
+ });return n;
+}
+
 function decisionLab(d){
  const sect=E("section");sect.className="decision";
  d.story.decisions.forEach(([title,question,opts,basis],i)=>{
@@ -48,17 +81,20 @@ function decisionLab(d){
 }
 function decisionDiagram(v){
  const f=E("figure");f.className="diagram";f.append(E("figcaption",v.title));const root=E("div",v.start);root.className="node rootnode";f.append(root);
+ const ns="http://www.w3.org/2000/svg", wires=document.createElementNS(ns,"svg"), line=document.createElementNS(ns,"path");
+ wires.setAttribute("class","diagram-connectors");wires.setAttribute("viewBox","0 0 200 30");wires.setAttribute("aria-hidden","true");line.setAttribute("d","M100 0V12H50V30M100 12H150V30");line.setAttribute("fill","none");line.setAttribute("stroke","currentColor");line.setAttribute("stroke-width","2");wires.append(line);f.append(wires);
  const branches=E("div");branches.className="branches";
  [["بله ↓",v.yes],["نه ↓",v.no]].forEach(([label,txt])=>{const node=E("div");node.className="node";node.append(E("strong",label),E("span",txt));branches.append(node)});f.append(branches);return f;
 }
 function metricChart(v){
- const fig=E("figure");fig.append(E("figcaption",v.title),E("p","دو عدد واقعی و مربوط به سفارش‌های هم‌نوع را وارد کنید. این داده‌ها ذخیره یا ارسال نمی‌شوند."));
+ const fig=E("figure");fig.className="metric-card";fig.id="read-metric";fig.tabIndex=-1;fig.append(E("figcaption","📊 "+v.title),E("p","دو عدد واقعی و مربوط به سفارش‌های هم‌نوع را وارد کنید. این داده‌ها ذخیره یا ارسال نمی‌شوند."));
  const controls=E("div");controls.className="metric-inputs";const bars=E("div");bars.className="metric-bars";const status=E("p");status.setAttribute("role","status");
  const inputs=[v.before,v.after].map((t,i)=>{const label=E("label",t+" ("+v.unit+")"), input=E("input");input.type="number";input.min="0";input.max="1000000";input.step="any";input.inputMode="decimal";input.dir="ltr";label.append(input);controls.append(label);input.addEventListener("input",show);return input});
  function show(){
   bars.replaceChildren();if(inputs.some(i=>i.value===""||!i.validity.valid)){status.textContent=inputs.some(i=>i.validity.badInput||i.validity.rangeUnderflow||i.validity.rangeOverflow)?"یک عدد معتبر و نامنفی وارد کنید.":"";return}
   const vals=inputs.map(i=>i.valueAsNumber), max=Math.max(...vals);if(!vals.every(Number.isFinite))return;
   vals.forEach((vnum,i)=>{const label=E("div",(i?"بعد: ":"قبل: ")+new Intl.NumberFormat("fa-IR",{maximumFractionDigits:2}).format(vnum)+" "+v.unit);const track=E("div"),bar=E("div");track.className="metric-track"+(i?" after":"");track.setAttribute("aria-hidden","true");bar.className="metric-bar";bar.style.width=(max?vnum/max*100:0)+"%";track.append(bar);bars.append(label,track)});
+  const scale=E("div");scale.className="metric-scale";scale.append(E("span","۰"),E("span",new Intl.NumberFormat("fa-IR",{maximumFractionDigits:2}).format(max)+" "+v.unit));bars.append(scale);
   status.textContent=vals[1]<vals[0]?"زمان کمتر شده. حالا تعداد استثناها را هم بررسی کنید.":vals[1]>vals[0]?"زمان بیشتر شده. ببینید تأخیر در اجراست یا در ارجاع استثناها.":"زمان تغییر نکرده؛ علت را پیش از گسترش واگذاری بررسی کنید.";
  }fig.append(controls,bars,status);return fig;
 }
@@ -67,18 +103,20 @@ function readStory(d){
  const b=$("reading"), back=E("a","بازگشت به مقالات ←");back.className="readlink";back.href="./#"+d.id;
  const article=E("article"), box=E("div");box.className="storybox";
  const by=E("p","برگرفته از "+d.publisher+" · "+fa(d.sourceDate||""));by.className="byline";
- article.append(E("h1",d.title),by,box);
- box.append(E("h2","یک صبح آشنا"),E("p",d.story.opening));if(d.story.lede)box.append(E("p",d.story.lede));box.append(E("h2",d.story.decisions?"حرف اصلی مقاله؛ شما چه تصمیمی می‌گیرید؟":"حرف اصلی مقاله"));if(d.story.decisions)box.append(decisionLab(d));box.append(E("p",d.story.idea));
+ const cover=E("div"), copy=E("div");cover.className="reader-cover";copy.append(E("h1",d.title),by);cover.append(copy,readerSticker());article.append(cover);
+ if(d.story.lede){const glance=E("aside"),copy=E("div"),icon=E("span","💡");glance.className="reader-glance";icon.className="reader-icon";icon.setAttribute("aria-hidden","true");copy.append(E("strong","در یک نگاه"),E("p",d.story.lede));glance.append(icon,copy);article.append(glance)}
+ article.append(readerJump(d),box);
+ box.append(iconHeading("یک صبح آشنا","☕","read-story"),E("p",d.story.opening));box.append(iconHeading(d.story.decisions?"شما چه تصمیمی می‌گیرید؟":"حرف اصلی مقاله","🧭","read-decisions"));if(d.story.decisions)box.append(decisionLab(d));box.append(E("p",d.story.idea));
  const table=E("table"), head=E("thead"), row=E("tr"), body=E("tbody");
- ["مسئولیت مدیرعامل","سؤال کاربردی برای مدیر"].forEach(t=>{const cell=E("th",t);cell.scope="col";row.append(cell)});head.append(row);
- d.story.rows.forEach(([a,b])=>{const r=E("tr"),cell=E("th",a);cell.scope="row";r.append(cell,E("td",b));body.append(r)});table.append(head,body);table.setAttribute("aria-label","شش حوزهٔ مسئولیت و نمونهٔ سؤال");box.append(table);
+ (d.story.columns||(d.id==="ceo-priorities"?["مسئولیت مدیرعامل","سؤال کاربردی برای مدیر"]:["موضوع","سؤال کاربردی"])).forEach(t=>{const cell=E("th",t);cell.scope="col";row.append(cell)});head.append(row);
+ d.story.rows.forEach(([a,b])=>{const r=E("tr"),cell=E("th",a);cell.scope="row";r.append(cell,E("td",b));body.append(r)});table.append(head,body);const tableTitle=d.story.tableTitle||(d.id==="ceo-priorities"?"شش مسئولیت در یک جدول":"جدول کاربردی");table.setAttribute("aria-label",tableTitle);box.append(iconHeading(tableTitle,"▦","read-reference"),table);
  box.append(E("h2","کاربرد در ایران"),E("p",d.iran)); const fig=E("figure"), ol=E("ol");d.story.flow.forEach(t=>ol.append(E("li",t)));fig.append(E("figcaption","مسیر تصمیم: واگذار شود یا ارجاع؟"),ol);box.append(d.story.diagram?decisionDiagram(d.story.diagram):fig);
  box.append(E("h2","از این هفته چه کار کنیم؟"),E("p",d.story.action),E("h2","از کجا بفهمیم جواب داده؟"),E("p",d.story.measure));
  if(d.story.metric)box.append(metricChart(d.story.metric));
  if(Array.isArray(d.story.questions)&&d.story.questions.length){const quiz=E("section");quiz.className="storyquestions";quiz.append(E("h2","شما چه تصمیمی می‌گیرید؟"));d.story.questions.forEach(({q,a})=>{if(typeof q!=="string"||typeof a!=="string")return;const item=E("details");item.append(E("summary",q),E("p",a));quiz.append(item)});box.append(quiz)}
- if(d.story.takeaway){const closing=E("section");closing.className="storytakeaway";closing.append(E("h2","جمع‌بندی"),E("p",d.story.takeaway));box.append(closing)}
+ if(d.story.takeaway){const closing=E("section");closing.className="storytakeaway";closing.append(iconHeading("جمع‌بندی","✓","read-takeaway"),E("p",d.story.takeaway));box.append(closing)}
  const source=E("a","خواندن مقالهٔ اصلی در "+d.publisher+" ←");source.className="readlink";source.href=d.url;box.append(source);
- b.replaceChildren(back,article);$("catalog").hidden=true;b.hidden=false;document.title=d.title+" | HB Hub";
+ b.replaceChildren(back,article);$("catalog").hidden=true;b.hidden=false;document.title=d.title+" | HB Hub";if(/^#read-/.test(location.hash))requestAnimationFrame(()=>$(location.hash.slice(1))?.scrollIntoView());
 }
 function render(){
  const kw=norm($("q").value), cat=$("topic").value, pub=$("publisher").value, mode=$("view").value;
