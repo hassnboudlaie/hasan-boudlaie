@@ -14,17 +14,16 @@
 </head>
 <body>
   <header class="shell topbar">
-    <a href="../">کتابخانه ابزارهای مدیریت</a>
+    <a href="../">همهٔ ابزارها</a>
     <div class="controls">
       <button type="button" id="theme" aria-pressed="false">حالت تاریک</button>
       <button type="button" id="projector" aria-pressed="false">حالت پروژکتور</button>
     </div>
   </header>
-  <main class="shell"><p class="hb-case-entry" style="margin-block:0.65rem;line-height:1.75"><a href="../../your-case/?from=tools">این تمرین برای مسئلهٔ من ←</a></p>
+  <main class="shell"><p class="hb-case-entry" style="margin-block:0.65rem;line-height:1.75"><a id="caseEntry" href="../../your-case/?from=tools">مسئلهٔ من با این ابزار ←</a></p>
     <header class="hero">
-      <bdi id="english" lang="en" dir="ltr"></bdi>
       <h1 id="title">میز کار ابزارهای مدیریت</h1>
-      <p id="intro"></p>
+      <details><summary>راهنمای ابزار</summary><bdi id="english" lang="en" dir="ltr"></bdi><p id="intro"></p></details>
     </header>
     <p id="notice" role="status"></p>
     <noscript>برای اجرای ابزار، جاوااسکریپت را فعال کنید.</noscript>
@@ -42,7 +41,7 @@
             <option value="executive">مدیران ارشد | Executive</option>
           </select></label>
         </div>
-        <p class="muted">پروژه‌ها در همین مرورگر ذخیره می‌شوند. فایل گزارش می‌تواند شامل پاسخ‌ها و شواهد شما باشد.</p>
+        <p class="muted">پروژه در این مرورگر می‌ماند؛ گزارش شامل ورودی‌های شماست.</p>
       </section>
       <nav id="steps" class="controls" aria-label="مراحل ابزار"></nav>
       <progress id="progress" aria-label="پیشرفت تکمیل پرسش‌ها"></progress>
@@ -50,5 +49,5 @@
       <div id="navigation" class="controls"></div>
     </div>
   </main>
-</body>
+<script>(()=>{const key=new URLSearchParams(location.search).get("tool")||"";if(/^[a-z0-9-]{1,45}$/.test(key)){const a=document.getElementById("caseEntry");const target=new URL(a.href);target.searchParams.set("tool",key);a.href=target.href;}})();</script></body>
 </html>
