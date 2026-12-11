@@ -4,7 +4,7 @@ if (params.get("book") === "trost" && params.has("chapter")) {
   try {
     const groups = await Promise.all([
       import("./trost-book-foundations.js?v=1"),
-      import("./trost-book-practices.js?v=2"),
+      import("./trost-book-practices.js?v=3"),
       import("./trost-book-operations.js?v=1"),
     ]);
     renderBook(groups.flatMap(group => group.default));
@@ -299,6 +299,20 @@ function renderBook(data) {
     const current = saved[unit.ref] || {};
     const form = node("form", "", "tr-case-form");
     const hint = node("p", "سنجهٔ پیشنهادی · " + unit.indicator, "tr-book-en");
+    if (unit.ref === "7.1") {
+      const field = node("label", "نوع طراحی آموزش");
+      const select = node("select");
+      select.name = "trainingApproach";
+      const approaches = ["", "برنامهٔ ثابت و مشاهده با مربی", "تجربهٔ تحت حمایت و یادگیری از همتا", "ترکیب استاندارد ثابت و تمرین انتخابی", "گزینهٔ دیگر؛ شرح در کادر تصمیم", "هنوز شواهد کافی ندارم"];
+      for (const name of approaches) {
+        const option = node("option", name || "انتخاب نشده");
+        option.value = name;
+        select.append(option);
+      }
+      select.value = current.trainingApproach || "";
+      field.append(select);
+      form.append(field);
+    }
     const fields = [
       [unit.prompts[0], "evidence", true],
       [unit.prompts[1], "choice", true],
@@ -321,7 +335,7 @@ function renderBook(data) {
         const values = reportEntries[record.ref];
         if (!values) continue;
         lines.push("## " + record.ref + " · " + record.title, "",
-          "شواهد", values.evidence, "", "تصمیم و دلیل", values.choice, "",
+          "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), "تصمیم و دلیل", values.choice, "",
           "مسئول و موعد", values.owner, "", "خط مبنا، هدف و سنجه", values.metric, "");
       }
       if (lines.length === 2) {
