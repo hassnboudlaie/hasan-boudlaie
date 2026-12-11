@@ -8,6 +8,7 @@ if (library && Object.hasOwn(library, bookId)) {
 const book = library[bookId];
 if (bookId === "trost") {
   document.body.dataset.book = "trost";
+  $("tr-module-picker").open = false;
   const learning = params.get("track") === "learn";
   document.body.dataset.track = learning ? "learn" : "organization";
   $("trost-contact").hidden = learning;
@@ -123,6 +124,11 @@ function setupContext() {
   for(const [group, rows] of groups){
     const wrapper=document.createElement("details"); wrapper.className="tr-context-group";
     const title=document.createElement("summary"); title.textContent=group+" ("+new Intl.NumberFormat("fa-IR").format(rows.length)+")"; wrapper.append(title);
+    if (group === "سازمان") {
+      const figure = document.createElement("div");
+      figure.dataset.trostSlides = "39";
+      wrapper.append(figure);
+    }
     for(const [name,left,right] of rows){
       const f=document.createElement("fieldset"); f.className="tr-context-row";f.dataset.contextName=group+" / "+name;
       const legend=document.createElement("legend");legend.textContent=name;f.append(legend);
@@ -152,16 +158,16 @@ function trostValue(id) {
 }
 function validateTrost(){
  if(value("leadership-role")==="__other"&&!value("leadership-role-note")){
-  $("status").textContent="برای نقش «سایر» پاسخ خود را بنویسید."; $("leadership-role-note").focus(); return false;
+  $("status").textContent="برای نقش «سایر» پاسخ خود را بنویسید."; focusTrostInput($("leadership-role-note")); return false;
  }
  for(const [id,f] of guided){
   if((f.choice.value==="__other"&&!value(id))||(f.required&&!trostValue(id))){
    $("status").textContent="برای «"+f.title+"» یک گزینه انتخاب کنید یا پاسخ خود را بنویسید.";
-   (f.choice.value==="__other"?f.box:f.choice).focus();return false;
+   focusTrostInput(f.choice.value==="__other"?f.box:f.choice);return false;
   }
  }
  for(const [id,box] of existingNotes)if(value(id)==="__other"&&!box.value.trim()){
-  $("status").textContent="برای گزینهٔ «سایر» پاسخ خود را بنویسید.";box.focus();return false;
+  $("status").textContent="برای گزینهٔ «سایر» پاسخ خود را بنویسید.";focusTrostInput(box);return false;
  }
  return true;
 }
@@ -178,6 +184,8 @@ function showModule() {
   $("trost-strategy").disabled = !strategy;
   $("common").hidden = strategy;
   $("trost-map").hidden = !strategy;
+  $("exercise").dataset.module = module.key;
+  if (bookId === "trost") $("tr-module-picker").open = !strategy;
   if(bookId==="trost"&&!strategy){const fresh=makeChoice("trost-module-choice",trostModules[module.key]||[]);$("trost-module-choice").replaceWith(fresh);}
   if (strategy) updateTrostMap();
   $("module-title").textContent = module.title;
@@ -197,29 +205,58 @@ function updateTrostMap() {
     const values = stage.dataset.stage.split(" ").map(id=>value(id)==="unknown"?"unknown":trostValue(id));
     const status = values.includes("unknown") ? "uncertain" : values.every(Boolean) ? "filled" : values.some(Boolean) ? "partial" : "empty";
     stage.dataset.state = status;
-    stage.querySelector("small").textContent = { uncertain: "شاهد لازم است", filled: "تکمیل شد", partial: "در حال تکمیل", empty: "خالی" }[status];
+    const label = stage.querySelector("small");
+    label.hidden = status === "empty";
+    label.textContent = { uncertain: "شاهد لازم است", filled: "ثبت شد", partial: "در جریان", empty: "" }[status];
   }
 }
 $("trost-strategy").addEventListener("input", updateTrostMap);
 $("trost-strategy").addEventListener("change", updateTrostMap);
-$("trost-map").addEventListener("click", event => {
-  const jump = event.target.closest("[data-stage],[data-jump]");
-  if (!jump || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const id = jump.dataset.jump || jump.dataset.stage.split(" ")[0];
-  const first = guided.get(id)?.choice || $(id);
-  if (!first) return;
-  event.preventDefault();
-  first.focus({preventScroll:true});
-  first.scrollIntoView({block:"center"});
-});
-$("trost-strategy").addEventListener("click", event => {
-  const link=event.target.closest("[data-focus-step]");
+function focusTrostInput(input) {
+  for (let node = input.parentElement; node; node = node.parentElement) {
+    if (node instanceof HTMLDetailsElement) node.open = true;
+  }
+  input.focus();
+}
+
+function goToTrostStage(id) {
+  const stage = $(id);
+  if (!stage) return;
+  stage.open = true;
+  stage.querySelector("summary").focus({preventScroll:true});
+  stage.scrollIntoView({block:"start"});
+}
+
+function followTrostStage(event) {
+  const link = event.target.closest("[data-step],[data-focus-step]");
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const section=$(link.hash.slice(1)), heading=section?.querySelector("h2");
-  if (!heading) return;
   event.preventDefault();
-  heading.focus({preventScroll:true});
-  section.scrollIntoView({block:"start"});
+  goToTrostStage(link.hash.slice(1));
+}
+
+$("trost-map").addEventListener("click", followTrostStage);
+$("trost-strategy").addEventListener("click", followTrostStage);
+$("trost-strategy").addEventListener("invalid", event => {
+  const input = $("exercise").querySelector("input:invalid, select:invalid, textarea:invalid");
+  if (event.target === input) focusTrostInput(input);
+}, true);
+for (const stage of $("trost-strategy").querySelectorAll(".tr-stage")) {
+  const link = $("trost-map").querySelector('[href="#' + stage.id + '"]');
+  const markCurrent = () => {
+    if (stage.open) link.setAttribute("aria-current", "step");
+    else link.removeAttribute("aria-current");
+  };
+  stage.addEventListener("toggle", markCurrent);
+  markCurrent();
+}
+$("trost-strategy").addEventListener("click", event => {
+  const link = event.target.closest("[data-module-jump]");
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const module = $("module");
+  module.value = link.dataset.moduleJump;
+  module.dispatchEvent(new Event("change"));
+  module.focus();
 });
 function updateRoleMatrix() {
   const keys=["relevance","scarcity","volume"],all=keys.map(value), [impact,scarce,volume]=all;

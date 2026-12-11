@@ -10,7 +10,9 @@
     13: "دو سپهر و لایه‌های نهادینه‌شدن سازمان",
     14: "مثلث HR؛ استخدام و پرداخت، کنترل مرکزی و توانمندسازی",
     15: "ارتباط راهبرد کسب‌وکار، زمینه و تصمیم‌های HR",
+    18: "نمونه‌هایی از چالش‌های راهبردی مرتبط با افراد",
     20: "چهار سطح تصمیم در توسعهٔ استراتژی HR",
+    21: "دو جهت‌گیری در راهبرد برند کارفرما",
     23: "نقش‌های کلیدی و گلوگاهی در ماتریس سه‌بُعدی",
     24: "رابطهٔ عملکرد و ارزش افزوده در نقش کلیدی و سایر نقش‌ها",
     28: "دوازده بُعد زمینهٔ ساختاری و فرهنگی در چهار حوزه",
@@ -62,13 +64,13 @@
     return figure;
   }
 
-  function showFigures(host, pages) {
+  function showFigures(host, pages, label = "تصاویر تکمیلی این بخش") {
     host.replaceChildren();
     if (!pages.length) return;
     host.append(slideFigure(pages[0]));
     if (pages.length === 1) return;
     const more = element("details", "", "tr-more-slides");
-    more.append(element("summary", "تصاویر تکمیلی این بخش (" + number.format(pages.length - 1) + ")"));
+    more.append(element("summary", label + " (" + number.format(pages.length - 1) + ")"));
     for (const page of pages.slice(1)) more.append(slideFigure(page));
     host.append(more);
   }
@@ -78,7 +80,7 @@
   if (track === "organization") {
     const modules = {
       balance: [13, 14], context: [28, 33, 36, 39, 40, 41],
-      talent: [45, 44, 46, 47], feedback: [93], learning: [141],
+      talent: [45, 44, 46], feedback: [93], learning: [141],
       career: [195], pay: [205], retention: [247, 233]
     };
     for (const host of document.querySelectorAll("[data-trost-slides]")) {
@@ -122,7 +124,17 @@
       feedback: "کمیابی به‌تنهایی گلوگاه را ثابت نمی‌کند. اثر نامتناسب عملکرد بر تمایز، مهندس را کلیدی می‌کند. کمبود عرضه همراه با نیاز بالا، تکنسین را گلوگاهی می‌کند. اندازهٔ حباب در نمودار بیانگر حجم نیاز است."
     },
     {
-      id: "context", title: "تشخیص زمینهٔ سازمان", slides: [28, 33, 36, 39, 40, 41],
+      id: "challenge", title: "چالش انسانی", slides: [18],
+      story: "تأمین‌نشدن تکنسین‌های کالیبراسیون، فعال‌سازی تجهیزات مشتری جدید را عقب می‌اندازد. مدیر عملیات پیشنهاد کرده بود بودجهٔ آگهی‌های استخدام را دو برابر کند.",
+      question: "کدام جمله خودِ چالش انسانی را به نتیجهٔ کسب‌وکار وصل می‌کند؟",
+      options: ["بودجهٔ انتشار آگهی را بیشتر کنیم.", "تا موعد شروع قرارداد، تعداد تکنسین‌های آمادهٔ کار برای پوشش کالیبراسیون کافی نیست.", "یک نرم‌افزار جدید جذب نصب کنیم."],
+      answer: 1,
+      reasoning: "بنویسید با چه شاهدی می‌فهمید این چالش واقعاً تحویل را تهدید می‌کند.",
+      rubric: "احتیاج به نیروی آماده، زمان شروع قرارداد و اثر کمبود بر راه‌اندازی تجهیزات را به هم وصل کرده باشید.",
+      feedback: "یک چالش انسانی می‌گوید چه توان یا ظرفیتی کم است و کدام نتیجه به خطر می‌افتد. افزایش بودجه یا نصب ابزار، گزینه‌ای برای پاسخ دادن به آن چالش است."
+    },
+    {
+      id: "context", title: "زمینهٔ سازمان و رهبری", slides: [28, 33, 36, 39, 40, 41],
       story: "مدیر توسعه اکنون همهٔ تغییرهای الگوریتم را شخصاً تأیید می‌کند. متخصصان تیم علت خطاها را زودتر تشخیص می‌دهند و مشتری هر دو هفته بازخورد می‌دهد. در کالیبراسیون پرخطر هنوز ثبت و کنترل رسمی الزامی است.",
       question: "کدام انتخاب، یک وضعیت مطلوب قابل دفاع برای توسعه را بیان می‌کند؟",
       options: ["همهٔ فرایندهای شرکت را با یک قاعدهٔ کاملاً غیرمتمرکز اداره کنیم.", "به تیم توسعه اختیار آزمایش در محدودهٔ توافق‌شده بدهیم و رهبر نقش توانمندساز داشته باشد.", "چون وضع فعلی متمرکز است، در هر دو بخش باید همان وضعیت را حفظ کنیم."],
@@ -132,7 +144,17 @@
       feedback: "قطعیت کار، محل تخصص و ریتم بازخورد برای دو بخش متفاوت است. انتخاب دربارهٔ اختیار تیم باید به این شواهد وصل شود. بررسی چارچوب ۱۲بُعدی می‌تواند برای هر واحد به نتیجهٔ متفاوتی برسد."
     },
     {
-      id: "acquisition", title: "ورود به راهبرد جذب", slides: [20, 45, 44, 46, 47],
+      id: "alignment", title: "موضوع و جهت راهبردی", slides: [20, 21],
+      story: "کمبود تکنسین به اولویت تبدیل شده است. عملیات می‌تواند با مراکز فنی همکاری کند و HR می‌تواند برای همان نقش، ظرفیت یک تیم جذب متمرکز را افزایش دهد.",
+      question: "در سطح سوم تروست، کدام تصمیم را باید روشن کرد؟",
+      options: ["کدام‌یک از دو رویکرد، جذب شبکه‌ای با مشارکت عملیات یا جذب متمرکز HR، با مسئله و زمینه تناسب بیشتری دارد؟", "آیا شرکت اصولاً نیروی انسانی جذب می‌کند؟", "فرم درخواست استخدام چند فیلد داشته باشد؟"],
+      answer: 0,
+      reasoning: "دو جهت قابل دفاع بنویسید و برای انتخاب یکی به یک ویژگی Context استناد کنید.",
+      rubric: "هر دو گزینه واقعی باشند و دلیل انتخاب با شواهد کیس، مانند شبکهٔ عملیات یا ظرفیت هماهنگی HR، ارتباط داشته باشد.",
+      feedback: "انتخاب موضوع راهبردی از دل چالش می‌آید. سطح سوم مشخص می‌کند شرکت با چه جهت‌گیری‌ای آن موضوع را پیش می‌برد. طراحی فرم و اجرای فرایند در سطح چهارم می‌آید."
+    },
+    {
+      id: "acquisition", title: "طراحی اجرا و ورود به جذب", slides: [45, 44, 46, 47],
       story: "برای استخدام ۲۰ تکنسین، آگهی‌های عمومی ماه گذشته داوطلب کافی نداشت. تیم عملیات با چند مرکز فنی رابطه دارد و می‌تواند در شناسایی و ارزیابی داوطلبان مشارکت کند.",
       question: "کدام انتخاب، یک جهت‌گیری سطح سوم برای این نقش بیان می‌کند؟",
       options: ["راهبرد ما جذب، توسعه و نگهداشت افراد شایسته است.", "فرم استخدام را به سامانهٔ منابع انسانی اضافه می‌کنیم.", "برای جذب انبوه دشوار تکنسین، با مشارکت عملیات شبکهٔ داوطلبان هدف را پیش از بازشدن موقعیت‌ها توسعه می‌دهیم."],
@@ -159,8 +181,9 @@
 
   function progress() {
     const checked = Object.keys(attempts).length;
+    for (const button of buttons) button.dataset.checked = String(Object.hasOwn(attempts, button.dataset.lesson));
     byId("tr-progress").textContent = checked === lessons.length
-      ? "هر پنج تصمیم را بررسی کردید. برای بازبینی استدلال‌ها می‌توانید به هر مرحله برگردید."
+      ? "هر هفت تصمیم را بررسی کردید. برای بازبینی استدلال‌ها می‌توانید به هر مرحله برگردید."
       : number.format(checked) + " از " + number.format(lessons.length) + " تصمیم بررسی شده";
   }
 
@@ -168,7 +191,9 @@
   const host = byId("tr-lesson");
   const headingId = "tr-lesson-heading";
   const buttons = lessons.map((lesson, index) => {
-    const button = element("button", lesson.title);
+    const button = element("button");
+    button.append(element("span", number.format(index), "tr-step-number"), element("strong", lesson.title));
+    button.dataset.lesson = lesson.id;
     button.type = "button";
     button.addEventListener("click", () => render(index, true));
     return button;
@@ -186,8 +211,10 @@
     const heading = element("h3", lesson.title);
     heading.id = headingId;
     heading.tabIndex = -1;
-    const figures = element("div");
-    showFigures(figures, lesson.slides);
+    const figures = element("details", "", "tr-lesson-figures");
+    const figureContent = element("div");
+    figures.append(element("summary", "اسلایدهای این گام (" + number.format(lesson.slides.length) + ")"), figureContent);
+    showFigures(figureContent, lesson.slides);
     const form = element("form", "", "tr-case-form");
     const group = element("fieldset");
     group.append(element("legend", lesson.question));
@@ -216,6 +243,12 @@
     const check = element("button", "بررسی تصمیم", "primary");
     check.type = "submit";
     actions.append(check);
+    if (index > 0) {
+      const previousStep = element("button", "گام قبل");
+      previousStep.type = "button";
+      previousStep.addEventListener("click", () => render(index - 1, true));
+      actions.append(previousStep);
+    }
     const next = element("button", index + 1 === lessons.length ? "مرور از گام اول" : "مرحلهٔ بعد");
     next.type = "button";
     next.hidden = !previous;
