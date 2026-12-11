@@ -336,12 +336,18 @@ $("exercise").addEventListener("submit", event => {
     ["تصمیم بعدی",value("ceo-decision")],
     ["شاهد مستقل یا زمان بازبینی",value("ceo-decision-proof")]
   ].filter(([, answer])=>answer) : [];
+  const ceoFall = bookId==="ceo" && module.key==="fall" ? [
+    ["فرض نیازمند بازبینی",value("ceo-fall-assumption")],
+    ["زاویهٔ بررسی",value("ceo-fall-lens")],
+    ["شاهد مخالف یا راه بررسی آن",value("ceo-fall-proof")]
+  ].filter(([, answer])=>answer) : [];
   const evp = bookId==="trost" && module.key==="talent" ? [value("evp-choice"),value("evp-proof")].filter(Boolean).join("؛ ") : "";
   const sections = strategy ? hrStrategySections() : [
     ["صورت‌مسئله", [closed==="__other"?"":closed,value("evidence")].filter(Boolean).join("\n")],
     ["نتیجهٔ مورد انتظار", value("target") || "یک تغییر قابل مشاهده و زمان بازبینی تعیین کنید."],
     ["اقدام پیشنهادی", module.action],
     ...ceoFirst,
+    ...ceoFall,
     ...(evp ? [["وعدهٔ کارفرما برای نقش", evp]] : []),
     ["سنجش", module.metric]
   ];
