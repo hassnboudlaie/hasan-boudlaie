@@ -51,6 +51,6 @@ $('aiRun').onclick=async()=>{if(aiBusy||!$('aiConsent').checked||$('result').hid
 const current=++aiGeneration;aiBusy=true;$('aiRun').disabled=true;$('aiFeedback').textContent='در حال آماده‌سازی بازخورد هوشمند…';
 try{const response=await fetch('https://hxcjkewlaniahvuqwwbb.supabase.co/functions/v1/hb-management-ai-demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tool_id:toolId,answers:rows.map(r=>r.s.value),consent:true}),signal:AbortSignal.timeout(30000)});const d=await response.json();if(current!==aiGeneration)return;if(!response.ok||!d.ok||!d.answer)throw Error(d.error||'unavailable');$('aiFeedback').textContent=d.answer;$('aiConsent').checked=false;}catch(e){if(current!==aiGeneration)return;$('aiFeedback').textContent=e.message==='rate_limit'?'سهمیه آزمایشی امروز تکمیل شده است. می‌توانید نتیجه مقدماتی را بررسی یا درخواست دسترسی ثبت کنید.':'پاسخ هوش مصنوعی در حال حاضر در دسترس نیست. نتیجه مقدماتی شما حفظ شده است.';}finally{if(current===aiGeneration){aiBusy=false;$('aiRun').disabled=!$('aiConsent').checked}}};
 const intent=new URLSearchParams(location.search).get('intent');
-if(intent==='access'||intent==='subscription'){$('leadForm').elements.service.value=intent;setStep(3);}
+if(['access','subscription','consulting','coaching','mentoring'].includes(intent)){form.elements.service.value=intent==='mentoring'?'coaching':intent;if(intent==='mentoring'&&!form.elements.need.value)form.elements.need.value='درخواست منتورینگ\n';setStep(3);}
 
 preview();})();

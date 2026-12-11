@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c35">
+  <title>ابزارهای رهبری | HB Hub</title>
+  <link rel="stylesheet" href="../../your-case/case.css?v=1">
+  <link rel="stylesheet" href="leadership.css?v=1">
+  <script defer src="library.js?v=1"></script>
+  <script defer src="leadership.js?v=1"></script>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="../../hub/">HB HUB</a><a href="../?category=leadership">ابزارهای رهبری ←</a></div></header>
+<main class="wrap">
+  <section class="intro">
+    <h1 id="title">ابزارهای رهبری</h1>
+    <p id="subtitle" lang="en" dir="ltr"></p>
+    <nav id="books" aria-label="انتخاب منبع"></nav>
+  </section>
+  <form id="exercise">
+    <label>انتخاب تمرین <select id="module"></select></label>
+    <div class="lens">
+      <h2 id="module-title"></h2>
+      <p id="lens"></p>
+      <details><summary>نمونهٔ کاربردی</summary><p id="example"></p></details>
+    </div>
+    <div id="common">
+      <label id="prompt-label" for="evidence"></label>
+      <textarea id="evidence" rows="3" maxlength="800"></textarea>
+      <label>نتیجهٔ مورد انتظار <input id="target" maxlength="300"></label>
+    </div>
+    <fieldset id="trost-strategy" hidden disabled>
+      <legend>از راهبرد کسب‌وکار تا تصمیم منابع انسانی</legend>
+      <div class="grid">
+        <label>هدف و وعدهٔ کسب‌وکار <input id="purpose" maxlength="280" required></label>
+        <label>وجه تمایز در بازار <input id="advantage" maxlength="280" required></label>
+        <label>چالش یا فرصت کسب‌وکار <input id="business" maxlength="280" required></label>
+        <label>نام نقش یا خانوادهٔ شغلی <input id="position" maxlength="100" required></label>
+        <label>اثر نقش بر مزیت راهبردی <select id="relevance" required><option value="">انتخاب کنید</option><option value="high">بالا</option><option value="low">محدود</option><option value="unknown">نامشخص</option></select></label>
+        <label>دشواری تأمین از بازار کار <select id="scarcity" required><option value="">انتخاب کنید</option><option value="high">بالا</option><option value="low">محدود</option><option value="unknown">نامشخص</option></select></label>
+        <label>حجم نیاز در افق برنامه <select id="volume" required><option value="">انتخاب کنید</option><option value="high">بالا</option><option value="low">محدود</option><option value="unknown">نامشخص</option></select></label>
+        <label>جهت مطلوب رهبری و سازمان <select id="orientation" required><option value="">انتخاب کنید</option><option value="stable">ثبات و هماهنگی متمرکز</option><option value="agile">چابکی و اختیار نزدیک به کار</option><option value="mixed">متناسب با نوع کار</option></select></label>
+        <label class="full">شاهد ارزیابی نقش و زمینه <input id="role-proof" maxlength="450" required placeholder="مثلاً زمان پرشدن نقش، تعداد نیاز در ۱۲ ماه، اثر بر تعهد مشتری"></label>
+        <label class="full">چالش راهبردی مرتبط با افراد و دلیل اولویت آن <input id="hr-challenge" maxlength="450" required></label>
+        <label>موضوع کلیدی HR <input id="hr-topic" maxlength="250" required placeholder="مثلاً مسیر تأمین متخصص"></label>
+        <label>جهت انتخابی <input id="selected" maxlength="280" required></label>
+        <label>گزینهٔ جایگزین <input id="alternative" maxlength="280" required></label>
+        <label>دلیل انتخاب و نسبت آن با زمینه <input id="rationale" maxlength="400" required></label>
+        <label>معیار نتیجه و زمان بازبینی <input id="review" maxlength="280" required></label>
+        <label>تصمیم ستادی یا محلی، اگر مرتبط است <input id="global" maxlength="280"></label>
+      </div>
+    </fieldset>
+    <div class="actions">
+      <button type="submit" class="primary">ساخت برنامهٔ اقدام</button>
+      <a id="case-link" href="../../your-case/">این ابزار برای مسئلهٔ من ←</a>
+    </div>
+    <p id="status" role="status"></p>
+  </form>
+  <section id="result" hidden aria-labelledby="outtitle">
+    <h2 id="outtitle" tabindex="-1">برنامهٔ اقدام</h2>
+    <div id="output"></div>
+    <button id="print" type="button">چاپ یا ذخیره PDF</button>
+  </section>
+  <footer><p id="source"></p></footer>
+  <noscript><p>برای اجرای تمرین، جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
+</main>
+</body>
+</html>

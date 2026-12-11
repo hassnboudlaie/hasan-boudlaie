@@ -7,18 +7,30 @@ customer:["بازاریابی و مشتری",/بازار|مشتری|فروش|ت�
 model:["استارتاپ و مدل کسب‌وکار",/مدل کسب|استارت|بوم|ارزش پیشنهادی|قیمت‌گذاری|محصول جدید|درآمد/i,"فرضیهٔ نیاز مشتری، ارزش پیشنهادی و اقتصاد هر فروش را جداگانه بسنجید؛ استقبال شفاهی جای خرید را نمی‌گیرد.","با چند مشتری احتمالی دربارهٔ آخرین بارِ تجربهٔ مسئله گفت‌وگو کنید. ابتدا راهِ فعلی و هزینه‌اش را بفهمید؛ بعد پیشنهادتان را مطرح کنید.","یک عرضهٔ محدود تعریف کنید و سه عدد را ثبت کنید: نرخ پذیرش، حاشیهٔ پس از هزینهٔ تحویل، و تکرار خرید.","../management-tools/","فهرست ابزارهای کسب‌وکار"],
 change:["فرایند و تحول سازمانی",/فرایند|فرآیند|تأخیر|تاخیر|گلوگاه|دوباره‌کاری|تحول|تحویل|صف انتظار/i,"جریان کار و توقف بین واحدها را بررسی کنید. فعالیت واحدها را با نتیجهٔ کل فرایند یکی نگیرید.","مسیر یک پروندهٔ معمولی و یک پروندهٔ دیررس را از ابتدا تا تحویل بنویسید. زمان کار واقعی و زمان انتظار را جدا ثبت کنید.","یک نقطهٔ تحویل را تغییر دهید و زمان انتظار و نرخ برگشت پرونده را قبل و بعد در پرونده‌های مشابه مقایسه کنید.","../management-tools/","فهرست ابزارهای فرایند و تحول"],
 lead:["رهبری و تصمیم مدیرعامل",/مدیرعامل|مدیر عامل|رهبری|تفویض|اختیار|حاکمیت|مالک|هیئت‌مدیره/i,"میان تصمیم‌های راهبردی و تصمیم‌های قابل‌واگذاری فرق بگذارید. واگذاریِ مسئولیت بدون اختیار، صف تصمیم را کوتاه نمی‌کند.","سه تصمیم تکراری هفتهٔ گذشته را بنویسید و برای هر یک حدود اختیار، مسئول و شرایط ارجاع به مدیر بالاتر را روشن کنید.","یکی را برای دو هفته واگذار کنید؛ زمان دریافت تصمیم و تعداد ارجاع‌های خارج از قاعده را بسنجید.","../organizational-behavior/","تمرین‌های رفتاری مدیران"],
+public:["رفتار و رهبری در بخش دولتی",/وزارت|دولتی|دولت|شهروند|مراجعان|خدمت عمومی|غیرانتفاعی/i,"اختیار رسمی، منافع عمومی، پاسخگویی و مشارکت ذی‌نفعان را هم‌زمان در تصمیم بررسی کنید.","برای یک تصمیم، مسئول قانونی، مجری و گروه‌های متاثر را مشخص کنید و شواهد هر گروه را بگیرید.","پیش و پس از اجرای محدود، زمان خدمت، دسترسی و شکاف نتیجه میان گروه‌ها را مقایسه کنید.","../management-tools/leadership/?book=public","آزمایشگاه رفتار سازمانی بخش دولتی"],
+"hr-strategy":["استراتژی منابع انسانی",/تروست|جبران خدمت|راهبرد منابع انسانی|استراتژی منابع انسانی|نیرویاب|تأمین نیرو/i,"مسئلهٔ کسب‌وکار را به نقش حیاتی، موضوع HR و یک انتخاب روشن پیوند دهید. تناسب ثبات و چابکی به زمینه بستگی دارد.","برای یک نقش، اهمیت راهبردی، دشواری تأمین و حجم نیاز را جداگانه با شاهد بررسی کنید.","دو گزینهٔ HR را با یک معیار کسب‌وکار، یک معیار مربوط به نقش و موعد بازبینی مقایسه کنید.","../management-tools/leadership/?book=trost","استراتژی منابع انسانی آرمین تروست"],
+finance:["مالی و سرمایه‌گذاری",/سرمایه‌گذاری|جریان نقد|هزینه|نقدینگی|قیمت تمام/i,"هزینهٔ قطعی، جریان افزایشی و فرض‌های برآورد را از هم جدا کنید.","در یک بازهٔ یکدست، ارقام واقعی و فرض‌های تصمیم را جدا ثبت کنید.","گزینه‌ها را با تغییر یک فرض تعیین‌کننده مقایسه کنید و آستانهٔ بازبینی را روشن کنید.","../management-tools/?category=finance","ابزارهای مالی"],
 other:["صورت‌بندی مسئله",/$^/,"نشانه را از علت جدا کنید. دو توضیح رقیب بنویسید و مشخص کنید چه شاهدی می‌تواند هرکدام را رد کند.","یک نمونهٔ تازه را انتخاب کنید. ثبت کنید قرار بود چه شود، چه شد، و اختلاف در کدام نقطه رخ داد.","یک تغییر کوچک و برگشت‌پذیر را روی نمونه‌ای محدود اجرا کنید و یک شاخص مرتبط را قبل و بعد بسنجید.","../management-tools/","مرور ابزارهای مدیریت"]
 };
 const hints={ob:"آزمایشگاه رفتار سازمانی",flow:"آزمایشگاه غرقگی",motivation:"ابزار انگیزش",perception:"ابزار ادراک",attribution:"آزمایشگاه اسناد",personality:"آزمایشگاه شخصیت",ei:"آزمایشگاه هوش هیجانی",johari:"پنجرهٔ جوهری",talent:"آزمایشگاه کشف استعدادها",resume:"رزومه‌ساز HB",tools:"ابزارهای مدیریت",hub:"HB Hub"};
 const entryKey=new URLSearchParams(location.search).get("from")||"";
 if(Object.hasOwn(hints,entryKey)){$("entry").textContent="از «"+hints[entryKey]+"» وارد این خدمت شده‌اید.";$("entry").hidden=false;if(!["tools","hub"].includes(entryKey))$("topic").value="people";}
-const linkedTool=new URLSearchParams(location.search).get("tool")||"";
-const prefixTopics={strategy:"strategy",marketing:"customer",growth:"model",people:"people",leadership:"lead",operations:"change",brand:"customer",negotiation:"lead"};
+const params=new URLSearchParams(location.search);
+const linkedTool=params.get("tool")||"";
+const book=entryKey==="leadership"&&Object.hasOwn(window.HB_LEADERSHIP,linkedTool)?window.HB_LEADERSHIP[linkedTool]:null;
+const module=book?.modules.find(item=>item.key===params.get("module"));
+const app=entryKey==="app"&&Object.hasOwn(window.HB_CASE_APPS,linkedTool)?window.HB_CASE_APPS[linkedTool]:null;
+if(book||app){
+ $("entry").textContent=book?[book.title,module?.title].filter(Boolean).join(" · "):app[0];
+ $("entry").hidden=false;
+ $("topic").value=book?book.topic:app[1];
+}
+const prefixTopics={strategy:"strategy",marketing:"customer",growth:"model",people:"people",leadership:"lead",operations:"change",finance:"finance",brand:"customer",negotiation:"lead"};
 if(entryKey==="tools"&&/^[a-z0-9-]{1,45}$/.test(linkedTool)){
  const key=linkedTool.split("-")[0];if(Object.hasOwn(prefixTopics,key))$("topic").value=prefixTopics[key];
 }
 const toolPrompt={motivation:"دو موقعیت مشابه را کنار هم بگذارید و تفاوت در اختیار، شایستگی و رابطه را بررسی کنید.", flow:"یک کار مشخص را انتخاب کنید و چالش و مهارت را جداگانه بسنجید؛ در دفعات بعد فقط یکی را تغییر دهید.", perception:"برای برداشت اولیهٔ خود دو شاهد موافق و یک شاهد ناسازگار پیدا کنید.", attribution:"قبل از نسبت‌دادن رفتار به فرد، بررسی کنید دیگران در همان موقعیت چه کرده‌اند و آیا خود فرد همیشه این رفتار را دارد.", personality:"به‌جای برچسب شخصیتی، یک رفتار مشاهده‌شده را در دو موقعیت مقایسه کنید.", ei:"لحظهٔ شروع هیجان، واکنش اولیه و یک واکنش جایگزین را ثبت کنید.", johari:"با رضایت یک همکار، یک نمونهٔ روشن از رفتاری را بخواهید که خودتان کمتر متوجه آن می‌شوید.", talent:"یک موقعیت واقعی و یک مثال ناسازگار ثبت کنید. مشاهدهٔ منفرد را نتیجهٔ آزمون ندانید.", resume:"یک شرط مهم آگهی را انتخاب کنید و آن را به یک دستاورد مستند رزومه پیوند دهید؛ ادعای بی‌شاهد اضافه نکنید."};
-let audioUrl="", fileToken=0, sections=[];
+let audioUrl="", audioFile=null, audioRequest=null, localJob=0, localWorker=null, fileToken=0, sections=[];
 const clean=id=>$(id).value.trim();
 const msg=(id,s)=>{$(id).textContent=s};
 function fSize(f,max){return f&&f.size>0&&f.size<=max}
@@ -32,10 +44,120 @@ $("doc").addEventListener("change",async e=>{
  $("problem").value=next;msg("fileStatus","متن فایل اضافه شد. پیش از تحلیل، آن را بازبینی کنید.");
  }catch{if(token===fileToken)msg("fileStatus","خواندن فایل ممکن نشد. آن را با قالب UTF-8 ذخیره کنید یا متن را اینجا بچسبانید.");}
 });
-$("audiofile").addEventListener("change",e=>{
- const f=e.target.files[0];if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl="";const player=$("audio");player.removeAttribute("src");player.load();player.hidden=true;
- if(!f)return;if(!fSize(f,20*1024*1024)||!(/\.(mp3|wav|ogg|m4a|aac|webm|flac)$/i.test(f.name)||f.type.startsWith("audio/"))){msg("fileStatus","یک فایل صوتی با حجم حداکثر ۲۰ مگابایت انتخاب کنید.");return;}
- audioUrl=URL.createObjectURL(f);player.src=audioUrl;player.hidden=false;msg("fileStatus","صوت برای مرور در دستگاه آماده است؛ متن یا خلاصه را برای تحلیل بنویسید.");
+$("audiofile").addEventListener("change",event=>{
+ const file=event.target.files[0],player=$("audio");
+ audioRequest?.abort();
+ audioRequest=null;
+ localJob++;
+ localWorker?.terminate();
+ localWorker=null;
+ $("transcribe-local").disabled=false;
+ audioFile=null;
+ if(audioUrl)URL.revokeObjectURL(audioUrl);
+ audioUrl="";
+ player.removeAttribute("src");
+ player.load();
+ player.hidden=true;
+ $("audio-options").hidden=true;
+ $("audio-consent").checked=false;
+ $("transcribe").disabled=true;
+ if(!file){msg("fileStatus","");return;}
+ if(!fSize(file,5*1024*1024)||!(/\.(flac|mp3|m4a|ogg|wav|webm|mpeg|mpga|mp4)$/i.test(file.name))){
+  msg("fileStatus","یک فایل صوتی با فرمت رایج و حجم حداکثر ۵ مگابایت انتخاب کنید.");
+  return;
+ }
+ audioFile=file;
+ audioUrl=URL.createObjectURL(file);
+ player.src=audioUrl;
+ player.hidden=false;
+ $("audio-options").hidden=false;
+ msg("fileStatus","فایل آماده است.");
+});
+$("audio-consent").addEventListener("change",()=>{
+ $("transcribe").disabled=Boolean(audioRequest)||!$("audio-consent").checked;
+});
+function insertTranscript(transcript){
+ const combined=[clean("problem"),transcript].filter(Boolean).join("\n\n");
+ if(combined.length>8000){
+  msg("fileStatus","مجموع متن بیش از ۸۰۰۰ نویسه است. از بخش‌های کوتاه‌تر فایل استفاده کنید.");
+  return;
+ }
+ $("problem").value=combined;
+ msg("fileStatus","متن اضافه شد. واژه‌ها و اعداد را پیش از تحلیل مرور کنید.");
+}
+$("transcribe-local").addEventListener("click",async()=>{
+ if(!audioFile||$("transcribe-local").disabled)return;
+ const job=++localJob;
+ $("transcribe-local").disabled=true;
+ msg("fileStatus","در حال آماده‌سازی صوت برای پردازش روی دستگاه…");
+ const finish=message=>{
+  if(job!==localJob)return;
+  localWorker?.terminate();
+  localWorker=null;
+  $("transcribe-local").disabled=false;
+  if(message)msg("fileStatus",message);
+ };
+ let decoder;
+ try{
+  decoder=new AudioContext();
+  const audio=await decoder.decodeAudioData(await audioFile.arrayBuffer());
+  if(job!==localJob)return;
+  if(audio.duration>180){
+   finish("برای تبدیل روی دستگاه، فایل حداکثر سه دقیقه باشد.");
+   return;
+  }
+  const offline=new OfflineAudioContext(1,Math.max(1,Math.ceil(audio.duration*16000)),16000);
+  const source=offline.createBufferSource();
+  source.buffer=audio;
+  source.connect(offline.destination);
+  source.start();
+  const samples=(await offline.startRendering()).getChannelData(0);
+  if(job!==localJob)return;
+  localWorker=new Worker("transcribe-worker.js?v=1",{type:"module"});
+  localWorker.onerror=()=>finish("بارگیری مدل یا پردازش روی دستگاه ممکن نشد. تبدیل آنلاین یا تایپ خلاصه در دسترس است.");
+  localWorker.onmessage=({data})=>{
+   if(job!==localJob)return;
+   if(data.error)finish("بارگیری مدل یا پردازش روی دستگاه ممکن نشد. تبدیل آنلاین یا تایپ خلاصه در دسترس است.");
+   else if(data.text){insertTranscript(data.text.trim());finish();}
+   else if(data.running)msg("fileStatus","در حال تبدیل صوت روی دستگاه…");
+   else if(Number.isFinite(data.progress))msg("fileStatus","در حال بارگیری فایل مدل… "+data.progress.toLocaleString("fa-IR")+"٪");
+  };
+  localWorker.postMessage(samples,[samples.buffer]);
+ }catch{
+  finish("خواندن این فایل روی دستگاه ممکن نشد. یک فایل کوتاه MP3 یا WAV امتحان کنید.");
+ }finally{
+  if(decoder)await decoder.close().catch(()=>{});
+ }
+});
+$("transcribe").addEventListener("click",async()=>{
+ if(!audioFile||audioRequest||!$("audio-consent").checked)return;
+ const request=new AbortController();
+ audioRequest=request;
+ $("transcribe").disabled=true;
+ msg("fileStatus","در حال تبدیل صوت به متن…");
+ const timeout=setTimeout(()=>request.abort(),55000);
+ try{
+  const {endpoint,anon}=window.HB_CASE_AUDIO;
+  const form=new FormData();
+  form.set("file",audioFile);
+  form.set("consent","yes");
+  const response=await fetch(endpoint,{method:"POST",headers:{apikey:anon,Authorization:"Bearer "+anon},body:form,signal:request.signal});
+  if(audioRequest!==request)return;
+  if(response.status===429){
+   msg("fileStatus","سهمیهٔ تبدیل صوت برای امروز تکمیل شده است. می‌توانید خلاصه را تایپ کنید.");
+   return;
+  }
+  if(!response.ok)throw Error();
+  const data=await response.json();
+  if(audioRequest!==request)return;
+  if(typeof data.text!=="string"||!data.text.trim())throw Error();
+  insertTranscript(data.text.trim());
+ }catch{
+  if(audioRequest===request)msg("fileStatus","تبدیل آنلاین ممکن نشد. تبدیل روی دستگاه یا تایپ خلاصه در دسترس است.");
+ }finally{
+  clearTimeout(timeout);
+  if(audioRequest===request){audioRequest=null;$("transcribe").disabled=!$("audio-consent").checked;}
+ }
 });
 function choose(topic,text){
  if(Object.hasOwn(blueprints,topic))return {key:topic,auto:false};
@@ -47,17 +169,21 @@ $("caseform").addEventListener("submit",e=>{
  e.preventDefault();
  const problem=clean("problem"),goal=clean("goal"),proof=clean("proof"),lim=clean("limit"),role=clean("role"),scope=clean("scope");
  if(problem.length<12&&!(goal.length>=8&&proof.length>=8)){
-  msg("message","برای ساخت پاسخ، مسئله را در یک جمله یا با دو فیلد «نتیجهٔ مطلوب» و «شاهد فعلی» توضیح دهید. انتخاب یا پخش صوت به‌تنهایی کافی نیست.");$("problem").focus();return;
+  msg("message","برای ساخت پاسخ، مسئله را در یک جمله یا با دو فیلد «نتیجهٔ مطلوب» و «شاهد فعلی» توضیح دهید. برای ورودی صوتی، نخست متن را آماده و مرور کنید.");$("problem").focus();return;
  }
  msg("message","");
  const picked=choose(clean("topic"),[problem,goal,proof].join(" "));const [name,,theory,action,exercise,href,kit]=blueprints[picked.key];
  const whole=clean("depth")==="whole";
+ const decision=clean("decision");
+ const relevantModule=module&&picked.key===book.topic?module:null;
  const c="حوزه: "+name+(picked.auto?" (پیشنهاد سامانه؛ از منوی حوزه قابل تغییر)":"")+(role?"\nنقش: "+role:"")+(scope?"\nدامنه: "+scope:"")+"\nموقعیت: "+(problem||"با نتیجهٔ مطلوب و شاهد زیر توضیح داده شده است.")+"\nنتیجهٔ مطلوب: "+(goal||"هنوز تعریف نشده؛ یک تغییر قابل‌اندازه‌گیری بنویسید.")+"\nشاهد فعلی: "+(proof||"ثبت نشده؛ یک نمونهٔ واقعی و بی‌نام ثبت کنید.")+(lim?"\nقید اجرا: "+lim:"");
- sections=[["صورت‌مسئلهٔ قابل بررسی",c],["لنز نظری",theory],["اقدام اول",action],["تمرین و معیار ارزیابی",exercise+(lim?" پیش از شروع کنترل کنید اقدام در این محدودیت شدنی باشد.":"")]];
+ sections=[["صورت‌مسئلهٔ قابل بررسی",c],["لنز نظری",relevantModule?relevantModule.lens+" ("+book.source+"، "+relevantModule.ref+")":theory],["اقدام اول",relevantModule?relevantModule.action:action],["تمرین و معیار ارزیابی",(relevantModule?relevantModule.question+"\nمعیار: "+relevantModule.metric:exercise)+(lim?" پیش از شروع کنترل کنید اقدام در این محدودیت شدنی باشد.":"")]];
  if(Object.hasOwn(toolPrompt,entryKey)&&picked.key==="people")sections.push(["تمرین مرتبط با ابزار مبدأ",toolPrompt[entryKey]]);
+ if(whole)sections.push(["کیس تصمیم‌گیری برای تمرین",
+  "موقعیت: "+(problem||proof)+"\nتصمیم: "+(decision||"چه آزمون محدودی می‌تواند تصمیم بعدی را روشن کند؟")+"\nخروجی تمرین: دو گزینه، شاهد لازم برای هر گزینه و معیار انتخاب را یادداشت کنید."+(goal?"\nمعیار انتخاب را به این نتیجه وصل کنید: "+goal:"")]);
  if(whole)sections.push(["طرح اولیهٔ مداخله","۱. مشاهده و خط مبنا: شاخص فعلی، دوره، نمونه و واحد سنجش را ثبت کنید.\n۲. اجرای محدود: مسئول، موعد، حدود اختیار و محدودهٔ آزمون را روشن کنید.\n۳. بازبینی: نتیجهٔ قبل و بعد، پیامد ناخواسته و یک توضیح رقیب را بنویسید. سپس دربارهٔ توقف، اصلاح یا گسترش تصمیم بگیرید."],["چه چیزی هنوز معلوم نیست؟",proof?"شاهد فعلی را با داده یا مشاهده‌ای مستقل بررسی کنید؛ یک مورد به‌تنهایی علت را ثابت نمی‌کند.":"تا شاهدی از وضع موجود ثبت نشود، نمی‌توان گفت کدام علت محتمل‌تر است."]);
  const out=$("output");out.replaceChildren();for(const [head,body] of sections){const sec=document.createElement("section");sec.append(el("h3",head),el("p",body));out.append(sec);}
- const a=el("a",kit+" ←");a.href=href;out.append(a);$("result").hidden=false;$("outtitle").focus();
+ const a=el("a",(relevantModule?relevantModule.title:kit)+" ←");a.href=relevantModule?"../management-tools/leadership/?"+new URLSearchParams({book:linkedTool,module:relevantModule.key}):href;out.append(a);$("result").hidden=false;$("outtitle").focus();
 });
 $("download").onclick=()=>{if(!sections.length)return;const d=document.implementation.createHTMLDocument("پاسخ اولیهٔ مسئلهٔ شما | HB");d.documentElement.lang="fa";d.documentElement.dir="rtl";const meta=d.createElement("meta");meta.charset="utf-8";d.head.prepend(meta);const css=d.createElement("style");css.textContent="body{font:17px/1.9 Tahoma,sans-serif;max-width:780px;margin:32px auto;padding:0 18px}p{white-space:pre-line;overflow-wrap:anywhere}";d.head.append(css);d.body.append(el("h1","پاسخ اولیهٔ مسئلهٔ شما"),el("p","گزارش قاعده‌محور؛ جایگزین تشخیص یا طراحی اختصاصی نیست."));for(const [title,txt] of sections)d.body.append(el("h2",title),el("p",txt));const u=URL.createObjectURL(new Blob(["<!doctype html>\n",d.documentElement.outerHTML],{type:"text/html;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="HB-case-report-fa.html";a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);};
 $("print").onclick=()=>window.print();

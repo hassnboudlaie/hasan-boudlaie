@@ -710,7 +710,9 @@ window.HB_TOOL_CATALOG = [
         "desc": "شناخت نیازها و اولویت‌های HR",
         "href": "../nekoufekr-hr/",
         "note": "نسخه اختصاصی نکو فکر",
-        "status": "restricted"
+        "status": "restricted",
+        "caseContext": "app",
+        "caseTool": "nekoufekr-hr"
       },
       {
         "id": "people-4",
@@ -728,7 +730,9 @@ window.HB_TOOL_CATALOG = [
         "desc": "سؤالات STAR و ارزیابی داوطلب",
         "href": "../ceo-office-interview/",
         "note": "پنل موجود؛ بررسی دسترسی",
-        "status": "restricted"
+        "status": "restricted",
+        "caseContext": "app",
+        "caseTool": "ceo-office-interview"
       },
       {
         "id": "people-6",
@@ -737,7 +741,9 @@ window.HB_TOOL_CATALOG = [
         "desc": "پیگیری و توسعه شبکه استعداد",
         "href": "../trm-workspace/",
         "note": null,
-        "status": "available"
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "trm-workspace"
       },
       {
         "id": "people-7",
@@ -813,7 +819,9 @@ window.HB_TOOL_CATALOG = [
         "desc": "ارزیابی نیازهای تیم و طراحی مداخله",
         "href": "../oman-mr-team-development/",
         "note": "نسخه اختصاصی",
-        "status": "restricted"
+        "status": "restricted",
+        "caseContext": "app",
+        "caseTool": "oman-mr-team-development"
       },
       {
         "id": "leadership-6",
@@ -822,7 +830,49 @@ window.HB_TOOL_CATALOG = [
         "desc": "کاوش مسیر حرفه‌ای و توسعه",
         "href": "../career-compass/",
         "note": null,
-        "status": "available"
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "career-compass"
+      },
+      {
+        "id": "leadership-ceo",
+        "fa": "چهار فصل مدیرعاملی",
+        "en": "A CEO for All Seasons",
+        "desc": "برای آمادگی، شروع، نوسازی یا انتقال نقش مدیرعامل برنامه بسازید.",
+        "href": "./leadership/?book=ceo",
+        "status": "available",
+        "caseContext": "leadership",
+        "caseTool": "ceo"
+      },
+      {
+        "id": "leadership-teamship",
+        "fa": "تیم‌شیپ و رهبری هم‌تیمی‌ها",
+        "en": "Never Lead Alone",
+        "desc": "یکی از ده تغییر رفتاری تیم‌شیپ را در تیم خود اجرا و ارزیابی کنید.",
+        "href": "./leadership/?book=teamship",
+        "status": "available",
+        "caseContext": "leadership",
+        "caseTool": "teamship"
+      },
+      {
+        "id": "leadership-public",
+        "fa": "رهبری و رفتار سازمانی در بخش دولتی",
+        "en": "Public & Nonprofit Organizational Behavior",
+        "desc": "مسئلهٔ سازمان عمومی را با یکی از چهارده تمرین دنهارت بررسی کنید.",
+        "href": "./leadership/?book=public",
+        "status": "available",
+        "caseContext": "leadership",
+        "caseTool": "public"
+      },
+      {
+        "id": "leadership-trost",
+        "fa": "استراتژی منابع انسانی آرمین تروست",
+        "en": "Human Resources Strategies",
+        "desc": "نقش‌های حیاتی و انتخاب‌های HR را به راهبرد کسب‌وکار پیوند دهید.",
+        "href": "./leadership/?book=trost",
+        "status": "available",
+        "caseContext": "leadership",
+        "caseTool": "trost"
       }
     ]
   },
@@ -996,6 +1046,226 @@ window.HB_TOOL_CATALOG = [
         "status": "available",
         "version": "1.0",
         "caseContext": "resume"
+      },
+      {
+        "id": "hb-app-ammico-ai",
+        "fa": "سه مسیر آموزش کاربردی هوش مصنوعی",
+        "en": "AI for Commercial, Finance & HR",
+        "desc": "تمرین‌های هوش مصنوعی در بازرگانی، مالی و منابع انسانی.",
+        "href": "../ammico-ai/",
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "ammico-ai"
+      },
+      {
+        "id": "hb-app-ob-mba-classroom",
+        "fa": "تمرین‌های مدیریت رفتار سازمانی علامه",
+        "en": "MBA OB Classroom",
+        "desc": "مسیر درس، تمرین و کیس کلاسی رفتار سازمانی.",
+        "href": "../ob-mba-classroom/",
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "ob-mba-classroom"
+      },
+      {
+        "id": "hb-app-ob-mba-club",
+        "fa": "تمرین همتایان در باشگاه علامه",
+        "en": "OB Community",
+        "desc": "بحث و تمرین همتایان دربارهٔ مسائل رفتار سازمانی.",
+        "href": "../ob-mba-club/",
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "ob-mba-club"
+      },
+      {
+        "id": "hb-app-ut-kish-research-methods",
+        "fa": "طراحی مسئله و روش پژوهش",
+        "en": "Research Methods",
+        "desc": "تمرین صورت‌بندی پرسش پژوهشی و انتخاب روش.",
+        "href": "../ut-kish-research-methods/",
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "ut-kish-research-methods"
+      },
+      {
+        "id": "hb-app-sustainability-system",
+        "fa": "چارچوب ارزیابی پایداری بخش عمومی",
+        "en": "Public Sustainability System",
+        "desc": "شاخص‌های پایداری و مسیر ارزیابی در سامانهٔ وزارت.",
+        "href": "../sustainability-system/",
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "sustainability-system"
+      },
+      {
+        "id": "hb-app-sustainability-intake",
+        "fa": "نیازسنجی پایداری سازمان",
+        "en": "Sustainability Intake",
+        "desc": "ثبت اولویت‌ها و مسائل حوزهٔ پایداری برای ارزیابی.",
+        "href": "../sustainability-intake/",
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "sustainability-intake"
+      },
+      {
+        "id": "hb-app-okr-system",
+        "fa": "اجرای راهبرد و پایش OKR کیش",
+        "en": "Kish OKR Workspace",
+        "desc": "مرور هم‌راستایی اهداف و نتایج کلیدی در سامانهٔ کیش.",
+        "href": "../okr-system/",
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "okr-system"
+      },
+      {
+        "id": "hb-app-strategy-review",
+        "fa": "پرسشنامهٔ مرور استراتژی",
+        "en": "Strategy Review",
+        "desc": "بررسی اجرای راهبرد، هدف‌ها و شکاف‌های پیگیری.",
+        "href": "../strategy-review/",
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "strategy-review"
+      },
+      {
+        "id": "hb-app-strategic-management",
+        "fa": "میز کار مدیریت استراتژیک",
+        "en": "Strategic Management",
+        "desc": "مسیر کاربردی از تحلیل محیط تا گزینه و اجرای استراتژی.",
+        "href": "../strategic-management/",
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "strategic-management"
+      },
+      {
+        "id": "hb-app-clinic-customer-app",
+        "fa": "مسیر دیجیتال تجربهٔ مشتری کلینیک",
+        "en": "Clinic Customer Experience",
+        "desc": "نمونهٔ طراحی فرایند خدمت و تعامل دیجیتال مشتری.",
+        "href": "../clinic-customer-app/",
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "clinic-customer-app"
+      },
+      {
+        "id": "hb-app-rf-holding",
+        "fa": "مرور کسب‌وکارهای هلدینگ",
+        "en": "Holding Workspace",
+        "desc": "دسترسی به محیط مرور کسب‌وکارهای هلدینگ.",
+        "href": "../rf-holding/",
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "rf-holding"
+      },
+      {
+        "id": "hb-app-my-phd-kish",
+        "fa": "برنامه‌ریزی مسیر دکتری",
+        "en": "PhD Journey",
+        "desc": "ابزارهای مسیر تحصیلی و پیگیری فعالیت پژوهشی.",
+        "href": "../my-phd-kish/",
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "my-phd-kish"
+      },
+      {
+        "id": "hb-app-life-organization",
+        "fa": "برنامه‌ریزی و پیگیری شخصی",
+        "en": "Life Organization",
+        "desc": "طراحی و پیگیری حوزه‌های زندگی و اقدام‌های شخصی.",
+        "href": "../life-organization/",
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "life-organization"
+      },
+      {
+        "id": "hb-app-ba-parastoo",
+        "fa": "برنامه‌ریزی و همراهی شخصی",
+        "en": "Ba Parastoo",
+        "desc": "ابزارهای برنامه‌ریزی و پیگیری در اپ با پرستو.",
+        "href": "../ba-parastoo/",
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "ba-parastoo"
+      },
+      {
+        "id": "hb-app-my-finance",
+        "fa": "داشبورد مدیریت مالی شخصی",
+        "en": "Personal Finance",
+        "desc": "مدیریت حساب‌ها و مرور تعهدها و گزارش‌های شخصی.",
+        "href": "../my-finance/",
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "my-finance"
+      },
+      {
+        "id": "hb-app-sabanaft",
+        "fa": "تمرین رهبری صبا نفت",
+        "en": "My Leadership Skills",
+        "desc": "تمرین موقعیت‌های رهبری و ساخت برنامهٔ توسعه.",
+        "href": "../sabanaft/app/",
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "sabanaft"
+      },
+      {
+        "id": "hb-app-behparvar-leadership-lab",
+        "fa": "آزمایشگاه توسعه مدیران به‌پرور",
+        "en": "My Management Lab",
+        "desc": "تمرین‌های مدیریت، توسعهٔ تیم و مهارت ارتباطی.",
+        "href": "https://hassnboudlaie.github.io/behparvar-leadership-lab/",
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "behparvar-leadership-lab"
+      },
+      {
+        "id": "hb-app-behparvar-okr",
+        "fa": "نقشهٔ استراتژی و OKR به‌پرور",
+        "en": "Behparvar OKR",
+        "desc": "تعریف هدف، نتایج کلیدی و پایش پیشرفت.",
+        "href": "https://hassnboudlaie.github.io/behparvar-leadership-lab/okr/",
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "behparvar-okr"
+      },
+      {
+        "id": "hb-app-behparvar-pay",
+        "fa": "طراحی جبران خدمت به‌پرور",
+        "en": "Compensation Design",
+        "desc": "مسیر طراحی نظام جبران خدمت و گردآوری شواهد هر فاز.",
+        "href": "https://hassnboudlaie.github.io/behparvar-leadership-lab/pay-design/",
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "behparvar-pay"
+      },
+      {
+        "id": "hb-app-naavsanat-culture-app",
+        "fa": "آزمایشگاه توسعه فرهنگ ناوصنعت",
+        "en": "Organizational Culture Lab",
+        "desc": "تمرین تصمیم‌گیری و تبدیل رفتار فرهنگی به اقدام.",
+        "href": "https://hassnboudlaie.github.io/naavsanat-culture-app/",
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "naavsanat-culture-app"
+      },
+      {
+        "id": "hb-app-afra-tejarat-mad",
+        "fa": "بوم کسب‌وکار افرا تجارت",
+        "en": "Afra Business Model",
+        "desc": "نمونهٔ تعریف ارزش پیشنهادی و ساختار کسب‌وکار بازرگانی.",
+        "href": "https://hassnboudlaie.github.io/afra-tejarat-mad/business-model/",
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "afra-tejarat-mad"
+      },
+      {
+        "id": "hb-app-hb-learning-operations",
+        "fa": "میز کار یادگیری مدیریت",
+        "en": "Management Learning Lab",
+        "desc": "دسترسی به تجربه‌ها و تمرین‌های یادگیری مدیریت.",
+        "href": "https://hb-learning-operations.hasanboudlaie.chatgpt.site/",
+        "status": "available",
+        "caseContext": "app",
+        "caseTool": "hb-learning-operations"
       }
     ]
   }

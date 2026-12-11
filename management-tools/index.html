@@ -22,7 +22,7 @@
 <header class="hero"><h1>ابزارهای مدیریت</h1><a class="hb-case-start" href="../your-case/?from=tools">مسئلهٔ خود را مطرح کنید ←</a></header>
 <div class="controls"><label>جست‌وجو<input id="search" type="search" placeholder="مثلاً SWOT، مذاکره، بودجه..." autocomplete="off"></label><label>دسته<select id="category"><option value="">همه دسته‌ها</option></select></label></div><details class="tool-filter-more"><summary>فیلترهای بیشتر</summary><div class="tool-filter-panel"><label>وضعیت<select id="status"><option value="">همه وضعیت‌ها</option><option value="available">نسخه اجرایی موجود</option><option value="restricted">نسخه اختصاصی / دسترسی محدود</option><option value="guide">راهنمای موجود</option><option value="planned">در برنامه توسعه</option></select></label><label>نمایش<select id="favorites"><option value="">همه ابزارها</option><option value="favorites">علاقه‌مندی‌ها</option></select></label></div></details>
 <p class="note" id="result" aria-live="polite"></p><div id="library"></div><noscript>برای نمایش فهرست، جاوااسکریپت مرورگر را فعال کنید.</noscript></main>
-<script src="./catalog.js?v=5"></script><script>
+<script src="./catalog.js?v=6"></script><script>
 (function(){'use strict';const data=window.HB_TOOL_CATALOG,el=id=>document.getElementById(id);if(!Array.isArray(data)){el('result').textContent='فهرست بارگذاری نشد؛ صفحه را تازه‌سازی کنید.';return;}const items=data.flatMap(g=>g.tools),num=n=>n.toLocaleString('fa-IR'),labels={available:'نسخه اجرایی موجود',restricted:'نسخه اختصاصی / دسترسی محدود',guide:'راهنمای موجود',planned:'در برنامه توسعه'};
 const make=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u200d]/g,' ').replace(/\s+/g,' ').trim();
 const favoriteKey='hb-management-toolkit:favorites';
@@ -45,10 +45,10 @@ const addFavorite=(container,t)=>{
 };
 const isWorkbench=t=>t.href?.startsWith('./workbench/');
 const mainLink=t=>t.status==='available'&&t.href?t.href:'./try/?tool='+encodeURIComponent(t.id);
-const caseLink=t=>{const a=make("a","request-link","این ابزار برای مسئلهٔ من");a.href="../your-case/?from="+encodeURIComponent(t.caseContext||"tools")+"&tool="+encodeURIComponent(t.id);return a;};
+const caseLink=t=>{const a=make("a","request-link","این ابزار برای مسئلهٔ من");a.href="../your-case/?from="+encodeURIComponent(t.caseContext||"tools")+"&tool="+encodeURIComponent(t.caseTool||t.id);return a;};
 const mainLabel=t=>isWorkbench(t)?'ورود به میز کار':t.status==='available'?'بازکردن ابزار':'آزمایش رایگان ابزار';
 let expanded=false;for(const g of data){const o=make('option','',g.fa+' · '+num(g.tools.length));o.value=g.id;el('category').append(o);}
-const featuredIds=['strategy-18','strategy-19','marketing-7','finance-1','strategy-15','leadership-2','ceo-100-questions','9m-process-assessment'];
+const featuredIds=['leadership-ceo','leadership-teamship','leadership-public','leadership-trost','strategy-18','strategy-19','marketing-7','finance-1','strategy-15','leadership-2','ceo-100-questions','9m-process-assessment'];
 const concise={
  "strategy-18":"هدف و نتیجهٔ کلیدی تعریف کنید.",
  "strategy-19":"هدف و عملکرد واقعی شاخص‌ها را مقایسه کنید.",

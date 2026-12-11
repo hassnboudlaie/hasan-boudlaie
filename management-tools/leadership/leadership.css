@@ -1,0 +1,13 @@
+.intro h1{max-width:22ch;line-height:1.28;margin-block-end:.5rem}
+#subtitle{color:#ebd8b7;text-align:right;font-size:1.02rem}
+#books{display:flex;gap:.45rem;flex-wrap:wrap;margin-block:1.5rem .85rem}
+#books a{border:1px solid #ccd9d1;border-radius:999px;padding:.43rem .8rem;text-decoration:none;background:#fff}
+#books [aria-current]{background:#123c35;color:#fff;border-color:#123c35}
+.lens{border-inline-start:4px solid #a47737;background:#f8f6ef;border-radius:12px;padding:1rem;margin-block:1rem}
+.lens h2{margin-block:0 .4rem}.lens p{margin-block:.35rem .7rem}.lens details p{margin-block:.6rem 0}
+fieldset{border:1px solid #ccd9d1;border-radius:12px;padding:1rem;min-inline-size:0;margin-block:1rem}
+legend{font-weight:750;padding-inline:.35rem}
+.full{grid-column:1/-1}
+footer{padding-block:.8rem 2rem;color:#42544d;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #936526;outline-offset:3px}
+@media print{footer{padding:0}#print{display:none}}
