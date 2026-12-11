@@ -30,7 +30,8 @@ if(entryKey==="tools"&&/^[a-z0-9-]{1,45}$/.test(linkedTool)){
  const key=linkedTool.split("-")[0];if(Object.hasOwn(prefixTopics,key))$("topic").value=prefixTopics[key];
 }
 const toolPrompt={motivation:"دو موقعیت مشابه را کنار هم بگذارید و تفاوت در اختیار، شایستگی و رابطه را بررسی کنید.", flow:"یک کار مشخص را انتخاب کنید و چالش و مهارت را جداگانه بسنجید؛ در دفعات بعد فقط یکی را تغییر دهید.", perception:"برای برداشت اولیهٔ خود دو شاهد موافق و یک شاهد ناسازگار پیدا کنید.", attribution:"قبل از نسبت‌دادن رفتار به فرد، بررسی کنید دیگران در همان موقعیت چه کرده‌اند و آیا خود فرد همیشه این رفتار را دارد.", personality:"به‌جای برچسب شخصیتی، یک رفتار مشاهده‌شده را در دو موقعیت مقایسه کنید.", ei:"لحظهٔ شروع هیجان، واکنش اولیه و یک واکنش جایگزین را ثبت کنید.", johari:"با رضایت یک همکار، یک نمونهٔ روشن از رفتاری را بخواهید که خودتان کمتر متوجه آن می‌شوید.", talent:"یک موقعیت واقعی و یک مثال ناسازگار ثبت کنید. مشاهدهٔ منفرد را نتیجهٔ آزمون ندانید.", resume:"یک شرط مهم آگهی را انتخاب کنید و آن را به یک دستاورد مستند رزومه پیوند دهید؛ ادعای بی‌شاهد اضافه نکنید."};
-let audioUrl="", audioFile=null, audioRequest=null, localJob=0, localWorker=null, fileToken=0, sections=[];
+let audioUrl="", audioFile=null, audioRequest=null, localJob=0, localWorker=null, localTimeout, fileToken=0, sections=[];
+$("audio-online").hidden=!window.HB_CASE_AUDIO?.enabled;
 const clean=id=>$(id).value.trim();
 const msg=(id,s)=>{$(id).textContent=s};
 function fSize(f,max){return f&&f.size>0&&f.size<=max}
@@ -49,6 +50,7 @@ $("audiofile").addEventListener("change",event=>{
  audioRequest?.abort();
  audioRequest=null;
  localJob++;
+ clearTimeout(localTimeout);
  localWorker?.terminate();
  localWorker=null;
  $("transcribe-local").disabled=false;
@@ -92,11 +94,14 @@ $("transcribe-local").addEventListener("click",async()=>{
  msg("fileStatus","در حال آماده‌سازی صوت برای پردازش روی دستگاه…");
  const finish=message=>{
   if(job!==localJob)return;
+  localJob++;
+  clearTimeout(localTimeout);
   localWorker?.terminate();
   localWorker=null;
   $("transcribe-local").disabled=false;
   if(message)msg("fileStatus",message);
  };
+ localTimeout=setTimeout(()=>finish("زمان تبدیل به پایان رسید. دوباره تلاش کنید یا خلاصه را تایپ کنید."),240000);
  let decoder;
  try{
   decoder=new AudioContext();
@@ -113,11 +118,11 @@ $("transcribe-local").addEventListener("click",async()=>{
   source.start();
   const samples=(await offline.startRendering()).getChannelData(0);
   if(job!==localJob)return;
-  localWorker=new Worker("transcribe-worker.js?v=1",{type:"module"});
-  localWorker.onerror=()=>finish("بارگیری مدل یا پردازش روی دستگاه ممکن نشد. تبدیل آنلاین یا تایپ خلاصه در دسترس است.");
+  localWorker=new Worker("transcribe-worker.js?v=2",{type:"module"});
+  localWorker.onerror=()=>finish("بارگیری مدل یا پردازش روی دستگاه ممکن نشد. دوباره تلاش کنید یا خلاصه را تایپ کنید.");
   localWorker.onmessage=({data})=>{
    if(job!==localJob)return;
-   if(data.error)finish("بارگیری مدل یا پردازش روی دستگاه ممکن نشد. تبدیل آنلاین یا تایپ خلاصه در دسترس است.");
+   if(data.error)finish("بارگیری مدل یا پردازش روی دستگاه ممکن نشد. دوباره تلاش کنید یا خلاصه را تایپ کنید.");
    else if(data.text){insertTranscript(data.text.trim());finish();}
    else if(data.running)msg("fileStatus","در حال تبدیل صوت روی دستگاه…");
    else if(Number.isFinite(data.progress))msg("fileStatus","در حال بارگیری فایل مدل… "+data.progress.toLocaleString("fa-IR")+"٪");
@@ -130,7 +135,7 @@ $("transcribe-local").addEventListener("click",async()=>{
  }
 });
 $("transcribe").addEventListener("click",async()=>{
- if(!audioFile||audioRequest||!$("audio-consent").checked)return;
+ if(!window.HB_CASE_AUDIO?.enabled||!audioFile||audioRequest||!$("audio-consent").checked)return;
  const request=new AbortController();
  audioRequest=request;
  $("transcribe").disabled=true;
