@@ -207,10 +207,12 @@ $("exercise").addEventListener("submit", event => {
     return;
   }
   if(strategy&&!validateTrost())return;
+  const evp = bookId==="trost" && module.key==="talent" ? [value("evp-choice"),value("evp-proof")].filter(Boolean).join("؛ ") : "";
   const sections = strategy ? hrStrategySections() : [
     ["صورت‌مسئله", [closed==="__other"?"":closed,value("evidence")].filter(Boolean).join("\n")],
     ["نتیجهٔ مورد انتظار", value("target") || "یک تغییر قابل مشاهده و زمان بازبینی تعیین کنید."],
     ["اقدام پیشنهادی", module.action],
+    ...(evp ? [["وعدهٔ کارفرما برای نقش", evp]] : []),
     ["سنجش", module.metric]
   ];
   const output = $("output");
