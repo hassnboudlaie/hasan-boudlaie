@@ -4,7 +4,7 @@ if (params.get("book") === "trost" && params.has("chapter")) {
   try {
     const groups = await Promise.all([
       import("./trost-book-foundations.js?v=1"),
-      import("./trost-book-practices.js?v=4"),
+      import("./trost-book-practices.js?v=5"),
       import("./trost-book-operations.js?v=1"),
     ]);
     renderBook(groups.flatMap(group => group.default));
@@ -180,6 +180,29 @@ function renderBook(data) {
     diagram.setAttribute("aria-label", "اجزای تصمیم");
     for (const label of unit.visual) diagram.append(node("li", label));
     lesson.append(diagram);
+    if (unit.ref === "7.3") {
+      const axes = details("۹ انتخاب برای طراحی یادگیری در کار");
+      const rows = [
+        ["تشخیص نیاز", "سازمان بر پایهٔ ارزیابی مشخص می‌کند", "فرد یا تیم نیاز را در کار تشخیص می‌دهد"],
+        ["انگیزهٔ یادگیری", "الزام‌های تعریف‌شدهٔ شغل", "ابهام واقعی و کنجکاوی برای حل مسئله"],
+        ["یادگیرنده", "تمرکز بر رشد فرد", "یادگیری فرد در گفت‌وگو با تیم و شبکه"],
+        ["زمان یادگیری", "طبق برنامه و زمان‌بندی", "با پیش‌آمدن موقعیت مناسب"],
+        ["پیوند با کار", "تمرین خارج از کار، سپس انتقال", "تمرین در دل کار واقعی"],
+        ["موقع نیاز", "آمادگیِ پیش از نیاز", "دسترسی به کمک در لحظهٔ نیاز"],
+        ["سازمان‌دهی", "دورهٔ رسمی و قابل پیگیری", "شرایط مساعد برای یادگیری غیررسمی"],
+        ["از چه کسی", "مدرس یا مربی حرفه‌ای", "همتایان از یکدیگر"],
+        ["روش", "آموزش و راهنمایی", "آزمون و بازاندیشی در محیط امن"]
+      ];
+      axes.id = "trost-learning-axes";
+      const grid = node("dl");
+      for (const [label, stable, agile] of rows) {
+        const description = node("dd");
+        description.append(node("strong", "ثبات: "), document.createTextNode(stable), node("br"), node("strong", "چابکی: "), document.createTextNode(agile));
+        grid.append(node("dt", label), description);
+      }
+      axes.append(grid, node("p", "این دو منطق می‌توانند کنار هم کار کنند. بازنمایی آموزشی HB از شکل ۷٫۸ کتاب، ص. ۱۷۹ چاپی؛ نه پرسشنامه یا امتیازدهی."));
+      lesson.append(axes);
+    }
     section.append(pickerLabel, title, en, lesson, evidenceSources(chapter, unit));
     section.append(learn ? learnerWork(unit) : organizationWork(unit));
     section.append(unitNavigation(unit));
@@ -327,6 +350,20 @@ function renderBook(data) {
       field.append(select);
       form.append(field);
     }
+    if (unit.ref === "7.3") {
+      const field = node("label", "ترکیب آموزش و یادگیری در کار");
+      const select = node("select");
+      select.name = "continuousApproach";
+      const approaches = ["", "آموزش پیشینی برای صلاحیت حساس", "یادگیری در لحظهٔ نیاز با حمایت همتا", "ترکیب آموزش پیشینی و آزمایش امن در کار", "گزینهٔ دیگر؛ شرح در کادر تصمیم", "هنوز شواهد کافی ندارم"];
+      for (const name of approaches) {
+        const option = node("option", name || "انتخاب نشده");
+        option.value = name;
+        select.append(option);
+      }
+      select.value = current.continuousApproach || "";
+      field.append(select);
+      form.append(field);
+    }
     const fields = [
       [unit.prompts[0], "evidence", true],
       [unit.prompts[1], "choice", true],
@@ -349,7 +386,7 @@ function renderBook(data) {
         const values = reportEntries[record.ref];
         if (!values) continue;
         lines.push("## " + record.ref + " · " + record.title, "",
-          "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), "تصمیم و دلیل", values.choice, "",
+          "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), "تصمیم و دلیل", values.choice, "",
           "مسئول و موعد", values.owner, "", "خط مبنا، هدف و سنجه", values.metric, "");
       }
       if (lines.length === 2) {
