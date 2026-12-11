@@ -7,10 +7,10 @@
   <title>رهبری و منابع انسانی | HB Hub</title>
   <link rel="stylesheet" href="../../your-case/case.css?v=1">
   <link rel="stylesheet" href="leadership.css?v=4">
-  <link rel="stylesheet" href="trost-theme.css?v=4">
+  <link rel="stylesheet" href="trost-theme.css?v=5">
   <script defer src="library.js?v=4"></script>
-  <script defer src="leadership.js?v=12"></script>
-  <script defer src="trost-paths.js?v=1"></script>
+  <script defer src="leadership.js?v=13"></script>
+  <script defer src="trost-paths.js?v=2"></script>
 </head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="../../hub/">HB HUB</a><a id="back-link" href="../">همهٔ ابزارها ←</a></div></header>
@@ -42,29 +42,38 @@
     </a>
   </nav>
   <section id="trost-learning" hidden aria-labelledby="tr-learning-title">
-    <h2 id="tr-learning-title">پروندهٔ آموزشی فراز پایش</h2>
-    <p>در نقش مشاور منابع انسانی، تصمیم‌های شرکت را از دو سپهر سازمانی تا راهبرد جذب بررسی کنید. داده‌های این کیس آموزشی ساختگی‌اند.</p>
-    <nav id="tr-lesson-nav" aria-label="مراحل پروندهٔ آموزشی"></nav>
-    <p id="tr-progress" role="status"></p>
+    <h2 id="tr-learning-title">نقشهٔ مسیر تروست</h2>
+    <p class="tr-map-note">بستر سازمانی در انتخاب‌های HR اثر دارد. در این مسیر آن را پیش از انتخاب جهت راهبردی تحلیل می‌کنید.</p>
+    <nav id="tr-lesson-nav" aria-label="مراحل پروندهٔ آموزشی" class="tr-roadmap"></nav>
+    <div class="tr-study-meta"><p>کیس آموزشی فراز پایش · داده‌های شبیه‌سازی‌شده</p><p id="tr-progress" role="status"></p></div>
     <article id="tr-lesson"></article>
   </section>
   <form id="exercise" hidden>
-    <label>انتخاب تمرین <select id="module"></select></label>
+    <details id="tr-module-picker" open>
+      <summary>انتخاب حوزه یا کاربرگ</summary>
+      <label id="tr-module-picker-label">انتخاب تمرین <select id="module"></select></label>
+    </details>
     <figure id="trost-map" class="trost-map" hidden aria-labelledby="trost-map-title">
-      <figcaption><h2 id="trost-map-title">مسیر ساخت استراتژی منابع انسانی</h2></figcaption>
-      <div class="trost-foundation"><a href="#orientation" data-jump="orientation"><strong>بستر همهٔ مراحل</strong> <span>ساختار، فرهنگ و شیوهٔ رهبری</span></a></div>
-      <ol>
-        <li><a href="#purpose" data-stage="purpose advantage business"><span class="map-icon" aria-hidden="true">۱</span><strong>کسب‌وکار</strong><small>خالی</small></a></li>
-        <li><a href="#position" data-stage="position relevance scarcity volume role-proof"><span class="map-icon" aria-hidden="true">۲</span><strong>چرایی: نقش‌های بحرانی</strong><small>خالی</small></a></li>
-        <li><a href="#hr-challenge" data-stage="hr-challenge"><span class="map-icon" aria-hidden="true">۳</span><strong>چرایی: چالش انسانی</strong><small>خالی</small></a></li>
-        <li><a href="#hr-topic" data-stage="hr-topic selected alternative rationale"><span class="map-icon" aria-hidden="true">۴</span><strong>چیستی و جهت راهبردی</strong><small>خالی</small></a></li>
-        <li><a href="#review" data-stage="review"><span class="map-icon" aria-hidden="true">۵</span><strong>طراحی اجرا</strong><small>خالی</small></a></li>
+      <figcaption><h2 id="trost-map-title">نقشهٔ مسیر تروست</h2></figcaption>
+      <p class="tr-map-note">زمینهٔ ساختاری و فرهنگی در انتخاب‌های HR اثر دارد. در گام ۴ آن را پیش از تصمیم راهبردی بررسی کنید.</p>
+      <ol class="tr-roadmap">
+        <li><a href="#trost-stage-foundation" data-step="foundation"><span class="tr-step-number" aria-hidden="true">۰</span><strong>دو سپهر و مثلث HR</strong></a></li>
+        <li><a href="#trost-stage-business" data-step="business" data-stage="purpose advantage business"><span class="tr-step-number" aria-hidden="true">۱</span><strong>راهبرد کسب‌وکار</strong><small>شروع نشده</small></a></li>
+        <li><a href="#trost-stage-roles" data-step="roles" data-stage="position relevance scarcity volume role-proof"><span class="tr-step-number" aria-hidden="true">۲</span><strong>نقش‌های کلیدی و گلوگاهی</strong><small>شروع نشده</small></a></li>
+        <li><a href="#trost-stage-challenge" data-step="challenge" data-stage="hr-challenge"><span class="tr-step-number" aria-hidden="true">۳</span><strong>چالش انسانی</strong><small>شروع نشده</small></a></li>
+        <li><a href="#trost-stage-context" data-step="context" data-stage="orientation"><span class="tr-step-number" aria-hidden="true">۴</span><strong>زمینهٔ سازمان و رهبری</strong><small>شروع نشده</small></a></li>
+        <li><a href="#trost-stage-alignment" data-step="alignment" data-stage="hr-topic selected alternative rationale"><span class="tr-step-number" aria-hidden="true">۵</span><strong>موضوع و جهت راهبردی</strong><small>شروع نشده</small></a></li>
+        <li><a href="#trost-stage-execution" data-step="execution" data-stage="review tr-owner tr-metric tr-review-date"><span class="tr-step-number" aria-hidden="true">۶</span><strong>طراحی اجرا و ورود به جذب</strong><small>شروع نشده</small></a></li>
       </ol>
-      <div class="trost-source-actions">
-          <a href="https://armintrost.de/wp-content/uploads/2021/01/HUMAN-RESOURCES-STRATEGIES.pptx">دانلود پاورپوینت اصلی</a>
-          <a href="https://armintrost.de/wp-content/uploads/2021/01/HUMAN-RESOURCES-STRATEGIES.pdf">جزوهٔ کامل PDF</a>
+      <details class="tr-reference-menu">
+        <summary>منابع و شکل اصلی مدل</summary>
+        <div data-trost-slides="15"></div>
+        <div class="trost-source-actions">
+          <a href="https://armintrost.de/wp-content/uploads/2021/01/HUMAN-RESOURCES-STRATEGIES.pptx">PowerPoint اصلی</a>
+          <a href="https://armintrost.de/wp-content/uploads/2021/01/HUMAN-RESOURCES-STRATEGIES.pdf">PDF اسلایدها</a>
           <a href="https://link.springer.com/chapter/10.1007/978-3-030-30592-5_3">فصل ۳ کتاب</a>
         </div>
+      </details>
     </figure>
     <div class="lens">
       <h2 id="module-title"></h2>
@@ -113,7 +122,8 @@
       <div id="tr-practice-figures"></div>
       <style>#trost-evp{display:none}#exercise:has(#module option[value="talent"]:checked) #trost-evp{display:block}#trost-evp summary{min-height:44px;align-content:center;cursor:pointer}</style>
       <details id="trost-evp" class="role-matrix">
-        <summary>چرا فرد مناسب این شغل را انتخاب کند؟</summary>
+        <summary>ارزش پیشنهادی کارفرما (EVP)</summary>
+        <div data-trost-slides="47"></div>
         <div class="grid">
           <section><h3>آنچه واقعاً عرضه می‌کنیم</h3><p>برای وعده، یک شاهد از کار روزمره پیدا کنید؛ وعدهٔ تبلیغاتی کافی نیست.</p></section>
           <section><h3>آنچه برای گروه هدف مهم است</h3><p>پرس‌وجو کنید که چه چیزی انتخاب شغل را عوض می‌کند؛ از حدس مدیر فراتر بروید.</p></section>
@@ -132,19 +142,12 @@
     </div>
     <fieldset id="trost-strategy" hidden disabled>
       <legend>از راهبرد کسب‌وکار تا تصمیم منابع انسانی</legend>
-      <section id="trost-step-business" class="trost-step" aria-labelledby="trost-step-business-heading">
-        <h2 tabindex="-1" id="trost-step-business-heading">۱. از استراتژی کسب‌وکار شروع کنید</h2><p>هدف، تمایز و چالش را کنار هم بنویسید.</p>
-        <div data-trost-slides="15"></div>
-        <div class="grid">
-        <label>هدف و وعدهٔ کسب‌وکار <input id="purpose" maxlength="280" required></label>
-        <label>وجه تمایز در بازار <input id="advantage" maxlength="280" required></label>
-        <label>چالش یا فرصت کسب‌وکار <input id="business" maxlength="280" required></label>
-        </div>
-        <a class="trost-next" href="#trost-step-context" data-focus-step>قدم بعد: بررسی زمینهٔ سازمان ←</a>
-      </section>
-      <section id="trost-step-context" class="trost-step" aria-labelledby="trost-step-context-heading">
-        <h2 tabindex="-1" id="trost-step-context-heading">بستر تصمیم: زمینهٔ سازمان و رهبری</h2><p>این بستر روی همهٔ تصمیم‌های بعدی اثر می‌گذارد.</p>
-        <div data-trost-slides="13 14 28 33 36 39 40 41"></div>
+      <details id="trost-stage-foundation" class="tr-stage" name="trost-strategy-stage" open>
+        <summary><span class="tr-step-number" aria-hidden="true">۰</span><strong>دو سپهر و مثلث HR</strong></summary>
+      <section id="trost-step-foundation" class="trost-step" aria-labelledby="trost-step-foundation-heading">
+        <h2 tabindex="-1" id="trost-step-foundation-heading">دو سپهر و مثلث HR</h2>
+        <p>توزیع مسئولیت و میزان نهادینه‌شدن را در دو شکل اصلی مقایسه کنید.</p>
+        <div data-trost-slides="13 14"></div>
         <figure class="trost-diagram" id="tr-worlds" aria-labelledby="tr-world-title">
           <figcaption id="tr-world-title">دو سپهر، دو منطق ادارهٔ سازمان</figcaption>
           <ol class="tr-chain" aria-label="درجات نهادینه‌شدن"><li>نگرش</li><li>فرهنگ</li><li>نقش‌ها و ساختار</li><li>نظام‌های مدیریت راهبردی</li></ol>
@@ -155,49 +158,26 @@
           <p class="tr-aside"><strong>استخدام و پرداخت</strong> تیپ پایه در سوی کم‌نهادینهٔ مثلث HR است؛ سپهر سوم نیست.</p>
           <small>بازنمایی HB · <a href="https://armintrost.de/wp-content/uploads/2021/01/HUMAN-RESOURCES-STRATEGIES.pdf#page=13">دو سپهر، ۱۳</a> · <a href="https://armintrost.de/wp-content/uploads/2021/01/HUMAN-RESOURCES-STRATEGIES.pdf#page=14">مثلث HR، ۱۴</a></small>
         </figure>
-        <div class="grid">
-        <label>جهت مطلوب رهبری و سازمان <select id="orientation" required><option value="">انتخاب کنید</option><option value="stable">ثبات و هماهنگی متمرکز</option><option value="agile">چابکی و اختیار نزدیک به کار</option><option value="mixed">متناسب با نوع کار</option></select></label>
-        <label>نقش مناسبِ منابع انسانی <select id="tr-hr-role"><option value="">هنوز انتخاب نشده</option><option>استخدام و پرداخت</option><option>برنامه‌ریزی و کنترل مرکزی</option><option>توانمندسازی افراد و تیم‌ها</option><option>ترکیبی یا نامشخص</option></select></label>
-        <label>دلیل یا شاهد انتخاب <textarea id="tr-hr-evidence" rows="2" maxlength="400"></textarea></label>
-        <details id="trost-task-context" class="role-matrix full">
-          <summary>جهت سازمان را با نوع کار تطبیق دهید</summary>
-          <div class="grid">
-            <section><h3>مسیر روشن، خروجی روشن</h3><p>برای کار تکراری، روش کار را استاندارد کنید و کیفیت را در نقطهٔ تحویل بسنجید.</p></section>
-            <section><h3>خروجی روشن، مسیر نامطمئن</h3><p>معیار پذیرش را ثابت نگه دارید؛ برای رسیدن به آن، چند راه را در مقیاس کوچک آزمایش کنید.</p></section>
-            <section><h3>مسیر و خروجی نامطمئن</h3><p>از یک نمونهٔ محدود شروع کنید و با بازخورد ذی‌نفع، گام بعد را تعیین کنید.</p></section>
-          </div>
-          <p>دامنهٔ کار را جدا بنویسید: یک فرایند کوتاه است یا پروژه‌ای چندواحدی؟ در مثال HB، کنترل کیفی قطعه با اجرای آزمایشی یک سامانهٔ جدید تأمین، یک شیوهٔ هدایت نمی‌خواهد.</p>
-          <p><a href="https://doi.org/10.1007/978-3-030-30592-5_4">تروست، بخش ۴٫۳، شکل‌های ۴٫۹ و ۴٫۱۰</a>؛ گزینه‌ها و مثال، بازنمایی تألیفی HB هستند.</p>
-        </details>
-        <details id="trost-leadership-roles" class="role-matrix full">
-          <summary>در این تصمیم چه کسی اختیار دارد؟</summary>
-          <div class="grid">
-            <section><h3>مدیرِ تصمیم‌گیر</h3><p>مدیر تصمیم می‌گیرد و مسئولیت آن را می‌پذیرد.</p></section>
-            <section><h3>مربی</h3><p>مدیر با پرسش کمک می‌کند؛ تصمیم با کارمند یا تیم می‌ماند.</p></section>
-            <section><h3>شریک</h3><p>مدیر و تیم در یک سطح مسئله را بررسی می‌کنند و با هم تصمیم می‌گیرند.</p></section>
-            <section><h3>توانمندساز</h3><p>مدیر مانع، کمبود منابع یا محدودیت اختیار را برطرف می‌کند تا تیم کارش را انجام دهد.</p></section>
-          </div>
-          <p>مثال HB: در خرید یک قطعهٔ حساس، تصمیم دربارهٔ پذیرش ریسک می‌تواند با مدیر بماند؛ اما اگر تیم فنی اختیار بررسی گزینه‌ها را دارد و مشکلش دسترسی به آزمایشگاه است، نقش مدیر توانمندسازی است.</p>
-          <div class="grid">
-            <label>نقش مناسب برای همین تصمیم
-              <select id="leadership-role"><option value="">بدون انتخاب</option><option>مدیرِ تصمیم‌گیر</option><option>مربی</option><option>شریک</option><option>توانمندساز</option><option>واگذاری کامل به تیم</option><option>هنوز نامشخص</option><option value="__other">سایر؛ بنویسید</option></select>
-            </label>
-            <label>دلیل یا مرز اختیار <textarea id="leadership-role-note" rows="2" maxlength="400" placeholder="چه کسی تصمیم نهایی را می‌گیرد و چرا؟"></textarea></label>
-          </div>
-          <p><a href="https://doi.org/10.1007/978-3-030-30592-5_4">تروست، بخش ۴٫۴، شکل ۴٫۱۲</a>؛ واگذاری کامل، حالت جداگانه است و چهار عنوان بالا نقش‌های غالب‌اند. مثال و تمرین تألیفی HB است.</p>
-        </details>
-        </div>
-        <details id="tr-context-check" class="trost-diagram">
-          <summary>کانتکست: ۴ دسته، ۱۲ بُعد</summary>
-          <p>وضع موجود و مطلوب را جدا بنویسید. این نمودارِ تصمیم است، نه آزمون امتیازدهی.</p>
-          <div id="tr-context-dimensions" class="tr-context-dimensions"></div>
-          <p><small>بازنمایی HB · <a href="https://armintrost.de/wp-content/uploads/2021/01/HUMAN-RESOURCES-STRATEGIES.pdf#page=28">طبقه‌بندی، اسلاید ۲۸</a> · <a href="https://armintrost.de/wp-content/uploads/2021/01/HUMAN-RESOURCES-STRATEGIES.pdf#page=40">جدول اصلی، ۴۰–۴۱</a></small></p>
-        </details>
-        <a class="trost-next" href="#trost-step-roles" data-focus-step>قدم بعد: شناسایی نقش‌های بحرانی ←</a>
+        <a class="trost-next" href="#trost-stage-business" data-focus-step>گام بعد ←</a>
       </section>
+      </details>
+      <details id="trost-stage-business" class="tr-stage" name="trost-strategy-stage">
+        <summary><span class="tr-step-number" aria-hidden="true">۱</span><strong>راهبرد کسب‌وکار</strong></summary>
+      <section id="trost-step-business" class="trost-step" aria-labelledby="trost-step-business-heading">
+        <h2 tabindex="-1" id="trost-step-business-heading">راهبرد کسب‌وکار</h2><p>هدف، تمایز و چالش را کنار هم بنویسید.</p>
+        <div class="grid">
+        <label>هدف و وعدهٔ کسب‌وکار <input id="purpose" maxlength="280" required></label>
+        <label>وجه تمایز در بازار <input id="advantage" maxlength="280" required></label>
+        <label>چالش یا فرصت کسب‌وکار <input id="business" maxlength="280" required></label>
+        </div>
+        <a class="trost-next" href="#trost-stage-roles" data-focus-step>گام بعد ←</a>
+      </section>
+      </details>
+      <details id="trost-stage-roles" class="tr-stage" name="trost-strategy-stage">
+        <summary><span class="tr-step-number" aria-hidden="true">۲</span><strong>نقش‌های کلیدی و گلوگاهی</strong></summary>
       <section id="trost-step-roles" class="trost-step" aria-labelledby="trost-step-roles-heading">
-        <h2 tabindex="-1" id="trost-step-roles-heading">۲. نقش‌های بحرانی را شناسایی کنید</h2><p>اثر نقش، دشواری تأمین و حجم نیاز را جداگانه بررسی کنید.</p>
-        <div data-trost-slides="23 24"></div>
+        <h2 tabindex="-1" id="trost-step-roles-heading">نقش‌های کلیدی و گلوگاهی</h2><p>اثر نقش، دشواری تأمین و حجم نیاز را جداگانه بررسی کنید.</p>
+        <div data-trost-slides="23"></div>
         <div class="grid">
         <div class="tr-process full">
           <h3>فرایند کسب‌وکار ← نقش اثرگذار</h3>
@@ -241,20 +221,76 @@
           </svg>
           <div class="tr-x-label"><span>عملکرد کمتر</span><strong>متوسط</strong><span>عملکرد بالاتر →</span></div>
           <ul class="tr-role-legend"><li><i class="tr-key-line" aria-hidden="true"></i>نقش کلیدی</li><li><i class="tr-other-line" aria-hidden="true"></i>سایر نقش‌ها</li></ul>
+          <details class="tr-reference-menu"><summary>نمودار ارزش افزوده در اسلاید اصلی</summary><div data-trost-slides="24"></div></details>
           <small>بازنمایی شماتیک بدون دادهٔ عددی · <a href="https://armintrost.de/wp-content/uploads/2021/01/HUMAN-RESOURCES-STRATEGIES.pdf#page=24">اصل نمودار، اسلاید ۲۴</a></small>
         </figure>
-        <a class="trost-next" href="#trost-step-challenge" data-focus-step>قدم بعد: تعریف چالش انسانی ←</a>
+        <a class="trost-next" href="#trost-stage-challenge" data-focus-step>گام بعد ←</a>
       </section>
+      </details>
+      <details id="trost-stage-challenge" class="tr-stage" name="trost-strategy-stage">
+        <summary><span class="tr-step-number" aria-hidden="true">۳</span><strong>چالش انسانی</strong></summary>
       <section id="trost-step-challenge" class="trost-step" aria-labelledby="trost-step-challenge-heading">
-        <h2 tabindex="-1" id="trost-step-challenge-heading">۳. مسئلهٔ انسانی را روشن کنید</h2><p>اگر این چالش حل نشود، کدام نتیجهٔ کسب‌وکار به خطر می‌افتد؟</p>
+        <h2 tabindex="-1" id="trost-step-challenge-heading">چالش انسانی</h2><p>اگر این چالش حل نشود، کدام نتیجهٔ کسب‌وکار به خطر می‌افتد؟</p>
+        <div data-trost-slides="18"></div>
         <div class="grid">
         <label class="full">چالش راهبردی مرتبط با افراد و دلیل اولویت آن <input id="hr-challenge" maxlength="450" required></label>
         </div>
-        <a class="trost-next" href="#trost-step-alignment" data-focus-step>قدم بعد: انتخاب موضوع و جهت ←</a>
+        <a class="trost-next" href="#trost-stage-context" data-focus-step>گام بعد ←</a>
       </section>
+      </details>
+      <details id="trost-stage-context" class="tr-stage" name="trost-strategy-stage">
+        <summary><span class="tr-step-number" aria-hidden="true">۴</span><strong>زمینهٔ سازمان و رهبری</strong></summary>
+      <section id="trost-step-context" class="trost-step" aria-labelledby="trost-step-context-heading">
+        <h2 tabindex="-1" id="trost-step-context-heading">زمینهٔ سازمان و رهبری</h2><p>این بستر روی همهٔ تصمیم‌های بعدی اثر می‌گذارد.</p>
+        <div class="grid">
+        <label>جهت مطلوب رهبری و سازمان <select id="orientation" required><option value="">انتخاب کنید</option><option value="stable">ثبات و هماهنگی متمرکز</option><option value="agile">چابکی و اختیار نزدیک به کار</option><option value="mixed">متناسب با نوع کار</option></select></label>
+        <label>نقش مناسبِ منابع انسانی <select id="tr-hr-role"><option value="">هنوز انتخاب نشده</option><option>استخدام و پرداخت</option><option>برنامه‌ریزی و کنترل مرکزی</option><option>توانمندسازی افراد و تیم‌ها</option><option>ترکیبی یا نامشخص</option></select></label>
+        <label>دلیل یا شاهد انتخاب <textarea id="tr-hr-evidence" rows="2" maxlength="400"></textarea></label>
+        <details id="trost-task-context" class="role-matrix full">
+          <summary>جهت سازمان را با نوع کار تطبیق دهید</summary>
+          <div data-trost-slides="33"></div>
+          <div class="grid">
+            <section><h3>مسیر روشن، خروجی روشن</h3><p>برای کار تکراری، روش کار را استاندارد کنید و کیفیت را در نقطهٔ تحویل بسنجید.</p></section>
+            <section><h3>خروجی روشن، مسیر نامطمئن</h3><p>معیار پذیرش را ثابت نگه دارید؛ برای رسیدن به آن، چند راه را در مقیاس کوچک آزمایش کنید.</p></section>
+            <section><h3>مسیر و خروجی نامطمئن</h3><p>از یک نمونهٔ محدود شروع کنید و با بازخورد ذی‌نفع، گام بعد را تعیین کنید.</p></section>
+          </div>
+          <p>دامنهٔ کار را جدا بنویسید: یک فرایند کوتاه است یا پروژه‌ای چندواحدی؟ در مثال HB، کنترل کیفی قطعه با اجرای آزمایشی یک سامانهٔ جدید تأمین، یک شیوهٔ هدایت نمی‌خواهد.</p>
+          <p><a href="https://doi.org/10.1007/978-3-030-30592-5_4">تروست، بخش ۴٫۳، شکل‌های ۴٫۹ و ۴٫۱۰</a>؛ گزینه‌ها و مثال، بازنمایی تألیفی HB هستند.</p>
+        </details>
+        <details id="trost-leadership-roles" class="role-matrix full">
+          <summary>در این تصمیم چه کسی اختیار دارد؟</summary>
+          <div data-trost-slides="36"></div>
+          <div class="grid">
+            <section><h3>مدیرِ تصمیم‌گیر</h3><p>مدیر تصمیم می‌گیرد و مسئولیت آن را می‌پذیرد.</p></section>
+            <section><h3>مربی</h3><p>مدیر با پرسش کمک می‌کند؛ تصمیم با کارمند یا تیم می‌ماند.</p></section>
+            <section><h3>شریک</h3><p>مدیر و تیم در یک سطح مسئله را بررسی می‌کنند و با هم تصمیم می‌گیرند.</p></section>
+            <section><h3>توانمندساز</h3><p>مدیر مانع، کمبود منابع یا محدودیت اختیار را برطرف می‌کند تا تیم کارش را انجام دهد.</p></section>
+          </div>
+          <p>مثال HB: در خرید یک قطعهٔ حساس، تصمیم دربارهٔ پذیرش ریسک می‌تواند با مدیر بماند؛ اما اگر تیم فنی اختیار بررسی گزینه‌ها را دارد و مشکلش دسترسی به آزمایشگاه است، نقش مدیر توانمندسازی است.</p>
+          <div class="grid">
+            <label>نقش مناسب برای همین تصمیم
+              <select id="leadership-role"><option value="">بدون انتخاب</option><option>مدیرِ تصمیم‌گیر</option><option>مربی</option><option>شریک</option><option>توانمندساز</option><option>واگذاری کامل به تیم</option><option>هنوز نامشخص</option><option value="__other">سایر؛ بنویسید</option></select>
+            </label>
+            <label>دلیل یا مرز اختیار <textarea id="leadership-role-note" rows="2" maxlength="400" placeholder="چه کسی تصمیم نهایی را می‌گیرد و چرا؟"></textarea></label>
+          </div>
+          <p><a href="https://doi.org/10.1007/978-3-030-30592-5_4">تروست، بخش ۴٫۴، شکل ۴٫۱۲</a>؛ واگذاری کامل، حالت جداگانه است و چهار عنوان بالا نقش‌های غالب‌اند. مثال و تمرین تألیفی HB است.</p>
+        </details>
+        </div>
+        <details id="tr-context-check" class="trost-diagram">
+          <summary>کانتکست: ۴ دسته، ۱۲ بُعد</summary>
+          <p>وضع موجود و مطلوب را جدا بنویسید. این نمودارِ تصمیم است، نه آزمون امتیازدهی.</p>
+          <div data-trost-slides="28"></div>
+          <div id="tr-context-dimensions" class="tr-context-dimensions"></div>
+          <details class="tr-reference-menu"><summary>راهنمای تصویری علائم ۱۲ بُعد</summary><div data-trost-slides="40 41"></div></details>
+          <p><small>بازنمایی HB · <a href="https://armintrost.de/wp-content/uploads/2021/01/HUMAN-RESOURCES-STRATEGIES.pdf#page=28">طبقه‌بندی، اسلاید ۲۸</a> · <a href="https://armintrost.de/wp-content/uploads/2021/01/HUMAN-RESOURCES-STRATEGIES.pdf#page=40">جدول اصلی، ۴۰–۴۱</a></small></p>
+        </details>
+        <a class="trost-next" href="#trost-stage-alignment" data-focus-step>گام بعد ←</a>
+      </section>
+      </details>
+      <details id="trost-stage-alignment" class="tr-stage" name="trost-strategy-stage">
+        <summary><span class="tr-step-number" aria-hidden="true">۵</span><strong>موضوع و جهت راهبردی</strong></summary>
       <section id="trost-step-alignment" class="trost-step" aria-labelledby="trost-step-alignment-heading">
-        <h2 tabindex="-1" id="trost-step-alignment-heading">۴. موضوع و جهت راهبردی را انتخاب کنید</h2><p>اول موضوع را تعیین کنید، بعد دو رویکرد را با توجه به زمینه مقایسه کنید.</p>
-        <div data-trost-slides="20"></div>
+        <h2 tabindex="-1" id="trost-step-alignment-heading">موضوع و جهت راهبردی</h2><p>اول موضوع را تعیین کنید، بعد دو رویکرد را با توجه به زمینه مقایسه کنید.</p>
         <div class="grid">
         <details class="trost-levels full"><summary>جدول چهار سطح تروست</summary>
           <table><caption>فرق انتخاب راهبرد با طراحی عملیات</caption>
@@ -263,7 +299,9 @@
           <tr><th scope="row">موضوع کلیدی</th><td>کدام موضوع باید برای این چالش اولویت بگیرد؟</td></tr>
           <tr><th scope="row">جهت راهبردی</th><td>کدام رویکرد با زمینهٔ سازمان متناسب است؟</td></tr>
           <tr><th scope="row">طراحی عملیاتی</th><td>با چه فرایند، ابزار، سنجه و مسئولیتی اجرا می‌شود؟</td></tr></tbody></table>
+          <div data-trost-slides="20"></div>
         </details>
+        <details class="tr-reference-menu full"><summary>مثال تصویری دو جهت راهبردی</summary><div data-trost-slides="21"></div></details>
         <label>موضوع کلیدی HR <input id="hr-topic" maxlength="250" required placeholder="مثلاً مسیر تأمین متخصص"></label>
         <label>جهت انتخابی <input id="selected" maxlength="280" required></label>
         <label>گزینهٔ جایگزین <input id="alternative" maxlength="280" required></label>
@@ -282,17 +320,22 @@
         </details>
         <label>تصمیم ستادی یا محلی، اگر مرتبط است <input id="global" maxlength="280"></label>
         </div>
-        <a class="trost-next" href="#trost-step-execution" data-focus-step>قدم بعد: طراحی اجرا ←</a>
+        <a class="trost-next" href="#trost-stage-execution" data-focus-step>گام بعد ←</a>
       </section>
+      </details>
+      <details id="trost-stage-execution" class="tr-stage" name="trost-strategy-stage">
+        <summary><span class="tr-step-number" aria-hidden="true">۶</span><strong>طراحی اجرا و ورود به جذب</strong></summary>
       <section id="trost-step-execution" class="trost-step" aria-labelledby="trost-step-execution-heading">
-        <h2 tabindex="-1" id="trost-step-execution-heading">۵. اجرا و بازبینی را طراحی کنید</h2><p>مسئول و سنجهٔ بازبینی را تعیین کنید؛ این کاربرگِ اجرایی HB است.</p>
+        <h2 tabindex="-1" id="trost-step-execution-heading">طراحی اجرا و ورود به جذب</h2><p>مسئول و سنجهٔ بازبینی را تعیین کنید؛ این کاربرگِ اجرایی HB است.</p>
         <div class="grid">
         <label>معیار نتیجه و زمان بازبینی <input id="review" maxlength="280" required></label>
         <label>مسئول اجرا <input id="tr-owner" maxlength="160" placeholder="نقش مسئول، نه نام فرد"></label>
         <label>خط مبنا و هدف <input id="tr-metric" maxlength="210" placeholder="مثلاً پوشش مستقل از ۴ شیفت به ۶ شیفت"></label>
         <label>موعد یا نقطهٔ بازبینی <input id="tr-review-date" maxlength="140" placeholder="مثلاً پایان هفتهٔ هشتم"></label>
         </div>
+        <p><a href="?book=trost&amp;track=organization&amp;module=talent" data-module-jump="talent">کاربرگ جذب و انتخاب</a></p>
       </section>
+      </details>
     </fieldset>
     <div class="actions">
       <button type="submit" class="primary">ساخت برنامهٔ اقدام</button>
