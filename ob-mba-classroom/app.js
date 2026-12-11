@@ -189,16 +189,18 @@ const resourceImageURL=value=>{
  const s=String(value||"").trim();
  return /^\.\/materials\/book-covers\/[a-z0-9_-]+\.jpe?g$/i.test(s)?s:safeResourceURL(s);
 };
-const resourceLinks=x=>{
+const resourceLinks=(x, includeName=false)=>{
  const url=safeResourceURL(x.url),fa=safeResourceURL(x.urlFa),dl=safeResourceURL(x.downloadUrl),info=safeResourceURL(x.infoUrl);
  const match=dl&&dl.match(/^https:\/\/hassnboudlaie\.github\.io\/hasan-boudlaie\/ob-mba-classroom\/materials\/readings\/([a-z0-9_-]+\.(?:pdf|pptx))$/i);
  const sourceDeck=dl&&dl.match(/^https:\/\/hassnboudlaie\.github\.io\/hasan-boudlaie\/ob-mba-classroom\/materials\/original\/(session-0[45]-robbins\.ppt)$/i);
  const localDownload=Boolean(match||sourceDeck),fileName=(match||sourceDeck)?.[1]||"";
- const isPptx=/\.pptx(?:$|[?#])/i.test(dl),downloadLabel=x.downloadLabel?esc(x.downloadLabel):isPptx?"دانلود PowerPoint":"دانلود خلاصه PDF";
- const controls=(href,openLabel,copyLabel,file="")=>'<span class="resource-link-pair"><a class="btn secondary resource-open" href="'+esc(href)+'" '+(file?'download="'+esc(file)+'"':'target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"')+'>'+openLabel+' <span aria-hidden="true">↗</span></a>'+button(copyLabel,"copyResourceUrl","btn secondary resource-copy",'data-url="'+esc(href)+'"')+'</span>';
+ const isPptx=/\.pptx(?:$|[?#])/i.test(dl),downloadLabel=x.downloadLabel?String(x.downloadLabel):isPptx?"دانلود PowerPoint":"دانلود خلاصه PDF";
+ const resourceTitle=includeName?String(x.title||"").trim():"";
+ const named=label=>resourceTitle?'aria-label="'+esc(label+"؛ "+resourceTitle)+'" ':"";
+ const controls=(href,openLabel,copyLabel,file="")=>'<span class="resource-link-pair"><a class="btn secondary resource-open" '+named(openLabel)+'href="'+esc(href)+'" '+(file?'download="'+esc(file)+'"':'target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"')+'>'+esc(openLabel)+' <span aria-hidden="true">↗</span></a>'+button(copyLabel,"copyResourceUrl","btn secondary resource-copy",named(copyLabel)+'data-url="'+esc(href)+'"')+'</span>';
  const download=dl?controls(dl,downloadLabel,"کپی لینک دانلود",localDownload?fileName:""):"";
  return '<div class="resource-actions" aria-label="لینک‌های فعال منبع">'+download
- +(url&&(!isPptx||url!==dl)?controls(url,x.type==="archive"?"باز کردن و دانلود فایل ZIP":x.type==="film"?"تماشای فیلم در Disney+":x.type==="video"?"تماشای ویدئو در YouTube":x.type==="book"?"اطلاعات و معرفی کتاب":x.type==="document"?"مشاهده PDF":"بازکردن منبع","کپی لینک"):"")
+ +(url&&(!isPptx||url!==dl)?controls(url,x.type==="archive"?"باز کردن و دانلود فایل ZIP":x.type==="film"?"تماشای فیلم در Disney+":x.type==="video"?"تماشای ویدئو در YouTube":x.type==="book"?"اطلاعات و معرفی کتاب":x.type==="document"?"مشاهده PDF":includeName&&x.type==="article"?"مشاهدهٔ مقاله":"بازکردن منبع","کپی لینک"):"")
  +(info&&info!==url?controls(info,"معرفی رسمی Pixar","کپی لینک معرفی"):"")+(fa&&fa!==url?controls(fa,"معرفی ترجمه فارسی","کپی لینک فارسی"):"")+'</div>';
 };
 const resourceCovers=x=>{
@@ -235,7 +237,7 @@ const resourcePanel=s=>{
  +(x.prompt?'<p class="resource-prompt"><strong>پرسش برای گفت‌وگوی کلاسی:</strong> '+esc(x.prompt)+'</p>':"")
  +(x.relatedSession?'<span class="resource-related">پیوند تکمیلی: جلسه '+pf(x.relatedSession)+'</span>':"")
  +(x.accessNote?'<p class="resource-access-note">'+esc(x.accessNote)+'</p>':"")
- +resourceLinks(x)+'</article>').join("")+'</div>':'<div class="resource-empty"><h4>هنوز منبع تکمیلی ثبت نشده است.</h4><p>کتاب‌ها، مقالات و ویدئوهای منتخب مدرس در این بخش قرار می‌گیرند.</p></div>')+'</section>';
+ +resourceLinks(x,[3,4,5].includes(Number(s.id)))+'</article>').join("")+'</div>':'<div class="resource-empty"><h4>هنوز منبع تکمیلی ثبت نشده است.</h4><p>کتاب‌ها، مقالات و ویدئوهای منتخب مدرس در این بخش قرار می‌گیرند.</p></div>')+'</section>';
 };
 const sessionResources=s=>resourcePanel(s)+(s.id===3?'<section class="card stack"><h4>فایل تکمیلی ارزیابی تیپ شخصیت</h4>'+fileAnchor(session03Paths.assessment,"دانلود فایل XLS",true)+'</section>':"");
 const resourceFields=r=>{
