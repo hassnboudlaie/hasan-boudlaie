@@ -1,0 +1,359 @@
+(() => {
+  const panel = document.getElementById("talent-catalog");
+  if (!panel) return;
+  const domains = [
+  {
+    "id": "executing",
+    "fa": "اجرا",
+    "en": "Executing",
+    "description": "کارها را چگونه به نتیجه می‌رسانیم؟",
+    "source": "https://www.gallup.com/cliftonstrengths/en/252086/executing-domain.aspx",
+    "themes": [
+      {
+        "id": "achiever",
+        "en": "Achiever",
+        "fa": "دستاوردجویی",
+        "description": "از پیش‌بردن مداوم کار و دیدن اثر یک روز پُربازده انرژی می‌گیرد.",
+        "example": "در پایان شیفت، خروجی واقعی امروز را ثبت می‌کند و کار بعدی را روشن می‌گذارد."
+      },
+      {
+        "id": "arranger",
+        "en": "Arranger",
+        "fa": "هماهنگ‌سازی منابع",
+        "description": "چند نفر یا منبع را با تغییر شرایط دوباره می‌چیند تا کار جلو برود.",
+        "example": "با غیبت مسئول کنترل کیفیت، ترتیب بازرسی و شیفت نیروهای مجاز را بازچینی می‌کند."
+      },
+      {
+        "id": "belief",
+        "en": "Belief",
+        "fa": "پایبندی به ارزش‌ها",
+        "description": "ارزش‌های نسبتاً ثابت به انتخاب و پایداری‌اش جهت می‌دهند.",
+        "example": "در فشار تحویل، توضیح می‌دهد چرا معیار ایمنی را نباید برای سرعت کنار گذاشت."
+      },
+      {
+        "id": "consistency",
+        "en": "Consistency",
+        "fa": "یکسانی معیارها",
+        "description": "برای جلب انصاف و پیش‌بینی‌پذیری، دنبال رویه و قواعد روشنِ مشترک است.",
+        "example": "برای درخواست اضافه‌کاری، معیار یکسان و شیوهٔ بررسی استثناها را برای همه روشن می‌کند."
+      },
+      {
+        "id": "deliberative",
+        "en": "Deliberative",
+        "fa": "سنجیدگی پیش از اقدام",
+        "description": "پیش از تصمیم خطرها و پیامدهای ناخواسته را سبک‌سنگین می‌کند.",
+        "example": "قبل از تغییر تأمین‌کننده، سه ریسک قطع تأمین و راه مهار آن‌ها را می‌نویسد."
+      },
+      {
+        "id": "discipline",
+        "en": "Discipline",
+        "fa": "نظم و ساختار",
+        "description": "از ایجاد رویه و نظم مشخص برای پیشرفت کار استفاده می‌کند.",
+        "example": "الگوی ثابت و کوتاهی برای تحویل هر شیفت می‌سازد تا موارد باز جا نمانند."
+      },
+      {
+        "id": "focus",
+        "en": "Focus",
+        "fa": "تمرکز بر مقصد",
+        "description": "اولویت را روشن می‌کند و در صورت انحراف، مسیر را برای رسیدن به هدف اصلاح می‌کند.",
+        "example": "در جلسهٔ طولانی، پیشنهاد مهم ولی خارج از هدف را برای بعد می‌گذارد و تصمیم امروز را می‌بندد."
+      },
+      {
+        "id": "responsibility",
+        "en": "Responsibility",
+        "fa": "پایبندی به تعهد",
+        "description": "قول داده‌شده را تعهد شخصی می‌بیند و دربارهٔ انجام یا تأخیر آن پاسخ می‌دهد.",
+        "example": "وقتی موعد تحویل در خطر است، پیش از سررسید اطلاع می‌دهد و زمان تازه را روشن می‌کند."
+      },
+      {
+        "id": "restorative",
+        "en": "Restorative",
+        "fa": "عیب‌یابی و رفع مشکل",
+        "description": "به‌طور طبیعی از دیدن اشکال به یافتن راهی برای برطرف‌کردن آن می‌رسد.",
+        "example": "پس از چند برگشت سفارش، روند ثبت را گام‌به‌گام بررسی می‌کند و خطای قابل رفع را جدا می‌کند."
+      }
+    ]
+  },
+  {
+    "id": "influencing",
+    "fa": "اثرگذاری",
+    "en": "Influencing",
+    "description": "چگونه دیگران را به شنیدن، تصمیم یا اقدام ترغیب می‌کنیم؟",
+    "source": "https://www.gallup.com/cliftonstrengths/en/252089/influencing-domain.aspx",
+    "themes": [
+      {
+        "id": "activator",
+        "en": "Activator",
+        "fa": "به‌حرکت‌درآوردن",
+        "description": "گفت‌وگو و ایده را به قدم آغازین تبدیل می‌کند تا کار در بحث نماند.",
+        "example": "پس از جمع‌بندی طرح، اجرای محدود یک نمونه را برای هفتهٔ بعد هماهنگ می‌کند."
+      },
+      {
+        "id": "command",
+        "en": "Command",
+        "fa": "صراحت در هدایت",
+        "description": "در ابهام و تنش از طرح مسئله یا گرفتن تصمیم روشن عقب نمی‌کشد.",
+        "example": "وقتی دو مدیر مسئولیت پرونده را به هم واگذار می‌کنند، اختلاف را آشکار و تصمیم بعدی را مشخص می‌کند."
+      },
+      {
+        "id": "communication",
+        "en": "Communication",
+        "fa": "بیان روشن و اثرگذار",
+        "description": "ماجراها و ایده‌ها را به زبانی می‌گوید که دیگران بتوانند آن‌ها را دنبال کنند.",
+        "example": "تغییر پیچیدهٔ فرایند را با روایت یک پرونده از درخواست تا تحویل توضیح می‌دهد."
+      },
+      {
+        "id": "competition",
+        "en": "Competition",
+        "fa": "انگیزه از رقابت",
+        "description": "سنجیدن عملکرد نسبت به دیگران می‌تواند به او انگیزهٔ بهبود بدهد.",
+        "example": "نرخ پاسخ تیم را با تیم هم‌شرایط مقایسه می‌کند و علت شکاف را دنبال می‌کند."
+      },
+      {
+        "id": "maximizer",
+        "en": "Maximizer",
+        "fa": "رساندن کار خوب به عالی",
+        "description": "روی چیزی که از پیش خوب کار می‌کند سرمایه می‌گذارد تا ممتاز شود.",
+        "example": "برای کارشناس موفق مذاکره، پروژه و بازخورد پیشرفته فراهم می‌کند تا توانش یک سطح بالاتر برود."
+      },
+      {
+        "id": "self-assurance",
+        "en": "Self-Assurance",
+        "fa": "اتکا به قضاوت خود",
+        "description": "در انتخاب مسیر، به قضاوت درونی خود تکیه دارد و مسئولیت انتخابش را می‌پذیرد.",
+        "example": "در یک تصمیمِ قابل بازگشت، پس از شنیدن نظرها گزینه‌ای را انتخاب می‌کند و زمان بازبینی می‌گذارد."
+      },
+      {
+        "id": "significance",
+        "en": "Significance",
+        "fa": "میل به اثر مهم",
+        "description": "می‌خواهد نقش او در نتیجه‌ای بزرگ یا دیده‌شدنی اهمیت داشته باشد.",
+        "example": "از میان چند مسئولیت، سراغ اصلاحی می‌رود که تجربهٔ مراجعان بیشتری را بهبود دهد و سهم کار روشن باشد."
+      },
+      {
+        "id": "woo",
+        "en": "Woo",
+        "fa": "گرم‌گرفتن با افراد تازه",
+        "description": "از گشودن گفت‌وگو و ایجاد ارتباط اولیه با آدم‌های تازه انرژی می‌گیرد.",
+        "example": "در نشست صنعت، گفت‌وگو را با افراد ناآشنا آغاز می‌کند و زمینهٔ معرفی‌شان به اعضای تیم را می‌سازد."
+      }
+    ]
+  },
+  {
+    "id": "relationship",
+    "fa": "رابطه‌سازی",
+    "en": "Relationship Building",
+    "description": "چگونه پیوندهای کاری و همکاری را تقویت می‌کنیم؟",
+    "source": "https://www.gallup.com/cliftonstrengths/en/252083/relationship-building-domain.aspx",
+    "themes": [
+      {
+        "id": "adaptability",
+        "en": "Adaptability",
+        "fa": "سازگاری در لحظه",
+        "description": "به‌جای اصرار بر برنامهٔ قبلی، با شرایط جاری کار را ادامه می‌دهد.",
+        "example": "وقتی بازدید مشتری عقب می‌افتد، همان روز برای کاری که اکنون ممکن است برنامه می‌چیند."
+      },
+      {
+        "id": "connectedness",
+        "en": "Connectedness",
+        "fa": "دیدن پیوندها",
+        "description": "آدم‌ها و رخدادها را جدا از هم نمی‌بیند و دنبال پیوند و اثر متقابل می‌گردد.",
+        "example": "در بحث خرید، اثر یک تصمیم را بر کارکنان خط، فروشندهٔ کوچک و تجربهٔ مصرف‌کننده کنار هم می‌بیند."
+      },
+      {
+        "id": "developer",
+        "en": "Developer",
+        "fa": "پرورش دیگران",
+        "description": "نشانه‌های کوچک پیشرفت افراد را می‌بیند و برای رشد بعدی‌ فرصت فراهم می‌کند.",
+        "example": "به کارآموز نشان می‌دهد کدام بخش گزارشش بهتر شده و تمرین بعدی را بر همان پیشرفت بنا می‌کند."
+      },
+      {
+        "id": "empathy",
+        "en": "Empathy",
+        "fa": "همدلی",
+        "description": "به احساس احتمالی دیگران حساس است و با شنیدن و پرسیدن درکش را می‌آزماید.",
+        "example": "قبل از قضاوت دربارهٔ سکوت همکار پس از تغییر سمت، در گفت‌وگویی خصوصی حال او را می‌پرسد."
+      },
+      {
+        "id": "harmony",
+        "en": "Harmony",
+        "fa": "یافتن زمینهٔ توافق",
+        "description": "در اختلاف‌ها به دنبال نقطهٔ اشتراک و توافق عملی است.",
+        "example": "دو واحد مخالف دربارهٔ روش خرید را روی معیار مشترکِ زمان تحویل به گفت‌وگو می‌آورد."
+      },
+      {
+        "id": "includer",
+        "en": "Includer",
+        "fa": "گشودن جا برای دیگران",
+        "description": "می‌بیند چه کسی بیرون مانده و راه مشارکتش را باز می‌کند.",
+        "example": "در بازبینی محصول برای نمایندهٔ شیفت شب که قبلاً دعوت نشده بود فرصت ارائهٔ نظر فراهم می‌کند."
+      },
+      {
+        "id": "individualization",
+        "en": "Individualization",
+        "fa": "دیدن تفاوت‌های فردی",
+        "description": "تفاوت‌های افراد را می‌بیند و شیوهٔ کار یا حمایت را برای هرکدام تنظیم می‌کند.",
+        "example": "دو همکار تازه‌کار را با نسخهٔ یکسان آموزش نمی‌دهد؛ یکی نمونه می‌خواهد و دیگری تمرین مستقل."
+      },
+      {
+        "id": "positivity",
+        "en": "Positivity",
+        "fa": "آوردن انرژی مثبت",
+        "description": "امید و انرژی به جمع می‌آورد تا افراد بتوانند قدم بعدی را ببینند.",
+        "example": "پس از تجربهٔ ناموفق، یک دستاورد کوچک و کار قابل انجام فردا را برجسته می‌کند، بی‌آنکه مشکل را انکار کند."
+      },
+      {
+        "id": "relator",
+        "en": "Relator",
+        "fa": "ژرف‌کردن رابطه‌ها",
+        "description": "از پیوند نزدیک و کارِ مشترک با افرادی که می‌شناسد رضایت می‌گیرد.",
+        "example": "با چند همکار نزدیک، رابطه‌ای پرورش می‌دهد که در آن بتوانند خطاهای واقعی را بدون تعارف مطرح کنند."
+      }
+    ]
+  },
+  {
+    "id": "thinking",
+    "fa": "تفکر راهبردی",
+    "en": "Strategic Thinking",
+    "description": "چگونه اطلاعات، ایده‌ها و مسیرهای آینده را درک می‌کنیم؟",
+    "source": "https://www.gallup.com/cliftonstrengths/en/252080/strategic-thinking-domain.aspx",
+    "themes": [
+      {
+        "id": "analytical",
+        "en": "Analytical",
+        "fa": "تحلیل شواهد",
+        "description": "برای داوری، علت‌های ممکن و کیفیت داده را بررسی می‌کند.",
+        "example": "پیش از نسبت‌دادن افت فروش به تیم، روند موجودی، فصل و نرخ تبدیل را جدا مقایسه می‌کند."
+      },
+      {
+        "id": "context",
+        "en": "Context",
+        "fa": "فهم امروز از راه گذشته",
+        "description": "برای تفسیر موقعیت کنونی، سابقهٔ شکل‌گیری آن را می‌خواند.",
+        "example": "پیش از اصلاح رویهٔ کنترل کیفیت می‌پرسد رویهٔ قبلی پس از کدام خطا شکل گرفته بود."
+      },
+      {
+        "id": "futuristic",
+        "en": "Futuristic",
+        "fa": "آینده‌نگری",
+        "description": "تصویری از آیندهٔ ممکن می‌سازد که به تصمیم امروز جهت می‌دهد.",
+        "example": "قبل از بحث بودجه، تجربهٔ مطلوب مشتری در سال آینده را به شکل یک روز کاری قابل تصور می‌کند."
+      },
+      {
+        "id": "ideation",
+        "en": "Ideation",
+        "fa": "ایده‌پردازی و پیوند ایده‌ها",
+        "description": "از ارتباط‌دادن مفاهیم ظاهراً نامربوط و ساختن گزینهٔ تازه انرژی می‌گیرد.",
+        "example": "برای صف پشتیبانی از شیوهٔ اولویت‌بندی واحد تعمیرات الهام می‌گیرد و نمونه‌ای متفاوت پیشنهاد می‌کند."
+      },
+      {
+        "id": "input",
+        "en": "Input",
+        "fa": "گردآوری منابع",
+        "description": "اطلاعات و منابع قابل استفاده را جمع و نگهداری می‌کند تا در تصمیم بعدی به کار بیایند.",
+        "example": "برای خرید فنی، نمونهٔ مشخصات، تجربه‌های تأمین و مدارک مقایسه را با منبع و تاریخ دسته‌بندی می‌کند."
+      },
+      {
+        "id": "intellection",
+        "en": "Intellection",
+        "fa": "تأمل فکری",
+        "description": "درنگ و فکرکردن دربارهٔ یک موضوع، از جمله گفت‌وگوی فکری، برایش ارزشمند است.",
+        "example": "قبل از پیشنهاد راه‌حل، چند دقیقه فرض‌های خودش را می‌نویسد تا مسئله را دقیق‌تر صورت‌بندی کند."
+      },
+      {
+        "id": "learner",
+        "en": "Learner",
+        "fa": "لذت از فرایند یادگیری",
+        "description": "از خود یادگرفتن و احساس پیشرفت در مسیر کسب مهارت لذت می‌برد.",
+        "example": "سامانهٔ تازه را با یک مسئلهٔ کوچک تمرین می‌کند و هر هفته نکته‌ای جدید برای کارش به دست می‌آورد."
+      },
+      {
+        "id": "strategic",
+        "en": "Strategic",
+        "fa": "دیدن مسیرهای ممکن",
+        "description": "از میان چند مسیر، الگوها و بن‌بست‌های احتمالی را زود تشخیص می‌دهد.",
+        "example": "با تغییر زمان تأمین، سه مسیر تحویل را مقایسه می‌کند و گزینه‌ای برای شرایط جایگزین کنار می‌گذارد."
+      }
+    ]
+  }
+];
+  const domainMap = new Map(domains.map(d => [d.id,d]));
+  const all = domains.flatMap(d => d.themes.map(t => [d,t]));
+  const themes = new Map(all.map(([d,t]) => [t.id,[d,t]]));
+  const digits = new Intl.NumberFormat("fa-IR");
+  const normalize = s => s.toLowerCase().replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[\s\u200c-]+/g,"");
+  const pick = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g,c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  let term = "";
+  let prior = null;
+  let beforeTheme = null;
+  function locationFor(domain,theme) {
+    const u = new URL(location.href);
+    if(domain) u.searchParams.set("talent-domain",domain); else u.searchParams.delete("talent-domain");
+    if(theme) u.searchParams.set("talent-theme",theme); else u.searchParams.delete("talent-theme");
+    u.hash = "learn";
+    return u.pathname+u.search+u.hash;
+  }
+  function state() {
+    const q = new URLSearchParams(location.search);
+    const active = q.get("talent-domain");
+    const theme = themes.get(q.get("talent-theme"));
+    if(theme) return {domain:theme[0].id,theme:theme[1].id};
+    return {domain:active==="search"||domainMap.has(active)?active:null,theme:null};
+  }
+  const link = (domain,theme) => esc(locationFor(domain,theme));
+  const products = "https://www.gallup.com/cliftonstrengths/en/253715/34-cliftonstrengths-themes.aspx";
+  const nav = ({domain,theme}, d) => {
+    if(!domain) return "";
+    const base = '<a data-catalog-link href="'+link(null,null)+'">همهٔ حوزه‌ها</a>';
+    if(!theme) return '<nav class="tl-crumb" aria-label="مسیر دانشنامه">'+base+'<span aria-hidden="true">‹</span><span aria-current="page">'+(d?esc(d.fa):"جست‌وجو")+'</span></nav>';
+    return '<nav class="tl-crumb" aria-label="مسیر دانشنامه">'+base+'<span aria-hidden="true">‹</span><a data-catalog-link href="'+link(d.id,null)+'">'+esc(d.fa)+'</a><span aria-hidden="true">‹</span><span aria-current="page">'+esc(themes.get(theme)[1].fa)+'</span></nav>';
+  };
+  const keywords = t => normalize(t.en+" "+t.fa+" "+t.description);
+  const tile = ([d,t]) => '<li><a id="tl-theme-'+t.id+'" class="tl-tile tl-'+d.id+'" data-catalog-link href="'+link(d.id,t.id)+'"><span><strong>'+esc(t.fa)+'</strong><bdi lang="en">'+esc(t.en)+'</bdi></span><span class="tl-arrow" aria-hidden="true">←</span></a></li>';
+  const list = rows => '<ul class="tl-tiles">'+rows.map(tile).join("")+'</ul>';
+  function render(focus=false){
+    const now=state(), d=domainMap.get(now.domain);
+    const requestedHome=prior && !now.domain && prior.domain;
+    const requestedList=prior?.theme && !now.theme && now.domain===prior.domain;
+    let main="";
+    if(now.theme){
+      const t=themes.get(now.theme)[1];
+      const returnTo=(beforeTheme?.domain==="search"&&term)? "search" : d.id;
+      main='<article class="tl-detail tl-'+d.id+'"><p class="tl-kicker">'+esc(d.fa)+' <bdi lang="en">'+esc(d.en)+'</bdi></p><h2 tabindex="-1" id="tl-heading">'+esc(t.fa)+' <bdi lang="en">'+esc(t.en)+'</bdi></h2><p>'+esc(t.description)+'</p><div class="tl-example"><h3>در محیط کار</h3><p>'+esc(t.example)+'</p></div><h3>تمرین مشاهده و پرورش</h3><p>یک موقعیت واقعی شبیه مثال پیدا کنید. بنویسید دقیقاً چه کردید و چه نتیجه‌ای دیدید. سپس یک موقعیت مخالف را هم به یاد بیاورید: چه زمانی این رفتار کمکی نکرد یا اصلاً فرصت بروز نداشت؟ برای هفتهٔ بعد یک اقدام کوچک و نشانه‌ای قابل مشاهده برای نتیجه تعیین کنید.</p><div class="tl-actions"><a class="btn" data-catalog-link href="'+link(returnTo,null)+'">'+(returnTo==="search"?"بازگشت به نتایج جست‌وجو":"بازگشت به "+esc(d.fa))+'</a><a href="'+esc(d.source)+'" target="_blank" rel="noopener noreferrer">صفحهٔ رسمی حوزه در گالوپ</a></div></article>';
+    }else if(d){
+      main='<div class="tl-subhead tl-'+d.id+'"><h2 tabindex="-1" id="tl-heading">'+esc(d.fa)+' <bdi lang="en">'+esc(d.en)+'</bdi></h2><p>'+esc(d.description)+' <strong>'+digits.format(d.themes.length)+' مضمون</strong></p></header>'+list(d.themes.map(t=>[d,t]));
+    }else if(now.domain==="search"){
+      const k=normalize(term);const rows=k ? all.filter(([,t])=>keywords(t).includes(k)) : [];
+      main='<h2 tabindex="-1" id="tl-heading">جست‌وجوی مضمون‌ها</h2><p role="status">'+(!k?"برای شروع، نام یا یک کلیدواژه بنویسید.":rows.length?digits.format(rows.length)+" مضمون یافت شد.":"مضمونی پیدا نشد. نام انگلیسی یا یک واژهٔ کوتاه‌تر را امتحان کنید.")+'</p>'+list(rows);
+    }else{
+      main='<h2 tabindex="-1" id="tl-heading">نقشهٔ استعدادها</h2><p>از چهار حوزهٔ رسمی کلیفتون شروع کنید. هر کارت، یک تعریف کاربردی و یک مثال کاری دارد.</p><ul class="tl-domains">'+domains.map(x=>'<li><a id="tl-domain-'+x.id+'" data-catalog-link href="'+link(x.id,null)+'" class="tl-domain tl-'+x.id+'"><span class="tl-count">'+digits.format(x.themes.length)+' مضمون</span><strong>'+esc(x.fa)+'</strong><bdi lang="en">'+esc(x.en)+'</bdi><span class="tl-desc">'+esc(x.description)+'</span><span aria-hidden="true" class="tl-arrow">←</span></a></li>').join("")+'</ul>';
+    }
+    const form = !now.theme?'<form class="tl-search"><label for="tl-query">نام یا کلیدواژهٔ فارسی یا انگلیسی</label><div><input id="tl-query" type="search" maxlength="60" placeholder="مثلاً همدلی یا Empathy" value="'+esc(term)+'"><button type="submit">جست‌وجو</button>'+(now.domain==="search"?'<button type="button" data-catalog-clear>پاک‌کردن</button>':'')+'</div></form>':"";
+    const withSearch=now.theme?main:main.replace(now.domain==="search"?'<p role="status">':d?'<ul class="tl-tiles">':'<ul class="tl-domains">',m=>form+m);
+    panel.innerHTML=nav(now,d)+withSearch+'<p class="tl-source">این بخش برای یادگیری است، نه آزمون رسمی یا تعیین رتبهٔ استعداد. <a href="'+products+'" target="_blank" rel="noopener noreferrer">فهرست رسمی ۳۴ مضمون گالوپ</a></p>';
+    let target=null;
+    if(requestedHome&&prior.domain!=="search") target=pick("tl-domain-"+prior.domain);
+    if(requestedList||(!now.theme&&now.domain==="search"&&prior?.theme)) target=pick("tl-theme-"+prior.theme);
+    if(focus) (target||pick("tl-heading"))?.focus();
+    prior=now;
+  }
+  function go(path) {
+    history.pushState(null,"",path);
+    render(true);
+  }
+  panel.addEventListener("click", e=>{
+    if(e.target.closest("[data-catalog-clear]")){term="";render(false);pick("tl-query")?.focus();return;}
+    const a=e.target.closest("a[data-catalog-link]");
+    if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+    if(new URL(a.href).searchParams.has("talent-theme") && !state().theme) beforeTheme=state();
+    e.preventDefault();go(a.getAttribute("href"));
+  });
+  panel.addEventListener("submit", e=>{
+    if(!e.target.matches(".tl-search")) return;
+    e.preventDefault();term=pick("tl-query").value.trim().slice(0,60);
+    go(locationFor("search",null));
+  });
+  window.addEventListener("popstate",()=>{ if(!location.hash||location.hash==="#learn")setTimeout(()=>{if(!location.hash||location.hash==="#learn")render(true);},0); });
+  render();
+})();
