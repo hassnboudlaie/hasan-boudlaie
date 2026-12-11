@@ -39,13 +39,13 @@ function art(){return `<div class="art" aria-hidden="true"><svg viewBox="0 0 330
 function home(){
  const due=db.activities.filter(x=>x.nextDate&&x.nextDate<=dateNow()&&x.state!=="done"); const openTasks=db.tasks.filter(t=>t.status!=='done').sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
  const boxes=[
- ['pilot','◇','یک استخدام کامل','۸ مرحله عملی از نیاز تا نتیجه'],
- ['playbook','▤','کتاب Trost در عمل','۴۱ ابزار از ۱۰ فصل کتاب'],
- ['agent','✧','دستیار تصمیم‌یار','تحلیل شواهد و اقدام بعدی'],
- ['talents','♙','بانک استعداد','رابطه بلندمدت و پیگیری']
+ ['evp','✦','وعدهٔ کارفرما','برای همین گروه هدف'],
+ ['sourcing','⌕','جست‌وجوی فعال','پیداکردن افراد مرتبط'],
+ ['contacts','♡','حفظ رابطه','پیگیری پیش از نیاز فوری'],
+ ['experience','♢','تجربهٔ داوطلب','ارزیابی و بازخورد روشن']
  ];
  return `<section class="command-hero"><div><span class="eyebrow">TALENT RELATIONSHIP MANAGEMENT</span><h2>رابطه بسازید. استعداد جذب کنید.</h2><p>از نقش‌های بحرانی تا جذب و نگهداشت رابطه، با تصمیم‌های مبتنی بر شواهد.</p><div class="actions"><button class="btn" data-go="pilot">◇ شروع یک استخدام کامل</button><button class="btn secondary" data-go="playbook">▤ همه ابزارهای کتاب Trost</button></div></div><div class="hero-stat"><span>پرونده‌های استعداد</span><strong>${fmt(db.people.length)}</strong><small>بر اساس داده‌های ثبت‌شده</small></div></section>
- <div class="command-grid">${boxes.map(([go,em,title,sub])=>`<button type="button" class="command-tile" data-go="${go}"><span class="em">${em}</span><b>${title}</b><small>${sub}</small><span class="tile-arrow">←</span></button>`).join('')}</div>
+ <section class="trm-model-path" aria-labelledby="trm-model-title"><div class="trm-model-head"><div><h2 id="trm-model-title">چهار جزء رابطه با استعداد</h2><p>برای نقش‌های هدف، پیش از باز شدن موقعیت استخدام.</p></div><button class="btn secondary small" data-go="roles">قدم اول: تعیین نقش هدف ←</button></div><div class="command-grid">${boxes.map(([go,em,title,sub])=>`<button type="button" class="command-tile" data-go="${go}"><span class="em">${em}</span><b>${title}</b><small>${sub}</small><span class="tile-arrow">←</span></button>`).join('')}</div><details class="trm-model-source"><summary>مبنای مسیر</summary><p><a href="https://doi.org/10.1007/978-3-642-54557-3_1">تروست، ۲۰۱۴، مقدمهٔ کتاب</a>. چهار جزء از کتاب؛ میان‌برهای این صفحه برای اجرای آن‌ها در HB طراحی شده‌اند.</p></details></section>
  <div class="overview-head">${section('امروز در فضای کاری شما',`<button class="btn secondary small" data-go="reports">مشاهده گزارش</button>`)}</div>
  <div class="metrics"><div class="metric"><span>نقش‌ها</span><strong>${fmt(db.roles.length)}</strong></div><div class="metric"><span>فرصت‌های فعال</span><strong>${fmt((db.vacancies||[]).filter(v=>v.status!=='filled'&&v.status!=='closed').length)}</strong></div><div class="metric"><span>استعدادها</span><strong>${fmt(db.people.length)}</strong></div><div class="metric"><span>پیگیری‌های امروز و معوق</span><strong>${fmt(due.length)}</strong></div></div>
  ${section('اقدام بعدی')}<div class="panel action-panel">${due.length?due.slice(0,4).map(activityRow).join(''):openTasks.length?openTasks.slice(0,4).map(taskRow).join('')+`<button class="btn secondary small" data-go="tasks">همه اقدام‌ها</button>`:db.roles.length?`<p>برای اولین نقش حیاتی، EVP هدفمند تدوین کنید یا فرصت شغلی جدید ثبت کنید.</p><div class="actions"><button class="btn secondary" data-go="evp">ساخت EVP</button><button class="btn secondary" data-action="add-vacancy">+ فرصت جدید</button></div>`:`<p>از استراتژی سازمان شروع کنید و نقش‌هایی را شناسایی کنید که ارزش رقابتی یا دشواری تأمین بالایی دارند.</p><button class="btn" data-action="add-role">+ تعریف اولین نقش</button>`}</div>
