@@ -7,9 +7,10 @@
   <title>رهبری و منابع انسانی | HB Hub</title>
   <link rel="stylesheet" href="../../your-case/case.css?v=1">
   <link rel="stylesheet" href="leadership.css?v=4">
-  <link rel="stylesheet" href="trost-theme.css?v=3">
+  <link rel="stylesheet" href="trost-theme.css?v=4">
   <script defer src="library.js?v=4"></script>
-  <script defer src="leadership.js?v=11"></script>
+  <script defer src="leadership.js?v=12"></script>
+  <script defer src="trost-paths.js?v=1"></script>
 </head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="../../hub/">HB HUB</a><a id="back-link" href="../">همهٔ ابزارها ←</a></div></header>
@@ -30,6 +31,23 @@
       <li><a href="?book=trost">استراتژی منابع انسانی آرمین تروست <span aria-hidden="true">←</span></a></li>
     </ul></section>
   </div>
+  <nav id="trost-paths" hidden aria-label="مسیرهای استراتژی منابع انسانی">
+    <a id="trost-org-link" href="?book=trost&amp;track=organization">
+      <strong>تدوین استراتژی سازمان</strong>
+      <span>با داده‌های سازمان، نقش‌ها را اولویت‌بندی کنید و برنامهٔ اقدام بسازید.</span>
+    </a>
+    <a id="trost-learn-link" href="?book=trost&amp;track=learn">
+      <strong>یادگیری و تمرین</strong>
+      <span>یک کیس را مرحله‌به‌مرحله تحلیل کنید و بازخورد بگیرید.</span>
+    </a>
+  </nav>
+  <section id="trost-learning" hidden aria-labelledby="tr-learning-title">
+    <h2 id="tr-learning-title">پروندهٔ آموزشی فراز پایش</h2>
+    <p>در نقش مشاور منابع انسانی، تصمیم‌های شرکت را از دو سپهر سازمانی تا راهبرد جذب بررسی کنید. داده‌های این کیس آموزشی ساختگی‌اند.</p>
+    <nav id="tr-lesson-nav" aria-label="مراحل پروندهٔ آموزشی"></nav>
+    <p id="tr-progress" role="status"></p>
+    <article id="tr-lesson"></article>
+  </section>
   <form id="exercise" hidden>
     <label>انتخاب تمرین <select id="module"></select></label>
     <figure id="trost-map" class="trost-map" hidden aria-labelledby="trost-map-title">
@@ -47,20 +65,6 @@
           <a href="https://armintrost.de/wp-content/uploads/2021/01/HUMAN-RESOURCES-STRATEGIES.pdf">جزوهٔ کامل PDF</a>
           <a href="https://link.springer.com/chapter/10.1007/978-3-030-30592-5_3">فصل ۳ کتاب</a>
         </div>
-      <details class="trost-reference"><summary>شکل‌ها و نمودارهای اصلی</summary>
-        <label>انتخاب اسلاید برای پیش‌نمایش
-          <select id="tr-slide"><option value="15">ساختار مدل · ۱۵</option><option value="20">جدول چهار سطح · ۲۰</option><option value="22">دسته‌بندی نقش‌ها · ۲۲</option><option value="24">اثر نقش بر مزیت رقابتی · ۲۴</option></select>
-        </label>
-        <button type="button" id="tr-show-slide">نمایش اسلاید</button>
-        <iframe id="tr-slide-preview" title="پیش‌نمایش اسلاید رسمی آرمین تروست" referrerpolicy="no-referrer" hidden></iframe>
-        <ul class="trost-figure-index" aria-label="باز کردن اصل اسلایدها">
-          <li><a href="https://armintrost.de/wp-content/uploads/2021/01/HUMAN-RESOURCES-STRATEGIES.pdf#page=15"><strong>ساختار مدل</strong><span>شکل اصلی، اسلاید ۱۵</span></a></li>
-          <li><a href="https://armintrost.de/wp-content/uploads/2021/01/HUMAN-RESOURCES-STRATEGIES.pdf#page=20"><strong>چهار سطح تصمیم</strong><span>جدول اصلی، اسلاید ۲۰</span></a></li>
-          <li><a href="https://armintrost.de/wp-content/uploads/2021/01/HUMAN-RESOURCES-STRATEGIES.pdf#page=22"><strong>دسته‌بندی نقش‌ها</strong><span>ماتریس اصلی، اسلاید ۲۲</span></a></li>
-          <li><a href="https://armintrost.de/wp-content/uploads/2021/01/HUMAN-RESOURCES-STRATEGIES.pdf#page=24"><strong>اثر نقش بر مزیت رقابتی</strong><span>نمودار اصلی، اسلاید ۲۴</span></a></li>
-        </ul>
-        <p>نقشهٔ بالا و ماتریس تعاملی، بازنمایی HB هستند. پیوندها اصل شکل‌ها را در جزوهٔ تروست باز می‌کنند.</p>
-      </details>
     </figure>
     <div class="lens">
       <h2 id="module-title"></h2>
@@ -106,6 +110,7 @@
       <p><a href="https://www.mckinsey.com/featured-insights/mckinsey-on-books/ceo-for-all-seasons/">مبنای کتاب: فصل ۲، شنیدن پیش از اقدام و نخستین مواجهه‌ها</a>؛ گزینه‌ها تألیفی HB هستند.</p>
     </details>
     <div id="common">
+      <div id="tr-practice-figures"></div>
       <style>#trost-evp{display:none}#exercise:has(#module option[value="talent"]:checked) #trost-evp{display:block}#trost-evp summary{min-height:44px;align-content:center;cursor:pointer}</style>
       <details id="trost-evp" class="role-matrix">
         <summary>چرا فرد مناسب این شغل را انتخاب کند؟</summary>
@@ -129,6 +134,7 @@
       <legend>از راهبرد کسب‌وکار تا تصمیم منابع انسانی</legend>
       <section id="trost-step-business" class="trost-step" aria-labelledby="trost-step-business-heading">
         <h2 tabindex="-1" id="trost-step-business-heading">۱. از استراتژی کسب‌وکار شروع کنید</h2><p>هدف، تمایز و چالش را کنار هم بنویسید.</p>
+        <div data-trost-slides="15"></div>
         <div class="grid">
         <label>هدف و وعدهٔ کسب‌وکار <input id="purpose" maxlength="280" required></label>
         <label>وجه تمایز در بازار <input id="advantage" maxlength="280" required></label>
@@ -138,6 +144,7 @@
       </section>
       <section id="trost-step-context" class="trost-step" aria-labelledby="trost-step-context-heading">
         <h2 tabindex="-1" id="trost-step-context-heading">بستر تصمیم: زمینهٔ سازمان و رهبری</h2><p>این بستر روی همهٔ تصمیم‌های بعدی اثر می‌گذارد.</p>
+        <div data-trost-slides="13 14 28 33 36 39 40 41"></div>
         <figure class="trost-diagram" id="tr-worlds" aria-labelledby="tr-world-title">
           <figcaption id="tr-world-title">دو سپهر، دو منطق ادارهٔ سازمان</figcaption>
           <ol class="tr-chain" aria-label="درجات نهادینه‌شدن"><li>نگرش</li><li>فرهنگ</li><li>نقش‌ها و ساختار</li><li>نظام‌های مدیریت راهبردی</li></ol>
@@ -190,6 +197,7 @@
       </section>
       <section id="trost-step-roles" class="trost-step" aria-labelledby="trost-step-roles-heading">
         <h2 tabindex="-1" id="trost-step-roles-heading">۲. نقش‌های بحرانی را شناسایی کنید</h2><p>اثر نقش، دشواری تأمین و حجم نیاز را جداگانه بررسی کنید.</p>
+        <div data-trost-slides="23 24"></div>
         <div class="grid">
         <div class="tr-process full">
           <h3>فرایند کسب‌وکار ← نقش اثرگذار</h3>
@@ -246,6 +254,7 @@
       </section>
       <section id="trost-step-alignment" class="trost-step" aria-labelledby="trost-step-alignment-heading">
         <h2 tabindex="-1" id="trost-step-alignment-heading">۴. موضوع و جهت راهبردی را انتخاب کنید</h2><p>اول موضوع را تعیین کنید، بعد دو رویکرد را با توجه به زمینه مقایسه کنید.</p>
+        <div data-trost-slides="20"></div>
         <div class="grid">
         <details class="trost-levels full"><summary>جدول چهار سطح تروست</summary>
           <table><caption>فرق انتخاب راهبرد با طراحی عملیات</caption>
