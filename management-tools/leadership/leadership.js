@@ -339,7 +339,9 @@ $("exercise").addEventListener("submit", event => {
   const ceoFall = bookId==="ceo" && module.key==="fall" ? [
     ["فرض نیازمند بازبینی",value("ceo-fall-assumption")],
     ["زاویهٔ بررسی",value("ceo-fall-lens")],
-    ["شاهد مخالف یا راه بررسی آن",value("ceo-fall-proof")]
+    ["شاهد مخالف یا راه بررسی آن",value("ceo-fall-proof")],
+    ["رشد بعدی | شاهد و آزمون",value("ceo-fall-growth")],
+    ["تمرین بحران | هشدار و اقدام",value("ceo-fall-risk")]
   ].filter(([, answer])=>answer) : [];
   const evp = bookId==="trost" && module.key==="talent" ? [value("evp-choice"),value("evp-proof")].filter(Boolean).join("؛ ") : "";
   const sections = strategy ? hrStrategySections() : [
