@@ -77,6 +77,7 @@
 
   const track = document.body.dataset.track;
   byId(track === "learn" ? "trost-learn-link" : "trost-org-link").setAttribute("aria-current", "page");
+  if (new URLSearchParams(location.search).has("chapter")) return;
   if (track === "organization") {
     const modules = {
       balance: [13, 14], context: [28, 33, 36, 39, 40, 41],
@@ -254,6 +255,11 @@
     next.hidden = !previous;
     next.addEventListener("click", () => render((index + 1) % lessons.length, true));
     actions.append(next);
+    if (lesson.id === "acquisition") {
+      const continueLink = element("a", "ادامه در فصل جذب و انتخاب");
+      continueLink.href = "?book=trost&track=learn&chapter=5";
+      actions.append(continueLink);
+    }
     const feedback = element("div", "", "tr-case-feedback");
     feedback.tabIndex = -1;
     feedback.hidden = true;

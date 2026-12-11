@@ -7,10 +7,11 @@
   <title>رهبری و منابع انسانی | HB Hub</title>
   <link rel="stylesheet" href="../../your-case/case.css?v=1">
   <link rel="stylesheet" href="leadership.css?v=4">
-  <link rel="stylesheet" href="trost-theme.css?v=6">
+  <link rel="stylesheet" href="trost-theme.css?v=7">
   <script defer src="library.js?v=4"></script>
-  <script defer src="leadership.js?v=13"></script>
-  <script defer src="trost-paths.js?v=2"></script>
+  <script defer src="leadership.js?v=14"></script>
+  <script defer src="trost-paths.js?v=3"></script>
+  <script type="module" src="trost-book.js?v=1"></script>
 </head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="../../hub/">HB HUB</a><a id="back-link" href="../">همهٔ ابزارها ←</a></div></header>
@@ -41,10 +42,16 @@
       <span>یک کیس را مرحله‌به‌مرحله تحلیل کنید و بازخورد بگیرید.</span>
     </a>
   </nav>
+  <section id="trost-book-workspace" hidden aria-labelledby="tr-book-title">
+    <h2 id="tr-book-title">فصل‌های کتاب تروست</h2>
+    <p id="tr-book-loading" role="status">در حال بارگذاری فصل‌ها…</p>
+    <div id="tr-book-content"></div>
+  </section>
   <section id="trost-learning" hidden aria-labelledby="tr-learning-title">
     <h2 id="tr-learning-title">نقشهٔ مسیر تروست</h2>
     <p class="tr-map-note">بستر سازمانی در انتخاب‌های HR اثر دارد. در این مسیر آن را پیش از انتخاب جهت راهبردی تحلیل می‌کنید.</p>
     <nav id="tr-lesson-nav" aria-label="مراحل پروندهٔ آموزشی" class="tr-roadmap"></nav>
+    <a class="tr-book-jump" href="?book=trost&amp;track=learn&amp;chapter=all">فهرست ۱۳ فصل و تمرین‌های کتاب ←</a>
     <div class="tr-study-meta"><p>کیس آموزشی فراز پایش · داده‌های شبیه‌سازی‌شده</p><p id="tr-progress" role="status"></p></div>
     <article id="tr-lesson"></article>
   </section>
@@ -65,6 +72,7 @@
         <li><a href="#trost-stage-alignment" data-step="alignment" data-stage="hr-topic selected alternative rationale"><span class="tr-step-number" aria-hidden="true">۵</span><strong>موضوع و جهت راهبردی</strong><small>شروع نشده</small></a></li>
         <li><a href="#trost-stage-execution" data-step="execution" data-stage="review tr-owner tr-metric tr-review-date"><span class="tr-step-number" aria-hidden="true">۶</span><strong>طراحی اجرا و ورود به جذب</strong><small>شروع نشده</small></a></li>
       </ol>
+      <a class="tr-book-jump" href="?book=trost&amp;track=organization&amp;chapter=all" target="_blank" rel="noopener">فهرست ۱۳ فصل و کاربرگ‌های کتاب ←</a>
       <details class="tr-reference-menu">
         <summary>منابع و شکل اصلی مدل</summary>
         <div data-trost-slides="15"></div>

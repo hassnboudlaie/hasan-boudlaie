@@ -10,14 +10,17 @@ if (bookId === "trost") {
   document.body.dataset.book = "trost";
   $("tr-module-picker").open = false;
   const learning = params.get("track") === "learn";
+  const chapterWorkspace = params.has("chapter");
+  if (chapterWorkspace) document.body.dataset.trostView = "book";
   document.body.dataset.track = learning ? "learn" : "organization";
-  $("trost-contact").hidden = learning;
+  $("trost-contact").hidden = learning || chapterWorkspace;
   $("trost-paths").hidden = false;
-  $("trost-learning").hidden = !learning;
+  $("trost-learning").hidden = !learning || chapterWorkspace;
+  $("trost-book-workspace").hidden = !chapterWorkspace;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#29292d");
 }
 $("book-directory").hidden = true;
-$("exercise").hidden = document.body.dataset.track === "learn";
+$("exercise").hidden = document.body.dataset.track === "learn" || (bookId === "trost" && params.has("chapter"));
 $("book-reference").hidden = false;
 $("subtitle").hidden = false;
 $("back-link").href = "./";

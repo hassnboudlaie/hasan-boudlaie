@@ -1,0 +1,357 @@
+const params = new URLSearchParams(location.search);
+if (params.get("book") === "trost" && params.has("chapter")) {
+  const marker = document.getElementById("tr-book-loading");
+  try {
+    const groups = await Promise.all([
+      import("./trost-book-foundations.js?v=1"),
+      import("./trost-book-practices.js?v=1"),
+      import("./trost-book-operations.js?v=1"),
+    ]);
+    renderBook(groups.flatMap(group => group.default));
+    marker.remove();
+  } catch (error) {
+    marker.textContent = "فصل‌ها بارگذاری نشدند. صفحه را دوباره بارگذاری کنید.";
+    console.error(error);
+  }
+}
+
+function renderBook(data) {
+  const chapters = data.map(([number, title, en, records]) => ({
+    number, title, en, units: records.map((
+      [ref, title, en, page, figure, slides, concept, visual, scenario, question, choices, feedback, prompts, indicator]
+    ) => ({
+      ref, title, en, page, figure, slides, concept, visual, scenario, question, choices,
+      feedback, prompts, indicator, chapterNumber: number,
+    })),
+  }));
+  const units = chapters.flatMap(chapter => chapter.units);
+  const number = new Intl.NumberFormat("fa-IR");
+  const content = document.getElementById("tr-book-content");
+  const heading = document.getElementById("tr-book-title");
+  const learn = params.get("track") === "learn";
+  const track = learn ? "learn" : "organization";
+  const storageKey = "hb-trost-book-v1-" + track;
+  const originalSlides = "https://armintrost.de/wp-content/uploads/2021/01/HUMAN-RESOURCES-STRATEGIES.pdf";
+  const saved = readEntries();
+  const chapter = chapters.find(item => String(item.number) === params.get("chapter"));
+  const unit = chapter?.units.find(item => item.ref === params.get("section")) || chapter?.units[0];
+
+  for (const [mode, id] of [["learn", "trost-learn-link"], ["organization", "trost-org-link"]]) {
+    const a = document.getElementById(id);
+    a.href = route(chapter?.number || "all", unit?.ref, mode);
+    if (mode === track) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  }
+
+  const nav = node("nav", "", "tr-book-nav");
+  nav.setAttribute("aria-label", "ناوبری کتاب");
+  nav.append(link("مسیر پایهٔ هفت‌گامی", "?" + new URLSearchParams({ book: "trost", track })));
+  if (chapter) nav.append(link("فهرست همهٔ فصل‌ها", route("all")));
+  else {
+    const next = units.find(item => !Object.hasOwn(saved, item.ref));
+    if (next) nav.append(link(
+      Object.keys(saved).length ? "ادامه از اولین بخشِ بررسی‌نشده" : "شروع فصل اول",
+      route(next.chapterNumber, next.ref),
+    ));
+  }
+  const progress = node("p", "", "tr-book-progress");
+  progress.setAttribute("role", "status");
+  const control = makeCatalog();
+  content.append(nav, progress, control);
+  updateProgress();
+  if (chapter && unit) {
+    heading.textContent = "فصل " + number.format(chapter.number) + " · " + chapter.title;
+    renderUnit(chapter, unit);
+  } else {
+    heading.textContent = "فهرست ۱۳ فصل کتاب تروست";
+  }
+
+  function node(tag, value = "", className) {
+    const el = document.createElement(tag);
+    if (value) el.textContent = value;
+    if (className) el.className = className;
+    return el;
+  }
+
+  function link(label, href) {
+    const a = node("a", label);
+    a.href = href;
+    return a;
+  }
+
+  function sourceLink(label, href) {
+    const a = link(label, href);
+    a.target = "_blank";
+    a.rel = "noopener";
+    return a;
+  }
+
+  function isolated(text, lang = "en") {
+    const item = node("bdi", text);
+    item.dir = "ltr";
+    item.lang = lang;
+    return item;
+  }
+
+  function route(chapterNumber, unitRef, mode = track) {
+    const query = new URLSearchParams({ book: "trost", track: mode, chapter: chapterNumber });
+    if (unitRef) query.set("section", unitRef);
+    return "?" + query;
+  }
+
+  function details(title, open = false) {
+    const item = node("details", "", "tr-book-details");
+    item.open = open;
+    item.append(node("summary", title));
+    return item;
+  }
+
+  function readEntries() {
+    try {
+      const current = JSON.parse(localStorage.getItem(storageKey) || "{}");
+      return current && typeof current === "object" && !Array.isArray(current) ? current : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveEntry(ref, entry) {
+    try {
+      const latest = readEntries();
+      localStorage.setItem(storageKey, JSON.stringify({ ...latest, [ref]: entry }));
+      saved[ref] = entry;
+      updateProgress();
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function updateProgress() {
+    const count = units.filter(item => Object.hasOwn(saved, item.ref)).length;
+    progress.textContent = number.format(count) + " از " + number.format(units.length) + (
+      learn ? " تصمیم آموزشی بررسی شده · پیشرفت در همین مرورگر" : " کاربرگ ذخیره شده · داده‌ها در همین مرورگر"
+    );
+  }
+
+  function makeCatalog() {
+    const outline = details("فهرست فصل‌ها و بخش‌های کتاب", !chapter);
+    for (const [title, min, max] of [
+      ["مبانی و ساخت راهبرد", 1, 4], ["حوزه‌های منابع انسانی", 5, 10], ["عملیات و تحول", 11, 13],
+    ]) {
+      const group = details(title, !chapter || (chapter.number >= min && chapter.number <= max));
+      for (const item of chapters.filter(candidate => candidate.number >= min && candidate.number <= max)) {
+        const label = number.format(item.number) + " · " + item.title;
+        const entry = details(label, item === chapter);
+        const list = node("ol", "", "tr-book-unit-list");
+        for (const topic of item.units) {
+          const li = node("li");
+          const a = link(topic.title, route(item.number, topic.ref));
+          if (unit === topic) a.setAttribute("aria-current", "page");
+          a.prepend(isolated(topic.ref + " · ", "en"));
+          li.append(a);
+          list.append(li);
+        }
+        entry.append(list);
+        group.append(entry);
+      }
+      outline.append(group);
+    }
+    return outline;
+  }
+
+  function renderUnit(chapter, unit) {
+    const section = node("section", "", "tr-book-unit");
+    section.setAttribute("aria-labelledby", "tr-book-unit-title");
+    const pickerLabel = node("label", "بخش این فصل");
+    const picker = node("select");
+    picker.id = "tr-book-section";
+    for (const item of chapter.units) picker.add(new Option(item.title, item.ref, item === unit, item === unit));
+    picker.disabled = chapter.units.length === 1;
+    picker.addEventListener("change", () => { location.href = route(chapter.number, picker.value); });
+    pickerLabel.append(picker);
+    const title = node("h3", unit.title);
+    title.id = "tr-book-unit-title";
+    const en = node("p", "", "tr-book-en");
+    en.append(isolated(unit.en));
+    const lesson = details("مفهوم و کاربرد", true);
+    lesson.append(node("p", unit.concept));
+    const diagram = node("ul", "", "tr-book-diagram");
+    diagram.setAttribute("aria-label", "اجزای تصمیم");
+    for (const label of unit.visual) diagram.append(node("li", label));
+    lesson.append(diagram);
+    section.append(pickerLabel, title, en, lesson, evidenceSources(chapter, unit));
+    section.append(learn ? learnerWork(unit) : organizationWork(unit));
+    section.append(unitNavigation(unit));
+    content.append(section);
+  }
+
+  function evidenceSources(chapter, unit) {
+    const area = details(unit.slides.length ? "تصاویر اصلی و منبع این بخش" : "منبع شکل و مطالعهٔ بیشتر");
+    const bookLink = sourceLink(
+      "کتاب، بخش " + unit.ref + " · صفحهٔ چاپی " + number.format(unit.page)
+      + (unit.figure ? " · شکل " + unit.figure : ""),
+      "https://doi.org/10.1007/978-3-030-30592-5_" + chapter.number
+    );
+    area.append(bookLink);
+    for (const slide of unit.slides) {
+      const figure = node("figure", "", "tr-slide-card");
+      const image = new Image(1440, 1019);
+      image.src = "trost-slides/" + slide + ".svg";
+      image.alt = "اسلاید " + number.format(slide) + " دورهٔ تروست · " + unit.title;
+      image.loading = "lazy";
+      image.decoding = "async";
+      const full = sourceLink("", image.src);
+      full.setAttribute("aria-label", "نمای بزرگ اسلاید " + number.format(slide));
+      full.append(image);
+      const caption = node("figcaption");
+      caption.append(sourceLink("اسلاید " + number.format(slide) + " در PDF اصلی", originalSlides + "#page=" + slide));
+      figure.append(full, caption);
+      area.append(figure);
+    }
+    if (!unit.slides.length) {
+      area.append(node("p", "نمای مفهومی بالا بازنمایی آموزشی HB از این بخش کتاب است."));
+    }
+    return area;
+  }
+
+  function unitNavigation(unit) {
+    const position = units.indexOf(unit);
+    const actions = node("nav", "", "tr-book-nav tr-unit-nav");
+    actions.setAttribute("aria-label", "گام‌های مطالعه");
+    for (const [index, label] of [[position - 1, "بخش قبل"], [position + 1, "بخش بعد"]]) {
+      const adjacent = units[index];
+      if (adjacent) actions.append(link(label, route(adjacent.chapterNumber, adjacent.ref)));
+    }
+    if (position === units.length - 1) actions.append(link("بازگشت به فهرست کتاب", route("all")));
+    return actions;
+  }
+
+  function requiredText(label, name, value, multiline = true) {
+    const wrapper = node("label", label);
+    const input = node(multiline ? "textarea" : "input");
+    input.name = name;
+    input.maxLength = multiline ? 1600 : 240;
+    input.required = true;
+    if (multiline) input.rows = 3;
+    if (typeof value === "string") input.value = value;
+    wrapper.append(input);
+    return wrapper;
+  }
+
+  function learnerWork(unit) {
+    const area = details("تمرین کیس فراز پایش", true);
+    const current = saved[unit.ref];
+    area.append(node("p", unit.scenario, "tr-case-story"));
+    const form = node("form", "", "tr-case-form");
+    const group = node("fieldset");
+    group.append(node("legend", unit.question));
+    const shift = units.indexOf(unit) % unit.choices.length;
+    const order = unit.choices.map((_, index) => (index + shift) % unit.choices.length);
+    for (const index of order) {
+      const wrapper = node("label", "", "tr-case-option");
+      const input = node("input");
+      input.type = "radio";
+      input.name = "option";
+      input.value = String(index);
+      input.required = true;
+      input.checked = current?.answer === index;
+      wrapper.append(input, node("span", unit.choices[index]));
+      group.append(wrapper);
+    }
+    const reason = requiredText("دلیل انتخاب و شاهد شما از کیس", "reason", current?.reason);
+    const submit = node("button", "بررسی تصمیم", "primary");
+    submit.type = "submit";
+    const feedback = node("div", "", "tr-case-feedback");
+    feedback.tabIndex = -1;
+    feedback.hidden = true;
+    function showFeedback(answer, persisted) {
+      feedback.replaceChildren(
+        node("strong", answer === 0 ? "این انتخاب با شواهد کیس سازگار است." : "شواهد کیس، انتخاب دیگری را تقویت می‌کند."),
+        node("p", unit.feedback),
+        node("small", persisted ? "برای خودارزیابی، دلیل‌تان را با استدلال بالا مقایسه کنید." : "پاسخ در این مرورگر ذخیره نشد."),
+      );
+      feedback.hidden = false;
+    }
+    if (current && Number.isInteger(current.answer)) showFeedback(current.answer, true);
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const entry = new FormData(form);
+      const answer = Number(entry.get("option"));
+      const rationale = String(entry.get("reason")).trim();
+      if (!rationale) {
+        const field = form.elements.reason;
+        field.setCustomValidity("استدلال کوتاه خود را بنویسید.");
+        field.reportValidity();
+        return;
+      }
+      showFeedback(answer, saveEntry(unit.ref, { answer, reason: rationale }));
+      feedback.focus();
+    });
+    reason.addEventListener("input", () => form.elements.reason.setCustomValidity(""));
+    form.append(group, reason, submit, feedback);
+    area.append(form);
+    return area;
+  }
+
+  function organizationWork(unit) {
+    const area = details("کاربرگ تصمیم سازمان", true);
+    const current = saved[unit.ref] || {};
+    const form = node("form", "", "tr-case-form");
+    const hint = node("p", "سنجهٔ پیشنهادی · " + unit.indicator, "tr-book-en");
+    const fields = [
+      [unit.prompts[0], "evidence", true],
+      [unit.prompts[1], "choice", true],
+      ["مسئول اقدام و موعد بازبینی", "owner", false],
+      ["خط مبنا، هدف و سنجهٔ بازبینی", "metric", false],
+    ];
+    for (const [label, name, multiline] of fields) form.append(requiredText(label, name, current[name], multiline));
+    const actions = node("div", "", "actions");
+    const save = node("button", "ذخیرهٔ کاربرگ", "primary");
+    save.type = "submit";
+    const report = node("button", "دریافت گزارش کاربرگ‌های ذخیره‌شده");
+    report.type = "button";
+    const status = node("p", "", "tr-work-status");
+    status.setAttribute("role", "status");
+    actions.append(save, report);
+    report.addEventListener("click", () => {
+      const lines = ["# گزارش کاربرگ‌های استراتژی منابع انسانی تروست", ""];
+      const reportEntries = readEntries();
+      for (const record of units) {
+        const values = reportEntries[record.ref];
+        if (!values) continue;
+        lines.push("## " + record.ref + " · " + record.title, "",
+          "شواهد", values.evidence, "", "تصمیم و دلیل", values.choice, "",
+          "مسئول و موعد", values.owner, "", "خط مبنا، هدف و سنجه", values.metric, "");
+      }
+      if (lines.length === 2) {
+        status.textContent = "ابتدا دست‌کم یک کاربرگ را ذخیره کنید.";
+        return;
+      }
+      const resource = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" }));
+      const download = link("", resource);
+      download.download = "Trost-HR-Strategy-Workbook.md";
+      download.click();
+      setTimeout(() => URL.revokeObjectURL(resource), 1000);
+    });
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const entry = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, String(value).trim()]));
+      const invalid = fields.find(([, key]) => !entry[key]);
+      if (invalid) {
+        const field = form.elements[invalid[1]];
+        field.setCustomValidity("این قسمت را تکمیل کنید.");
+        field.reportValidity();
+        return;
+      }
+      status.textContent = saveEntry(unit.ref, entry) ? "کاربرگ در این مرورگر ذخیره شد." : "امکان ذخیره در این مرورگر فراهم نیست.";
+    });
+    form.addEventListener("input", event => {
+      event.target.setCustomValidity?.("");
+      status.textContent = "";
+    });
+    form.append(hint, actions, status);
+    area.append(form);
+    return area;
+  }
+}
