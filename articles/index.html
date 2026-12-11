@@ -37,11 +37,13 @@ function card(d){
 
 function decisionLab(d){
  const sect=E("section");sect.className="decision";
- d.story.decisions.forEach(([title,question,opts],i)=>{
+ d.story.decisions.forEach(([title,question,opts,basis],i)=>{
   const panel=E("details"), field=E("fieldset"), feedback=E("p");feedback.className="choice-feedback";feedback.hidden=true;feedback.setAttribute("aria-live","polite");feedback.setAttribute("aria-atomic","true");
   field.append(E("legend",question));
   opts.forEach(([title,reason,kind],j)=>{const label=E("label"), choice=E("input");choice.type="radio";choice.name=d.id+"-decision-"+i;choice.value=String(j);choice.addEventListener("change",()=>{feedback.replaceChildren(E("strong",kind+": "),document.createTextNode(reason));feedback.hidden=false});label.append(choice,E("span",title));field.append(label)});
-  panel.append(E("summary",title),field,feedback);sect.append(panel);
+  panel.append(E("summary",title),field,feedback);
+  if(basis){const ref=E("p","مبنای تمرین در مقاله: ");const link=E("a",basis);link.href=d.url;ref.append(link);panel.append(ref);}
+  sect.append(panel);
  });return sect;
 }
 function decisionDiagram(v){
