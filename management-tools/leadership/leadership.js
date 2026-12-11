@@ -130,6 +130,7 @@ function showModule() {
 }
 
 function updateTrostMap() {
+  updateRoleMatrix();
   for (const stage of $("trost-map").querySelectorAll("[data-stage]")) {
     const values = stage.dataset.stage.split(" ").map(id=>value(id)==="unknown"?"unknown":trostValue(id));
     const status = values.includes("unknown") ? "uncertain" : values.every(Boolean) ? "filled" : values.some(Boolean) ? "partial" : "empty";
@@ -149,6 +150,16 @@ $("trost-map").addEventListener("click", event => {
   first.focus({preventScroll:true});
   first.scrollIntoView({block:"center"});
 });
+function updateRoleMatrix() {
+  const keys=["relevance","scarcity","volume"],all=keys.map(value), [impact,scarce,volume]=all;
+  const bubble=$("role-bubble"),status=$("role-matrix-status");
+  if(!bubble||!status)return;
+  bubble.hidden=all.some(x=>x!=="high"&&x!=="low");
+  if(bubble.hidden){status.textContent=all.some(x=>x==="unknown"||x==="__other")?"شاهد بیشتری لازم است؛ نقطه‌ای برای برآورد نامشخص رسم نمی‌شود.":"سه بُعد بالا را تعیین کنید.";return;}
+  bubble.dataset.slot=impact+"-"+scarce;bubble.dataset.volume=volume;
+  const title=trostValue("position")||"نقش انتخابی";const words=x=>x==="high"?"بالا":"محدود";
+  status.textContent=title+" | اثر راهبردی: "+words(impact)+"؛ دشواری تأمین: "+words(scarce)+"؛ حجم نیاز: "+words(volume)+" · "+rolePriority();
+}
 function rolePriority() {
   const tags = [];
   if (value("relevance") === "high") tags.push("نقش کلیدی");

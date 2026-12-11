@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#123c35">
   <title>رهبری و منابع انسانی | HB Hub</title>
   <link rel="stylesheet" href="../../your-case/case.css?v=1">
-  <link rel="stylesheet" href="leadership.css?v=3">
+  <link rel="stylesheet" href="leadership.css?v=4">
   <script defer src="library.js?v=1"></script>
-  <script defer src="leadership.js?v=4"></script>
+  <script defer src="leadership.js?v=5"></script>
 </head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="../../hub/">HB HUB</a><a id="back-link" href="../">همهٔ ابزارها ←</a></div></header>
@@ -65,6 +65,20 @@
         <label>حجم نیاز در افق برنامه <select id="volume" required><option value="">انتخاب کنید</option><option value="high">بالا</option><option value="low">محدود</option><option value="unknown">نامشخص</option></select></label>
         <label>جهت مطلوب رهبری و سازمان <select id="orientation" required><option value="">انتخاب کنید</option><option value="stable">ثبات و هماهنگی متمرکز</option><option value="agile">چابکی و اختیار نزدیک به کار</option><option value="mixed">متناسب با نوع کار</option></select></label>
         <label class="full">شاهد ارزیابی نقش و زمینه <input id="role-proof" maxlength="450" required placeholder="مثلاً زمان پرشدن نقش، تعداد نیاز در ۱۲ ماه، اثر بر تعهد مشتری"></label>
+        <figure id="trost-role-matrix" class="role-matrix full" aria-labelledby="role-matrix-title">
+          <figcaption><h2 id="role-matrix-title">نقشهٔ اولویت نقش</h2><p>اثر راهبردی × دشواری تأمین؛ اندازهٔ دایره یعنی حجم نیاز.</p></figcaption>
+          <div class="role-axis-y">دشواری تأمین ↑</div>
+          <div class="role-plot" aria-hidden="true">
+            <div class="role-cell" data-slot="low-high"><span>دشوار · اثر محدود</span></div>
+            <div class="role-cell" data-slot="high-high"><span>دشوار · اثر بالا</span></div>
+            <div class="role-cell" data-slot="low-low"><span>آسان‌تر · اثر محدود</span></div>
+            <div class="role-cell" data-slot="high-low"><span>آسان‌تر · اثر بالا</span></div>
+            <span id="role-bubble" class="role-bubble" hidden></span>
+          </div>
+          <div class="role-axis-x">اثر راهبردی: محدود در چپ، بالا در راست</div>
+          <p id="role-matrix-status" class="role-status" aria-live="polite">سه بُعد بالا را تعیین کنید.</p>
+          <details><summary>مبنای شکل</summary><p><a href="https://doi.org/10.1007/978-3-030-30592-5_3">تروست، فصل ۳، شکل ۳٫۳</a>. نقشهٔ HB فقط دو سطح انتخابی فعلی را نشان می‌دهد و اندازه‌ها نسبی‌اند، نه تعداد نفرات. اثر راهبردی با کمیابی یکی نیست.</p></details>
+        </figure>
         <label class="full">چالش راهبردی مرتبط با افراد و دلیل اولویت آن <input id="hr-challenge" maxlength="450" required></label>
         <label>موضوع کلیدی HR <input id="hr-topic" maxlength="250" required placeholder="مثلاً مسیر تأمین متخصص"></label>
         <label>جهت انتخابی <input id="selected" maxlength="280" required></label>
