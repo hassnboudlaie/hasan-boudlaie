@@ -28,6 +28,88 @@ $("source").append(document.createElement("br"), "تمرین‌ها و مثال�
 
 const selectedModule = () => book.modules.find(module => module.key === $("module").value);
 const value = id => $(id).value.trim();
+
+const trostOptions = {
+  purpose:["تحویل مطمئن","کیفیت یا ایمنی بالاتر","سرعت پاسخ","هزینهٔ کمتر","ارزش تازه برای مشتری"],
+  advantage:["تخصص کمیاب","کیفیت پایدار","سرعت و دسترسی","هزینهٔ رقابتی","نوآوری یا انعطاف"],
+  business:["رشد تقاضا","کمبود ظرفیت","افت کیفیت یا تأخیر","فشار هزینه","ورود به بازار تازه","تغییر فناوری"],
+  position:["عملیات و تولید","مهندسی یا تعمیرات","فروش و مشتری","دیجیتال و داده","پشتیبانی یا مدیریت"],
+  "role-proof":["اثر بر تعهد مشتری","زمان تأمین نقش","تعداد نیاز در افق برنامه","ریسک نبود جانشین"],
+  "hr-challenge":["کمبود مهارت حیاتی","دشواری جذب","خروج افراد کلیدی","کندی تصمیم یا کمبود اختیار","شکاف عملکرد تیمی"],
+  "hr-topic":["جذب و انتخاب","یادگیری و دانش","مسیر شغلی و جانشینی","هدف و بازخورد","جبران خدمت","نگهداشت","مدل عملیاتی HR"],
+  selected:["ساخت قابلیت در داخل","جذب از بازار","تأمین موقت یا مشارکت","بازطراحی نقش و اختیار","تغییر نظام هدف و سنجش"],
+  alternative:["ساخت قابلیت در داخل","جذب از بازار","تأمین موقت یا مشارکت","بازطراحی نقش و اختیار","حفظ روش فعلی"],
+  rationale:["تناسب با نوع و ریتم کار","زمان رسیدن به نتیجه","پایداری یا کنترل ریسک","هزینه و ظرفیت اجرا","اثر بر همکاری یا انصاف"],
+  review:["زمان تأمین نقش","حفظ افراد کلیدی","کیفیت یا خطای کار","زمان تصمیم","تحویل به‌موقع"],
+  global:["ستاد برای استاندارد مشترک","واحد محلی در حدود مشخص","تقسیم تصمیم میان ستاد و واحد"]
+};
+const trostModules = {
+  digital:["حذف ثبت تکراری","خودخدمتی کارمند","دسترسی مدیر به اطلاعات تصمیم","استانداردسازی و کنترل"],
+  balance:["استاندارد و کنترل مرکزی","اختیار نزدیک به کار","ترکیب با مرز روشن"],
+  context:["کار پیش‌بینی‌پذیر و چرخهٔ بلند","کار متغیر و چرخهٔ کوتاه","تخصص غالب نزد تیم","زمینهٔ ترکیبی"],
+  talent:["استخدام عملیاتی","جذب انبوه دشوار","جذب متخصص","جست‌وجوی راهبردی"],
+  feedback:["هدف فردی و بازبینی دوره‌ای","هدف تیمی و بازخورد کوتاه‌چرخه","ترکیب فردی و تیمی"],
+  learning:["آموزش رسمی برای کار حساس","یادگیری همتا در جریان کار","دسترسی به دانش و راهنمایی برحسب نیاز"],
+  career:["رشد تخصصی یا حرکت عرضی","مسیر مدیریتی","آزمایش نقش با تجربهٔ موقت"],
+  pay:["پرداخت بر پایهٔ نقش یا مهارت","پاداش فردی","پاداش تیمی","ترکیب با حدود روشن"],
+  retention:["بار یا شیفت کار","رشد و مسیر شغلی","انصاف پرداخت","کیفیت مدیریت یا اختیار","دلیل خروج هنوز روشن نیست"],
+  operations:["خدمت مشترک ستادی","اختیار محلی","خودخدمتی با مسیر ارجاع"],
+  change:["قاعدهٔ مشترک و متمرکز","آزمایش محدود با تیم‌ها","ترکیب بخش ثابت و مرحلهٔ آزمایشی"],
+  future:["واگذاری اختیار مشخص","کوتاه‌کردن چرخهٔ بازخورد","حذف تأیید غیرضروری","تغییر عادت مدیریتی"]
+};
+const guided = new Map(), existingNotes = new Map();
+function makeChoice(id, labels){
+ const select=document.createElement("select");select.id=id;
+ select.add(new Option("بدون انتخاب",""));labels.forEach(t=>select.add(new Option(t,t)));
+ select.add(new Option("سایر؛ بنویسید","__other"));return select;
+}
+function makeNote(id, txt, original){
+ const label=document.createElement("label"), box=document.createElement("textarea");
+ box.id=id;box.rows=2;box.maxLength=original?.maxLength>0?original.maxLength:400;
+ if(original?.placeholder)box.placeholder=original.placeholder;
+ label.append(txt,box);return [label,box];
+}
+function setupTrost(){
+ Object.entries(trostOptions).forEach(([id,opts])=>{
+  const original=$(id), parent=original.closest("label");
+  const fieldset=document.createElement("fieldset"), legend=document.createElement("legend");
+  legend.textContent=parent.childNodes[0].textContent.trim();fieldset.className=parent.className;
+  const [note,box]=makeNote(id, "پاسخ یا توضیح شما", original);
+  const choice=makeChoice(id+"-choice",opts), choiceLabel=document.createElement("label");
+  choiceLabel.append("گزینهٔ نزدیک‌تر", choice);fieldset.append(legend,choiceLabel,note);
+  guided.set(id,{choice,box,required:original.required,title:legend.textContent});
+  parent.replaceWith(fieldset);
+ });
+ ["relevance","scarcity","volume","orientation"].forEach(id=>{
+  const select=$(id), parent=select.closest("label"), fieldset=document.createElement("fieldset"),legend=document.createElement("legend");
+  legend.textContent=parent.childNodes[0].textContent.trim();fieldset.className=parent.className;
+  const choiceLabel=document.createElement("label");choiceLabel.append("انتخاب",select);
+  const [note,box]=makeNote(id+"-note","دلیل یا شاهد شما");
+  select.add(new Option("سایر؛ بنویسید","__other"));fieldset.append(legend,choiceLabel,note);parent.replaceWith(fieldset);
+  existingNotes.set(id,box);
+ });
+ const lbl=document.createElement("label"), choice=makeChoice("trost-module-choice",[]);
+ lbl.id="trost-module-label";lbl.append("گزینهٔ نزدیک‌تر",choice);$("common").prepend(lbl);
+}
+function trostValue(id) {
+ const f=guided.get(id);if(f){const picked=f.choice.value, free=value(id);return [picked==="__other"?"":picked,free].filter(Boolean).join("؛ ");}
+ if(existingNotes.has(id)){const sel=$(id), picked=sel.value==="__other"?"":sel.selectedOptions[0]?.textContent;return [picked,value(id+"-note")].filter(Boolean).join("؛ ");}
+ return value(id);
+}
+function validateTrost(){
+ for(const [id,f] of guided){
+  if((f.choice.value==="__other"&&!value(id))||(f.required&&!trostValue(id))){
+   $("status").textContent="برای «"+f.title+"» یک گزینه انتخاب کنید یا پاسخ خود را بنویسید.";
+   (f.choice.value==="__other"?f.box:f.choice).focus();return false;
+  }
+ }
+ for(const [id,box] of existingNotes)if(value(id)==="__other"&&!box.value.trim()){
+  $("status").textContent="برای گزینهٔ «سایر» پاسخ خود را بنویسید.";box.focus();return false;
+ }
+ return true;
+}
+if(bookId==="trost") setupTrost();
+
 function showModule() {
   const module = selectedModule();
   const strategy = bookId === "trost" && module.key === "strategy";
@@ -35,6 +117,7 @@ function showModule() {
   $("trost-strategy").disabled = !strategy;
   $("common").hidden = strategy;
   $("trost-map").hidden = !strategy;
+  if(bookId==="trost"&&!strategy){const fresh=makeChoice("trost-module-choice",trostModules[module.key]||[]);$("trost-module-choice").replaceWith(fresh);}
   if (strategy) updateTrostMap();
   $("module-title").textContent = module.title;
   $("lens").textContent = module.lens;
@@ -48,7 +131,7 @@ function showModule() {
 
 function updateTrostMap() {
   for (const stage of $("trost-map").querySelectorAll("[data-stage]")) {
-    const values = stage.dataset.stage.split(" ").map(value);
+    const values = stage.dataset.stage.split(" ").map(id=>value(id)==="unknown"?"unknown":trostValue(id));
     const status = values.includes("unknown") ? "uncertain" : values.every(Boolean) ? "filled" : values.some(Boolean) ? "partial" : "empty";
     stage.dataset.state = status;
     stage.querySelector("small").textContent = { uncertain: "شاهد لازم است", filled: "تکمیل شد", partial: "در حال تکمیل", empty: "خالی" }[status];
@@ -59,7 +142,8 @@ $("trost-strategy").addEventListener("change", updateTrostMap);
 $("trost-map").addEventListener("click", event => {
   const jump = event.target.closest("[data-stage]");
   if (!jump || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const first = $(jump.dataset.stage.split(" ")[0]);
+  const id = jump.dataset.stage.split(" ")[0];
+  const first = guided.get(id)?.choice || $(id);
   if (!first) return;
   event.preventDefault();
   first.focus({preventScroll:true});
@@ -69,7 +153,7 @@ function rolePriority() {
   const tags = [];
   if (value("relevance") === "high") tags.push("نقش کلیدی");
   if (value("scarcity") === "high" && value("volume") === "high") tags.push("نقش گلوگاهی");
-  if (["relevance", "scarcity", "volume"].some(id => value(id) === "unknown")) {
+  if (["relevance", "scarcity", "volume"].some(id => ["unknown","__other"].includes(value(id)))) {
     tags.push("نیازمند تکمیل شواهد برای ارزیابی همهٔ ابعاد");
   }
   return tags.join("، ") || "در این برآورد، معیار نقش کلیدی یا گلوگاهی احراز نشده است.";
@@ -77,11 +161,12 @@ function rolePriority() {
 
 function hrStrategySections() {
   return [
-    ["مبنای کسب‌وکار", [value("purpose"), value("advantage"), value("business")].join("\n")],
-    ["اولویت نقش", value("position") + " · " + rolePriority() + "\nشواهد: " + value("role-proof")],
-    ["چرا و چه چیزی؟", value("hr-challenge") + "\nموضوع کلیدی HR: " + value("hr-topic")],
-    ["چگونه؟", "جهت انتخابی: " + value("selected") + "\nگزینهٔ جایگزین: " + value("alternative") + "\nزمینهٔ مطلوب: " + $("orientation").selectedOptions[0].textContent + "\nدلیل تناسب: " + value("rationale") + (value("global") ? "\nحدود تصمیم ستاد و واحدها: " + value("global") : "")],
-    ["بازبینی", value("review")]
+    ["مبنای کسب‌وکار", [trostValue("purpose"), trostValue("advantage"), trostValue("business")].join("\n")],
+    ["ارزیابی نقش", "اثر راهبردی: "+trostValue("relevance")+"\nدشواری تأمین: "+trostValue("scarcity")+"\nحجم نیاز: "+trostValue("volume")],
+    ["اولویت نقش", trostValue("position") + " · " + rolePriority() + "\nشواهد: " + trostValue("role-proof")],
+    ["چرا و چه چیزی؟", trostValue("hr-challenge") + "\nموضوع کلیدی HR: " + trostValue("hr-topic")],
+    ["چگونه؟", "جهت انتخابی: " + trostValue("selected") + "\nگزینهٔ جایگزین: " + trostValue("alternative") + "\nزمینهٔ مطلوب: " + trostValue("orientation") + "\nدلیل تناسب: " + trostValue("rationale") + (trostValue("global") ? "\nحدود تصمیم ستاد و واحدها: " + trostValue("global") : "")],
+    ["بازبینی", trostValue("review")]
   ];
 }
 
@@ -98,17 +183,15 @@ $("exercise").addEventListener("submit", event => {
   event.preventDefault();
   const module = selectedModule();
   const strategy = !$("trost-strategy").disabled;
-  if (!strategy && value("evidence").length < 8) {
+  const closed=bookId==="trost"&&!strategy?value("trost-module-choice"):"";
+  if (!strategy && ((!closed&&value("evidence").length<8)||(closed==="__other"&&!value("evidence")))) {
     $("status").textContent = "یک مشاهدهٔ کوتاه دربارهٔ موقعیت خود بنویسید.";
     $("evidence").focus();
     return;
   }
-  if (strategy && [...$("trost-strategy").querySelectorAll("input[required]")].some(input => !input.value.trim())) {
-    $("status").textContent = "فیلدهای ضروری را با اطلاعات تصمیم تکمیل کنید.";
-    return;
-  }
+  if(strategy&&!validateTrost())return;
   const sections = strategy ? hrStrategySections() : [
-    ["صورت‌مسئله", value("evidence")],
+    ["صورت‌مسئله", [closed==="__other"?"":closed,value("evidence")].filter(Boolean).join("\n")],
     ["نتیجهٔ مورد انتظار", value("target") || "یک تغییر قابل مشاهده و زمان بازبینی تعیین کنید."],
     ["اقدام پیشنهادی", module.action],
     ["سنجش", module.metric]
