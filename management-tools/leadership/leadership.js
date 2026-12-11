@@ -343,6 +343,10 @@ $("exercise").addEventListener("submit", event => {
     ["رشد بعدی | شاهد و آزمون",value("ceo-fall-growth")],
     ["تمرین بحران | هشدار و اقدام",value("ceo-fall-risk")]
   ].filter(([, answer])=>answer) : [];
+  const ceoHandoff = bookId==="ceo" && module.key==="winter" ? [
+    ["مرحلهٔ انتقال",value("ceo-handoff-stage")],
+    ["مرز اختیار یا تصمیم باز",value("ceo-handoff-boundary")]
+  ].filter(([, answer])=>answer) : [];
   const evp = bookId==="trost" && module.key==="talent" ? [value("evp-choice"),value("evp-proof")].filter(Boolean).join("؛ ") : "";
   const sections = strategy ? hrStrategySections() : [
     ["صورت‌مسئله", [closed==="__other"?"":closed,value("evidence")].filter(Boolean).join("\n")],
@@ -350,6 +354,7 @@ $("exercise").addEventListener("submit", event => {
     ["اقدام پیشنهادی", module.action],
     ...ceoFirst,
     ...ceoFall,
+    ...ceoHandoff,
     ...(evp ? [["وعدهٔ کارفرما برای نقش", evp]] : []),
     ["سنجش", module.metric]
   ];
