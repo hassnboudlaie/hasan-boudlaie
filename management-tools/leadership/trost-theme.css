@@ -338,3 +338,21 @@ body:not([data-book=trost]) #tr-module-picker {border:0;padding:0;margin:0}
 @media (max-width:640px) {
   #trost-map > .tr-roadmap li:last-child,#tr-lesson-nav button:last-child {grid-column:1 / -1}
 }
+@media (max-width:360px) {
+  [data-book=trost] #exercise:has(#trost-map:not([hidden])) {padding:.45rem}
+  #trost-map {padding:.45rem}
+  #trost-map .tr-map-note {font-size:13px;line-height:1.55}
+  #trost-map .tr-roadmap a,#tr-lesson-nav button {
+    min-block-size:44px;
+    font-size:14px;
+    line-height:1.42;
+    padding:.2rem .28rem;
+  }
+}
+@media (min-width:641px) {
+  [data-book=trost] .intro {padding:.95rem 1.15rem}
+  [data-book=trost] .intro h1 {max-inline-size:none;font-size:clamp(28px,3.8vw,40px)}
+  [data-book=trost] .intro::before {margin-block-end:.45rem}
+  #trost-paths a {padding:.5rem .75rem}
+  #trost-paths span {font-size:15px}
+}
