@@ -8,6 +8,7 @@ if (library && Object.hasOwn(library, bookId)) {
 const book = library[bookId];
 if (bookId === "trost") {
   document.body.dataset.book = "trost";
+  $("trost-contact").hidden = false;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#29292d");
 }
 $("book-directory").hidden = true;
@@ -115,7 +116,16 @@ function validateTrost(){
  }
  return true;
 }
-if(bookId==="trost") setupTrost();
+if(bookId==="trost") {
+  setupTrost();
+  $("tr-show-slide").addEventListener("click", () => {
+    const page=$("tr-slide").value;
+    if (!["15","20","22","24"].includes(page)) return;
+    const frame=$("tr-slide-preview");
+    frame.src="https://armintrost.de/wp-content/uploads/2021/01/HUMAN-RESOURCES-STRATEGIES.pdf#page="+page;
+    frame.hidden=false;
+  });
+}
 
 function showModule() {
   const module = selectedModule();
@@ -148,14 +158,23 @@ function updateTrostMap() {
 $("trost-strategy").addEventListener("input", updateTrostMap);
 $("trost-strategy").addEventListener("change", updateTrostMap);
 $("trost-map").addEventListener("click", event => {
-  const jump = event.target.closest("[data-stage]");
+  const jump = event.target.closest("[data-stage],[data-jump]");
   if (!jump || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const id = jump.dataset.stage.split(" ")[0];
+  const id = jump.dataset.jump || jump.dataset.stage.split(" ")[0];
   const first = guided.get(id)?.choice || $(id);
   if (!first) return;
   event.preventDefault();
   first.focus({preventScroll:true});
   first.scrollIntoView({block:"center"});
+});
+$("trost-strategy").addEventListener("click", event => {
+  const link=event.target.closest("[data-focus-step]");
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const section=$(link.hash.slice(1)), heading=section?.querySelector("h2");
+  if (!heading) return;
+  event.preventDefault();
+  heading.focus({preventScroll:true});
+  section.scrollIntoView({block:"start"});
 });
 function updateRoleMatrix() {
   const keys=["relevance","scarcity","volume"],all=keys.map(value), [impact,scarce,volume]=all;
@@ -180,13 +199,25 @@ function rolePriority() {
 function hrStrategySections() {
   const role = $("leadership-role"), roleNote = value("leadership-role-note");
   const leadership = [role.value && role.value !== "__other" ? role.selectedOptions[0].textContent : "", roleNote].filter(Boolean).join("؛ ");
+  const hrRole = [value("tr-hr-role"),value("tr-hr-evidence")].filter(Boolean).join("؛ ");
+  const evidencePair = [
+    value("tr-chosen-proof") ? "جهت انتخابی: "+value("tr-chosen-proof") : "",
+    value("tr-alternate-proof") ? "گزینهٔ جایگزین: "+value("tr-alternate-proof") : ""
+  ].filter(Boolean).join("\n");
+  const implementation = [
+    value("tr-owner") ? "مسئول: "+value("tr-owner") : "",
+    value("tr-metric") ? "خط مبنا و هدف: "+value("tr-metric") : ""
+  ].filter(Boolean).join("\n");
   return [
     ["مبنای کسب‌وکار", [trostValue("purpose"), trostValue("advantage"), trostValue("business")].join("\n")],
+    ...(hrRole ? [["جهت نقش منابع انسانی",hrRole]] : []),
     ["ارزیابی نقش", "اثر راهبردی: "+trostValue("relevance")+"\nدشواری تأمین: "+trostValue("scarcity")+"\nحجم نیاز: "+trostValue("volume")],
     ["اولویت نقش", trostValue("position") + " · " + rolePriority() + "\nشواهد: " + trostValue("role-proof")],
     ["چرا و چه چیزی؟", trostValue("hr-challenge") + "\nموضوع کلیدی HR: " + trostValue("hr-topic")],
     ["چگونه؟", "جهت انتخابی: " + trostValue("selected") + "\nگزینهٔ جایگزین: " + trostValue("alternative") + "\nزمینهٔ مطلوب: " + trostValue("orientation") + "\nدلیل تناسب: " + trostValue("rationale") + (trostValue("global") ? "\nحدود تصمیم ستاد و واحدها: " + trostValue("global") : "")],
     ...(leadership ? [["اختیار و نقش رهبری", leadership]] : []),
+    ...(evidencePair ? [["شواهد مقایسهٔ گزینه‌ها",evidencePair]] : []),
+    ...(implementation ? [["طراحی اجرا | کاربرگ HB",implementation]] : []),
     ["بازبینی", trostValue("review")]
   ];
 }
