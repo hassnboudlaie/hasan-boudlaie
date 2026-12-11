@@ -8,11 +8,15 @@ if (library && Object.hasOwn(library, bookId)) {
 const book = library[bookId];
 if (bookId === "trost") {
   document.body.dataset.book = "trost";
-  $("trost-contact").hidden = false;
+  const learning = params.get("track") === "learn";
+  document.body.dataset.track = learning ? "learn" : "organization";
+  $("trost-contact").hidden = learning;
+  $("trost-paths").hidden = false;
+  $("trost-learning").hidden = !learning;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#29292d");
 }
 $("book-directory").hidden = true;
-$("exercise").hidden = false;
+$("exercise").hidden = document.body.dataset.track === "learn";
 $("book-reference").hidden = false;
 $("subtitle").hidden = false;
 $("back-link").href = "./";
@@ -164,13 +168,7 @@ function validateTrost(){
 if(bookId==="trost") {
   setupTrost();
   setupContext();
-  $("tr-show-slide").addEventListener("click", () => {
-    const page=$("tr-slide").value;
-    if (!["15","20","22","24"].includes(page)) return;
-    const frame=$("tr-slide-preview");
-    frame.src="https://armintrost.de/wp-content/uploads/2021/01/HUMAN-RESOURCES-STRATEGIES.pdf#page="+page;
-    frame.hidden=false;
-  });
+
 }
 
 function showModule() {
@@ -190,6 +188,7 @@ function showModule() {
   $("case-link").href = "../../your-case/?" + new URLSearchParams({ from: "leadership", tool: bookId, module: module.key });
   $("result").hidden = true;
   $("status").textContent = "";
+  if (bookId === "trost") $("exercise").dispatchEvent(new CustomEvent("trost:module", { detail: module.key }));
 }
 
 function updateTrostMap() {
