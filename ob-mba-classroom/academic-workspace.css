@@ -333,3 +333,18 @@ html:has(.case-linear-workspace){scroll-behavior:auto;scroll-padding-block:110px
 :is([aria-label="آلبوم تصاویر جلسه سوم"],[aria-label="آلبوم تصاویر جلسه 4"],[aria-label="آلبوم تصاویر جلسه 5"]) figcaption{font-size:clamp(1.0625rem,1rem + .35vw,1.25rem);line-height:1.75;overflow-wrap:anywhere}
 :is([aria-label="آلبوم تصاویر جلسه سوم"],[aria-label="آلبوم تصاویر جلسه 4"],[aria-label="آلبوم تصاویر جلسه 5"]) figure a{display:block;border-radius:8px}
 :is([aria-label="آلبوم تصاویر جلسه سوم"],[aria-label="آلبوم تصاویر جلسه 4"],[aria-label="آلبوم تصاویر جلسه 5"]) figure a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+/* Student directory: one recognizable path per session. */
+.ob-home-session-directory .ob-session-card-title{display:flex;align-items:center;gap:12px}
+.ob-session-card-icon{display:grid;place-items:center;width:49px;height:49px;border-radius:12px;background:#dceee7;color:#24564e}
+.ob-session-card-icon svg{width:30px;height:30px}
+.ob-session-directory .session-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ob-session-directory .session-tile{min-height:77px;display:grid;grid-template-columns:40px minmax(0,1fr) 22px;gap:9px;align-items:center;text-align:start;padding:9px 10px}
+.ob-session-directory .session-tile .num{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:#e4f0e9;color:#214b43;font-size:21px}
+.ob-session-tile-info{display:grid;min-width:0;gap:1px}
+.ob-session-tile-info strong{font-size:18px;line-height:1.55;overflow-wrap:anywhere}
+.ob-session-directory .session-tile small{font-size:15px;line-height:1.55}
+.ob-session-tile-arrow{font-size:20px;color:#245a54}
+.ob-session-directory .session-tile:focus-visible{outline:3px solid #a3542a;outline-offset:3px}
+html[data-theme=dark] .ob-session-tile-arrow{color:#c6eee1}
+@media(max-width:540px){.ob-session-directory .session-grid{grid-template-columns:1fr}}
