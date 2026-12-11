@@ -892,5 +892,111 @@ window.HB_TOOL_CATALOG = [
         "version": "1.2"
       }
     ]
+  },
+  {
+    "id": "hb-app-tools",
+    "fa": "ابزارهای برگرفته از اپ‌های HB",
+    "en": "Tools from HB apps",
+    "tools": [
+      {
+        "id": "hb-app-motivation",
+        "fa": "آزمایشگاه انگیزش",
+        "en": "Motivation Lab",
+        "desc": "تمرین موقعیت‌های انگیزشی و تحلیل کیس",
+        "href": "../organizational-behavior/#motivation",
+        "note": null,
+        "status": "available",
+        "version": "1.0",
+        "caseContext": "motivation"
+      },
+      {
+        "id": "hb-app-flow",
+        "fa": "آزمایشگاه غرقگی",
+        "en": "Flow Lab",
+        "desc": "نه ترکیب چالش و مهارت در یک تمرین تعاملی",
+        "href": "../organizational-behavior/flow/",
+        "note": null,
+        "status": "available",
+        "version": "1.0",
+        "caseContext": "flow"
+      },
+      {
+        "id": "hb-app-perception",
+        "fa": "ادراک و خطاهای قضاوت",
+        "en": "Perception Lab",
+        "desc": "تمرین تصمیم‌گیری و شناسایی خطاهای ادراکی",
+        "href": "../organizational-behavior/perception/",
+        "note": null,
+        "status": "available",
+        "version": "1.0",
+        "caseContext": "perception"
+      },
+      {
+        "id": "hb-app-attribution",
+        "fa": "آزمایشگاه نظریهٔ اسناد",
+        "en": "Attribution Lab",
+        "desc": "بررسی توضیح‌های رقیب برای رفتار با مدل کِلی",
+        "href": "../organizational-behavior/attribution/",
+        "note": null,
+        "status": "available",
+        "version": "1.0",
+        "caseContext": "attribution"
+      },
+      {
+        "id": "hb-app-personality",
+        "fa": "شخصیت و پنج عامل بزرگ",
+        "en": "Big Five Explorer",
+        "desc": "کاوش آموزشی پنج عامل شخصیت",
+        "href": "../organizational-behavior/personality/",
+        "note": null,
+        "status": "available",
+        "version": "1.0",
+        "caseContext": "personality"
+      },
+      {
+        "id": "hb-app-ei",
+        "fa": "آزمایشگاه هوش هیجانی",
+        "en": "Emotional Intelligence Lab",
+        "desc": "تمرین موقعیت‌های کاری و مرور چارچوب گلمن",
+        "href": "../organizational-behavior/emotional-intelligence/",
+        "note": null,
+        "status": "available",
+        "version": "1.0",
+        "caseContext": "ei"
+      },
+      {
+        "id": "hb-app-johari",
+        "fa": "پنجرهٔ جوهری",
+        "en": "Johari Window",
+        "desc": "تمرین خودآگاهی و بررسی چهار بخش پنجره",
+        "href": "../organizational-behavior/johari/",
+        "note": null,
+        "status": "available",
+        "version": "1.0",
+        "caseContext": "johari"
+      },
+      {
+        "id": "hb-app-talent",
+        "fa": "آزمایشگاه کشف استعدادها",
+        "en": "Talent & Strengths Lab",
+        "desc": "آشنایی با مضامین و تمرین مشاهده؛ آزمون رسمی گالوپ نیست",
+        "href": "../organizational-behavior/talent/",
+        "note": null,
+        "status": "available",
+        "version": "1.0",
+        "caseContext": "talent"
+      },
+      {
+        "id": "hb-app-resume",
+        "fa": "رزومه‌ساز حرفه‌ای HB",
+        "en": "HB Resume Studio",
+        "desc": "آماده‌سازی رزومه با پیش‌نمایش و خروجی قابل ویرایش",
+        "href": "../resume-studio/",
+        "note": null,
+        "status": "available",
+        "version": "1.0",
+        "caseContext": "resume"
+      }
+    ]
   }
 ];
