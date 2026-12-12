@@ -124,6 +124,8 @@ window.CeoDecisionRoom = (() => {
 
       const facts = node('ul', 'game-facts');
       game.brief.forEach(fact => facts.append(node('li', '', fact)));
+      if (game.context) box.append(node('p','case-context',game.opening), node('p','case-context',game.context));
+      if (game.briefUnit) box.append(node('small','game-helper','ارقام فرضی · ' + game.briefUnit));
       box.append(facts, options(game.moves.map((move, i) => ({
         title: move.title
       })), i => {
@@ -280,11 +282,20 @@ window.CeoDecisionRoom = (() => {
       const heading = roundHeader(box, game.update.title);
       const alert = node('div', 'game-update');
       alert.append(node('p', '', game.update.story));
+      if (game.terms) {
+        alert.append(node('small','',game.terms));
+        const reports = node('div','reports');
+        game.levers.forEach((lever,i) => {
+          const covered = run.assignment[i] + Number(game.moves[run.move].boost === lever.id);
+          const ready = covered >= lever.target;
+          reports.append(node('span', ready ? 'confirmed' : '', (ready ? '✓ ' : '؟ ') + lever.title));
+        });
+        alert.append(reports);
+      }
       const signalIndex = game.levers.findIndex(lever => lever.id === game.update.watchLever);
       const signal = game.levers[signalIndex];
       const available = run.assignment[signalIndex] + Number(game.moves[run.move].boost === signal.id);
-      const status = node('p', 'game-helper', available >= signal.target ? '● فروش آمادهٔ تماس است.' : '○ پوشش فروش ناقص است.');
-      if (signal.id !== 'customers') status.textContent = (available >= signal.target ? '● ' : '○ ') + signal.title + (available >= signal.target ? ' آماده است.' : ' پوشش کافی ندارد.');
+      const status = node('p', 'game-helper', available >= signal.target ? signal.ready : signal.gap);
       box.append(alert, status);
       const lines = node('div', 'repair');
       const missing = signal.target - available;
@@ -298,6 +309,15 @@ window.CeoDecisionRoom = (() => {
             lines.append(button(lever.title + (safe ? ' · نیروی مازاد' : ' · کاهش پوشش'), 'game-secondary', () => {
               run.assignment[i]--;
               run.assignment[signalIndex]++;
+              const reports = alert.querySelector('.reports');
+              if (reports) {
+                for (const index of [i, signalIndex]) {
+                  const lever = game.levers[index];
+                  const ready = run.assignment[index] + Number(game.moves[run.move].boost === lever.id) >= lever.target;
+                  reports.children[index].classList.toggle('confirmed', ready);
+                  reports.children[index].textContent = (ready ? '✓ ' : '؟ ') + lever.title;
+                }
+              }
               status.textContent = '✓ ' + signal.title + ' تقویت شد. ' + (safe ? 'بخش‌های دیگر همچنان نیروی کافی دارند.' : lever.title + ' ضعیف‌تر شد.');
               lines.replaceChildren(button('لغو جابه‌جایی', 'game-secondary', () => {
                 run.assignment[i]++;
@@ -357,6 +377,9 @@ window.CeoDecisionRoom = (() => {
       });
       const outcomeCopy = outcome.gap ? outcome.gap.effect : game.update.choices[result.response].effect;
       box.append(node('strong','selected-action',game.update.choices[result.response].title),node('p', 'game-outcome', outcomeCopy));
+      if (game.terms && result.response !== 2 && outcome.coverage[0] < game.levers[0].target) {
+        box.append(node('p','game-helper','قبل از پرداخت، تعهد کتبی تحویل فردا را بگیرید.'));
+      }
       if (outcome.gap) box.append(node('p', 'game-helper', '−' + number(outcome.gap.penalty) + ' امتیاز از پوشش ناکافی'));
       if (game.aftershock && mode !== 'watch') box.append(CeoToday.mount(day, node, button, true));
       const rule = node('details', 'game-rule');

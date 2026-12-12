@@ -6,7 +6,7 @@ window.CeoToday = (() => {
     const now = new Date();
     return [now.getFullYear(), now.getMonth() + 1, now.getDate()].join('-');
   };
-  const keyFor = day => prefix + day.id;
+  const keyFor = day => prefix + day.id + (day.revision ? '@' + day.revision : '');
   const escapeIcs = value => value.replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\r?\n/g, '\\n');
   const stamp = date => date.toISOString().replace(/[-:]|\.\d{3}/g, '');
 

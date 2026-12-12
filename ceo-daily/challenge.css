@@ -219,3 +219,9 @@ footer[hidden]{display:none}footer a{font-weight:700}#return-copy{margin:0}
 .game-token-ghost{position:fixed}
 .game-token::before,.game-token-ghost::before,.game-token::after,.game-token-ghost::after{content:'';position:absolute;background:currentColor;top:22%;width:9px;height:9px;border-radius:50%}
 .game-token::after,.game-token-ghost::after{top:48%;width:17px;height:10px;border-radius:9px 9px 3px 3px}
+.case-context{font-size:15px;line-height:1.75;color:#f5ebd7}
+.game-facts{margin-top:5px}
+.game-facts li{color:#ffdc9d;font-weight:700}
+.game-update small{display:block;color:#ddd5c5;margin-top:5px}
+.reports{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px;font-size:13px;color:#ffce85}
+.reports .confirmed{color:#a6e2c6}

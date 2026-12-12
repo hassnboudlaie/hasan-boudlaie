@@ -35,8 +35,22 @@ function readProgress() {
 let released, active, room, watching = false, ephemeral = false;
 let progress = readProgress();
 
+function wonBadgeForPrevious(previous) {
+  const run = previous.game;
+  if (!run) return false;
+  const oldMoves = ['cash','operations','operations','customers',null].map(boost => ({boost}));
+  const choices = [{score:16,needs:{lever:'operations',penalty:4}},
+    {score:30,needs:{lever:'customers',penalty:6}},{score:8}];
+  const oldDay = {...active, game:{...active.game, moves:oldMoves, update:{choices}}};
+  return CeoDecisionRoom.evaluate(oldDay, run)?.total >= 85;
+}
+
+function progressId(day) {
+  return day.revision ? day.id + '@' + day.revision : day.id;
+}
+
 function answerFor(day) {
-  const answer = progress[day.id];
+  const answer = progress[progressId(day)];
   return answer && Number.isInteger(answer.choice) && day.options[answer.choice] &&
     typeof answer.on === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(answer.on) ? answer : null;
 }
@@ -45,13 +59,13 @@ function recordAnswer(choice, game) {
   if (!ephemeral) progress = { ...progress, ...readProgress() };
   const saved = answerFor(active);
   if (saved && (!game || CeoDecisionRoom.evaluate(active, saved.game))) return saved;
-  progress[active.id] = { ...(saved || { choice, on: tehranTime().date }), ...(game ? { game } : {}) };
+  progress[progressId(active)] = { ...(saved || { choice, on: tehranTime().date }), ...(game ? { game } : {}) };
   try {
     localStorage.setItem(storageKey, JSON.stringify(progress));
   } catch {
     ephemeral = true;
   }
-  return progress[active.id];
+  return progress[progressId(active)];
 }
 
 function renderProgress() {
@@ -71,7 +85,12 @@ function renderProgress() {
     return outcome && outcome.total >= day.game.badge.threshold;
   };
   write('xp', fa(completed.reduce((total, day) => total + 10 + day.options[answerFor(day).choice].grade + (wonBadge(day) ? 5 : 0), 0)));
-  by('badge').hidden = true;
+  const previous = progress[active.id];
+  if (active.id === 1 && active.revision === 2 && Number.isInteger(previous?.choice) && active.options[previous.choice] && previous.on) {
+    const points = 10 + active.options[previous.choice].grade + (wonBadgeForPrevious(previous) ? 5 : 0);
+    write('badge', 'سه مشتری، یک محموله · نسخهٔ قبلی · ' + fa(points) + ' امتیاز');
+    by('badge').hidden = false;
+  } else by('badge').hidden = true;
   by('milestone').hidden = true;
 }
 
