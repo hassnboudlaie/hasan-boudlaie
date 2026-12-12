@@ -326,6 +326,7 @@
   const list = rows => '<ul class="tl-tiles">'+rows.map(tile).join("")+'</ul>';
   function render(focus=false){
     const now=state(), d=domainMap.get(now.domain);
+    if (d) { const details = panel.closest("details"); if (details) details.open = true; }
     const requestedHome=prior && !now.domain && prior.domain;
     const requestedList=prior?.theme && !now.theme && now.domain===prior.domain;
     let main="";
