@@ -4,7 +4,7 @@ if (params.get("book") === "trost" && params.has("chapter")) {
   try {
     const groups = await Promise.all([
       import("./trost-book-foundations.js?v=1"),
-      import("./trost-book-practices.js?v=5"),
+      import("./trost-book-practices.js?v=6"),
       import("./trost-book-operations.js?v=1"),
     ]);
     renderBook(groups.flatMap(group => group.default));
@@ -203,6 +203,18 @@ function renderBook(data) {
       axes.append(grid, node("p", "این دو منطق می‌توانند کنار هم کار کنند. بازنمایی آموزشی HB از شکل ۷٫۸ کتاب، ص. ۱۷۹ چاپی؛ نه پرسشنامه یا امتیازدهی."));
       lesson.append(axes);
     }
+    if (unit.ref === "7.4") {
+      const axes = details("سه تصمیم برای نگهداشت دانش");
+      axes.id = "trost-knowledge-axes";
+      const grid = node("dl");
+      for (const [label, options] of [
+        ["دامنه", "اول نقش‌های کلیدی را پوشش دهیم، یا برای هر واحدی که نیاز دارد مسیر دسترسی بسازیم؟"],
+        ["راه انتقال", "Collect: راهنمای قابل بایگانی و بازیابی. Connect: یافتن فرد باتجربه و گفت‌وگو روی مسئلهٔ واقعی."],
+        ["انگیزهٔ مشارکت", "اشتراک را مسئولیتی روشن قرار دهیم یا برای مشارکت داوطلبانه وقت، امکان و قدردانی فراهم کنیم؟"]
+      ]) grid.append(node("dt", label), node("dd", options));
+      axes.append(grid, node("p", "بازنمایی آموزشی HB از شکل‌های ۷٫۹ تا ۷٫۱۱، ص. ۱۸۲ تا ۱۸۴ چاپی. می‌توانید برای انواع مختلف دانش، انتخاب‌های متفاوتی داشته باشید."));
+      lesson.append(axes);
+    }
     section.append(pickerLabel, title, en, lesson, evidenceSources(chapter, unit));
     section.append(learn ? learnerWork(unit) : organizationWork(unit));
     section.append(unitNavigation(unit));
@@ -364,6 +376,20 @@ function renderBook(data) {
       field.append(select);
       form.append(field);
     }
+    if (unit.ref === "7.4") {
+      const field = node("label", "مسیر پیشنهادی انتقال دانش");
+      const select = node("select");
+      select.name = "knowledgeApproach";
+      const approaches = ["", "مستندسازی و بازیابی", "یافتن خبره و انتقال در کار", "ترکیب مستند و همراهی خبره", "گزینهٔ دیگر؛ شرح در کادر تصمیم", "هنوز شواهد کافی ندارم"];
+      for (const name of approaches) {
+        const option = node("option", name || "انتخاب نشده");
+        option.value = name;
+        select.append(option);
+      }
+      select.value = current.knowledgeApproach || "";
+      field.append(select);
+      form.append(field);
+    }
     const fields = [
       [unit.prompts[0], "evidence", true],
       [unit.prompts[1], "choice", true],
@@ -386,7 +412,7 @@ function renderBook(data) {
         const values = reportEntries[record.ref];
         if (!values) continue;
         lines.push("## " + record.ref + " · " + record.title, "",
-          "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), "تصمیم و دلیل", values.choice, "",
+          "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), ...(record.ref === "7.4" && values.knowledgeApproach ? ["مسیر انتقال دانش", values.knowledgeApproach, ""] : []), "تصمیم و دلیل", values.choice, "",
           "مسئول و موعد", values.owner, "", "خط مبنا، هدف و سنجه", values.metric, "");
       }
       if (lines.length === 2) {
