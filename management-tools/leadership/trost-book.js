@@ -234,6 +234,27 @@ function renderBook(data) {
       flow.append(node("p", "بازنمایی تألیفی HB از شکل ۱۱٫۶ و بخش ۱۱٫۲، ص. ۳۰۶ تا ۳۰۸ چاپی؛ نمونه و شیوهٔ بازبینی، پیشنهاد HB است."));
       lesson.append(flow);
     }
+    if (unit.ref === "12.3") {
+      const flow = details("شش تصمیم در طراحی تغییر");
+      flow.id = "trost-change-dimensions";
+      const grid = node("ol", "", "tr-book-diagram");
+      grid.setAttribute("aria-label", "شش محور مقایسهٔ تغییر برنامه‌ریزی‌شده و تغییر تدریجی");
+      for (const [label, body] of [
+        ["۱. حالت عادی کار", "پس از تغییر به ثبات برگردیم یا اصلاح را بخشی از کار روزمره بدانیم؟"],
+        ["۲. اندازهٔ تغییر", "یک جهش سراسری لازم است یا چند تغییر کوچک که یک هدف مشترک دارند؟"],
+        ["۳. آغازگر و اختیار", "مدیر ارشد آغاز می‌کند یا تیم نزدیک به مسئله؛ کدام تصمیم در اختیار چه کسی است؟"],
+        ["۴. روش تصمیم", "اثر را از پیش بررسی کنیم یا با آزمایش کوچک و برگشت‌پذیر یاد بگیریم؟"],
+        ["۵. نقش مدیریت تغییر", "پس از تصمیم، آموزش و حمایت لازم است؛ وقتی تیم خودش تغییر را پیش می‌برد، ببینید کدام حمایت هنوز لازم است."],
+        ["۶. زمان مشارکت", "پس از روشن‌شدن جزئیات اطلاع بدهیم یا افراد درگیر را از مرحلهٔ طراحی وارد کنیم؟"]
+      ]) {
+        const card = node("li");
+        card.append(node("strong", label), node("p", body));
+        grid.append(card);
+      }
+      flow.append(grid, node("p", "مثال فرضی HB: کارخانه‌ای رویهٔ تحویل شیفت را عوض می‌کند. حدود ایمنی ثابت است؛ دو شیفت می‌توانند قالب تحویل را آزمایش کنند. کنار زمان تحویل، جاافتادن موارد ایمنی را بسنجید. اگر مورد ایمنی جا افتاد، آزمایش را متوقف و علت را بررسی کنید."),
+        node("p", "مبنا: بخش ۱۲٫۳ و شکل‌های ۱۲٫۶ و ۱۲٫۷، ص. ۳۴۵ تا ۳۴۶ چاپی. تروست این محورها را توصیفی می‌داند؛ کنار هم بودن دو رویکرد ممکن است. کارت‌ها و نمونه، طراحی HB است."));
+      lesson.append(flow);
+    }
     if (unit.ref === "11.3") {
       const flow = details("فناوری کار چه کسی را بهتر می‌کند؟");
       flow.id = "trost-hr-digital-choices";
@@ -651,6 +672,19 @@ function renderBook(data) {
       field.append(select);
       form.append(field);
     }
+    if (unit.ref === "12.3") {
+      const field = node("label", "قدم اول برای این تغییر چیست؟");
+      const select = node("select");
+      select.name = "changeFirstStep";
+      for (const name of ["", "تعیین چارچوب ثابت و اجرای مرحله‌ای", "مشارکت تیم‌ها در طراحی پیش از تصمیم", "آزمایش محدود با معیار توقف", "ترکیب چارچوب ثابت و آزمایش محلی", "هنوز نامشخص یا مسیر دیگر؛ شرح در کادر تصمیم"]) {
+        const option = node("option", name || "انتخاب نشده");
+        option.value = name;
+        select.append(option);
+      }
+      select.value = current.changeFirstStep || "";
+      field.append(select);
+      form.append(field);
+    }
     if (unit.ref === "11.3") {
       const field = node("label", "فایدهٔ اصلی‌ای که باید جدا بسنجیم");
       const select = node("select");
@@ -717,6 +751,7 @@ function renderBook(data) {
         if (!values) continue;
         lines.push("## " + record.ref + " · " + record.title, "",
           "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), ...(record.ref === "7.4" && values.knowledgeApproach ? ["مسیر انتقال دانش", values.knowledgeApproach, ""] : []), ...(record.ref === "8.2" && values.talentDevelopmentApproach ? ["طراحی تجربهٔ رشد", values.talentDevelopmentApproach, ""] : []), ...(record.ref === "9.1" && values.payPolicyApproach ? ["نخستین تغییر در سیاست پرداخت", values.payPolicyApproach, ""] : []), ...(record.ref === "9.2" && values.basePayDecision ? ["محور بررسی حقوق پایه", values.basePayDecision, ""] : []), ...(record.ref === "10.2" && values.surveyApproach ? ["روش شنیدن", values.surveyApproach, ""] : []), ...(record.ref === "11.1" && values.hrRouting ? ["مسیر خدمت", values.hrRouting, ""] : []), ...(record.ref === "11.3" && values.digitalBeneficiary ? ["فایدهٔ اصلی فناوری", values.digitalBeneficiary, ""] : []), ...(record.ref === "11.2" && values.hrMetricPurpose ? ["کاربرد انتخابی شاخص", values.hrMetricPurpose, ""] : []), "تصمیم و دلیل", values.choice, "",
+          ...(record.ref === "12.3" && values.changeFirstStep ? ["قدم اول در طراحی تغییر", values.changeFirstStep, ""] : []),
           "مسئول و موعد", values.owner, "", "خط مبنا، هدف و سنجه", values.metric, "");
         if (project) {
           const anchor = values.anchor;
