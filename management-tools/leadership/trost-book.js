@@ -198,6 +198,23 @@ function renderBook(data) {
     diagram.setAttribute("aria-label", "اجزای تصمیم");
     for (const label of unit.visual) diagram.append(node("li", label));
     lesson.append(diagram);
+    if (unit.ref === "10.2") {
+      const survey = details("هفت تصمیم پیش از نظرخواهی");
+      survey.id = "trost-survey-decisions";
+      const grid = node("dl");
+      for (const [label, body] of [
+        ["سفارش‌دهنده", "از چند ذی‌نفع می‌خواهیم استفاده کنند، یا یک مسئول با تصمیمی مشخص داریم؟"],
+        ["اولویت", "اول مسئلهٔ تصمیم را تعیین می‌کنیم، یا از پاسخ موضوعی برای پیگیری پیدا می‌کنیم؟"],
+        ["روش شنیدن", "پاسخ ساختاریافته و بی‌نام، یا گفت‌وگوی مستقیم و امن؟"],
+        ["دامنه", "صدای همه لازم است، یا نمونه‌ای که شیفت‌ها و واحدهای مرتبط را پوشش دهد؟"],
+        ["زمان", "سنجش ادواری برای مقایسه، یا سنجش کوتاه نزدیک به زمان تصمیم؟"],
+        ["دسترسی به نتیجه", "خلاصه برای کارکنان و یافتهٔ قابل اقدام برای چه مسئولی؟"],
+        ["پیگیری", "برنامهٔ رسمیِ جدا، یا بازبینی در جلسه‌ای که همین حالا تصمیم در آن گرفته می‌شود؟"]
+      ]) grid.append(node("dt", label), node("dd", body));
+      survey.append(grid, node("p", "مثال فرضی HB: گزارش‌های شیفت شب در سامانهٔ جدید ناقص می‌ماند. قبل از نظرخواهی معلوم کنید مدیر عملیات می‌خواهد راهنما را عوض کند یا دسترسی را. پاسخ شیفت روز به‌تنهایی نمایندهٔ شیفت شب نیست."));
+      survey.append(node("p", "بازنمایی تألیفی HB از شکل‌های ۱۰٫۵ تا ۱۰٫۷، ص. ۲۷۰ تا ۲۷۶ چاپی. این انتخاب‌ها رتبه‌بندی نیستند؛ برای تیم کوچک یا موضوع حساس، داده‌ای منتشر نکنید که پاسخ‌دهنده را قابل شناسایی کند."));
+      lesson.append(survey);
+    }
     if (unit.ref === "10.1") {
       const axes = details("انعطاف کار: چه کسی تصمیم می‌گیرد؟");
       axes.id = "trost-flexibility-authority";
@@ -553,6 +570,19 @@ function renderBook(data) {
       field.append(select);
       form.append(field);
     }
+    if (unit.ref === "10.2") {
+      const field = node("label", "روش شنیدن متناسب با تصمیم");
+      const select = node("select");
+      select.name = "surveyApproach";
+      for (const name of ["", "نظرخواهی کوتاه دربارهٔ یک اولویت روشن", "گفت‌وگوی امن برای شناخت مسئلهٔ مبهم", "سنجش ادواری برای مقایسهٔ قابل اتکا", "روش ترکیبی یا گزینهٔ دیگر؛ شرح در کادر تصمیم", "هنوز شواهد کافی ندارم"]) {
+        const option = node("option", name || "انتخاب نشده");
+        option.value = name;
+        select.append(option);
+      }
+      select.value = current.surveyApproach || "";
+      field.append(select);
+      form.append(field);
+    }
     const fields = [
       [unit.prompts[0], "evidence", true],
       [unit.prompts[1], "choice", true],
@@ -592,7 +622,7 @@ function renderBook(data) {
         const values = reportEntries[record.ref];
         if (!values) continue;
         lines.push("## " + record.ref + " · " + record.title, "",
-          "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), ...(record.ref === "7.4" && values.knowledgeApproach ? ["مسیر انتقال دانش", values.knowledgeApproach, ""] : []), ...(record.ref === "8.2" && values.talentDevelopmentApproach ? ["طراحی تجربهٔ رشد", values.talentDevelopmentApproach, ""] : []), ...(record.ref === "9.1" && values.payPolicyApproach ? ["نخستین تغییر در سیاست پرداخت", values.payPolicyApproach, ""] : []), ...(record.ref === "9.2" && values.basePayDecision ? ["محور بررسی حقوق پایه", values.basePayDecision, ""] : []), "تصمیم و دلیل", values.choice, "",
+          "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), ...(record.ref === "7.4" && values.knowledgeApproach ? ["مسیر انتقال دانش", values.knowledgeApproach, ""] : []), ...(record.ref === "8.2" && values.talentDevelopmentApproach ? ["طراحی تجربهٔ رشد", values.talentDevelopmentApproach, ""] : []), ...(record.ref === "9.1" && values.payPolicyApproach ? ["نخستین تغییر در سیاست پرداخت", values.payPolicyApproach, ""] : []), ...(record.ref === "9.2" && values.basePayDecision ? ["محور بررسی حقوق پایه", values.basePayDecision, ""] : []), ...(record.ref === "10.2" && values.surveyApproach ? ["روش شنیدن", values.surveyApproach, ""] : []), "تصمیم و دلیل", values.choice, "",
           "مسئول و موعد", values.owner, "", "خط مبنا، هدف و سنجه", values.metric, "");
         if (project) {
           const anchor = values.anchor;
