@@ -234,6 +234,25 @@ function renderBook(data) {
       flow.append(node("p", "بازنمایی تألیفی HB از شکل ۱۱٫۶ و بخش ۱۱٫۲، ص. ۳۰۶ تا ۳۰۸ چاپی؛ نمونه و شیوهٔ بازبینی، پیشنهاد HB است."));
       lesson.append(flow);
     }
+    if (unit.ref === "10.3") {
+      const flow = details("اگر خروج رخ دهد، چه چیزی از دست می‌رود؟");
+      flow.id = "trost-retention-risk";
+      const grid = node("ol", "", "tr-book-diagram");
+      grid.setAttribute("aria-label", "چهار ترکیبِ نشانهٔ خروج و اثر آن بر کار");
+      for (const [label, body] of [
+        ["نشانهٔ کم، اثر کم", "کار را زیر نظر بگیرید؛ اقدام ویژه فعلاً اولویت ندارد."],
+        ["نشانهٔ کم، اثر زیاد", "بدون حدس دربارهٔ فرد، پوشش نقش و انتقال دانش را آماده کنید."],
+        ["نشانهٔ زیاد، اثر کم", "گفت‌وگو و انتقال کار را برنامه‌ریزی کنید؛ هدف نگه‌داشتن همه به هر قیمت نیست."],
+        ["نشانهٔ زیاد، اثر زیاد", "با گفت‌وگوی داوطلبانه و بررسی شرایط کار شروع کنید؛ هم‌زمان برای پوشش کار آماده شوید."]
+      ]) {
+        const card = node("li");
+        card.append(node("strong", label), node("p", body));
+        grid.append(card);
+      }
+      flow.append(grid, node("p", "مثال فرضی HB: در یک شرکت پخش، فقط یک نقش می‌تواند برنامهٔ مسیرها را پس از اختلال اصلاح کند. اثرِ خالی‌ماندن نقش بالاست؛ اما بدون شاهد، احتمال خروج نامشخص است. مدیر عملیات می‌تواند یک جایگزین را برای پوشش مسیر تمرین دهد و زمان تحویل را بسنجد."),
+        node("p", "مبنا: بخش ۱۰٫۳، شکل ۱۰٫۸، ص. ۲۷۹ تا ۲۸۰ چاپی و اسلاید ۲۴۶. بازنمایی HB در سطح نقش است؛ نه پیش‌بینی خروج فرد، نه رتبه یا نمره."));
+      lesson.append(flow);
+    }
     if (unit.ref === "13.2") {
       const flow = details("از شعار اعتماد تا تغییر قاعده");
       flow.id = "trost-structure-to-culture";
@@ -689,6 +708,19 @@ function renderBook(data) {
       field.append(select);
       form.append(field);
     }
+    if (unit.ref === "10.3") {
+      const field = node("label", "با شواهد فعلی، اقدام اول مناسب‌تر چیست؟");
+      const select = node("select");
+      select.name = "retentionFirstStep";
+      for (const name of ["", "پوشش نقش یا انتقال دانش", "گفت‌وگوی داوطلبانه دربارهٔ شرایط کار", "هر دو، با مسئول و موعد جدا", "فعلاً فقط بررسی شواهد؛ احتمال نامشخص است", "راه دیگر؛ شرح در کادر تصمیم"]) {
+        const option = node("option", name || "انتخاب نشده");
+        option.value = name;
+        select.append(option);
+      }
+      select.value = current.retentionFirstStep || "";
+      field.append(select);
+      form.append(field);
+    }
     if (unit.ref === "13.2") {
       const field = node("label", "برای مشاهدهٔ رفتار تازه از کجا شروع می‌کنید؟");
       const select = node("select");
@@ -781,6 +813,7 @@ function renderBook(data) {
         if (!values) continue;
         lines.push("## " + record.ref + " · " + record.title, "",
           "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), ...(record.ref === "7.4" && values.knowledgeApproach ? ["مسیر انتقال دانش", values.knowledgeApproach, ""] : []), ...(record.ref === "8.2" && values.talentDevelopmentApproach ? ["طراحی تجربهٔ رشد", values.talentDevelopmentApproach, ""] : []), ...(record.ref === "9.1" && values.payPolicyApproach ? ["نخستین تغییر در سیاست پرداخت", values.payPolicyApproach, ""] : []), ...(record.ref === "9.2" && values.basePayDecision ? ["محور بررسی حقوق پایه", values.basePayDecision, ""] : []), ...(record.ref === "10.2" && values.surveyApproach ? ["روش شنیدن", values.surveyApproach, ""] : []), ...(record.ref === "11.1" && values.hrRouting ? ["مسیر خدمت", values.hrRouting, ""] : []), ...(record.ref === "11.3" && values.digitalBeneficiary ? ["فایدهٔ اصلی فناوری", values.digitalBeneficiary, ""] : []), ...(record.ref === "11.2" && values.hrMetricPurpose ? ["کاربرد انتخابی شاخص", values.hrMetricPurpose, ""] : []), "تصمیم و دلیل", values.choice, "",
+          ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
           ...(record.ref === "13.2" && values.transformationEntry ? ["نقطهٔ شروع تغییر", values.transformationEntry, ""] : []),
           ...(record.ref === "12.3" && values.changeFirstStep ? ["قدم اول در طراحی تغییر", values.changeFirstStep, ""] : []),
           "مسئول و موعد", values.owner, "", "خط مبنا، هدف و سنجه", values.metric, "");
