@@ -341,7 +341,9 @@ $("exercise").addEventListener("submit", event => {
     ["زاویهٔ بررسی",value("ceo-fall-lens")],
     ["شاهد مخالف یا راه بررسی آن",value("ceo-fall-proof")],
     ["رشد بعدی | شاهد و آزمون",value("ceo-fall-growth")],
-    ["تمرین بحران | هشدار و اقدام",value("ceo-fall-risk")]
+    ["تمرین بحران | هشدار و اقدام",value("ceo-fall-risk")],
+    ["بازبینی یادگیری | زمان",value("ceo-fall-learning-type")],
+    ["بازبینی یادگیری | شاهد و تغییر",value("ceo-fall-learning-proof")]
   ].filter(([, answer])=>answer) : [];
   const ceoHandoff = bookId==="ceo" && module.key==="winter" ? [
     ["مرحلهٔ انتقال",value("ceo-handoff-stage")],
