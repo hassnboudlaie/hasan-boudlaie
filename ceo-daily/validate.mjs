@@ -13,6 +13,51 @@ function requiredText(object, field, context) {
   check(typeof object[field] === 'string' && object[field].trim(), `${context}: missing ${field}`);
 }
 
+
+function validateGame(day, name) {
+  const { game } = day;
+  check(game, `${name}: missing interactive game`);
+  for (const field of ['opening','question','allocationTitle','allocationIntro','unit']) requiredText(game, field, name);
+  for (const [field, length] of [['brief', 3], ['rounds', 3], ['times', 3]]) {
+    check(Array.isArray(game[field]) && game[field].length === length &&
+      game[field].every(text => typeof text === 'string' && text.trim()), `${name}: expected ${length} ${field} entries`);
+  }
+  check(Array.isArray(game.moves) && game.moves.length === day.options.length, `${name}: every decision needs one move`);
+  check(Array.isArray(game.levers) && game.levers.length >= 3 && game.levers.length <= 4, `${name}: expected 3–4 allocation targets`);
+  const leverIds = new Set(game.levers.map(lever => lever.id));
+  check(leverIds.size === game.levers.length, `${name}: duplicate allocation target`);
+  for (const lever of game.levers) {
+    for (const field of ['id','title','action','ready','gap']) requiredText(lever, field, name);
+    check([1, 2, 3].includes(lever.target) && [1, 2, 3].includes(lever.weight), `${name}: invalid target or weight`);
+  }
+  for (const move of game.moves) {
+    for (const field of ['title','effect']) requiredText(move, field, name);
+    check(move.boost === null || leverIds.has(move.boost), `${name}: unknown bonus target`);
+  }
+  const totalNeed = game.levers.reduce((total, lever) => total + lever.target, 0);
+  check(Number.isInteger(game.budget) && game.budget >= 3 && game.budget <= 7 && game.budget < totalNeed,
+    `${name}: game must have a feasible, scarce allocation budget`);
+  check(game.budget === totalNeed - 1 && day.options.some((option, i) => option.grade === 15 && game.moves[i].boost !== null),
+    `${name}: best first move plus optimal allocation must be able to earn 100`);
+  check(game.update && leverIds.has(game.update.watchLever), `${name}: missing update or signal target`);
+  for (const field of ['title','story','question']) requiredText(game.update, field, name);
+  check(Array.isArray(game.update.choices) && game.update.choices.length === 3, `${name}: expected three update decisions`);
+  check(game.update.choices.filter(choice => choice.score === 30).length === 1, `${name}: expected one preferred update decision`);
+  for (const choice of game.update.choices) {
+    for (const field of ['title','detail','effect']) requiredText(choice, field, name);
+    check(Number.isInteger(choice.score) && choice.score >= 0 && choice.score <= 30, `${name}: invalid update score`);
+    if (choice.needs) {
+      check(leverIds.has(choice.needs.lever), `${name}: unknown response dependency`);
+      check(Number.isInteger(choice.needs.penalty) && choice.needs.penalty > 0 && choice.needs.penalty <= choice.score,
+        `${name}: invalid readiness penalty`);
+      requiredText(choice.needs, 'effect', name);
+    }
+  }
+  check(game.badge && Number.isInteger(game.badge.threshold) && game.badge.threshold >= 80 &&
+    game.badge.threshold <= 100, `${name}: invalid case badge`);
+  requiredText(game.badge, 'title', name);
+}
+
 check(Array.isArray(days) && days.length > 0, 'Expected a non-empty array of days');
 let previousDate = '';
 for (const [index, day] of days.entries()) {
@@ -53,6 +98,7 @@ for (const [index, day] of days.entries()) {
   for (const scenario of day.shift) {
     for (const field of ['label','effect']) requiredText(scenario, field, name);
   }
+  validateGame(day, name);
 }
 
 if (inputDate) check(days.some(day => day.date === inputDate), `Missing challenge for ${inputDate}`);

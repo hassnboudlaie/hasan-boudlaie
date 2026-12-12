@@ -32,7 +32,7 @@ function readProgress() {
   }
 }
 
-let released, active, watching = false, ephemeral = false;
+let released, active, room, watching = false, ephemeral = false;
 let progress = readProgress();
 
 function answerFor(day) {
@@ -41,15 +41,17 @@ function answerFor(day) {
     typeof answer.on === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(answer.on) ? answer : null;
 }
 
-function recordAnswer(choice) {
+function recordAnswer(choice, game) {
   if (!ephemeral) progress = { ...progress, ...readProgress() };
-  if (answerFor(active)) return;
-  progress[active.id] = { choice, on: tehranTime().date };
+  const saved = answerFor(active);
+  if (saved && (!game || CeoDecisionRoom.evaluate(active, saved.game))) return saved;
+  progress[active.id] = { ...(saved || { choice, on: tehranTime().date }), ...(game ? { game } : {}) };
   try {
     localStorage.setItem(storageKey, JSON.stringify(progress));
   } catch {
     ephemeral = true;
   }
+  return progress[active.id];
 }
 
 function renderProgress() {
@@ -64,9 +66,14 @@ function renderProgress() {
   }
   write('done', fa(completed.length));
   write('streak', fa(streak) + ' روز');
-  write('xp', fa(completed.reduce((total, day) => total + 10 + day.options[answerFor(day).choice].grade, 0)));
+  const wonBadge = day => {
+    const outcome = CeoDecisionRoom.evaluate(day, answerFor(day)?.game);
+    return outcome && outcome.total >= day.game.badge.threshold;
+  };
+  write('xp', fa(completed.reduce((total, day) => total + 10 + day.options[answerFor(day).choice].grade + (wonBadge(day) ? 5 : 0), 0)));
+  const caseBadge = wonBadge(active) ? 'نشان ' + active.game.badge.title : '';
   const badge = streak >= 30 ? 'نشان سی روز پیاپی' : streak >= 7 ? 'نشان هفت روز پیاپی'
-    : completed.length >= 3 ? 'نشان تصمیم‌گیر' : completed.length ? 'نشان اولین تصمیم' : '';
+    : completed.length >= 3 ? 'نشان تصمیم‌گیر' : caseBadge || (completed.length ? 'نشان اولین تصمیم' : '');
   write('badge', badge);
   by('badge').hidden = !badge;
   write('milestone', completed.length >= 3 ? '' : `${fa(3 - completed.length)} تمرین تا نشان تصمیم‌گیر`);
@@ -177,12 +184,37 @@ function show(days) {
     by('choices').append(button);
   });
   renderArchive(latest, date);
+  if (active.game) {
+    document.body.classList.add('game-enabled');
+    by('context').open = false;
+    by('decision').hidden = true;
+    by('decision-room').hidden = false;
+    by('start').href = '#decision-room';
+    write('start', 'ورود به اتاق تصمیم');
+    room = CeoDecisionRoom.mount(by('decision-room'), active, {
+      getSaved: () => answerFor(active)?.game,
+      canPersist: () => !ephemeral,
+      onComplete: run => {
+        const answer = recordAnswer(run.move, run);
+        renderProgress();
+        by('insight-box').hidden = false;
+        by('shift').hidden = !active.shift?.length;
+        by('footer').hidden = false;
+        return answer?.game;
+      }
+    });
+    if (answerFor(active)?.game) {
+      by('insight-box').hidden = false;
+      by('shift').hidden = !active.shift?.length;
+      by('footer').hidden = false;
+    }
+  }
   prepareShift();
   by('app').hidden = false;
   by('loading').hidden = true;
   renderProgress();
   const answer = answerFor(active);
-  if (answer) renderChoice(answer.choice, false);
+  if (answer && !room) renderChoice(answer.choice, false);
 }
 
 function clearFeedback() {
@@ -194,6 +226,12 @@ function clearFeedback() {
 }
 
 function enterDecision(watch) {
+  if (room) {
+    watching = watch;
+    by('watch').setAttribute('aria-pressed', String(watch));
+    room.start(watch ? 'watch' : 'play');
+    return;
+  }
   if (watching !== watch) {
     watching = watch;
     clearFeedback();
@@ -225,6 +263,9 @@ by('confirm-clear').addEventListener('click', () => {
   progress = {};
   renderProgress();
   clearFeedback();
+  room?.home();
+  watching = false;
+  by('watch').setAttribute('aria-pressed', 'false');
   by('confirm-clear').hidden = true;
   write('status', ephemeral ? 'پیشرفت نمایش‌داده‌شده پاک شد؛ دسترسی به حافظهٔ مرورگر ممکن نبود.' : 'پیشرفت پاک شد.');
   by('clear').focus();
@@ -233,7 +274,7 @@ window.addEventListener('storage', event => {
   if (!released?.length || ephemeral || (event.key !== storageKey && event.key !== null)) return;
   progress = readProgress();
   renderProgress();
-  if (watching) return;
+  if (watching || room) return;
   const answer = answerFor(active);
   if (answer) renderChoice(answer.choice, false);
   else clearFeedback();
