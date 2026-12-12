@@ -164,6 +164,12 @@ $("transcribe").addEventListener("click",async()=>{
   if(audioRequest===request){audioRequest=null;$("transcribe").disabled=!$("audio-consent").checked;}
  }
 });
+const quickTask=$("quick-task");
+let lastExample="";
+function applyQuickTask(){const task=window.HB_QUICK_TASKS?.get(quickTask.value);if(!task)return; $("topic").value=task.topic;const text=$("problem");if(!text.value.trim()||text.value===lastExample)text.value=task.example;lastExample=task.example;}
+quickTask?.addEventListener("change",applyQuickTask);
+$("topic").addEventListener("change",()=>{const t=window.HB_QUICK_TASKS?.get(quickTask?.value);if(t&&t.topic!==$("topic").value)quickTask.value="";});
+if(quickTask&&window.HB_QUICK_TASKS?.get(params.get("task"))){quickTask.value=params.get("task");applyQuickTask();}
 function choose(topic,text){
  if(Object.hasOwn(blueprints,topic))return {key:topic,auto:false};
  const keys=Object.keys(blueprints).filter(k=>k!=="other"&&blueprints[k][1].test(text));
@@ -178,18 +184,18 @@ $("caseform").addEventListener("submit",e=>{
   msg("message","برای ساخت پاسخ، مسئله را در یک جمله یا با دو فیلد «نتیجهٔ مطلوب» و «شاهد فعلی» توضیح دهید. برای ورودی صوتی، نخست متن را آماده و مرور کنید.");$("problem").focus();return;
  }
  msg("message","");
- const picked=choose(clean("topic"),[problem,goal,proof].join(" "));const [name,,theory,action,exercise,href,kit]=blueprints[picked.key];
+ const picked=choose(clean("topic"),[problem,goal,proof].join(" "));const preset=window.HB_QUICK_TASKS?.get(quickTask?.value);const selected=preset&&preset.topic===picked.key?preset:null;const [name,,baseTheory,baseAction,baseExercise,baseHref,baseKit]=blueprints[picked.key];const [theory,action,exercise,href,kit]=selected?[selected.lens,selected.action,selected.metric,selected.href,selected.kit]:[baseTheory,baseAction,baseExercise,baseHref,baseKit];
  const whole=clean("depth")==="whole";
  const decision=clean("decision");
  const relevantModule=module&&picked.key===book.topic?module:null;
  const c="حوزه: "+name+(picked.auto?" (پیشنهاد سامانه؛ از منوی حوزه قابل تغییر)":"")+(role?"\nنقش: "+role:"")+(scope?"\nدامنه: "+scope:"")+"\nموقعیت: "+(problem||"با نتیجهٔ مطلوب و شاهد زیر توضیح داده شده است.")+"\nنتیجهٔ مطلوب: "+(goal||"هنوز تعریف نشده؛ یک تغییر قابل‌اندازه‌گیری بنویسید.")+"\nشاهد فعلی: "+(proof||"ثبت نشده؛ یک نمونهٔ واقعی و بی‌نام ثبت کنید.")+(lim?"\nقید اجرا: "+lim:"");
- sections=[["صورت‌مسئلهٔ قابل بررسی",c],["لنز نظری",relevantModule?relevantModule.lens+" ("+book.source+"، "+relevantModule.ref+")":theory],["اقدام اول",relevantModule?relevantModule.action:action],["تمرین و معیار ارزیابی",(relevantModule?relevantModule.question+"\nمعیار: "+relevantModule.metric:exercise)+(lim?" پیش از شروع کنترل کنید اقدام در این محدودیت شدنی باشد.":"")]];
+ sections=[["اقدام اول",relevantModule?relevantModule.action:action],["چگونه نتیجه را بسنجید؟",(relevantModule?relevantModule.question+"\nمعیار: "+relevantModule.metric:exercise)+(lim?" پیش از شروع کنترل کنید اقدام در این محدودیت شدنی باشد.":"")],["صورت‌مسئلهٔ قابل بررسی",c],["لنز نظری",relevantModule?relevantModule.lens+" ("+book.source+"، "+relevantModule.ref+")":theory]];
  if(Object.hasOwn(toolPrompt,entryKey)&&picked.key==="people")sections.push(["تمرین مرتبط با ابزار مبدأ",toolPrompt[entryKey]]);
  if(whole)sections.push(["کیس تصمیم‌گیری برای تمرین",
   "موقعیت: "+(problem||proof)+"\nتصمیم: "+(decision||"چه آزمون محدودی می‌تواند تصمیم بعدی را روشن کند؟")+"\nخروجی تمرین: دو گزینه، شاهد لازم برای هر گزینه و معیار انتخاب را یادداشت کنید."+(goal?"\nمعیار انتخاب را به این نتیجه وصل کنید: "+goal:"")]);
  if(whole)sections.push(["طرح اولیهٔ مداخله","۱. مشاهده و خط مبنا: شاخص فعلی، دوره، نمونه و واحد سنجش را ثبت کنید.\n۲. اجرای محدود: مسئول، موعد، حدود اختیار و محدودهٔ آزمون را روشن کنید.\n۳. بازبینی: نتیجهٔ قبل و بعد، پیامد ناخواسته و یک توضیح رقیب را بنویسید. سپس دربارهٔ توقف، اصلاح یا گسترش تصمیم بگیرید."],["چه چیزی هنوز معلوم نیست؟",proof?"شاهد فعلی را با داده یا مشاهده‌ای مستقل بررسی کنید؛ یک مورد به‌تنهایی علت را ثابت نمی‌کند.":"تا شاهدی از وضع موجود ثبت نشود، نمی‌توان گفت کدام علت محتمل‌تر است."]);
  const out=$("output");out.replaceChildren();for(const [head,body] of sections){const sec=document.createElement("section");sec.append(el("h3",head),el("p",body));out.append(sec);}
- const a=el("a",(relevantModule?relevantModule.title:kit)+" ←");a.href=relevantModule?"../management-tools/leadership/?"+new URLSearchParams({book:linkedTool,module:relevantModule.key}):href;out.append(a);$("result").hidden=false;$("outtitle").focus();
+ const a=el("a",(relevantModule?relevantModule.title:kit)+" ←");a.href=relevantModule?"../management-tools/leadership/?"+new URLSearchParams({book:linkedTool,module:relevantModule.key}):href;out.append(a);$("result").hidden=false;$("outtitle").focus();$("outtitle").scrollIntoView({block:"start"});
 });
 $("download").onclick=()=>{if(!sections.length)return;const d=document.implementation.createHTMLDocument("پاسخ اولیهٔ مسئلهٔ شما | HB");d.documentElement.lang="fa";d.documentElement.dir="rtl";const meta=d.createElement("meta");meta.charset="utf-8";d.head.prepend(meta);const css=d.createElement("style");css.textContent="body{font:17px/1.9 Tahoma,sans-serif;max-width:780px;margin:32px auto;padding:0 18px}p{white-space:pre-line;overflow-wrap:anywhere}";d.head.append(css);d.body.append(el("h1","پاسخ اولیهٔ مسئلهٔ شما"),el("p","گزارش قاعده‌محور؛ جایگزین تشخیص یا طراحی اختصاصی نیست."));for(const [title,txt] of sections)d.body.append(el("h2",title),el("p",txt));const u=URL.createObjectURL(new Blob(["<!doctype html>\n",d.documentElement.outerHTML],{type:"text/html;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="HB-case-report-fa.html";a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);};
 $("print").onclick=()=>window.print();
