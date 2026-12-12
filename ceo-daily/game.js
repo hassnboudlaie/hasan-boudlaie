@@ -433,7 +433,14 @@ window.CeoDecisionRoom = (() => {
       if (evaluate(day,getSaved()) && root.hidden) home();
       else start('play');
     }
-    return { start, home, enter };
+    function staff(move) {
+      mode = evaluate(day, getSaved()) ? 'replay' : 'play';
+      onMode(mode);
+      round = 1;
+      run = {move, response:null, assignment:game.levers.map(() => 0)};
+      allocate();
+    }
+    return { start, home, enter, staff };
   }
 
   return { mount, evaluate, legend };

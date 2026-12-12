@@ -225,3 +225,21 @@ footer[hidden]{display:none}footer a{font-weight:700}#return-copy{margin:0}
 .game-update small{display:block;color:#ddd5c5;margin-top:5px}
 .reports{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px;font-size:13px;color:#ffce85}
 .reports .confirmed{color:#a6e2c6}
+.quick{max-width:510px;margin:1vh auto 0;background:#f8f4eb;color:#192f30;border-radius:20px;overflow:hidden}
+.quick-photo{background:linear-gradient(0deg,#102125ec,transparent 95%),url(images/day-001.webp) center 52%/cover;color:#fff;padding:18px 22px;display:flex;flex-direction:column;justify-content:end;height:clamp(115px,23svh,200px)}
+.quick-photo span{color:#ffdc9b;font-size:14px}
+.quick-photo h1{margin:4px 0 0;font-size:28px}
+.quick-body{padding:16px 21px 21px;line-height:1.75}
+.quick-body h2{font-size:19px;margin:12px 0 8px}
+.cash-line{display:flex;gap:6px;justify-content:space-between;align-items:center;font-size:14px}
+.cash-line b{font-size:21px}
+.cash-meter{height:9px;border-radius:8px;overflow:hidden;background:#d7d1c5;position:relative;margin:4px 0 12px}
+.cash-meter:before{content:'';position:absolute;inset:0 0 0 auto;width:var(--balance,100%);background:#267866;transition:width .45s}
+.cash-meter:after{content:'';position:absolute;right:83.33%;height:100%;width:3px;background:#a76922}
+.quick button{background:#fffdf9;border:1px solid #c5cfc4;color:#183d36;display:block;width:100%;text-align:start;font-weight:700;margin-top:7px;min-height:48px;padding:8px 12px;border-radius:11px;font-size:16px}
+.quick button:hover,.quick .again{background:#19483e;color:white}
+.quick .team{border:0;background:none;color:#31584d;text-align:center;font-size:14px}
+.quick-answer strong{color:#42645b;font-size:14px}
+.quick-answer h2{margin-top:5px}
+@media(max-width:365px){.quick-body{padding:12px}.quick button{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.cash-meter:before{transition:none}}

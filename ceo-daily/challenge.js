@@ -228,6 +228,7 @@ function show(days) {
       }
     });
     if (answerFor(active)?.game) by('footer').hidden = false;
+    if (active.id === 1 && active.revision === 2) quickCase();
   }
   prepareShift();
   by('app').hidden = false;
@@ -317,3 +318,92 @@ fetch('days.json', { cache: 'no-cache' })
     retry.onclick = () => location.reload();
     by('loading').append(' ', retry);
   });
+
+
+function quickCase() {
+  const panel = document.createElement('section');
+  panel.className = 'quick';
+  panel.innerHTML = `
+    <div class="quick-photo"><span>روز ۱　·　۸:۱۰ صبح</span><h1>«پس حقوق فردا چی؟»</h1></div>
+    <div class="quick-body">
+      <p>برق کارخانه رفته. مدیر فروش زنگ می‌زند. «برای تحویل فردا باید امروز ۶ میلیارد به کارخانهٔ همکار بدهیم. دیر برسیم، ۲ میلیارد جریمه می‌شویم.»</p>
+      <div class="cash-line"><span>موجودی <b>۱۲</b></span><span>حقوق فردا <b>۱۰</b></span><small>میلیارد تومان</small></div>
+      <div class="cash-meter" aria-hidden="true"></div>
+      <div class="quick-answer" aria-live="polite"></div>
+      <div class="quick-options">
+        <h2 tabindex="-1">چه جوابی می‌دهید؟</h2>
+        <button>همین حالا پرداخت کنید</button>
+        <button>اول از مشتری پیش‌پرداخت بگیرید</button>
+        <button>تحویل را دو روز عقب بیندازید</button>
+      </div>
+      <div class="quick-more" hidden>
+        <button class="again">مقایسه با تصمیم دیگر</button>
+        <button class="team">بررسی بیشتر با تیم ←</button>
+      </div>
+    </div>`;
+  const hero = document.querySelector('.hero');
+  hero.hidden = true;
+  hero.before(panel);
+  const board = by('decision-room');
+  const footer = by('footer');
+  const options = panel.querySelector('.quick-options');
+  const output = panel.querySelector('.quick-answer');
+  const more = panel.querySelector('.quick-more');
+  const meter = panel.querySelector('.cash-meter');
+  const paths = [
+    [6, '۴ میلیارد برای حقوق کم آمد', 'سفارش به‌موقع می‌رسد. تا فردا پول دیگری وارد حساب نمی‌شود. قبل از پرداخت، منبع جبران کسری را قطعی کنید.'],
+    [10, 'حقوق و تحویل هر دو تأمین شد', 'مشتری پذیرفت در برابر ۶۰۰ میلیون تخفیف، امروز ۴ میلیارد واریز کند. بعد از واریز، ۶ میلیارد بپردازید.'],
+    [12, 'حقوق محفوظ ماند، تحویل عقب افتاد', 'مشتری طبق قرارداد ۲ میلیارد جریمه می‌گیرد. قبل از پذیرش جریمه، برای پیش‌پرداخت مذاکره کنید.']
+  ];
+  function reset() {
+    output.replaceChildren();
+    meter.style.setProperty('--balance', '100%');
+    options.hidden = false;
+    more.hidden = true;
+  }
+  let selected = 0;
+  function showResult(index) {
+    selected = index;
+    const [cash, title, detail] = paths[index];
+    options.hidden = true;
+    more.hidden = false;
+    meter.style.setProperty('--balance', cash / 12 * 100 + '%');
+    const heading = document.createElement('h2');
+    heading.textContent = title;
+    heading.tabIndex = -1;
+    const balance = document.createElement('strong');
+    balance.textContent = 'ماندهٔ امروز · ' + fa(cash) + ' میلیارد تومان';
+    const note = document.createElement('p');
+    note.textContent = detail;
+    output.replaceChildren(balance, heading, note);
+    heading.focus({preventScroll:true});
+  }
+  options.querySelectorAll('button').forEach((control, index) => {
+    control.onclick = () => {
+      if (!answerFor(active)) recordAnswer([1,2,4][index]);
+      renderProgress();
+      showResult(index);
+    };
+  });
+  panel.querySelector('.again').onclick = () => {
+    reset();
+    options.querySelector('h2').focus({preventScroll:true});
+  };
+  panel.querySelector('.team').onclick = () => {
+    panel.hidden = true;
+    room.staff([1,2,4][selected]);
+  };
+  board.addEventListener('click', event => {
+    if (event.target.closest('.exit-game')) {
+      panel.hidden = false;
+      panel.querySelector('.again').focus();
+    }
+  });
+  by('confirm-clear').addEventListener('click', () => {
+    panel.hidden = false;
+    reset();
+  });
+  board.hidden = true;
+  footer.hidden = true;
+  document.body.classList.remove('in-game');
+}
