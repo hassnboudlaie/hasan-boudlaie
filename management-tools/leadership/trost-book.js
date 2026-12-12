@@ -4,7 +4,7 @@ if (params.get("book") === "trost" && params.has("chapter")) {
   try {
     const groups = await Promise.all([
       import("./trost-book-foundations.js?v=1"),
-      import("./trost-book-practices.js?v=6"),
+      import("./trost-book-practices.js?v=7"),
       import("./trost-book-operations.js?v=1"),
     ]);
     renderBook(groups.flatMap(group => group.default));
@@ -180,6 +180,26 @@ function renderBook(data) {
     diagram.setAttribute("aria-label", "اجزای تصمیم");
     for (const label of unit.visual) diagram.append(node("li", label));
     lesson.append(diagram);
+    if (unit.ref === "8.2") {
+      const axes = details("هفت تصمیم برای توسعهٔ استعداد");
+      axes.id = "trost-talent-development-axes";
+      const grid = node("dl");
+      for (const [label, first, second] of [
+        ["مسئول رشد", "سازمان مسیر توسعه را برعهده می‌گیرد", "فرد مسیر را پیش می‌برد و سازمان شرایط را فراهم می‌کند"],
+        ["مسیر شغلی", "گام‌های رسیدن به نقش از پیش تعریف می‌شوند", "مسیرهای طی‌شده برای جهت‌گیری نشان داده می‌شوند"],
+        ["نقش چالش‌برانگیز", "سازمان مأموریت مشخصی واگذار می‌کند", "فرصت‌ها آشکارند و فرد داوطلب می‌شود"],
+        ["منتور", "با توجه به تناسب، منتور تعیین می‌شود", "رابطه با آشنایی و تمایل دوطرفه شکل می‌گیرد"],
+        ["یادگیری عملی", "پروژه‌ای ویژه در کنار کار معمول واگذار می‌شود", "تیم از حل مسئله‌ای در خودِ کار یاد می‌گیرد"],
+        ["پشتیبانی", "فرایند و داده مسیر را منظم می‌کنند", "همراهی و گفت‌وگو محور کار است"],
+        ["مبنای تصمیم", "تناسب با معیارهای ازپیش‌روشن بررسی می‌شود", "اعتماد حاصل از همکاری و شناخت وزن بیشتری می‌گیرد"]
+      ]) {
+        const description = node("dd");
+        description.append(node("strong", "طراحی رسمی: "), document.createTextNode(first), node("br"), node("strong", "توانمندسازی: "), document.createTextNode(second));
+        grid.append(node("dt", label), description);
+      }
+      axes.append(grid, node("p", "بازنمایی تألیفی HB از شکل ۸٫۶، ص. ۲۱۱ چاپی. برای فرصت رشد از این مقایسه استفاده کنید؛ اعتماد جای معیار شغل و فرصت برابر را نمی‌گیرد."));
+      lesson.append(axes);
+    }
     if (unit.ref === "7.3") {
       const axes = details("۹ انتخاب برای طراحی یادگیری در کار");
       const rows = [
@@ -390,6 +410,19 @@ function renderBook(data) {
       field.append(select);
       form.append(field);
     }
+    if (unit.ref === "8.2") {
+      const field = node("label", "طراحی تجربهٔ رشد");
+      const select = node("select");
+      select.name = "talentDevelopmentApproach";
+      for (const name of ["", "مأموریت مشخص با منتور تعیین‌شده", "فرصت باز با انتخاب فرد و حمایت تیم", "ترکیب فرصت باز و چارچوب حمایت روشن", "گزینهٔ دیگر؛ شرح در کادر تصمیم", "هنوز شواهد کافی ندارم"]) {
+        const option = node("option", name || "انتخاب نشده");
+        option.value = name;
+        select.append(option);
+      }
+      select.value = current.talentDevelopmentApproach || "";
+      field.append(select);
+      form.append(field);
+    }
     const fields = [
       [unit.prompts[0], "evidence", true],
       [unit.prompts[1], "choice", true],
@@ -412,7 +445,7 @@ function renderBook(data) {
         const values = reportEntries[record.ref];
         if (!values) continue;
         lines.push("## " + record.ref + " · " + record.title, "",
-          "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), ...(record.ref === "7.4" && values.knowledgeApproach ? ["مسیر انتقال دانش", values.knowledgeApproach, ""] : []), "تصمیم و دلیل", values.choice, "",
+          "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), ...(record.ref === "7.4" && values.knowledgeApproach ? ["مسیر انتقال دانش", values.knowledgeApproach, ""] : []), ...(record.ref === "8.2" && values.talentDevelopmentApproach ? ["طراحی تجربهٔ رشد", values.talentDevelopmentApproach, ""] : []), "تصمیم و دلیل", values.choice, "",
           "مسئول و موعد", values.owner, "", "خط مبنا، هدف و سنجه", values.metric, "");
       }
       if (lines.length === 2) {
