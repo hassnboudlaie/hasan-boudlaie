@@ -158,7 +158,7 @@ function unlock(role){
  (async()=>{
   for(const src of scripts)await loadScript(src);
   await optionalReady;
-  await loadScript("./motivation-content.js?v=6");
+  await loadScript("./motivation-content.js?v=7");
   await loadScript("./session-terminology.js?v=1");
   await loadScript("./app.js?v=78");
  })().catch(()=>{loaded=false;error="server_error";present()});

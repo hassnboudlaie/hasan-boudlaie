@@ -2827,3 +2827,6 @@ window.OB_MOTIVATION_ALBUMS = {
     }
   ]
 };
+
+// Session 5 AMO educational poster collection
+window.OB_MOTIVATION_SESSIONS[5].resources.push({"id":"session-05-amo-posters","type":"other","title":"چارچوب AMO و کاربرد آن","sourceEnTitle":"Ability – Motivation – Opportunity","fileType":"آلبوم تصویری · ۶ پوستر آموزشی","topic":"پیشایندهای عملکرد فردی و طراحی مداخلات مدیریتی","note":"شش پوستر پیوسته شامل معرفی چارچوب، سه کیس فروش، راهنمای مداخله و سیر تاریخی. مثال‌ها آموزشی و فرضی هستند.","url":"https://hassnboudlaie.github.io/hasan-boudlaie/ob-mba-classroom/materials/readings/amo/"});
