@@ -180,6 +180,24 @@ function renderBook(data) {
     diagram.setAttribute("aria-label", "اجزای تصمیم");
     for (const label of unit.visual) diagram.append(node("li", label));
     lesson.append(diagram);
+    if (unit.ref === "9.2") {
+      const axes = details("چهار تصمیم دربارهٔ حقوق پایه");
+      axes.id = "trost-base-pay-axes";
+      const grid = node("dl");
+      for (const [label, first, second] of [
+        ["مبنای گرید", "ارزش‌گذاری شغلِ از پیش تعریف‌شده", "گرید متناسب با مسئولیتی که فرد واقعاً می‌پذیرد"],
+        ["ساختار بازه‌ها", "گریدهای بیشتر با بازه‌های باریک", "گریدهای کمتر با بازه‌های پهن"],
+        ["فاصلهٔ حقوق پایه", "فاصلهٔ بیشتر میان سطوح سازمانی", "فاصلهٔ کمتر میان سطوح سازمانی"],
+        ["انعطاف در جذب", "پیشنهاد در چارچوب بازهٔ تعیین‌شده", "انعطاف برای جذب فرد کمیاب در نقش کلیدی"]
+      ]) {
+        const description = node("dd");
+        description.append(node("strong", first), node("br"), document.createTextNode(second));
+        grid.append(node("dt", label), description);
+      }
+      axes.append(grid, node("p", "بازنمایی تألیفی HB از شکل‌های ۹٫۵ و ۹٫۷. پهنای بازه با فاصلهٔ حقوق میان سطوح یکی نیست؛ هیچ‌کدام به‌تنهایی مجوز پیشنهاد خارج از بازه نمی‌دهد."));
+      axes.append(node("p", "تمرین HB: واحد تحلیل داده نقش کمیابی دارد که مسئولیتش رشد می‌کند. یکی از چهار تصمیم را انتخاب کنید. اگر بازه را پهن می‌کنید، معیار حرکت در بازه را بنویسید. اگر استثنای جذب می‌خواهید، ابتدا نقش کلیدی، شواهد بازار و مرجع تأیید را روشن کنید. در کاربرگ مبلغ یا نام فرد وارد نکنید."));
+      lesson.append(axes);
+    }
     if (unit.ref === "9.1") {
       const axes = details("شش تصمیم در سیاست پرداخت");
       axes.id = "trost-pay-policy-axes";
@@ -455,6 +473,19 @@ function renderBook(data) {
       field.append(select);
       form.append(field);
     }
+    if (unit.ref === "9.2") {
+      const field = node("label", "اول کدام تصمیم را بررسی می‌کنید؟");
+      const select = node("select");
+      select.name = "basePayDecision";
+      for (const name of ["", "مبنای تعیین گرید", "پهنای بازه و تعداد گریدها", "فاصلهٔ حقوق پایه میان سطوح", "اختیار پیشنهاد خارج از بازه", "گزینهٔ دیگر؛ شرح در کادر تصمیم", "هنوز شواهد کافی ندارم"]) {
+        const option = node("option", name || "انتخاب نشده");
+        option.value = name;
+        select.append(option);
+      }
+      select.value = current.basePayDecision || "";
+      field.append(select);
+      form.append(field);
+    }
     const fields = [
       [unit.prompts[0], "evidence", true],
       [unit.prompts[1], "choice", true],
@@ -477,7 +508,7 @@ function renderBook(data) {
         const values = reportEntries[record.ref];
         if (!values) continue;
         lines.push("## " + record.ref + " · " + record.title, "",
-          "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), ...(record.ref === "7.4" && values.knowledgeApproach ? ["مسیر انتقال دانش", values.knowledgeApproach, ""] : []), ...(record.ref === "8.2" && values.talentDevelopmentApproach ? ["طراحی تجربهٔ رشد", values.talentDevelopmentApproach, ""] : []), ...(record.ref === "9.1" && values.payPolicyApproach ? ["نخستین تغییر در سیاست پرداخت", values.payPolicyApproach, ""] : []), "تصمیم و دلیل", values.choice, "",
+          "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), ...(record.ref === "7.4" && values.knowledgeApproach ? ["مسیر انتقال دانش", values.knowledgeApproach, ""] : []), ...(record.ref === "8.2" && values.talentDevelopmentApproach ? ["طراحی تجربهٔ رشد", values.talentDevelopmentApproach, ""] : []), ...(record.ref === "9.1" && values.payPolicyApproach ? ["نخستین تغییر در سیاست پرداخت", values.payPolicyApproach, ""] : []), ...(record.ref === "9.2" && values.basePayDecision ? ["محور بررسی حقوق پایه", values.basePayDecision, ""] : []), "تصمیم و دلیل", values.choice, "",
           "مسئول و موعد", values.owner, "", "خط مبنا، هدف و سنجه", values.metric, "");
       }
       if (lines.length === 2) {
