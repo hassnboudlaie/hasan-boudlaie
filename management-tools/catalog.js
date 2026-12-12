@@ -1037,6 +1037,16 @@ window.HB_TOOL_CATALOG = [
         "caseContext": "talent"
       },
       {
+        "id": "hb-app-amo",
+        "fa": "آزمایشگاه AMO و عملکرد فردی",
+        "en": "AMO Performance Lab",
+        "desc": "ده کیس تعاملی، تشخیص توانایی، انگیزش و فرصت، انتخاب مداخله و شبیه‌ساز عملکرد",
+        "href": "../organizational-behavior/amo/",
+        "note": "تمرین آموزشی؛ نه آزمون روان‌سنجی",
+        "status": "available",
+        "version": "1.0"
+      },
+      {
         "id": "hb-app-resume",
         "fa": "رزومه‌ساز حرفه‌ای HB",
         "en": "HB Resume Studio",
