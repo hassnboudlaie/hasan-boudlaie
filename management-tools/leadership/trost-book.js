@@ -217,6 +217,23 @@ function renderBook(data) {
       routing.append(node("p", "بازنمایی تألیفی HB از شکل ۱۱٫۲، ص. ۲۹۵ تا ۲۹۶ چاپی؛ نمونه‌ها فرضی‌اند. این نقشه با مدل سه‌ستونی شکل ۱۱٫۱ یکی نیست."));
       lesson.append(routing);
     }
+    if (unit.ref === "11.2") {
+      const flow = details("یک شاخص، دو کاربرد: بازخورد یا کنترل؟");
+      flow.id = "trost-hr-metric-flow";
+      const grid = node("ul", "", "tr-book-diagram");
+      grid.setAttribute("aria-label", "مقایسهٔ بازخورد به تیم و نظارت مدیر");
+      for (const [label, body] of [
+        ["بازخورد برای یادگیری", "تیم جذب، مدت تأمین نقش را برای اصلاح فرایند خودش بررسی می‌کند. مدیر فرصت بازبینی و دریافت نظر از واحد متقاضی را فراهم می‌کند."],
+        ["کنترل مدیریتی", "مدیر همان عدد را برای پایش تعهد واحد می‌خواهد. روشن کنید عدد به چه تصمیمی می‌انجامد؛ فشار برای سرعت ممکن است دقت انتخاب را پایین بیاورد."]
+      ]) {
+        const item = node("li");
+        item.append(node("strong", label), node("p", body));
+        grid.append(item);
+      }
+      flow.append(grid, node("p", "پیش از افزودن شاخص بپرسید: هدف چیست، چه کسی بر اساس آن عمل می‌کند، و اگر از هدف دور شدیم چه تغییری می‌دهیم؟ در مثال جذب، کنار زمان تأمین، نتیجهٔ ارزیابی مرتبط با شغل را هم ببینید؛ دادهٔ ناقص را صفر نگیرید."));
+      flow.append(node("p", "بازنمایی تألیفی HB از شکل ۱۱٫۶ و بخش ۱۱٫۲، ص. ۳۰۶ تا ۳۰۸ چاپی؛ نمونه و شیوهٔ بازبینی، پیشنهاد HB است."));
+      lesson.append(flow);
+    }
     if (unit.ref === "10.2") {
       const survey = details("هفت تصمیم پیش از نظرخواهی");
       survey.id = "trost-survey-decisions";
@@ -602,6 +619,19 @@ function renderBook(data) {
       field.append(select);
       form.append(field);
     }
+    if (unit.ref === "11.2") {
+      const field = node("label", "این شاخص را برای چه تصمیمی می‌خواهید؟");
+      const select = node("select");
+      select.name = "hrMetricPurpose";
+      for (const name of ["", "بازخورد برای اصلاح کار تیم", "کنترل یک تعهد مشخص توسط مدیر", "هر دو، با تصمیم و گزارش جدا", "فعلاً شاخص را کنار می‌گذاریم", "گزینهٔ دیگر یا هنوز نامشخص؛ شرح در کادر تصمیم"]) {
+        const option = node("option", name || "انتخاب نشده");
+        option.value = name;
+        select.append(option);
+      }
+      select.value = current.hrMetricPurpose || "";
+      field.append(select);
+      form.append(field);
+    }
     if (unit.ref === "10.2") {
       const field = node("label", "روش شنیدن متناسب با تصمیم");
       const select = node("select");
@@ -654,7 +684,7 @@ function renderBook(data) {
         const values = reportEntries[record.ref];
         if (!values) continue;
         lines.push("## " + record.ref + " · " + record.title, "",
-          "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), ...(record.ref === "7.4" && values.knowledgeApproach ? ["مسیر انتقال دانش", values.knowledgeApproach, ""] : []), ...(record.ref === "8.2" && values.talentDevelopmentApproach ? ["طراحی تجربهٔ رشد", values.talentDevelopmentApproach, ""] : []), ...(record.ref === "9.1" && values.payPolicyApproach ? ["نخستین تغییر در سیاست پرداخت", values.payPolicyApproach, ""] : []), ...(record.ref === "9.2" && values.basePayDecision ? ["محور بررسی حقوق پایه", values.basePayDecision, ""] : []), ...(record.ref === "10.2" && values.surveyApproach ? ["روش شنیدن", values.surveyApproach, ""] : []), ...(record.ref === "11.1" && values.hrRouting ? ["مسیر خدمت", values.hrRouting, ""] : []), "تصمیم و دلیل", values.choice, "",
+          "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), ...(record.ref === "7.4" && values.knowledgeApproach ? ["مسیر انتقال دانش", values.knowledgeApproach, ""] : []), ...(record.ref === "8.2" && values.talentDevelopmentApproach ? ["طراحی تجربهٔ رشد", values.talentDevelopmentApproach, ""] : []), ...(record.ref === "9.1" && values.payPolicyApproach ? ["نخستین تغییر در سیاست پرداخت", values.payPolicyApproach, ""] : []), ...(record.ref === "9.2" && values.basePayDecision ? ["محور بررسی حقوق پایه", values.basePayDecision, ""] : []), ...(record.ref === "10.2" && values.surveyApproach ? ["روش شنیدن", values.surveyApproach, ""] : []), ...(record.ref === "11.1" && values.hrRouting ? ["مسیر خدمت", values.hrRouting, ""] : []), ...(record.ref === "11.2" && values.hrMetricPurpose ? ["کاربرد انتخابی شاخص", values.hrMetricPurpose, ""] : []), "تصمیم و دلیل", values.choice, "",
           "مسئول و موعد", values.owner, "", "خط مبنا، هدف و سنجه", values.metric, "");
         if (project) {
           const anchor = values.anchor;
