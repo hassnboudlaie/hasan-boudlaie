@@ -15,6 +15,9 @@
 <script src="./steps.js?v=1" defer></script>
 <script src="./app.js?v=1" defer></script>
 <link rel="stylesheet" href="../hb-impeccable-shared.css?v=20261114">
+<style>
+ .sb-decisions{margin-block:1.15rem}.sb-decisions h2{font-size:clamp(1.13rem,4vw,1.35rem);margin-block:0 .55rem}.sb-decision-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.5rem;list-style:none;padding:0;margin:0}.sb-decision-list a{display:flex;align-items:center;justify-content:space-between;gap:.45rem;min-height:44px;padding:.45rem .75rem;border-radius:.7rem;border:1px solid #6b9282;background:#f0f8f4;color:#123f37;font-size:1rem;font-weight:700;text-decoration:none}.sb-decision-list a:hover{background:#dceee5}.sb-decision-list a:focus-visible{outline:2px solid #123f37;outline-offset:2px}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -52,9 +55,17 @@
   <div class="hero-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
  </div>
  <div class="progress-track"><span id="homeBar"></span></div>
+ <section class="sb-decisions" aria-labelledby="sb-decisions-title">
+  <h2 id="sb-decisions-title">برای کسب‌وکار فعال</h2>
+  <ul class="sb-decision-list">
+   <li><a href="../your-case/?task=waste">کم‌کردن موجودی مانده یا دورریز<span aria-hidden="true">←</span></a></li>
+   <li><a href="../your-case/?task=price">تعیین قیمت فروش<span aria-hidden="true">←</span></a></li>
+   <li><a href="../your-case/?task=cash">پیش‌بینی کسری نقدینگی<span aria-hidden="true">←</span></a></li>
+  </ul>
+ </section>
  <div class="home-actions">
   <button type="button" data-go="wizard" class="home-tile primary">
-    <span class="tile-ico" aria-hidden="true">✦</span><span class="tile-title">شروع یا ادامه</span><small>پرسش‌های گام‌به‌گام</small><span class="tile-arrow">←</span>
+    <span class="tile-ico" aria-hidden="true">✦</span><span class="tile-title">تدوین برنامهٔ کسب‌وکار</span><small>پرسش‌های گام‌به‌گام</small><span class="tile-arrow">←</span>
   </button>
   <button type="button" data-go="status" class="home-tile">
     <span class="tile-ico" aria-hidden="true">◫</span><span class="tile-title">وضعیت کسب‌وکار من</span><small>پیشرفت و کارهای باقی‌مانده</small><span class="tile-arrow">←</span>
