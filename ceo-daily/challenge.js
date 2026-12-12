@@ -190,24 +190,24 @@ function show(days) {
     by('decision').hidden = true;
     by('decision-room').hidden = false;
     by('start').href = '#decision-room';
-    write('start', 'ورود به اتاق تصمیم');
+    write('start', 'فرمان را بگیر');
+    by('hero-steps').append(CeoDecisionRoom.legend());
+    by('hero-steps').hidden = false;
     room = CeoDecisionRoom.mount(by('decision-room'), active, {
       getSaved: () => answerFor(active)?.game,
       canPersist: () => !ephemeral,
+      onMode: mode => {
+        watching = mode === 'watch';
+        by('watch').setAttribute('aria-pressed', String(watching));
+      },
       onComplete: run => {
         const answer = recordAnswer(run.move, run);
         renderProgress();
-        by('insight-box').hidden = false;
-        by('shift').hidden = !active.shift?.length;
         by('footer').hidden = false;
         return answer?.game;
       }
     });
-    if (answerFor(active)?.game) {
-      by('insight-box').hidden = false;
-      by('shift').hidden = !active.shift?.length;
-      by('footer').hidden = false;
-    }
+    if (answerFor(active)?.game) by('footer').hidden = false;
   }
   prepareShift();
   by('app').hidden = false;
@@ -248,7 +248,7 @@ by('start').addEventListener('click', event => {
   event.preventDefault();
   enterDecision(false);
 });
-by('watch').addEventListener('click', () => enterDecision(!watching));
+by('watch').addEventListener('click', () => enterDecision(room ? true : !watching));
 by('clear').addEventListener('click', () => {
   by('confirm-clear').hidden = false;
   by('confirm-clear').focus();
@@ -256,6 +256,7 @@ by('clear').addEventListener('click', () => {
 by('confirm-clear').addEventListener('click', () => {
   try {
     localStorage.removeItem(storageKey);
+    CeoToday.clear();
     ephemeral = false;
   } catch {
     ephemeral = true;

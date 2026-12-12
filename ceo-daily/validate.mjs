@@ -56,6 +56,13 @@ function validateGame(day, name) {
   check(game.badge && Number.isInteger(game.badge.threshold) && game.badge.threshold >= 80 &&
     game.badge.threshold <= 100, `${name}: invalid case badge`);
   requiredText(game.badge, 'title', name);
+  check(game.aftershock, `${name}: missing mission for the rest of the day`);
+  requiredText(game.aftershock, 'question', name);
+  check(Array.isArray(game.aftershock.actions) && game.aftershock.actions.length === 3 &&
+    new Set(game.aftershock.actions).size === 3 && game.aftershock.actions.every(action =>
+      typeof action === 'string' && action.trim() && action.trim().split(/\s+/).length <= 12
+    ), `${name}: expected three distinct, brief follow-through actions`);
+
 }
 
 check(Array.isArray(days) && days.length > 0, 'Expected a non-empty array of days');

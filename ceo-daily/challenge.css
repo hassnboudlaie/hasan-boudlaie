@@ -37,10 +37,7 @@ footer[hidden]{display:none}footer a{font-weight:700}#return-copy{margin:0}
 .game :focus-visible{outline:2px solid #f6d79e;outline-offset:3px}
 .game h2{color:#fff7e7}
 .game p{margin-block-end:10px}
-.game-intro{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:14px}
-.game-intro p{margin:0;color:#d0d5ce}
 .game-steps{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.game-intro .game-steps{margin:0}
 .game-steps li{border:1px solid #4d5a55;border-block-start:3px solid #596560;border-radius:7px;display:grid;place-items:center;min-height:53px;padding:4px;text-align:center;color:#d0d5ce;font-size:14px;font-weight:700}
 .game-steps li[aria-current=step]{border-color:#d6ad70;color:#f7d8a1;background:#2c332d}
 .game-steps li.is-complete{border-color:#83a999;color:#d3f0e2}
@@ -58,8 +55,6 @@ footer[hidden]{display:none}footer a{font-weight:700}#return-copy{margin:0}
 .game-choice strong,.game-choice span{display:block}
 .game-choice span{font-size:14px;color:#d5dbd1}
 .game-choice .game-arrow{font-size:20px;color:#efc586}
-.game-option-panel{padding:9px 12px 12px;background:#202b2a;border:1px solid #56655c;border-radius:8px}
-.game-option-panel p{color:#e1e3d6;margin-block-end:8px}
 .game-primary,.game-secondary,.game-adjust{min-height:44px;padding:6px 13px;border:1px solid #e4bb77;border-radius:8px;background:#e4bb77;color:#1f2423;font-weight:800;cursor:pointer}
 .game-primary:hover{background:#ffdfa4}
 .game-primary:disabled{background:#4b5148;color:#e0e1d8;border-color:#58615a;cursor:default}
@@ -69,8 +64,6 @@ footer[hidden]{display:none}footer a{font-weight:700}#return-copy{margin:0}
 .game-adjust:disabled{color:#a1ada2;border-color:#5b685f;cursor:default}
 .game-capacity{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;background:#273631;border:1px solid #587467;border-radius:9px;margin-block:12px;color:#ecf3e7}
 .game-tokens{display:flex;flex-wrap:wrap;gap:5px}
-.game-tokens i{width:13px;height:13px;border-radius:50%;border:1px solid #e4bb77;background:#e4bb77}
-.game-tokens i[data-used]{background:transparent;border-color:#aab8a7}
 .game-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .game-lever{display:grid;align-content:space-between;gap:8px;padding:10px 12px;background:#263333;border:1px solid #536259;border-radius:9px}
 .game-lever h3,.game-score h3{margin:0;font-size:16px}
@@ -95,7 +88,6 @@ footer[hidden]{display:none}footer a{font-weight:700}#return-copy{margin:0}
 .game-result-mode{font-size:14px;color:#dce7dc}
 @media(max-width:650px){
  .game-enabled .hero img{height:clamp(100px,28vw,152px);min-height:0}
- .game-intro{grid-template-columns:1fr}
  .game-grid{grid-template-columns:1fr}
  .game-lever{grid-template-columns:minmax(0,1fr) auto;align-items:center}
  .game-scores{gap:5px}
@@ -116,3 +108,54 @@ footer[hidden]{display:none}footer a{font-weight:700}#return-copy{margin:0}
  .game-counter{justify-content:flex-start}
  .game-capacity{font-size:14px}
 }
+
+/* Shared visual vocabulary across daily cases. */
+.command-legend{display:flex;gap:6px 12px;flex-wrap:wrap;list-style:none;padding:0;margin:13px 0 0;color:#e3d5bc;font-size:13px}
+.command-legend li{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.game-mark{display:inline-grid;place-items:center;min-width:19px;color:#ffd288;font-size:16px;line-height:1}
+.game-steps li{display:flex;justify-content:center;gap:4px;min-height:44px}
+.game-steps li .game-mark{font-size:14px}
+.game-choice{min-height:46px}
+.game-options{gap:6px}
+.game-meta .game-mark{font-size:19px}
+.game-meta time{font-variant-numeric:tabular-nums}
+.game-token,.game-token-ghost{width:37px;height:40px;padding:0;display:grid;place-items:center;border-radius:10px;border:1px solid #d5ab66;color:#221f18;background:#e4bb77;box-shadow:inset 0 0 0 3px #f4cf90;font-size:19px;line-height:1;touch-action:none;cursor:grab;user-select:none}
+.game-token[aria-pressed=true]{outline:2px solid #fff2c8;outline-offset:2px}
+.game-token:disabled{background:#263531;border-color:#51665a;color:#a6b0a7;box-shadow:none;cursor:default}
+.game-token-ghost{position:fixed;inset:0 auto auto 0;z-index:20;pointer-events:none;opacity:.94;box-shadow:0 6px 20px #0006}
+.game-lever{align-items:center;min-height:75px}
+.game-lever:nth-child(2n){background:#2b3935}
+.game-lever.is-ready{border-color:#85b397}
+.game-lever.is-targeted{border-color:#f1ce89;background:#46432f;box-shadow:inset 0 0 0 1px #f1ce89}
+.game-drop{color:#fff4df;padding:0;background:none;border:0;text-align:start;font-weight:800;min-height:44px;cursor:pointer}
+.game-drop:disabled{cursor:default}
+.game-assigned output{color:#f3cd89;letter-spacing:2px}
+.game-update{animation:urgent-reveal 470ms ease-out}
+@keyframes urgent-reveal{from{box-shadow:0 0 0 3px #dfa65b83}to{box-shadow:0 0 0 0 transparent}}
+.watch-lineup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.watch-lineup div{padding:9px 10px;border:1px solid #5b7264;background:#283831;border-radius:8px;display:grid;color:#f5ebd7}
+.lineup-count{color:#f5cf90}
+.game-outcome{border-inline-start:3px solid #86b69b;background:#28382e;border-radius:7px;padding:8px 11px}
+.game-today{margin-top:13px;padding:12px;background:#312f27;border:1px solid #a48b56;border-radius:10px}
+.game-today h3{margin:0 0 5px;color:#ffe1aa}
+.today-actions,.today-calendar{display:flex;gap:6px;flex-wrap:wrap}
+.today-actions button,.today-calendar button{font-size:14px}
+.today-actions [aria-pressed=true]{color:#1f2423;background:#e4bb77}
+.today-calendar{align-items:end;margin-top:8px}
+.today-calendar label{display:grid;font-size:13px}
+.today-calendar input{font:inherit;min-height:44px;border:1px solid #dcc593;border-radius:7px;padding:4px 9px;background:#fff2d6;color:#242b27;direction:ltr}
+.game-today [role=status]:empty{display:none}
+@media(max-width:650px){
+ .game-token{width:33px;height:44px}
+ .game-lever{grid-template-columns:minmax(0,1fr) auto;gap:7px;padding:5px 9px}
+ .game-adjust{width:40px}
+ .game-counter{gap:5px}
+ .game-assigned{min-width:53px}
+ .game-enabled .hero .hero-copy{padding:15px 18px}
+}
+@media(max-width:400px){
+ .game-steps li{font-size:12px;gap:3px}
+ .game-capacity{display:grid;gap:4px;justify-content:initial}
+ .game-token{width:37px}
+}
+@media(prefers-reduced-motion:reduce){.game-update{animation:none}}
