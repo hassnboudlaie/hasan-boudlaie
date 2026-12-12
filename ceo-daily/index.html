@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>چالش روزانه مدیرعامل | HB Hub</title>
+<meta name="theme-color" content="#163b37">
+<style>
+@font-face{font-family:Vazirmatn;src:url(../assets/fonts/Vazirmatn.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--green:#163b37;--text:#142f30;--muted:#4b625e;--gold:#e7b775;--cream:#f6f1e7;--edge:#dbd9cd}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);font:17px/1.76 Vazirmatn,Tahoma,sans-serif;color:var(--text)}
+a{color:inherit}button,select{font:inherit}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #087c69;outline-offset:3px}button{cursor:pointer}header,main,footer{max-width:1060px;margin:auto;padding-inline:clamp(14px,4vw,36px)}header{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:64px}header a{display:inline-grid;align-items:center;min-height:44px;font-weight:700}header strong{letter-spacing:.045em;font-size:15px}main{padding-bottom:22px}
+.hero{background:#163b37;color:#fff4df;display:grid;grid-template-columns:1.26fr 1fr;border-radius:22px;overflow:hidden;box-shadow:0 12px 30px #153d3520}.hero-copy{padding:clamp(20px,4vw,42px);position:relative;z-index:1}.hero img{width:100%;height:100%;min-height:200px;object-fit:cover}.kicker{display:flex;flex-wrap:wrap;gap:8px;color:#ffe1a9;font-size:15px;font-weight:700}.kicker span{border:1px solid #cda9737a;border-radius:50px;padding:3px 11px}h1{font-size:clamp(28px,5vw,47px);line-height:1.28;margin:14px 0 8px}h2{font-size:clamp(22px,3vw,29px);line-height:1.4;margin:0 0 10px}p{margin:0 0 12px}.hero p{margin:0}.hero a{display:inline-flex;align-items:center;min-height:44px;background:var(--gold);color:#182a2a;border-radius:10px;padding:6px 15px;margin-top:15px;text-decoration:none;font-weight:800}
+.track{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:9px 0}.track span{white-space:nowrap}.track strong{color:#23534a}.status{color:var(--muted)}.layout{display:grid;grid-template-columns:1fr .75fr;gap:14px;margin:12px 0}.pane,details{background:#fffaf0;border:1px solid var(--edge);border-radius:16px;padding:18px}.metrics{display:grid;gap:6px}.metric{border-bottom:1px solid var(--edge);padding-bottom:7px}.metric:last-child{border-bottom:0}.metric div{display:flex;gap:8px;justify-content:space-between;align-items:baseline}.metric strong{white-space:nowrap}progress{width:100%;height:9px;accent-color:#287063;display:block;margin:4px 0}.opt{display:block;width:100%;text-align:right;background:#fffdf6;border:1px solid #b9c9bf;border-radius:10px;color:var(--text);min-height:50px;padding:10px 12px;margin:8px 0}.opt:hover,.opt[aria-pressed=true]{background:#e2eee6;border-color:#416f5c}.feedback{margin:12px 0 0;padding:16px;background:#dceee4;border-radius:12px;border:1px solid #a7c7b5}.feedback h3{margin:0 0 6px}.feedback p:last-child{margin-bottom:0}details{margin-top:12px}summary{min-height:44px;align-content:center;cursor:pointer;font-weight:800}#archive a{display:flex;align-items:center;min-height:44px;overflow-wrap:anywhere}footer{color:var(--muted);padding-bottom:30px;font-size:16px}.minor{border:0;background:none;text-decoration:underline;color:var(--green);min-height:44px;padding:2px 6px}.theme{color:var(--muted);font-size:15px;margin:0}.note{font-size:15px;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:680px){.hero,.layout{grid-template-columns:1fr}.hero img{height:150px;min-height:0;object-position:center 55%}.hero-copy{padding:20px}.layout{gap:9px}.pane,details{padding:14px}}
+</style>
+<body><header><a href="../">بازگشت به HB Hub</a><strong lang="en" dir="ltr">CEO DAILY CHALLENGE</strong></header>
+<main><p id="loading" role="status">در حال بارگیری چالش…</p>
+<div id="app" hidden>
+<section class="hero"><div class="hero-copy"><div class="kicker"><span id="day"></span><span id="minutes"></span></div><h1 id="title"></h1><p id="hook"></p><a id="start" href="#decision">تصمیم بگیر</a></div><img src="scene.svg" alt="" width="760" height="520"></section>
+<div class="track" id="track" aria-label="پیشرفت من"><span>تکمیل: <strong id="done">۰</strong></span><span>تداوم: <strong id="streak">۰ روز</strong></span><span>امتیاز تمرین: <strong id="xp">۰</strong></span><span id="badge" hidden></span></div>
+<div class="layout"><section class="pane"><p class="theme" id="topic"></p><h2>وضعیت امروز</h2><p id="story"></p></section><section class="pane"><h2>تصویر وضعیت</h2><p class="note">اعداد فرضیِ همین تمرین</p><div id="metrics" class="metrics"></div></section></div>
+<section class="pane" id="decision"><h2 id="question" tabindex="-1"></h2><div id="choices" role="group" aria-labelledby="question"></div><section class="feedback" id="feedback" tabindex="-1" hidden><h3 id="feedback-title"></h3><p id="why"></p><p><strong>گام بعد:</strong> <span id="next"></span></p><p class="note" id="scored"></p></section></section>
+<details id="insight-box" hidden><summary>نکتهٔ مدیرعامل</summary><p id="insight"></p><p id="trap"></p><p id="takeaway"></p></details>
+<details id="archive"><summary>آرشیو چالش‌ها</summary><p id="latest" class="note"></p><div id="archive-list"></div></details>
+<details id="settings"><summary>پیشرفت و حریم خصوصی</summary><p>پاسخ و امتیاز فقط در همین مرورگر می‌ماند. امتیاز هر انتخاب به شرایط همان سناریو مربوط است و سنجش توانایی مدیریتی نیست.</p><button id="clear" class="minor" type="button">پاک‌کردن پیشرفت این مرورگر</button><button id="confirm-clear" class="minor" type="button" hidden>تأیید پاک‌کردن</button><p class="status" id="status" role="status"></p></details>
+</div></main><footer id="footer"></footer>
+<script>
+'use strict';
+const by=id=>document.getElementById(id), write=(id,value)=>{by(id).textContent=value}, fa=n=>new Intl.NumberFormat('fa-IR').format(n), key='hb-ceo-daily-progress-v1';
+const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'});
+const now=()=>{const p=Object.fromEntries(fmt.formatToParts(new Date()).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day};
+const previous=s=>{const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-1);return d.toISOString().slice(0,10)};
+const get=()=>{try{const p=JSON.parse(localStorage.getItem(key)||'{}');return p&&typeof p==='object'&&!Array.isArray(p)?p:{}}catch{return {}}};
+let data=[], active, progress=get(), ephemeral=false;
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(progress));return true}catch{ephemeral=true;return false}};
+function progressView(){
+ const rows=data.filter(d=>{const n=progress[d.id];return n&&Number.isInteger(n.choice)&&d.options[n.choice]&&typeof n.on==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(n.on)});
+ const ts=new Set(rows.map(d=>progress[d.id].on));
+ let pivot=now(), count=0;if(!ts.has(pivot))pivot=previous(pivot);while(ts.has(pivot)){count++;pivot=previous(pivot)}
+ write('done',fa(rows.length));write('streak',fa(count)+' روز');write('xp',fa(rows.reduce((a,d)=>a+10+d.options[progress[d.id].choice].grade,0)));
+ const badge=count>=30?'🏅 سی روز پیاپی':count>=7?'🏅 هفت روز پیاپی':rows.length>=3?'✦ تصمیم‌گیر':rows.length?'✦ اولین تصمیم':'';
+ write('badge',badge);by('badge').hidden=!badge;
+}
+function renderChoice(i, record){
+ const o=active.options[i];if(!o)return;const first=progress[active.id];
+ if(record&&!(first&&active.options[first.choice])){progress[active.id]={choice:i,on:now()};save()}
+ for(const [j,b] of [...by('choices').children].entries())b.setAttribute('aria-pressed',String(j===i));
+ write('feedback-title',o.grade===15?'انتخاب مناسب‌تر با اطلاعات فعلی':'این انتخاب چه پیامدی دارد؟');write('why',o.why);write('next',o.next);
+ const stored=progress[active.id]?.choice;
+ write('scored',(stored===i?'امتیاز این تمرین: '+fa(o.grade+10)+' (۱۰ امتیاز تکمیل + '+fa(o.grade)+' امتیاز تصمیم)':'این انتخاب را برای مقایسه دیدید؛ امتیاز تلاش اول تغییر نکرد.')+(ephemeral?' · ذخیرهٔ این مرورگر در دسترس نیست.':''));
+ for(const f of ['feedback','insight-box'])by(f).hidden=false;
+ progressView();if(record)by('feedback').focus();
+}
+function show(){
+ const today=now(), released=data.filter(d=>d.date<=today);
+ if(!released.length)throw Error('empty');
+ const id=new URL(location.href).searchParams.get('day');active=released.find(d=>String(d.id)===id)||released.at(-1);
+ write('day','روز '+fa(active.id));for(const k of ['title','minutes','hook','story','topic','question','insight','trap','takeaway'])write(k,active[k]);
+ write('latest',released.at(-1).date===today?'چالش امروز در فهرست مشخص است.':'آخرین چالش منتشرشده در دسترس است.');
+ write('footer','فردا صبح برای چالش تازه برگردید.');
+ const metrics=by('metrics');for(const m of active.metrics){const outer=document.createElement('div'), label=document.createElement('span'), v=document.createElement('strong'), line=document.createElement('div');outer.className='metric';label.textContent=m.label;v.textContent=m.value;line.append(label,v);outer.append(line);if(Number.isFinite(m.bar)){const bar=document.createElement('progress');bar.max=100;bar.value=m.bar;bar.setAttribute('aria-label',m.label);outer.append(bar)}metrics.append(outer)}
+ for(const [i,o] of active.options.entries()){const b=document.createElement('button');b.type='button';b.className='opt';b.textContent=fa(i+1)+'. '+o.label;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>renderChoice(i,true));by('choices').append(b)}
+ for(const d of [...released].reverse()){const a=document.createElement('a');a.href='?day='+d.id;a.textContent='روز '+fa(d.id)+' · '+d.title+(d.date===today?' (امروز)':'');if(d.id===active.id)a.setAttribute('aria-current','page');by('archive-list').append(a)}
+ by('app').hidden=false;by('loading').hidden=true;progressView();const p=progress[active.id];if(p&&active.options[p.choice])renderChoice(p.choice,false);
+}
+by('start').addEventListener('click',e=>{e.preventDefault();by('decision').scrollIntoView();by('question').focus({preventScroll:true})});
+by('clear').addEventListener('click',()=>{by('confirm-clear').hidden=false;by('confirm-clear').focus()});
+by('confirm-clear').addEventListener('click',()=>{try{localStorage.removeItem(key)}catch{ephemeral=true}progress={};progressView();for(const id of ['feedback','insight-box','confirm-clear'])by(id).hidden=true;for(const b of by('choices').children)b.setAttribute('aria-pressed','false');write('status',ephemeral?'پیشرفت نمایش‌داده‌شده پاک شد؛ دسترسی به حافظهٔ مرورگر ممکن نبود.':'پیشرفت پاک شد.');by('clear').focus()});
+fetch('days.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('data');return r.json()}).then(days=>{if(!Array.isArray(days))throw Error('format');data=days.sort((a,b)=>a.date.localeCompare(b.date));show()}).catch(()=>{write('loading','چالش بارگیری نشد. صفحه را دوباره باز کنید.');const b=document.createElement('button');b.type='button';b.className='minor';b.textContent='تلاش دوباره';b.onclick=()=>location.reload();by('loading').append(' ',b)});
+</script></body></html>
