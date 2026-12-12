@@ -439,3 +439,11 @@ body:not([data-book=trost]) #tr-module-picker {border:0;padding:0;margin:0}
 [data-trost-view=book] #trost-paths a {min-block-size:44px;padding:.3rem .6rem}
 [data-trost-view=book] #trost-paths strong {font-size:clamp(15px,2.1vw,18px)}
 [data-trost-view=book] #tr-book-title {font-size:clamp(20px,3.3vw,28px)}
+
+#tr-project-panel {margin-block:.45rem;padding-inline:.7rem}
+#tr-project-panel p,#tr-linked-brief p {margin-block:.3rem}
+#tr-project-panel .grid {align-items:end}
+#tr-project-panel nav a,#tr-linked-brief a {display:inline-flex;align-items:center;min-block-size:44px}
+#tr-role-portfolio {margin-block:.45rem;padding-inline-start:1.4rem}
+#tr-role-portfolio:empty {display:none}
+#tr-role-save-status:empty,#tr-project-status:empty {display:none}
