@@ -1,7 +1,12 @@
 <!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="مسئلهٔ مدیریتی خود را صورت‌بندی کنید و یک پاسخ اولیه و برنامهٔ اقدام بگیرید."><title>مسئلهٔ شما | HB Hub</title>
-<link rel="canonical" href="https://hassnboudlaie.github.io/hasan-boudlaie/your-case/"><link rel="stylesheet" href="case.css?v=3"><style>.direct-intervention a{display:inline-flex;align-items:center;min-height:44px;gap:.35rem;flex-wrap:wrap;overflow-wrap:anywhere}</style><script defer src="../management-tools/leadership/library.js?v=1"></script><script defer src="app-context.js?v=1"></script><script defer src="audio-config.js?v=2"></script><script defer src="quick-tasks.js?v=1"></script><script defer src="case.js?v=6"></script>
+<link rel="canonical" href="https://hassnboudlaie.github.io/hasan-boudlaie/your-case/"><link rel="stylesheet" href="case.css?v=3"><style>.direct-intervention a{display:inline-flex;align-items:center;min-height:44px;gap:.35rem;flex-wrap:wrap;overflow-wrap:anywhere}@media print{#hb-followup,#hb-saved{display:none!important}}#hb-followup{margin-block:1.2rem;padding-block:1rem;border-block-start:1px solid #e4d7c6}#hb-saved button,#hb-followup button{min-height:44px}</style><script defer src="../management-tools/leadership/library.js?v=1"></script><script defer src="app-context.js?v=1"></script><script defer src="audio-config.js?v=2"></script><script defer src="quick-tasks.js?v=1"></script><script defer src="case.js?v=6"></script>
 <header><div class="wrap bar"><a class="brand" href="../hub/" aria-label="بازگشت به اچ‌بی هاب">HB HUB</a><a href="../management-tools/">همهٔ ابزارها ←</a></div></header>
 <main class="wrap"><section class="intro"><span class="kicker">خدمت مستقل HB</span><h1>مسئلهٔ شما</h1><p id="entry" hidden></p></section>
+<section id="hb-saved" hidden aria-labelledby="hb-saved-title"><h2 id="hb-saved-title">پیگیری من</h2>
+<p id="hb-saved-summary"></p>
+<label for="hb-saved-state">نتیجهٔ بازبینی<select id="hb-saved-state"><option value="pending">هنوز بررسی نکرده‌ام</option><option value="better">بهتر شد</option><option value="same">تغییری نکرد</option><option value="worse">بدتر شد</option><option value="unknown">شاهد کافی ندارم</option></select></label>
+<p id="hb-saved-guide"></p>
+<div class="actions"><button type="button" id="hb-saved-review">باز کردن دوبارهٔ اقدام</button><button type="button" id="hb-saved-delete">حذف از این دستگاه</button></div><p id="hb-saved-msg" role="status"></p></section>
 <form id="caseform"><h2>۱. از مسئله خود شروع کنید</h2><label for="quick-task">مسئله شما به کدام مورد نزدیک‌تر است؟<select id="quick-task"><option value="">مسئله دیگری دارم / انتخاب اختیاری</option><option value="performance">عملکرد کارکنان پایین است</option><option value="motivation">کارکنان انگیزه ندارند</option><option value="conflict">بین اعضای تیم تعارض وجود دارد</option><option value="delegation">همه تصمیم‌ها به مدیر ارجاع می‌شود</option><option value="delay">تحویل کار یا سفارش دیر می‌شود</option><option value="sales">فروش مغازه یا آنلاین کم شده</option><option value="waste">جنس می‌ماند یا دورریز دارم</option><option value="price">نمی‌دانم قیمت فروش چقدر باشد</option><option value="repeat">مشتری دوباره برنمی‌گردد</option><option value="cash">پول کم می‌آورم با اینکه فروش دارم</option></select></label><p class="hint" id="quick-task-hint">انتخاب یک مورد، راهنمای اقدام مرتبط را آماده می‌کند. می‌توانید شرح نمونه را ویرایش کنید.</p><p class="privacy">گزارش اولیه با قواعد آموزشی و انتخاب شما ساخته می‌شود؛ تحلیل اختصاصی هوش مصنوعی نیست. متن و گزارش در همین مرورگر پردازش می‌شوند.</p>
 <div class="grid"><label>حوزه<select id="topic"><option value="">هنوز مطمئن نیستم</option><option value="people">رفتار سازمانی و منابع انسانی</option><option value="strategy">راهبرد و اجرا</option><option value="customer">بازاریابی و مشتری</option><option value="model">استارتاپ و مدل کسب‌وکار</option><option value="change">فرایند و تحول سازمانی</option><option value="lead">رهبری و تصمیم مدیرعامل</option><option value="public">رفتار و رهبری در بخش دولتی</option><option value="hr-strategy">استراتژی منابع انسانی</option><option value="finance">مالی و سرمایه‌گذاری</option><option value="other">موضوع دیگر</option></select></label>
 <label>نوع پاسخ<select id="depth"><option value="quick">گام اول و تمرین کوتاه</option><option value="whole">طرح اولیهٔ چندمرحله‌ای</option></select></label></div>
@@ -9,9 +14,55 @@
 <details><summary>فرم ساختاریافته برای تکمیل مسئله</summary><div class="grid"><label>نقش شما<select id="role"><option value="">انتخاب نشده</option><option>مدیر یا مالک</option><option>کارشناس یا عضو تیم</option><option>مشاور یا مدرس</option><option>دانشجو</option></select></label><label>دامنه<select id="scope"><option value="">انتخاب نشده</option><option>فرد</option><option>تیم یا واحد</option><option>کل سازمان</option><option>مشتری یا بازار</option></select></label></div><label>تصمیم پیش‌رو<input id="decision" maxlength="300" placeholder="مثلاً انتخاب یک شعبه برای اجرای آزمایشی"></label><label>نتیجهٔ مطلوب<input id="goal" maxlength="300" placeholder="مثلاً کاهش زمان عبور سفارش از فروش به تأمین"></label><label>شاهد فعلی یا اثر مسئله<input id="proof" maxlength="400" placeholder="مثلاً ۴ سفارش از ۱۰ سفارش هفتهٔ قبل با تأخیر تحویل شد"></label><label>محدودیت اجرا<input id="limit" maxlength="250" placeholder="مثلاً بودجه، زمان، اختیار یا دسترسی به داده"></label></details>
 <details><summary>انتخاب فایل متنی یا صوتی</summary><p class="hint">متن فایل به کادر اضافه می‌شود. متن تبدیل‌شده از صوت را پیش از تحلیل مرور کنید.</p><label>فایل متنی (.txt، .md، .csv)<input id="doc" type="file" accept=".txt,.md,.csv,text/plain,text/markdown,text/csv"></label><label>فایل صوتی، حداکثر ۵ مگابایت<input id="audiofile" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.webm,.flac,.mp4,.mpeg,.mpga"></label><audio id="audio" controls preload="metadata" hidden></audio><div id="audio-options" hidden><div id="audio-online" hidden><label class="audio-consent"><input type="checkbox" id="audio-consent"> با ارسال این فایل به OpenAI برای تبدیل به متن موافقم.</label><button type="button" id="transcribe" disabled>تبدیل آنلاین صوت</button></div><div class="actions"><button type="button" id="transcribe-local">تبدیل صوت به متن روی دستگاه</button></div><p class="hint">برای فایل تا ۳ دقیقه. بارگیری اولیهٔ مدل حدود ۳۲۵ مگابایت است. صوت روی دستگاه پردازش می‌شود.</p></div><p role="status" id="fileStatus"></p></details>
 <button type="submit" class="primary">دریافت اولین اقدام پیشنهادی</button><p id="message" role="status"></p></form>
-<section id="result" hidden aria-labelledby="outtitle"><h2 id="outtitle" tabindex="-1">۲. پاسخ اولیهٔ شما</h2><p class="hint">پیشنهاد اولیه است؛ پیش از اجرا با شواهد خود بررسی‌اش کنید.</p><div id="output"></div><div class="actions"><button type="button" class="primary" id="download">دانلود گزارش</button><button type="button" id="print">چاپ یا ذخیره PDF</button></div></section>
+<section id="result" hidden aria-labelledby="outtitle"><h2 id="outtitle" tabindex="-1">۲. پاسخ اولیهٔ شما</h2><p class="hint">پیشنهاد اولیه است؛ پیش از اجرا با شواهد خود بررسی‌اش کنید.</p><div id="output"></div><div class="actions"><button type="button" class="primary" id="download">دانلود گزارش</button><button type="button" id="print">چاپ یا ذخیره PDF</button></div><aside id="hb-followup" hidden aria-labelledby="hb-followup-title">
+<h3 id="hb-followup-title">این اقدام را هفتهٔ بعد بازبینی کنید</h3>
+<p>فقط موضوع آماده، تاریخ و وضعیت روی همین مرورگر می‌ماند؛ متن پرونده، فایل و گزارش ذخیره نمی‌شوند.</p>
+<div class="actions"><button type="button" id="hb-followup-save">ذخیرهٔ پیگیری روی همین دستگاه</button></div>
+<p id="hb-followup-msg" role="status"></p></aside></section>
 <section class="contact"><h2>مداخلهٔ اختصاصی</h2><div class="actions direct-intervention" aria-label="راه‌های تماس مستقیم">
       <a href="tel:+989122153235">تماس: <bdi dir="ltr">۰۹۱۲ ۲۱۵ ۳۲۳۵</bdi></a>
       <a href="mailto:hasanboudlaie@gmail.com">ایمیل: <bdi dir="ltr">hasanboudlaie@gmail.com</bdi></a>
     </div><div class="actions"><a href="../management-tools/try/?tool=general&amp;intent=consulting#request">درخواست مشاوره</a><a href="../management-tools/try/?tool=general&amp;intent=coaching#request">درخواست کوچینگ</a><a href="../management-tools/try/?tool=general&amp;intent=mentoring#request">درخواست منتورینگ</a></div></section>
-<noscript><p>برای ایجاد پاسخ اولیه، جاوااسکریپت مرورگر را فعال کنید.</p></noscript></main></html>
+<noscript><p>برای ایجاد پاسخ اولیه، جاوااسکریپت مرورگر را فعال کنید.</p></noscript></main><script>
+document.addEventListener("DOMContentLoaded",()=>{
+ const by=id=>document.getElementById(id), key="hb-clinic-followup-v1", states=["pending","better","same","worse","unknown"];
+ const select=by("quick-task"), form=by("caseform"), out=by("result"), panel=by("hb-saved"), state=by("hb-saved-state"), note=by("hb-followup-msg");
+ const guide={pending:"همان معیاری را که در برنامه آمده، قبل و بعد ثبت کنید.",better:"قبل از گسترش، ببینید بهبود در یک دورهٔ مشابه هم تکرار می‌شود یا نه.",same:"یک مانع مشخص را پیدا کنید و در آزمون بعدی فقط یک عامل را تغییر دهید.",worse:"اقدام را گسترش ندهید؛ شرایط اجرا و هزینه‌های ناخواسته را بررسی کنید.",unknown:"نتیجه‌گیری نکنید؛ ابتدا دادهٔ قابل‌مقایسه جمع کنید."};
+ const getTask=id=>window.HB_QUICK_TASKS?.get(id);
+ const read=()=>{try{const x=JSON.parse(localStorage.getItem(key));return x&&getTask(x.task)&&states.includes(x.state)&&Number.isSafeInteger(x.review)&&Number.isFinite(new Date(x.review).getTime())?x:null;}catch{return null;}};
+ const write=x=>{try{if(x)localStorage.setItem(key,JSON.stringify(x));else localStorage.removeItem(key);return true;}catch{return false;}};
+ let resultTask=null;
+ const show=()=>{const x=read();panel.hidden=!x;if(!x)return;
+   const name=Array.from(select.options).find(o=>o.value===x.task)?.textContent;
+   by("hb-saved-summary").textContent=name+" | تاریخ بازبینی: "+new Intl.DateTimeFormat("fa-IR",{dateStyle:"medium"}).format(new Date(x.review));
+   state.value=x.state;by("hb-saved-guide").textContent=guide[x.state];
+ };
+ form.addEventListener("submit",()=>{
+   const candidate=select.value;
+   resultTask=!out.hidden&&getTask(candidate)?candidate:null;
+   by("hb-followup").hidden=!resultTask;
+   note.textContent="";
+   const x=read();const btn=by("hb-followup-save");
+   btn.disabled=!!resultTask&&x?.task===resultTask;
+   btn.textContent=btn.disabled?"این اقدام برای بازبینی ذخیره شده است":x?"جایگزینی پیگیری قبلی روی این دستگاه":"ذخیرهٔ پیگیری روی همین دستگاه";
+ });
+ by("hb-followup-save").onclick=()=>{
+   if(!getTask(resultTask)||out.hidden)return;
+   const date=new Date();date.setDate(date.getDate()+7);date.setHours(12,0,0,0);
+   if(!write({task:resultTask,review:date.getTime(),state:"pending"})){note.textContent="مرورگر اجازهٔ ذخیره نداد. از دانلود گزارش استفاده کنید.";return;}
+   show();note.textContent="ثبت شد. برای بازبینی، دوباره همین صفحه را در همین مرورگر باز کنید.";
+   const b=by("hb-followup-save");b.disabled=true;b.textContent="این اقدام برای بازبینی ذخیره شده است";
+ };
+ state.onchange=()=>{const x=read();if(!x||!states.includes(state.value))return;
+   if(!write({...x,state:state.value})){by("hb-saved-msg").textContent="وضعیت ذخیره نشد.";show();return;}
+   by("hb-saved-msg").textContent="وضعیت روی همین دستگاه ثبت شد.";show();
+ };
+ by("hb-saved-review").onclick=()=>{const x=read();if(!x)return;
+   const typed=by("problem").value.trim();
+   if(typed&&!Array.from(select.options).some(o=>getTask(o.value)?.example===typed)){by("hb-saved-msg").textContent="متن جاری پاک نمی‌شود. ابتدا متن خود را کپی یا پاک کنید، بعد اقدام قبلی را باز کنید.";return;}
+   by("problem").value="";select.value=x.task;select.dispatchEvent(new Event("change",{bubbles:true}));form.requestSubmit();
+ };
+ by("hb-saved-delete").onclick=()=>{if(!write(null)){by("hb-saved-msg").textContent="حذف انجام نشد.";return;}show();select.focus();const b=by("hb-followup-save");b.disabled=false;b.textContent="ذخیرهٔ پیگیری روی همین دستگاه";note.textContent="پیگیری محلی حذف شد.";};
+ show();
+});
+</script></html>
