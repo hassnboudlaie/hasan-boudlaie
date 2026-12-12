@@ -3,14 +3,14 @@
 window.CeoDecisionRoom = (() => {
   const fa = new Intl.NumberFormat('fa-IR');
   const number = value => fa.format(value);
-  const icons = ['♟', '♞', '♚'];
-  const labels = ['گشایش', 'وسط‌بازی', 'پایان‌بازی'];
+  const icons = ['۱', '۲', '۳'];
+
   function mark(symbol) {
     const icon = node('span', 'game-mark', symbol);
     icon.setAttribute('aria-hidden', 'true');
     return icon;
   }
-  function legend() {
+  function legend(labels) {
     const list = node('ul', 'command-legend');
     labels.forEach((label, i) => {
       const item = node('li');
@@ -54,13 +54,14 @@ window.CeoDecisionRoom = (() => {
 
   function mount(root, day, { onComplete, getSaved, canPersist, onMode }) {
     const { game } = day;
+    const labels = game.rounds;
     let mode = '';
     let round = -1;
     let run;
 
     function steps(current) {
       const timeline = node('ol', 'game-steps');
-      timeline.setAttribute('aria-label', 'مراحل بازی');
+      timeline.setAttribute('aria-label', 'مراحل تصمیم');
       labels.forEach((name, i) => {
         const step = node('li');
         step.append(mark(icons[i]), document.createTextNode(name));
@@ -84,7 +85,7 @@ window.CeoDecisionRoom = (() => {
       document.body.classList.add('in-game');
       const exit = button('بازگشت به خانه', 'exit-game', () => {
         root.hidden = true;
-        document.getElementById('start').textContent = evaluate(day,getSaved()) ? 'مرور نتیجه  ←' : 'شروع بازی  ←';
+        document.getElementById('start').textContent = evaluate(day,getSaved()) ? 'مرور نتیجه  ←' : 'بررسی مسئله  ←';
         document.body.classList.remove('in-game');
         document.getElementById('start').focus();
       });
@@ -95,9 +96,8 @@ window.CeoDecisionRoom = (() => {
 
     function roundHeader(box, title) {
       const meta = node('p', 'game-meta');
-      meta.append(mark(icons[round]), node('time', '', game.times[round]));
-      if (mode === 'watch') meta.append(node('span', 'game-pill', 'مسیر نمونه · بدون XP'));
-      if (mode === 'replay') meta.append(node('span', 'game-pill', 'دور تمرینی'));
+      meta.append(node('time', '', game.times[round]));
+      if (mode === 'replay') meta.append(node('span', 'game-pill', 'بررسی گزینهٔ دیگر'));
       const heading = node('h2', '', title);
       box.append(meta, heading);
       return heading;
@@ -121,11 +121,11 @@ window.CeoDecisionRoom = (() => {
     function firstDecision() {
       const box = node('div');
       const heading = roundHeader(box, game.question);
-      box.append(node('p','game-lead',day.hook));
+
       const facts = node('ul', 'game-facts');
       game.brief.forEach(fact => facts.append(node('li', '', fact)));
       box.append(facts, options(game.moves.map((move, i) => ({
-        title: move.title, detail: move.style
+        title: move.title
       })), i => {
         run.move = i;
         round = 1;
@@ -138,8 +138,8 @@ window.CeoDecisionRoom = (() => {
       const box = node('div');
       const heading = roundHeader(box, game.allocationTitle);
       const firstMove = game.moves[run.move];
-      box.append(node('p', 'game-helper', 'مهره‌ها را روی خانه‌ها بکشید یا ＋ را بزنید.'));
-      box.insertBefore(node('p','opening-effect', (firstMove.style || 'گشایش') + ' · ' + firstMove.effect), box.querySelector('.game-helper'));
+      box.append(node('p', 'game-helper', 'برای تخصیص نیرو، نماد فرد را بکشید یا ＋ را بزنید.'));
+      box.insertBefore(node('p','opening-effect', firstMove.effect), box.querySelector('.game-helper'));
       const position = node('p','position');
       position.setAttribute('role','status');
       let selectedToken = null;
@@ -148,16 +148,16 @@ window.CeoDecisionRoom = (() => {
       const bannerText = node('strong');
       bannerText.setAttribute('role', 'status');
       const tokens = node('div', 'game-tokens');
-      tokens.setAttribute('aria-label', 'مهره‌های تیم');
+      tokens.setAttribute('aria-label', 'اعضای تیم');
       const pool = Array.from({ length: game.budget }, (_, i) => {
         function select() {
           selectedToken = selectedToken === i ? null : i;
           refresh();
         }
-        const token = button('♟', 'game-token', event => {
+        const token = button('●', 'game-token', event => {
           if (event.detail === 0) select();
         });
-        token.setAttribute('aria-label', 'مهرهٔ ' + number(i + 1));
+        token.setAttribute('aria-label', 'عضو تیم ' + number(i + 1));
         token.addEventListener('pointerdown', event => {
           if (!event.isPrimary || event.button !== 0) return;
           drag = { id:event.pointerId, x:event.clientX, y:event.clientY, moved:false, ghost:null };
@@ -168,7 +168,7 @@ window.CeoDecisionRoom = (() => {
           if (!drag.moved && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 8) return;
           if (!drag.moved) {
             drag.moved = true;
-            drag.ghost = node('span', 'game-token-ghost', '♟');
+            drag.ghost = node('span', 'game-token-ghost', '●');
             document.body.append(drag.ghost);
           }
           drag.ghost.style.transform = `translate(${event.clientX - 18}px,${event.clientY - 18}px)`;
@@ -195,20 +195,20 @@ window.CeoDecisionRoom = (() => {
       });
       banner.append(bannerText, tokens);
       const grid = node('div', 'game-grid');
-      grid.setAttribute('aria-label', 'خانه‌های صفحهٔ فرمان');
+      grid.setAttribute('aria-label', 'تقسیم کار');
       const controls = [];
-      const next = button('ثبت چیدمان', 'game-primary', () => {
+      const next = button('تأیید تقسیم کار', 'game-primary', () => {
         round = 2;
         eventUpdate();
       });
-      const back = button('بازبینی حرکت اول', 'game-secondary', () => {
+      const back = button('تغییر اولویت', 'game-secondary', () => {
         round = 0;
         firstDecision();
       });
 
       function refresh() {
         const remaining = game.budget - run.assignment.reduce((total, count) => total + count, 0);
-        bannerText.textContent = remaining ? number(remaining) + ' ' + game.unit + ' آزاد' : 'تیم چیده شد';
+        bannerText.textContent = remaining ? number(remaining) + ' ' + game.unit + ' آزاد' : 'تقسیم کار کامل شد';
         pool.forEach((token, i) => {
           token.disabled = i >= remaining;
           token.setAttribute('aria-pressed', String(i === selectedToken && !token.disabled));
@@ -216,11 +216,11 @@ window.CeoDecisionRoom = (() => {
         next.disabled = remaining !== 0;
         const exposed = game.levers.filter((lever, i) =>
           run.assignment[i] + Number(lever.id === firstMove.boost) < lever.target);
-        position.textContent = exposed.length ? 'خانه‌های آسیب‌پذیر · ' + exposed.map(lever => lever.title).join('، ') : '✓ پوزیسیون متعادل · همهٔ خانه‌ها پوشش دارند';
+        position.textContent = exposed.length ? 'نیاز به نیروی بیشتر · ' + exposed.map(lever => lever.title).join('، ') : '✓ همهٔ بخش‌ها نیروی کافی دارند';
         controls.forEach(({ down, up, value, card, target }, i) => {
           const count = run.assignment[i];
           const covered = Math.min(game.levers[i].target, count + Number(game.levers[i].id === firstMove.boost));
-          value.textContent = '♟'.repeat(count) || '○';
+          value.textContent = number(count) + ' نفر';
           value.setAttribute('aria-label', number(count) + ' ' + game.unit);
           controls[i].coverage.textContent = 'پوشش ' + number(covered) + ' از ' + number(game.levers[i].target);
           down.disabled = count === 0;
@@ -239,7 +239,7 @@ window.CeoDecisionRoom = (() => {
         head.append(target);
         description.append(head);
         card.title = lever.action;
-        if (firstMove.boost === lever.id) description.append(node('p', '', '◈ یک پوشش از حرکت اول'));
+        if (firstMove.boost === lever.id) description.append(node('p', '', 'معادل یک نفر کار انجام شده'));
         const counter = node('div', 'game-counter');
         const assigned = node('div', 'game-assigned');
         const value = node('output');
@@ -291,14 +291,14 @@ window.CeoDecisionRoom = (() => {
       if (missing === 1) {
         const sources = game.levers.flatMap((lever, i) =>
           i !== signalIndex && run.assignment[i] ? [{lever, i}] : []);
-        const adjust = button('یک مهره جابه‌جا کنید', 'game-secondary', () => {
+        const adjust = button('انتقال یک نفر به این بخش', 'game-secondary', () => {
           lines.replaceChildren(node('p','game-helper','برای تقویت ' + signal.title + ' از کجا نیرو می‌گیرید؟'));
           sources.forEach(({lever, i}) => {
             const safe = run.assignment[i] + Number(game.moves[run.move].boost === lever.id) > lever.target;
             lines.append(button(lever.title + (safe ? ' · نیروی مازاد' : ' · کاهش پوشش'), 'game-secondary', () => {
               run.assignment[i]--;
               run.assignment[signalIndex]++;
-              status.textContent = '✓ ' + signal.title + ' تقویت شد. ' + (safe ? 'پوشش سایر خانه‌ها حفظ شد.' : lever.title + ' ضعیف‌تر شد.');
+              status.textContent = '✓ ' + signal.title + ' تقویت شد. ' + (safe ? 'بخش‌های دیگر همچنان نیروی کافی دارند.' : lever.title + ' ضعیف‌تر شد.');
               lines.replaceChildren(button('لغو جابه‌جایی', 'game-secondary', () => {
                 run.assignment[i]++;
                 run.assignment[signalIndex]--;
@@ -306,7 +306,7 @@ window.CeoDecisionRoom = (() => {
               }));
             }));
           });
-          lines.append(button('حفظ چیدمان', 'game-secondary', () => lines.replaceChildren(adjust)));
+          lines.append(button('حفظ تقسیم کار', 'game-secondary', () => lines.replaceChildren(adjust)));
         });
         lines.append(adjust);
         box.append(lines);
@@ -327,14 +327,14 @@ window.CeoDecisionRoom = (() => {
       if (!outcome) return;
       const box = node('div');
       const title = node('div', 'game-results-title');
-      const heading = node('h2', '', 'نتیجهٔ بازی');
+      const heading = node('h2', '', 'پیامد تصمیم شما');
       title.append(heading, node('strong', 'game-total', number(outcome.total) + ' از ۱۰۰'));
       const baseline = evaluate(day, scored);
-      const earned = outcome.total >= game.badge.threshold;
-      const label = mode === 'watch' ? 'نتیجهٔ مسیر نمونه · بدون XP'
-        : mode === 'replay' && baseline ? 'دور تمرینی · رکورد شما ' + number(baseline.total) + ' از ۱۰۰ است.'
-        : earned ? 'نشان «' + game.badge.title + '» · ۵ امتیاز اضافه' : 'تلاش اول ثبت شد.';
-      box.append(title, node('p', 'game-result-mode', label + (mode !== 'watch' && !canPersist() ? ' ذخیرهٔ این مرورگر در دسترس نیست.' : '')));
+      box.append(title);
+      if (mode === 'replay' && baseline) {
+        box.append(node('p','game-result-mode','نتیجهٔ تصمیم اولیه · ' + number(baseline.total) + ' از ۱۰۰'));
+      }
+      if (!canPersist()) box.append(node('p','game-helper','نتیجه در این مرورگر ذخیره نشد.'));
 
       const scores = node('div', 'game-scores');
       labels.forEach((name, i) => {
@@ -342,7 +342,7 @@ window.CeoDecisionRoom = (() => {
         card.append(node('h3', '', name), node('strong', '', number(outcome.parts[i]) + ' از ' + number([30, 40, 30][i])));
         scores.append(card);
       });
-      box.append(scores);
+
       const explanation = node('div', 'game-evidence');
       explanation.append(node('p', '', day.options[result.move].why), node('p', '', day.options[result.move].next));
 
@@ -356,21 +356,21 @@ window.CeoDecisionRoom = (() => {
         impact.append(row);
       });
       const outcomeCopy = outcome.gap ? outcome.gap.effect : game.update.choices[result.response].effect;
-      box.append(node('p', 'game-outcome', outcomeCopy));
+      box.append(node('strong','selected-action',game.update.choices[result.response].title),node('p', 'game-outcome', outcomeCopy));
       if (outcome.gap) box.append(node('p', 'game-helper', '−' + number(outcome.gap.penalty) + ' امتیاز از پوشش ناکافی'));
       if (game.aftershock && mode !== 'watch') box.append(CeoToday.mount(day, node, button, true));
       const rule = node('details', 'game-rule');
-      rule.append(node('summary', '', 'مرور حرکت‌ها'),
+      rule.append(node('summary', '', 'تحلیل تصمیم'),
         node('p', '', 'تصمیم نخست: ' + game.moves[result.move].title + ' · واکنش نهایی: ' + game.update.choices[result.response].title),
         node('p', '', '۳۰ امتیاز برای تصمیم نخست، ۴۰ برای پوشش مأموریت‌ها و ۳۰ برای واکنش نهایی. اگر مأموریت لازم برای اجرای واکنش آماده نباشد، بخشی از امتیاز واکنش کم می‌شود.'));
-      rule.append(explanation, impact, node('p', '', day.reflection));
+      rule.append(scores, explanation, impact, node('p', '', day.reflection));
       rule.append(node('p','',day.trap),node('p','',day.takeaway));
       box.append(rule);
 
       const actions = node('div', 'game-handoff');
-      actions.append(button(mode === 'watch' ? 'حالا فرمان را بگیر' : 'بازی دوباره', 'game-secondary', () => start('play')));
+      actions.append(button('بازبینی از ابتدا', 'game-secondary', () => start('play')));
       if (mode !== 'watch') {
-        actions.append(button('یک حرکت را عوض کن', 'game-secondary', () => {
+        actions.append(button('تغییر تصمیم نهایی', 'game-secondary', () => {
           mode = 'replay';
           run = {...result, assignment:[...result.assignment]};
           round = 2;
@@ -381,46 +381,12 @@ window.CeoDecisionRoom = (() => {
       paint(box, heading, !restored);
     }
 
-    function watchStep() {
-      const box = node('div');
-      const move = game.moves[run.move];
-      const response = game.update.choices[run.response];
-      const heading = roundHeader(box, [move.title, game.allocationTitle, response.title][round]);
-      if (round === 1) {
-        const lineup = node('div', 'watch-lineup');
-        game.levers.forEach((lever, i) => {
-          const item = node('div');
-          item.append(node('strong', '', lever.title), node('span', 'lineup-count', number(run.assignment[i]) + ' ' + game.unit));
-          lineup.append(item);
-        });
-        box.append(lineup);
-      } else {
-        box.append(node('p', 'game-lead', round === 0 ? move.effect : game.update.story));
-      }
-      const actions = node('div', 'game-handoff');
-      actions.append(button(round === 2 ? 'دیدن پیامد' : 'نمای بعد', 'game-primary', () => {
-        round++;
-        if (round === 3) summary(run);
-        else watchStep();
-      }));
-      box.append(actions);
-      paint(box, heading);
-    }
-
     function start(intent) {
       mode = intent === 'play' && evaluate(day, getSaved()) ? 'replay' : intent;
       onMode(mode);
       round = 0;
       run = { move: null, response: null, assignment: game.levers.map(() => 0) };
-      if (mode === 'watch') {
-        run.move = day.options.findIndex(option => option.grade === 15);
-        const boost = game.moves[run.move].boost;
-        run.assignment = game.levers.map(lever => lever.target - Number(lever.id === boost));
-        run.response = game.update.choices.findIndex(choice => choice.score === 30);
-        watchStep();
-      } else {
-        firstDecision();
-      }
+      firstDecision();
     }
 
     function home() {
@@ -430,10 +396,10 @@ window.CeoDecisionRoom = (() => {
       if (evaluate(day, saved)) {
         round = 3;
         summary(saved, saved, true);
-        document.getElementById('start').textContent = 'بازی دوباره  ←';
+        document.getElementById('start').textContent = 'مرور نتیجه  ←';
         return;
       }
-      document.getElementById('start').textContent = 'شروع بازی  ←';
+      document.getElementById('start').textContent = 'بررسی مسئله  ←';
       root.replaceChildren();
       root.hidden = true;
       document.body.classList.remove('in-game');

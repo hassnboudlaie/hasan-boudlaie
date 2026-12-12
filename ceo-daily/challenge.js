@@ -71,13 +71,8 @@ function renderProgress() {
     return outcome && outcome.total >= day.game.badge.threshold;
   };
   write('xp', fa(completed.reduce((total, day) => total + 10 + day.options[answerFor(day).choice].grade + (wonBadge(day) ? 5 : 0), 0)));
-  const caseBadge = wonBadge(active) ? 'نشان ' + active.game.badge.title : '';
-  const badge = streak >= 30 ? 'نشان سی روز پیاپی' : streak >= 7 ? 'نشان هفت روز پیاپی'
-    : completed.length >= 3 ? 'نشان تصمیم‌گیر' : caseBadge || (completed.length ? 'نشان اولین تصمیم' : '');
-  write('badge', badge);
-  by('badge').hidden = !badge;
-  write('milestone', completed.length >= 3 ? '' : `${fa(3 - completed.length)} تمرین تا نشان تصمیم‌گیر`);
-  by('milestone').hidden = completed.length >= 3;
+  by('badge').hidden = true;
+  by('milestone').hidden = true;
 }
 
 function renderChoice(i, interactive) {
@@ -194,10 +189,10 @@ function show(days) {
     library.append(by('archive'), by('settings'));
     by('menu').onclick = () => library.showModal();
     by('close').onclick = () => library.close();
-    write('start', 'شروع بازی  ←');
-    write('watch', 'نمونهٔ بازی');
+    write('start', 'بررسی مسئله  ←');
+    by('watch').hidden = true;
     by('edition').hidden = true;
-    by('hero-steps').append(CeoDecisionRoom.legend());
+    by('hero-steps').append(CeoDecisionRoom.legend(active.game.rounds));
     by('hero-steps').hidden = false;
     room = CeoDecisionRoom.mount(by('decision-room'), active, {
       getSaved: () => answerFor(active)?.game,

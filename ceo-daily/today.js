@@ -50,7 +50,7 @@ window.CeoToday = (() => {
   function mount(day, node, button, canSave) {
     const mission = day.game.aftershock;
     const panel = node('section', 'game-today');
-    panel.append(node('h3', '', '🎯 مأموریت امروز'), node('p', '', mission.question));
+    panel.append(node('h3', '', 'اقدام امروز شما'), node('p', '', mission.question));
     const actions = node('div', 'today-actions');
     const calendar = node('div', 'today-calendar');
     calendar.hidden = true;

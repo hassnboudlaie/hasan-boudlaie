@@ -208,3 +208,14 @@ footer[hidden]{display:none}footer a{font-weight:700}#return-copy{margin:0}
 .repair button{font-size:14px;margin:3px}
 .game-today{padding:9px}
 @media(max-width:370px){.game-steps li{font-size:12px}.game-grid .game-drop{font-size:13px}.game-assigned small{font-size:9px}.game-handoff{gap:4px}.game-handoff button{padding-inline:6px}}
+.game-enabled #watch[hidden]{display:none!important}
+.game-enabled .hero-copy{padding-bottom:22px}
+.game-enabled .game-mark{font:700 13px Vazirmatn;border:1px solid #d5b77b80;border-radius:50%;width:21px;height:21px}
+.game-enabled .game-token,.game-token-ghost,.game-assigned output{font:700 16px Vazirmatn;letter-spacing:0}
+.game-results-title{margin-bottom:10px}
+.game-total{font-size:17px}
+.selected-action{display:block;color:#ffdfa8;margin-bottom:8px}
+.game-token,.game-token-ghost{position:relative;font-size:0!important}
+.game-token-ghost{position:fixed}
+.game-token::before,.game-token-ghost::before,.game-token::after,.game-token-ghost::after{content:'';position:absolute;background:currentColor;top:22%;width:9px;height:9px;border-radius:50%}
+.game-token::after,.game-token-ghost::after{top:48%;width:17px;height:10px;border-radius:9px 9px 3px 3px}
