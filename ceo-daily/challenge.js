@@ -208,27 +208,30 @@ function show(days) {
     library.append(by('archive'), by('settings'));
     by('menu').onclick = () => library.showModal();
     by('close').onclick = () => library.close();
-    write('start', 'بررسی مسئله  ←');
-    by('watch').hidden = true;
-    by('edition').hidden = true;
-    by('hero-steps').append(CeoDecisionRoom.legend(active.game.rounds));
-    by('hero-steps').hidden = false;
-    room = CeoDecisionRoom.mount(by('decision-room'), active, {
-      getSaved: () => answerFor(active)?.game,
-      canPersist: () => !ephemeral,
-      onMode: mode => {
-        watching = mode === 'watch';
-        by('watch').setAttribute('aria-pressed', String(watching));
-      },
-      onComplete: run => {
-        const answer = recordAnswer(run.move, run);
-        renderProgress();
-        by('footer').hidden = false;
-        return answer?.game;
-      }
-    });
-    if (answerFor(active)?.game) by('footer').hidden = false;
-    if (active.id === 1 && active.revision === 2) quickCase();
+    if (active.id === 1 && active.revision === 2) {
+      room = quickCase();
+    } else {
+      write('start', 'بررسی مسئله  ←');
+      by('watch').hidden = true;
+      by('edition').hidden = true;
+      by('hero-steps').append(CeoDecisionRoom.legend(active.game.rounds));
+      by('hero-steps').hidden = false;
+      room = CeoDecisionRoom.mount(by('decision-room'), active, {
+        getSaved: () => answerFor(active)?.game,
+        canPersist: () => !ephemeral,
+        onMode: mode => {
+          watching = mode === 'watch';
+          by('watch').setAttribute('aria-pressed', String(watching));
+        },
+        onComplete: run => {
+          const answer = recordAnswer(run.move, run);
+          renderProgress();
+          by('footer').hidden = false;
+          return answer?.game;
+        }
+      });
+      if (answerFor(active)?.game) by('footer').hidden = false;
+    }
   }
   prepareShift();
   by('app').hidden = false;
@@ -326,8 +329,8 @@ function quickCase() {
   panel.innerHTML = `
     <div class="quick-photo"><span>روز ۱　·　۸:۱۰ صبح</span><h1>«پس حقوق فردا چی؟»</h1></div>
     <div class="quick-body">
-      <p>برق کارخانه رفته. مدیر فروش زنگ می‌زند. «برای تحویل فردا باید امروز ۶ میلیارد به کارخانهٔ همکار بدهیم. دیر برسیم، ۲ میلیارد جریمه می‌شویم.»</p>
-      <div class="cash-line"><span>موجودی <b>۱۲</b></span><span>حقوق فردا <b>۱۰</b></span><small>میلیارد تومان</small></div>
+      <p class="story">برق کارخانه رفته. مدیر فروش زنگ می‌زند. «برای تحویل فردا باید امروز ۶ میلیارد به کارخانهٔ همکار بدهیم. اگر دیر برسیم، ماه بعد ۲ میلیارد جریمه می‌دهیم.»</p>
+      <div class="cash-line"><span>موجودی اول صبح <b>۱۲</b></span><span>حقوق فردا <b>۱۰</b></span><small>میلیارد تومان</small></div>
       <div class="cash-meter" aria-hidden="true"></div>
       <div class="quick-answer" aria-live="polite"></div>
       <div class="quick-options">
@@ -337,8 +340,13 @@ function quickCase() {
         <button>تحویل را دو روز عقب بیندازید</button>
       </div>
       <div class="quick-more" hidden>
+        <div class="delegation" hidden>
+          <p>تا ساعت ۹ یک کارشناس آزاد دارید. کدام کار را به او می‌سپارید؟</p>
+          <div class="person" aria-hidden="true">یک کارشناس</div>
+          <div class="tasks"></div>
+        </div>
+        <button class="team"></button>
         <button class="again">مقایسه با تصمیم دیگر</button>
-        <button class="team">بررسی بیشتر با تیم ←</button>
       </div>
     </div>`;
   const hero = document.querySelector('.hero');
@@ -350,21 +358,48 @@ function quickCase() {
   const output = panel.querySelector('.quick-answer');
   const more = panel.querySelector('.quick-more');
   const meter = panel.querySelector('.cash-meter');
+  const team = panel.querySelector('.team');
+  const delegation = panel.querySelector('.delegation');
+  const tasks = panel.querySelector('.tasks');
+  const story = panel.querySelector('.story');
+  const followUps = [
+    {label:'چطور کسری حقوق را جبران کنیم؟', tasks:[
+      ['پیگیری اعتبار بانکی',10,'حقوق تأمین شد','بانک ۴ میلیارد واریز کرد. هزینهٔ اعتبار ۹۰۰ میلیون تومان است که ماه بعد می‌پردازید.'],
+      ['پیگیری تسویهٔ مشتری',6,'۴ میلیارد کسری باقی ماند','مشتری بعد از تحویل تسویه می‌کند. برای حقوق فردا دیر است.']
+    ]},
+    {label:'قبل از پرداخت چه چیزی را بررسی کنیم؟', tasks:[
+      ['تأیید واریز با خزانه',10,'واریز تأیید شد','۴ میلیارد رسید. بعد از پرداخت ۶ میلیارد به همکار، ۱۰ میلیارد برای حقوق می‌ماند.'],
+      ['هماهنگی ارسال با کارخانه',12,'ارسال آماده است، واریز هنوز تأیید نشده','فعلاً پرداخت را نگه دارید. اگر ۶ میلیارد را پیش از وصول بفرستید، ۴ میلیارد برای حقوق کم می‌آید.']
+    ]},
+    {label:'چطور جریمه را کم کنیم؟', tasks:[
+      ['مذاکره برای مهلت کتبی',12,'مشتری با تمدید موافقت کرد','در برابر ۸۰۰ میلیون تومان تخفیف در تسویهٔ ماه بعد، جریمه حذف شد. ۱٫۲ میلیارد کمتر هزینه می‌کنید.'],
+      ['تنظیم برنامهٔ تحویل جدید',12,'تاریخ جدید مشخص شد','بدون موافقت کتبی مشتری، جریمهٔ ۲ میلیاردی ماه بعد همچنان برقرار است.']
+    ]}
+  ];
   const paths = [
-    [6, '۴ میلیارد برای حقوق کم آمد', 'سفارش به‌موقع می‌رسد. تا فردا پول دیگری وارد حساب نمی‌شود. قبل از پرداخت، منبع جبران کسری را قطعی کنید.'],
-    [10, 'حقوق و تحویل هر دو تأمین شد', 'مشتری پذیرفت در برابر ۶۰۰ میلیون تخفیف، امروز ۴ میلیارد واریز کند. بعد از واریز، ۶ میلیارد بپردازید.'],
+    [6, '۴ میلیارد برای حقوق کم آمد', '۶ میلیارد پرداخت شد. تحویل به‌موقع است، اما برای حقوق فردا فقط ۶ میلیارد دارید.'],
+    [10, 'به شرط وصول، حقوق محفوظ است', 'مشتری پذیرفت در برابر ۶۰۰ میلیون تخفیف، امروز ۴ میلیارد واریز کند. بعد از واریز، ۶ میلیارد بپردازید.'],
     [12, 'حقوق محفوظ ماند، تحویل عقب افتاد', 'مشتری طبق قرارداد ۲ میلیارد جریمه می‌گیرد. قبل از پذیرش جریمه، برای پیش‌پرداخت مذاکره کنید.']
   ];
   function reset() {
+    story.hidden = false;
+    delegation.hidden = true;
     output.replaceChildren();
     meter.style.setProperty('--balance', '100%');
     options.hidden = false;
     more.hidden = true;
   }
   let selected = 0;
-  function showResult(index) {
+  function showResult(index, report) {
     selected = index;
-    const [cash, title, detail] = paths[index];
+    const [cash, title, detail] = report || paths[index];
+    story.hidden = true;
+    delegation.hidden = true;
+    team.classList.toggle('back', Boolean(report));
+    team.textContent = report ? 'بازگشت به تصمیم من' : followUps[index].label;
+    team.onclick = report ? () => showResult(index) : openTeam;
+    const decision = document.createElement('small');
+    decision.textContent = 'تصمیم شما · ' + options.querySelectorAll('button')[index].textContent;
     options.hidden = true;
     more.hidden = false;
     meter.style.setProperty('--balance', cash / 12 * 100 + '%');
@@ -372,10 +407,10 @@ function quickCase() {
     heading.textContent = title;
     heading.tabIndex = -1;
     const balance = document.createElement('strong');
-    balance.textContent = 'ماندهٔ امروز · ' + fa(cash) + ' میلیارد تومان';
+    balance.textContent = (index === 1 && !report ? 'مانده پس از وصول و پرداخت · ' : 'ماندهٔ امروز · ') + fa(cash) + ' میلیارد تومان';
     const note = document.createElement('p');
     note.textContent = detail;
-    output.replaceChildren(balance, heading, note);
+    output.replaceChildren(decision, heading, balance, note);
     heading.focus({preventScroll:true});
   }
   options.querySelectorAll('button').forEach((control, index) => {
@@ -389,21 +424,51 @@ function quickCase() {
     reset();
     options.querySelector('h2').focus({preventScroll:true});
   };
-  panel.querySelector('.team').onclick = () => {
-    panel.hidden = true;
-    room.staff([1,2,4][selected]);
-  };
-  board.addEventListener('click', event => {
-    if (event.target.closest('.exit-game')) {
-      panel.hidden = false;
-      panel.querySelector('.again').focus();
+  function openTeam() {
+    delegation.hidden = false;
+    team.classList.add('back');
+    team.textContent = 'بازگشت به تصمیم من';
+    team.onclick = () => showResult(selected);
+    tasks.replaceChildren();
+    for (const [label, ...report] of followUps[selected].tasks) {
+      const task = document.createElement('button');
+      task.textContent = label;
+      task.onclick = () => showResult(selected, report);
+      tasks.append(task);
     }
-  });
-  by('confirm-clear').addEventListener('click', () => {
-    panel.hidden = false;
-    reset();
-  });
+    tasks.firstElementChild.focus({preventScroll:true});
+    delegation.scrollIntoView({block:'nearest'});
+  }
+  const person = panel.querySelector('.person');
+  let target;
+  person.onpointerdown = event => {
+    if (!event.isPrimary) return;
+    person.setPointerCapture(event.pointerId);
+    const origin = person.getBoundingClientRect();
+    person.onpointermove = move => {
+      person.style.transform = 'translate(' + (move.clientX-origin.left-origin.width/2) + 'px,' + (move.clientY-origin.top-origin.height/2) + 'px)';
+      target = [...tasks.children].find(task => {
+        const rect = task.getBoundingClientRect();
+        return move.clientX >= rect.left && move.clientX <= rect.right && move.clientY >= rect.top && move.clientY <= rect.bottom;
+      });
+      for (const task of tasks.children) task.classList.toggle('over', task === target);
+    };
+  };
+  function clearDrag() {
+    person.onpointermove = null;
+    person.style.transform = '';
+    for (const task of tasks.children) task.classList.remove('over');
+    target = null;
+  };
+  person.onlostpointercapture = clearDrag;
+  person.onpointercancel = clearDrag;
+  person.onpointerup = () => {
+    const task = target;
+    clearDrag();
+    task?.click();
+  };
   board.hidden = true;
   footer.hidden = true;
   document.body.classList.remove('in-game');
+  return {home:reset, enter:reset};
 }

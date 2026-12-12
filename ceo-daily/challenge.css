@@ -243,3 +243,15 @@ footer[hidden]{display:none}footer a{font-weight:700}#return-copy{margin:0}
 .quick-answer h2{margin-top:5px}
 @media(max-width:365px){.quick-body{padding:12px}.quick button{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.cash-meter:before{transition:none}}
+.quick .team,.quick .team:hover{background:#19483e;color:white;text-align:center;font-size:16px}
+.quick .again{background:transparent;color:#19483e;text-align:center;border:0;font-size:14px}
+.quick-answer small{display:block;color:#546861}
+.quick-answer strong{display:block;margin-bottom:6px}
+.quick-answer p,.delegation p{margin:6px 0;font-size:15px}
+.quick:has(.quick-options[hidden]) .quick-photo{height:105px}
+.quick .person{position:relative;z-index:1;display:table;background:#edd2a1;border-radius:20px;margin:6px auto 0;padding:7px 16px;touch-action:none;user-select:none;cursor:grab;font-size:14px}
+.tasks{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tasks button{font-size:14px;text-align:center;padding:6px}
+.tasks .over{background:#19483e;color:white}
+.quick .cash-line{flex-wrap:wrap}
+.quick .team.back{background:transparent;color:#19483e;border:1px solid #c5cfc4;font-size:14px}
