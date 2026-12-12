@@ -198,6 +198,19 @@ function renderBook(data) {
     diagram.setAttribute("aria-label", "اجزای تصمیم");
     for (const label of unit.visual) diagram.append(node("li", label));
     lesson.append(diagram);
+    if (unit.ref === "10.1") {
+      const axes = details("انعطاف کار: چه کسی تصمیم می‌گیرد؟");
+      axes.id = "trost-flexibility-authority";
+      const grid = node("dl");
+      for (const [label, body] of [
+        ["اختیار کارکنان", "ساعت و محل کار چقدر قابل انتخاب است؟ ثابت، محدود یا گسترده؟"],
+        ["مرجع تعیین قاعده", "چه کسی این میزان اختیار را تعیین می‌کند: مدیریت بالاتر، خود تیم یا کارکنان به‌صورت جمعی؟"],
+        ["مثال فرضی HB", "در دو شعبه کارکنان می‌توانند شیفت را جابه‌جا کنند. در اولی ستاد شرط‌ها را تعیین کرده؛ در دومی هر تیم، در چارچوب پوشش مشتری، قاعدهٔ خودش را می‌چیند. نتیجهٔ ظاهری مشابه است، ولی اختیار تعیین قاعده یکی نیست."]
+      ]) grid.append(node("dt", label), node("dd", body));
+      axes.append(grid, node("p", "در کاربرگ هم میزان اختیار و هم مرجع تعیین قاعده را بنویسید. یک محدودیت واقعی، مثل پوشش شیفت یا تحویل کار، و شاهدی برای بازبینی آن اضافه کنید."));
+      axes.append(node("p", "بازنمایی تألیفی HB از شکل ۱۰٫۲ تروست، صفحهٔ ۲۶۱ چاپی. انعطاف بیشتر لزوماً طرح مناسب‌تر نیست."));
+      lesson.append(axes);
+    }
     if (unit.ref === "9.2") {
       const axes = details("چهار تصمیم دربارهٔ حقوق پایه");
       axes.id = "trost-base-pay-axes";
