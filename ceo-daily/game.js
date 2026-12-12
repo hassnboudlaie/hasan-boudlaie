@@ -3,8 +3,8 @@
 window.CeoDecisionRoom = (() => {
   const fa = new Intl.NumberFormat('fa-IR');
   const number = value => fa.format(value);
-  const icons = ['♟', '◈', '⚡'];
-  const labels = ['حرکت اول', 'چیدمان مهره‌ها', 'کیش!'];
+  const icons = ['♟', '♞', '♚'];
+  const labels = ['گشایش', 'وسط‌بازی', 'پایان‌بازی'];
   function mark(symbol) {
     const icon = node('span', 'game-mark', symbol);
     icon.setAttribute('aria-hidden', 'true');
@@ -81,7 +81,15 @@ window.CeoDecisionRoom = (() => {
       const panel = node('div', 'game-screen');
       panel.append(box);
       root.hidden = false;
-      root.replaceChildren(steps(round), panel);
+      document.body.classList.add('in-game');
+      const exit = button('بازگشت به خانه', 'exit-game', () => {
+        root.hidden = true;
+        document.getElementById('start').textContent = evaluate(day,getSaved()) ? 'مرور نتیجه  ←' : 'شروع بازی  ←';
+        document.body.classList.remove('in-game');
+        document.getElementById('start').focus();
+      });
+      root.replaceChildren(steps(round), panel, exit);
+      document.getElementById('footer').hidden = round !== 3 || mode === 'watch';
       if (shouldFocus) focus(heading);
     }
 
@@ -113,10 +121,11 @@ window.CeoDecisionRoom = (() => {
     function firstDecision() {
       const box = node('div');
       const heading = roundHeader(box, game.question);
+      box.append(node('p','game-lead',day.hook));
       const facts = node('ul', 'game-facts');
       game.brief.forEach(fact => facts.append(node('li', '', fact)));
       box.append(facts, options(game.moves.map((move, i) => ({
-        title: move.title
+        title: move.title, detail: move.style
       })), i => {
         run.move = i;
         round = 1;
@@ -130,6 +139,9 @@ window.CeoDecisionRoom = (() => {
       const heading = roundHeader(box, game.allocationTitle);
       const firstMove = game.moves[run.move];
       box.append(node('p', 'game-helper', 'مهره‌ها را روی خانه‌ها بکشید یا ＋ را بزنید.'));
+      box.insertBefore(node('p','opening-effect', (firstMove.style || 'گشایش') + ' · ' + firstMove.effect), box.querySelector('.game-helper'));
+      const position = node('p','position');
+      position.setAttribute('role','status');
       let selectedToken = null;
       let drag = null;
       const banner = node('div', 'game-capacity');
@@ -142,7 +154,7 @@ window.CeoDecisionRoom = (() => {
           selectedToken = selectedToken === i ? null : i;
           refresh();
         }
-        const token = button('●', 'game-token', event => {
+        const token = button('♟', 'game-token', event => {
           if (event.detail === 0) select();
         });
         token.setAttribute('aria-label', 'مهرهٔ ' + number(i + 1));
@@ -156,7 +168,7 @@ window.CeoDecisionRoom = (() => {
           if (!drag.moved && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 8) return;
           if (!drag.moved) {
             drag.moved = true;
-            drag.ghost = node('span', 'game-token-ghost', '●');
+            drag.ghost = node('span', 'game-token-ghost', '♟');
             document.body.append(drag.ghost);
           }
           drag.ghost.style.transform = `translate(${event.clientX - 18}px,${event.clientY - 18}px)`;
@@ -202,10 +214,13 @@ window.CeoDecisionRoom = (() => {
           token.setAttribute('aria-pressed', String(i === selectedToken && !token.disabled));
         });
         next.disabled = remaining !== 0;
+        const exposed = game.levers.filter((lever, i) =>
+          run.assignment[i] + Number(lever.id === firstMove.boost) < lever.target);
+        position.textContent = exposed.length ? 'خانه‌های آسیب‌پذیر · ' + exposed.map(lever => lever.title).join('، ') : '✓ پوزیسیون متعادل · همهٔ خانه‌ها پوشش دارند';
         controls.forEach(({ down, up, value, card, target }, i) => {
           const count = run.assignment[i];
           const covered = Math.min(game.levers[i].target, count + Number(game.levers[i].id === firstMove.boost));
-          value.textContent = '●'.repeat(count) || '○';
+          value.textContent = '♟'.repeat(count) || '○';
           value.setAttribute('aria-label', number(count) + ' ' + game.unit);
           controls[i].coverage.textContent = 'پوشش ' + number(covered) + ' از ' + number(game.levers[i].target);
           down.disabled = count === 0;
@@ -255,7 +270,7 @@ window.CeoDecisionRoom = (() => {
 
       const handoff = node('div', 'game-handoff');
       handoff.append(next, back);
-      box.append(banner, grid, handoff);
+      box.append(banner, grid, position, handoff);
       refresh();
       paint(box, heading);
     }
@@ -271,6 +286,31 @@ window.CeoDecisionRoom = (() => {
       const status = node('p', 'game-helper', available >= signal.target ? '● فروش آمادهٔ تماس است.' : '○ پوشش فروش ناقص است.');
       if (signal.id !== 'customers') status.textContent = (available >= signal.target ? '● ' : '○ ') + signal.title + (available >= signal.target ? ' آماده است.' : ' پوشش کافی ندارد.');
       box.append(alert, status);
+      const lines = node('div', 'repair');
+      const missing = signal.target - available;
+      if (missing === 1) {
+        const sources = game.levers.flatMap((lever, i) =>
+          i !== signalIndex && run.assignment[i] ? [{lever, i}] : []);
+        const adjust = button('یک مهره جابه‌جا کنید', 'game-secondary', () => {
+          lines.replaceChildren(node('p','game-helper','برای تقویت ' + signal.title + ' از کجا نیرو می‌گیرید؟'));
+          sources.forEach(({lever, i}) => {
+            const safe = run.assignment[i] + Number(game.moves[run.move].boost === lever.id) > lever.target;
+            lines.append(button(lever.title + (safe ? ' · نیروی مازاد' : ' · کاهش پوشش'), 'game-secondary', () => {
+              run.assignment[i]--;
+              run.assignment[signalIndex]++;
+              status.textContent = '✓ ' + signal.title + ' تقویت شد. ' + (safe ? 'پوشش سایر خانه‌ها حفظ شد.' : lever.title + ' ضعیف‌تر شد.');
+              lines.replaceChildren(button('لغو جابه‌جایی', 'game-secondary', () => {
+                run.assignment[i]++;
+                run.assignment[signalIndex]--;
+                eventUpdate();
+              }));
+            }));
+          });
+          lines.append(button('حفظ چیدمان', 'game-secondary', () => lines.replaceChildren(adjust)));
+        });
+        lines.append(adjust);
+        box.append(lines);
+      }
       box.append(node('h3', '', game.update.question));
       box.append(options(game.update.choices, i => {
         run.response = i;
@@ -324,10 +364,19 @@ window.CeoDecisionRoom = (() => {
         node('p', '', 'تصمیم نخست: ' + game.moves[result.move].title + ' · واکنش نهایی: ' + game.update.choices[result.response].title),
         node('p', '', '۳۰ امتیاز برای تصمیم نخست، ۴۰ برای پوشش مأموریت‌ها و ۳۰ برای واکنش نهایی. اگر مأموریت لازم برای اجرای واکنش آماده نباشد، بخشی از امتیاز واکنش کم می‌شود.'));
       rule.append(explanation, impact, node('p', '', day.reflection));
+      rule.append(node('p','',day.trap),node('p','',day.takeaway));
       box.append(rule);
 
       const actions = node('div', 'game-handoff');
       actions.append(button(mode === 'watch' ? 'حالا فرمان را بگیر' : 'بازی دوباره', 'game-secondary', () => start('play')));
+      if (mode !== 'watch') {
+        actions.append(button('یک حرکت را عوض کن', 'game-secondary', () => {
+          mode = 'replay';
+          run = {...result, assignment:[...result.assignment]};
+          round = 2;
+          eventUpdate();
+        }));
+      }
       box.append(actions);
       paint(box, heading, !restored);
     }
@@ -381,14 +430,21 @@ window.CeoDecisionRoom = (() => {
       if (evaluate(day, saved)) {
         round = 3;
         summary(saved, saved, true);
+        document.getElementById('start').textContent = 'بازی دوباره  ←';
         return;
       }
+      document.getElementById('start').textContent = 'شروع بازی  ←';
       root.replaceChildren();
       root.hidden = true;
+      document.body.classList.remove('in-game');
     }
 
     home();
-    return { start, home };
+    function enter() {
+      if (evaluate(day,getSaved()) && root.hidden) home();
+      else start('play');
+    }
+    return { start, home, enter };
   }
 
   return { mount, evaluate, legend };

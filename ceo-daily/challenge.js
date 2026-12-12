@@ -190,7 +190,13 @@ function show(days) {
     by('decision').hidden = true;
     by('decision-room').hidden = false;
     by('start').href = '#decision-room';
-    write('start', 'فرمان را بگیر');
+    const library = by('library');
+    library.append(by('archive'), by('settings'));
+    by('menu').onclick = () => library.showModal();
+    by('close').onclick = () => library.close();
+    write('start', 'شروع بازی  ←');
+    write('watch', 'نمونهٔ بازی');
+    by('edition').hidden = true;
     by('hero-steps').append(CeoDecisionRoom.legend());
     by('hero-steps').hidden = false;
     room = CeoDecisionRoom.mount(by('decision-room'), active, {
@@ -229,7 +235,8 @@ function enterDecision(watch) {
   if (room) {
     watching = watch;
     by('watch').setAttribute('aria-pressed', String(watch));
-    room.start(watch ? 'watch' : 'play');
+    if (watch) room.start('watch');
+    else room.enter();
     return;
   }
   if (watching !== watch) {
