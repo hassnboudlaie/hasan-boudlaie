@@ -180,6 +180,25 @@ function renderBook(data) {
     diagram.setAttribute("aria-label", "اجزای تصمیم");
     for (const label of unit.visual) diagram.append(node("li", label));
     lesson.append(diagram);
+    if (unit.ref === "9.1") {
+      const axes = details("شش تصمیم در سیاست پرداخت");
+      axes.id = "trost-pay-policy-axes";
+      const grid = node("dl");
+      for (const [label, first, second] of [
+        ["نقش پرداخت", "جبرانِ مسئولیت و نتیجهٔ کار", "فراهم‌کردن امکان تمرکز بر کار"],
+        ["میزان تفکیک", "قواعد جداگانه برای تفاوت‌های معنادار", "قاعده‌های کم‌شمار و فهم‌پذیر"],
+        ["شفافیت", "محرمانگی مبالغ فردی", "شفافیت گسترده‌تر با قواعد روشن"],
+        ["انگیزه", "تکیهٔ بیشتر بر مشوق مالی", "اتکا به انگیزهٔ درونی پس از پرداخت مناسب"],
+        ["گفت‌وگو دربارهٔ پول", "گفت‌وگوی مکرر دربارهٔ پرداخت", "گفت‌وگو در مقاطع مشخص، نه در کار روزمره"],
+        ["مرجع تصمیم", "تصمیم مدیران", "نقش بیشتر کارکنان در تصمیم"]
+      ]) {
+        const description = node("dd");
+        description.append(node("strong", first), node("br"), document.createTextNode(second));
+        grid.append(node("dt", label), description);
+      }
+      axes.append(grid, node("p", "بازنمایی تألیفی HB از شکل ۹٫۲، ص. ۲۳۶ چاپی. این‌ها انتخاب‌های طراحی‌اند، نه نسخهٔ ثابت. برای بررسی انصاف، مقایسهٔ افراد، مشاغل و تغییر مسئولیت در زمان را از هم جدا کنید (شکل ۹٫۱). ارقام حقوق فردی وارد نکنید."));
+      lesson.append(axes);
+    }
     if (unit.ref === "8.2") {
       const axes = details("هفت تصمیم برای توسعهٔ استعداد");
       axes.id = "trost-talent-development-axes";
@@ -423,6 +442,19 @@ function renderBook(data) {
       field.append(select);
       form.append(field);
     }
+    if (unit.ref === "9.1") {
+      const field = node("label", "نخستین تغییر در سیاست پرداخت");
+      const select = node("select");
+      select.name = "payPolicyApproach";
+      for (const name of ["", "شفاف‌کردن معیارها؛ حفظ محرمانگی مبلغ فردی", "ساده‌کردن معیارها؛ حفظ تفاوت‌های مستند", "حفظ معیارها؛ افزودن بازبینی مستقل", "گزینهٔ دیگر؛ شرح در کادر تصمیم", "هنوز شواهد کافی ندارم"]) {
+        const option = node("option", name || "انتخاب نشده");
+        option.value = name;
+        select.append(option);
+      }
+      select.value = current.payPolicyApproach || "";
+      field.append(select);
+      form.append(field);
+    }
     const fields = [
       [unit.prompts[0], "evidence", true],
       [unit.prompts[1], "choice", true],
@@ -445,7 +477,7 @@ function renderBook(data) {
         const values = reportEntries[record.ref];
         if (!values) continue;
         lines.push("## " + record.ref + " · " + record.title, "",
-          "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), ...(record.ref === "7.4" && values.knowledgeApproach ? ["مسیر انتقال دانش", values.knowledgeApproach, ""] : []), ...(record.ref === "8.2" && values.talentDevelopmentApproach ? ["طراحی تجربهٔ رشد", values.talentDevelopmentApproach, ""] : []), "تصمیم و دلیل", values.choice, "",
+          "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), ...(record.ref === "7.4" && values.knowledgeApproach ? ["مسیر انتقال دانش", values.knowledgeApproach, ""] : []), ...(record.ref === "8.2" && values.talentDevelopmentApproach ? ["طراحی تجربهٔ رشد", values.talentDevelopmentApproach, ""] : []), ...(record.ref === "9.1" && values.payPolicyApproach ? ["نخستین تغییر در سیاست پرداخت", values.payPolicyApproach, ""] : []), "تصمیم و دلیل", values.choice, "",
           "مسئول و موعد", values.owner, "", "خط مبنا، هدف و سنجه", values.metric, "");
       }
       if (lines.length === 2) {
