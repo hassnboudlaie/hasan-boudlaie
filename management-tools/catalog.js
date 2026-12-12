@@ -346,6 +346,53 @@ window.HB_TOOL_CATALOG = [
     ]
   },
   {
+    "id": "product",
+    "fa": "مدیریت محصول و تجاری‌سازی",
+    "en": "Product management & commercialization",
+    "tools": [
+      {
+        "id": "product-heart",
+        "fa": "تجربه مشتری | HEART",
+        "en": "HEART framework",
+        "desc": "هدف، نشانه و شاخص را تعریف کنید. پنج بعد مستقل‌اند؛ لازم نیست همه را انتخاب کنید. امتیاز کل استاندارد HEART وجود ندارد.",
+        "href": "../product-lab/?tool=heart",
+        "note": "ماشین‌حساب آموزشی؛ نمونه فرضی یا داده واردشده توسط کاربر.",
+        "status": "available",
+        "version": "1.0"
+      },
+      {
+        "id": "product-funnel",
+        "fa": "قیف مشتری | Customer Funnel",
+        "en": "Customer funnel",
+        "desc": "تعداد افراد یکتا را در یک گروه ورودی و دوره یکسان ثبت کنید. مراحل این مدل آموزشی به‌ترتیب طی می‌شوند.",
+        "href": "../product-lab/?tool=funnel",
+        "note": "ماشین‌حساب آموزشی؛ نمونه فرضی یا داده واردشده توسط کاربر.",
+        "status": "available",
+        "version": "1.0"
+      },
+      {
+        "id": "product-retention",
+        "fa": "نگهداشت و ریزش | Retention",
+        "en": "Retention and churn",
+        "desc": "بازگشت را در گروه هم‌زمان ورودی و در پنجره‌ای که برای همه افراد کامل شده بسنجید. ریزش اشتراک، معادل عدم بازگشت روزانه نیست.",
+        "href": "../product-lab/?tool=retention",
+        "note": "ماشین‌حساب آموزشی؛ نمونه فرضی یا داده واردشده توسط کاربر.",
+        "status": "available",
+        "version": "1.0"
+      },
+      {
+        "id": "product-economics",
+        "fa": "اقتصاد مشتری | Unit Economics",
+        "en": "Customer unit economics",
+        "desc": "هزینه جذب و حاشیه مشارکت را با واحد پول و دوره سازگار وارد کنید. ارزش طول عمر در اینجا یک برآورد ساده بر پایه فرض مدت رابطه است.",
+        "href": "../product-lab/?tool=economics",
+        "note": "ماشین‌حساب آموزشی؛ نمونه فرضی یا داده واردشده توسط کاربر.",
+        "status": "available",
+        "version": "1.0"
+      }
+    ]
+  },
+  {
     "id": "marketing",
     "fa": "بازاریابی، فروش و تجربه مشتری",
     "en": "Marketing, sales & CX",
