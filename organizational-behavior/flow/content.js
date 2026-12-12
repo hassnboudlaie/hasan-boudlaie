@@ -56,3 +56,14 @@ const goals = {
   focus: 'تمرکز خودگزارش‌شده پس از فعالیت و تعداد وقفه‌های قابل‌حذف در همان بازه',
   pressure: 'فشار خودگزارش‌شده پیش و پس از فعالیت و تعداد موارد ارجاع برای کمک',
 };
+
+// Public HB adaptation uses the Massimini & Carli (1988) channel assignments.
+// Keep the separately used classroom view unchanged.
+if (new URLSearchParams(location.search).get('view') !== 'classroom') {
+  [states[0][1], states[0][2]] = [states[0][2], states[0][1]];
+  cases.find(item => item.title === 'بانک · جلسهٔ عادی شعبه').s = 1;
+  cases.find(item => item.title === 'تولید · گزارش‌های تکراری کیفیت').s = 2;
+  const item = questions.find(q => q.prompt.startsWith('مدیر با مهارت زیاد یک کار ساده'));
+  item.prompt = item.prompt.replace('مهارت زیاد', 'مهارت متوسط');
+  item.feedback = 'در این نقشه، چالش کم و مهارت متوسط به کانال آرامش نزدیک است. تجربهٔ فرد را با پرسش و مشاهده بررسی کنید.';
+}

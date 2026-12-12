@@ -165,6 +165,7 @@ showQuestion();
 if (!isClassroom) {
   const form = $('case-form');
   const report = $('report');
+  const coaching = $('flow-coaching');
   for (const name of ['challenge', 'skill']) {
     const select = form.elements[name];
     select.append(new Option('سطح را انتخاب کنید', ''));
@@ -195,14 +196,17 @@ if (!isClassroom) {
       ['ریسک', state.risk],
       ['شاخص متناسب با هدف', goals[values.get('goal')]],
       ['نشانهٔ تکمیلی', state.measure],
-      ['پیگیری', 'شاخص را پیش از اقدام ثبت کنید. پس از یک چرخهٔ مشابه کاری، داده و تجربهٔ فرد را با خط پایه مقایسه کنید و اقدام را بازبینی کنید.'],
+      ['مسئول و موعد بازبینی', 'مدیر مستقیم و فرد، یک تغییر کوچک را برای چرخهٔ بعد توافق کنند. شاخص را پیش از اقدام ثبت کنید و در پایان همان چرخه، کیفیت کار و تجربهٔ فرد را با خط پایه بسنجید.'],
     ]);
     report.hidden = false;
+    coaching.hidden = false;
     report.focus();
   });
   form.addEventListener('reset', () => {
     for (const textarea of form.querySelectorAll('textarea')) textarea.setCustomValidity('');
     report.replaceChildren();
     report.hidden = true;
+    coaching.open = false;
+    coaching.hidden = true;
   });
 }
