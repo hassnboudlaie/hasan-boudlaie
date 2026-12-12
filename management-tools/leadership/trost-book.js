@@ -234,6 +234,23 @@ function renderBook(data) {
       flow.append(node("p", "بازنمایی تألیفی HB از شکل ۱۱٫۶ و بخش ۱۱٫۲، ص. ۳۰۶ تا ۳۰۸ چاپی؛ نمونه و شیوهٔ بازبینی، پیشنهاد HB است."));
       lesson.append(flow);
     }
+    if (unit.ref === "13.2") {
+      const flow = details("از شعار اعتماد تا تغییر قاعده");
+      flow.id = "trost-structure-to-culture";
+      const grid = node("ol", "", "tr-book-diagram");
+      grid.setAttribute("aria-label", "دو نقطهٔ شروع برای تغییر فرهنگ");
+      for (const [label, body] of [
+        ["از ارزش اعلام‌شده", "از تیم می‌خواهیم به مشتری سریع جواب دهد، اما سه امضای قبلی را نگه می‌داریم. رفتار تازه هنوز دشوار است."],
+        ["از قاعدهٔ قابل آزمون", "ارزشِ مطلوب جهت می‌دهد، اما آزمون از تغییر مسئولیت یا روال شروع می‌شود: اختیار یک تصمیم کم‌ریسک را روشن کنید، رفتار را ببینید و بعد دربارهٔ تغییر فرهنگ داوری کنید."]
+      ]) {
+        const card = node("li");
+        card.append(node("strong", label), node("p", body));
+        grid.append(card);
+      }
+      flow.append(grid, node("p", "مثال فرضی HB: در یک فروشگاه زنجیره‌ای یک شعبه اجازه دارد مرجوعی ساده را طبق سقف مصوب همان‌جا حل کند؛ موارد مشکوک همچنان ارجاع می‌شوند. زمان رسیدگی و تعداد ارجاع‌های لازم را جدا ببینید. سرعت بیشتر به‌تنهایی شاهد تغییر فرهنگ نیست."),
+        node("p", "مبنا: بخش ۱۳٫۲ و شکل‌های ۱۳٫۲ و ۱۳٫۳، ص. ۳۵۶ تا ۳۵۸ چاپی. نمودار تصمیم و مثال، بازنمایی تألیفی HB است."));
+      lesson.append(flow);
+    }
     if (unit.ref === "12.3") {
       const flow = details("شش تصمیم در طراحی تغییر");
       flow.id = "trost-change-dimensions";
@@ -672,6 +689,19 @@ function renderBook(data) {
       field.append(select);
       form.append(field);
     }
+    if (unit.ref === "13.2") {
+      const field = node("label", "برای مشاهدهٔ رفتار تازه از کجا شروع می‌کنید؟");
+      const select = node("select");
+      select.name = "transformationEntry";
+      for (const name of ["", "تغییر حدود اختیار یک تصمیم در یک تیم", "تغییر یک گام از فرایند بدون حذف کنترل ضروری", "مشاهدهٔ یک تجربهٔ کاری پیش از تغییر قاعده", "راه دیگر یا هنوز نامشخص؛ شرح در کادر تصمیم"]) {
+        const option = node("option", name || "انتخاب نشده");
+        option.value = name;
+        select.append(option);
+      }
+      select.value = current.transformationEntry || "";
+      field.append(select);
+      form.append(field);
+    }
     if (unit.ref === "12.3") {
       const field = node("label", "قدم اول برای این تغییر چیست؟");
       const select = node("select");
@@ -751,6 +781,7 @@ function renderBook(data) {
         if (!values) continue;
         lines.push("## " + record.ref + " · " + record.title, "",
           "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), ...(record.ref === "7.4" && values.knowledgeApproach ? ["مسیر انتقال دانش", values.knowledgeApproach, ""] : []), ...(record.ref === "8.2" && values.talentDevelopmentApproach ? ["طراحی تجربهٔ رشد", values.talentDevelopmentApproach, ""] : []), ...(record.ref === "9.1" && values.payPolicyApproach ? ["نخستین تغییر در سیاست پرداخت", values.payPolicyApproach, ""] : []), ...(record.ref === "9.2" && values.basePayDecision ? ["محور بررسی حقوق پایه", values.basePayDecision, ""] : []), ...(record.ref === "10.2" && values.surveyApproach ? ["روش شنیدن", values.surveyApproach, ""] : []), ...(record.ref === "11.1" && values.hrRouting ? ["مسیر خدمت", values.hrRouting, ""] : []), ...(record.ref === "11.3" && values.digitalBeneficiary ? ["فایدهٔ اصلی فناوری", values.digitalBeneficiary, ""] : []), ...(record.ref === "11.2" && values.hrMetricPurpose ? ["کاربرد انتخابی شاخص", values.hrMetricPurpose, ""] : []), "تصمیم و دلیل", values.choice, "",
+          ...(record.ref === "13.2" && values.transformationEntry ? ["نقطهٔ شروع تغییر", values.transformationEntry, ""] : []),
           ...(record.ref === "12.3" && values.changeFirstStep ? ["قدم اول در طراحی تغییر", values.changeFirstStep, ""] : []),
           "مسئول و موعد", values.owner, "", "خط مبنا، هدف و سنجه", values.metric, "");
         if (project) {
