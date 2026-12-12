@@ -84,7 +84,8 @@ function renderProgress() {
     const outcome = CeoDecisionRoom.evaluate(day, answerFor(day)?.game);
     return outcome && outcome.total >= day.game.badge.threshold;
   };
-  write('xp', fa(completed.reduce((total, day) => total + 10 + day.options[answerFor(day).choice].grade + (wonBadge(day) ? 5 : 0), 0)));
+  by('xp').parentElement.hidden = Boolean(active.quick);
+  if (!active.quick) write('xp', fa(completed.reduce((total, day) => total + 10 + day.options[answerFor(day).choice].grade + (wonBadge(day) ? 5 : 0), 0)));
   const previous = progress[active.id];
   if (active.id === 1 && active.revision === 2 && Number.isInteger(previous?.choice) && active.options[previous.choice] && previous.on) {
     const points = 10 + active.options[previous.choice].grade + (wonBadgeForPrevious(previous) ? 5 : 0);
@@ -208,7 +209,7 @@ function show(days) {
     library.append(by('archive'), by('settings'));
     by('menu').onclick = () => library.showModal();
     by('close').onclick = () => library.close();
-    if (active.id === 1 && active.revision === 2) {
+    if (active.quick) {
       room = quickCase();
     } else {
       write('start', 'بررسی مسئله  ←');
@@ -324,123 +325,134 @@ fetch('days.json', { cache: 'no-cache' })
 
 
 function quickCase() {
+  const data = active.quick;
   const panel = document.createElement('section');
   panel.className = 'quick';
   panel.innerHTML = `
-    <div class="quick-photo"><span>روز ۱　·　۸:۱۰ صبح</span><h1>«پس حقوق فردا چی؟»</h1></div>
+    <div class="quick-photo"><span></span><h1></h1></div>
     <div class="quick-body">
-      <p class="story">برق کارخانه رفته. مدیر فروش زنگ می‌زند. «برای تحویل فردا باید امروز ۶ میلیارد به کارخانهٔ همکار بدهیم. اگر دیر برسیم، ماه بعد ۲ میلیارد جریمه می‌دهیم.»</p>
-      <div class="cash-line"><span>موجودی اول صبح <b>۱۲</b></span><span>حقوق فردا <b>۱۰</b></span><small>میلیارد تومان</small></div>
+      <p class="story"></p>
+      <div class="cash-line"><span class="funds"></span><span class="reserve"></span><small></small></div>
       <div class="cash-meter" aria-hidden="true"></div>
       <div class="quick-answer" aria-live="polite"></div>
-      <div class="quick-options">
-        <h2 tabindex="-1">چه جوابی می‌دهید؟</h2>
-        <button>همین حالا پرداخت کنید</button>
-        <button>اول از مشتری پیش‌پرداخت بگیرید</button>
-        <button>تحویل را دو روز عقب بیندازید</button>
-      </div>
+      <div class="quick-options"><h2 tabindex="-1"></h2></div>
       <div class="quick-more" hidden>
-        <div class="delegation" hidden>
-          <p>تا ساعت ۹ یک کارشناس آزاد دارید. کدام کار را به او می‌سپارید؟</p>
-          <div class="person" aria-hidden="true">یک کارشناس</div>
+        <div class="delegation">
+          <p></p><div class="person" aria-hidden="true">یک کارشناس</div>
           <div class="tasks"></div>
         </div>
-        <button class="team"></button>
-        <button class="again">مقایسه با تصمیم دیگر</button>
+        <button class="team back">بازگشت به تصمیم من</button>
+        <button class="again">مقایسهٔ سه تصمیم</button>
+        <div class="compare" hidden></div>
+        <small class="next-case"></small>
       </div>
     </div>`;
+  const find = selector => panel.querySelector(selector);
   const hero = document.querySelector('.hero');
   hero.hidden = true;
   hero.before(panel);
+  const photo = find('.quick-photo');
+  photo.style.backgroundImage = 'linear-gradient(0deg,#102125ec,transparent 95%),url("' + active.image + '")';
+  find('.quick-photo span').textContent = 'روز ' + fa(active.id) + ' · ' + data.time + ' · سناریوی فرضی';
+  find('h1').textContent = active.title;
   const board = by('decision-room');
   const footer = by('footer');
-  const options = panel.querySelector('.quick-options');
-  const output = panel.querySelector('.quick-answer');
-  const more = panel.querySelector('.quick-more');
-  const meter = panel.querySelector('.cash-meter');
-  const team = panel.querySelector('.team');
-  const delegation = panel.querySelector('.delegation');
-  const tasks = panel.querySelector('.tasks');
-  const story = panel.querySelector('.story');
-  const followUps = [
-    {label:'چطور کسری حقوق را جبران کنیم؟', tasks:[
-      ['پیگیری اعتبار بانکی',10,'حقوق تأمین شد','بانک ۴ میلیارد واریز کرد. هزینهٔ اعتبار ۹۰۰ میلیون تومان است که ماه بعد می‌پردازید.'],
-      ['پیگیری تسویهٔ مشتری',6,'۴ میلیارد کسری باقی ماند','مشتری بعد از تحویل تسویه می‌کند. برای حقوق فردا دیر است.']
-    ]},
-    {label:'قبل از پرداخت چه چیزی را بررسی کنیم؟', tasks:[
-      ['تأیید واریز با خزانه',10,'واریز تأیید شد','۴ میلیارد رسید. بعد از پرداخت ۶ میلیارد به همکار، ۱۰ میلیارد برای حقوق می‌ماند.'],
-      ['هماهنگی ارسال با کارخانه',12,'ارسال آماده است، واریز هنوز تأیید نشده','فعلاً پرداخت را نگه دارید. اگر ۶ میلیارد را پیش از وصول بفرستید، ۴ میلیارد برای حقوق کم می‌آید.']
-    ]},
-    {label:'چطور جریمه را کم کنیم؟', tasks:[
-      ['مذاکره برای مهلت کتبی',12,'مشتری با تمدید موافقت کرد','در برابر ۸۰۰ میلیون تومان تخفیف در تسویهٔ ماه بعد، جریمه حذف شد. ۱٫۲ میلیارد کمتر هزینه می‌کنید.'],
-      ['تنظیم برنامهٔ تحویل جدید',12,'تاریخ جدید مشخص شد','بدون موافقت کتبی مشتری، جریمهٔ ۲ میلیاردی ماه بعد همچنان برقرار است.']
-    ]}
-  ];
-  const paths = [
-    [6, '۴ میلیارد برای حقوق کم آمد', '۶ میلیارد پرداخت شد. تحویل به‌موقع است، اما برای حقوق فردا فقط ۶ میلیارد دارید.'],
-    [10, 'به شرط وصول، حقوق محفوظ است', 'مشتری پذیرفت در برابر ۶۰۰ میلیون تخفیف، امروز ۴ میلیارد واریز کند. بعد از واریز، ۶ میلیارد بپردازید.'],
-    [12, 'حقوق محفوظ ماند، تحویل عقب افتاد', 'مشتری طبق قرارداد ۲ میلیارد جریمه می‌گیرد. قبل از پذیرش جریمه، برای پیش‌پرداخت مذاکره کنید.']
-  ];
+  const options = find('.quick-options');
+  const output = find('.quick-answer');
+  const more = find('.quick-more');
+  const meter = find('.cash-meter');
+  const team = find('.team');
+  const delegation = find('.delegation');
+  const tasks = find('.tasks');
+  const story = find('.story');
+  const comparison = find('.compare');
+  const again = find('.again');
+  story.textContent = active.hook;
+  find('.reserve').textContent = data.reserve + ' ' + fa(data.target);
+  find('.cash-line small').textContent = data.unit;
+  find('.quick-options h2').textContent = data.question;
+  find('.delegation p').textContent = data.prompt;
+  find('.next-case').textContent = 'پروندهٔ بعدی · ' + active.teaser;
+  meter.style.setProperty('--target', data.target / data.initial * 100 + '%');
+
+  function updateCash(value) {
+    find('.funds').textContent = data.metric + ' ' + fa(value);
+    meter.style.setProperty('--balance', value / data.initial * 100 + '%');
+    meter.classList.toggle('shortfall', value < data.target);
+  }
   function reset() {
     story.hidden = false;
-    delegation.hidden = true;
     output.replaceChildren();
-    meter.style.setProperty('--balance', '100%');
+    updateCash(data.initial);
     options.hidden = false;
     more.hidden = true;
+    comparison.hidden = true;
   }
-  let selected = 0;
-  function showResult(index, report) {
-    selected = index;
-    const [cash, title, detail] = report || paths[index];
+  let selected;
+  function showResult(choice, report) {
+    selected = choice;
+    const [label, cash, title, detail] = report || [choice.short, choice.balance, choice.title, choice.detail];
     story.hidden = true;
-    delegation.hidden = true;
-    team.classList.toggle('back', Boolean(report));
-    team.textContent = report ? 'بازگشت به تصمیم من' : followUps[index].label;
-    team.onclick = report ? () => showResult(index) : openTeam;
-    const decision = document.createElement('small');
-    decision.textContent = 'تصمیم شما · ' + options.querySelectorAll('button')[index].textContent;
     options.hidden = true;
     more.hidden = false;
-    meter.style.setProperty('--balance', cash / 12 * 100 + '%');
+    delegation.hidden = Boolean(report);
+    team.hidden = !report;
+    comparison.hidden = true;
+    again.textContent = 'مقایسهٔ سه تصمیم';
+    find('.next-case').hidden = !report;
+    updateCash(cash);
+    const decision = document.createElement('small');
+    decision.textContent = report ? choice.short + ' ← ' + label : 'تصمیم شما · ' + label;
     const heading = document.createElement('h2');
     heading.textContent = title;
     heading.tabIndex = -1;
-    const balance = document.createElement('strong');
-    balance.textContent = (index === 1 && !report ? 'مانده پس از وصول و پرداخت · ' : 'ماندهٔ امروز · ') + fa(cash) + ' میلیارد تومان';
     const note = document.createElement('p');
     note.textContent = detail;
-    output.replaceChildren(decision, heading, balance, note);
+    output.replaceChildren(decision, heading, note);
+    tasks.replaceChildren();
+    if (!report) {
+      for (const task of choice.tasks) {
+        const control = document.createElement('button');
+        control.textContent = task[0];
+        control.onclick = () => showResult(choice, task);
+        tasks.append(control);
+      }
+    }
     heading.focus({preventScroll:true});
   }
-  options.querySelectorAll('button').forEach((control, index) => {
-    control.onclick = () => {
-      if (!answerFor(active)) recordAnswer([1,2,4][index]);
-      renderProgress();
-      showResult(index);
-    };
-  });
-  panel.querySelector('.again').onclick = () => {
+  function choose(choice) {
+    recordAnswer(choice.key);
+    renderProgress();
+    showResult(choice);
+  }
+  for (const choice of data.choices) {
+    const button = document.createElement('button');
+    button.textContent = choice.label;
+    button.onclick = () => choose(choice);
+    options.append(button);
+    const row = document.createElement('button');
+    row.textContent = choice.short + ' · ' + choice.title;
+    row.onclick = () => choose(choice);
+    comparison.append(row);
+  }
+  const restart = document.createElement('button');
+  restart.textContent = 'خواندن دوبارهٔ پرونده';
+  restart.onclick = () => {
     reset();
     options.querySelector('h2').focus({preventScroll:true});
   };
-  function openTeam() {
-    delegation.hidden = false;
-    team.classList.add('back');
-    team.textContent = 'بازگشت به تصمیم من';
-    team.onclick = () => showResult(selected);
-    tasks.replaceChildren();
-    for (const [label, ...report] of followUps[selected].tasks) {
-      const task = document.createElement('button');
-      task.textContent = label;
-      task.onclick = () => showResult(selected, report);
-      tasks.append(task);
-    }
-    tasks.firstElementChild.focus({preventScroll:true});
-    delegation.scrollIntoView({block:'nearest'});
-  }
+  comparison.append(restart);
+  team.onclick = () => showResult(selected);
+  again.onclick = () => {
+    comparison.hidden = !comparison.hidden;
+    delegation.hidden = !comparison.hidden || !team.hidden;
+    again.textContent = comparison.hidden ? 'مقایسهٔ سه تصمیم' : 'بستن مقایسه';
+    if (!comparison.hidden) comparison.scrollIntoView({block:'nearest'});
+  };
+  reset();
   const person = panel.querySelector('.person');
   let target;
+  person.onclick = () => tasks.firstElementChild?.focus();
   person.onpointerdown = event => {
     if (!event.isPrimary) return;
     person.setPointerCapture(event.pointerId);

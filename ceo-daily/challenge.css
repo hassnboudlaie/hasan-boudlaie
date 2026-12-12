@@ -255,3 +255,17 @@ footer[hidden]{display:none}footer a{font-weight:700}#return-copy{margin:0}
 .tasks .over{background:#19483e;color:white}
 .quick .cash-line{flex-wrap:wrap}
 .quick .team.back{background:transparent;color:#19483e;border:1px solid #c5cfc4;font-size:14px}
+.quick .cash-meter:after{right:var(--target)}
+.quick .cash-meter.shortfall:before{background:#a74129}
+.quick .cash-line span{font-weight:800;font-size:16px}
+.quick .delegation{border-top:1px solid #d5cfbf;padding-top:4px}
+.quick .tasks button{font-weight:700;background:#17443c;color:white;border:0;text-align:center}
+.quick .tasks button.over,.quick .tasks button:hover{background:#986329}
+.quick .person{cursor:grab;margin:4px auto;padding:5px 16px}
+.quick .person:before{content:'⠿';margin-inline-end:6px}
+.quick .compare button{font-size:14px}
+.next-case{display:block;color:#546861;margin-top:8px}
+.quick-answer h2{line-height:1.55}
+.quick .again{background:none;color:#19483e}
+.quick .again:hover{color:#fff}
+.quick .tasks button{padding:9px}

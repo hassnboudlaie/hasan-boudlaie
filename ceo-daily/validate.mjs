@@ -106,6 +106,18 @@ for (const [index, day] of days.entries()) {
     for (const field of ['label','effect']) requiredText(scenario, field, name);
   }
   validateGame(day, name);
+  if (day.quick) {
+    const quick = day.quick;
+    for (const field of ['unit','time','question','prompt','metric','reserve']) requiredText(quick, field, name);
+    check(quick.initial > 0 && quick.target > 0 && quick.target <= quick.initial, name + ': invalid reference values');
+    check(quick.choices.length === 3 && new Set(quick.choices.map(item => item.key)).size === 3, name + ': expected three unique decisions');
+    for (const choice of quick.choices) {
+      check(day.options[choice.key] && Number.isFinite(choice.balance), name + ': invalid decision');
+      for (const field of ['label','title','detail','short']) requiredText(choice, field, name);
+      check(choice.tasks.length === 2 && choice.tasks.every(([label, amount, title, detail]) =>
+        label && Number.isFinite(amount) && title && detail), name + ': incomplete follow-up');
+    }
+  }
 }
 
 if (inputDate) check(days.some(day => day.date === inputDate), `Missing challenge for ${inputDate}`);
