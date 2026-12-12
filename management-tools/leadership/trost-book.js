@@ -30,6 +30,8 @@ function renderBook(data) {
   const heading = document.getElementById("tr-book-title");
   const learn = params.get("track") === "learn";
   const track = learn ? "learn" : "organization";
+  const project = learn ? null : window.HBTrostProject;
+  const baseline = project?.readBrief();
   const storageKey = "hb-trost-book-v1-" + track;
   const originalSlides = "https://armintrost.de/wp-content/uploads/2021/01/HUMAN-RESOURCES-STRATEGIES.pdf";
   const saved = readEntries();
@@ -45,7 +47,7 @@ function renderBook(data) {
 
   const nav = node("nav", "", "tr-book-nav");
   nav.setAttribute("aria-label", "ناوبری کتاب");
-  nav.append(link("مسیر پایهٔ هفت‌گامی", "?" + new URLSearchParams({ book: "trost", track })));
+  nav.append(link("مسیر پایهٔ هفت‌گامی", routeBase()));
   if (chapter) nav.append(link("فهرست همهٔ فصل‌ها", route("all")));
   else {
     const next = units.find(item => !Object.hasOwn(saved, item.ref));
@@ -96,7 +98,13 @@ function renderBook(data) {
   function route(chapterNumber, unitRef, mode = track) {
     const query = new URLSearchParams({ book: "trost", track: mode, chapter: chapterNumber });
     if (unitRef) query.set("section", unitRef);
+    if (project && mode === "organization") query.set("project", project.id);
     return "?" + query;
+  }
+
+  function routeBase() {
+    const url = "?" + new URLSearchParams({ book: "trost", track });
+    return project ? project.pin(url) : url;
   }
 
   function details(title, open = false) {
@@ -107,6 +115,12 @@ function renderBook(data) {
   }
 
   function readEntries() {
+    if (project) {
+      return Object.fromEntries(units.flatMap(unit => {
+        const entry = project.readWorksheet(unit.ref);
+        return entry ? [[unit.ref, entry]] : [];
+      }));
+    }
     try {
       const current = JSON.parse(localStorage.getItem(storageKey) || "{}");
       return current && typeof current === "object" && !Array.isArray(current) ? current : {};
@@ -117,8 +131,12 @@ function renderBook(data) {
 
   function saveEntry(ref, entry) {
     try {
-      const latest = readEntries();
-      localStorage.setItem(storageKey, JSON.stringify({ ...latest, [ref]: entry }));
+      if (project) {
+        if (!project.saveWorksheet(ref, entry)) return false;
+      } else {
+        const latest = readEntries();
+        localStorage.setItem(storageKey, JSON.stringify({ ...latest, [ref]: entry }));
+      }
       saved[ref] = entry;
       updateProgress();
       return true;
@@ -388,9 +406,45 @@ function renderBook(data) {
 
   function organizationWork(unit) {
     const area = details("کاربرگ تصمیم سازمان", true);
-    const current = saved[unit.ref] || {};
+    let current = saved[unit.ref] || {};
     const form = node("form", "", "tr-case-form");
     const hint = node("p", "سنجهٔ پیشنهادی · " + unit.indicator, "tr-book-en");
+    let reconnect;
+    if (project) {
+      const connected = details("مبنای این کاربرگ در پرونده", unit.ref === "5.2");
+      connected.id = "tr-linked-brief";
+      if (baseline) {
+        const briefStatus = baseline.stale ? "راهبرد بعد از ساخت گزارش تغییر کرده است" : baseline.status;
+        connected.append(node("strong", briefStatus));
+        for (const [label, value] of [
+          ["وعدهٔ کسب‌وکار", baseline.inputs.purpose],
+          ["مزیت رقابتی", baseline.inputs.advantage],
+          ["چالش انسانی", baseline.inputs.challenge],
+          ["نقش منتخب", baseline.role?.title],
+          ["حجم و دوره", baseline.role && baseline.role.count + " نفر در " + baseline.role.horizon],
+          ["شاهد بازار و نقش", baseline.role?.fields["role-proof"]],
+          ["ارزش افزوده", baseline.role?.fields["tr-role-value"]],
+          ...(Number(unit.chapterNumber) === 5 && baseline.role ? [["سناریوی قابل بررسی", baseline.role.scenario]] : []),
+          ["زمینه و اثر آن", [baseline.inputs.context, baseline.inputs.contextImpact].filter(Boolean).join(" | ")],
+          ["جهت راهبردی", baseline.inputs.direction],
+          ["گزینهٔ جایگزین", baseline.inputs.alternative],
+          ["شرط بازنگری", baseline.inputs.switchEvidence],
+        ]) {
+          if (value) connected.append(node("p", label + " · " + value));
+        }
+      } else {
+        connected.append(node("p", "برای پیوند کاربرگ به تصمیم راهبردی، ابتدا در مسیر هفت‌گامی برنامهٔ اقدام بسازید."));
+      }
+      connected.append(link("باز کردن کاربرگ راهبرد همین پرونده", routeBase()));
+      area.append(connected);
+      if (baseline && !baseline.stale && Object.keys(current).length && current.anchor?.revision !== baseline.revision) {
+        const label = node("label", "", "tr-case-option");
+        reconnect = node("input");
+        reconnect.type = "checkbox";
+        label.append(reconnect, node("span", "پس از مرور شواهد، این کاربرگ را به نسخهٔ فعلی راهبرد وصل می‌کنم."));
+        form.append(label);
+      }
+    }
     if (unit.ref === "7.1") {
       const field = node("label", "نوع طراحی آموزش");
       const select = node("select");
@@ -503,6 +557,23 @@ function renderBook(data) {
     actions.append(save, report);
     report.addEventListener("click", () => {
       const lines = ["# گزارش کاربرگ‌های استراتژی منابع انسانی تروست", ""];
+      const latestBrief = project?.readBrief();
+      if (project) {
+        lines.push("پرونده: " + project.name, "");
+        if (latestBrief) {
+          const state = latestBrief.stale ? "نیازمند بازبینی پس از تغییر مبنا" : latestBrief.status;
+          lines.push("# خلاصهٔ تصمیم راهبردی", "", "وضعیت: " + state, "");
+          for (const [label, value] of latestBrief.sections) lines.push(label, value, "");
+        }
+        const portfolio = project.roles();
+        if (portfolio.length) {
+          lines.push("# سبد نقش‌های پرونده", "");
+          for (const role of portfolio) {
+            lines.push(role.title + " · " + role.priority + " · " + role.count + " نفر در " + role.horizon,
+              "سناریوی قابل بررسی: " + role.scenario, "");
+          }
+        }
+      }
       const reportEntries = readEntries();
       for (const record of units) {
         const values = reportEntries[record.ref];
@@ -510,8 +581,19 @@ function renderBook(data) {
         lines.push("## " + record.ref + " · " + record.title, "",
           "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), ...(record.ref === "7.4" && values.knowledgeApproach ? ["مسیر انتقال دانش", values.knowledgeApproach, ""] : []), ...(record.ref === "8.2" && values.talentDevelopmentApproach ? ["طراحی تجربهٔ رشد", values.talentDevelopmentApproach, ""] : []), ...(record.ref === "9.1" && values.payPolicyApproach ? ["نخستین تغییر در سیاست پرداخت", values.payPolicyApproach, ""] : []), ...(record.ref === "9.2" && values.basePayDecision ? ["محور بررسی حقوق پایه", values.basePayDecision, ""] : []), "تصمیم و دلیل", values.choice, "",
           "مسئول و موعد", values.owner, "", "خط مبنا، هدف و سنجه", values.metric, "");
+        if (project) {
+          const anchor = values.anchor;
+          if (!anchor) lines.push("پیوند راهبردی: کاربرگ مستقل یا ثبت قدیمی", "");
+          else {
+            const updated = latestBrief?.revision === anchor.revision && !latestBrief.stale;
+            lines.push(
+              "مبنای زمان ثبت: " + anchor.status + (updated ? "" : " · نیازمند تطبیق با مبنای فعلی"),
+              "چالش: " + anchor.challenge, "نقش: " + anchor.role, "زمینه: " + anchor.contextImpact,
+              "جهت: " + anchor.direction, "گزینهٔ جایگزین: " + anchor.alternative, "");
+          }
+        }
       }
-      if (lines.length === 2) {
+      if (!Object.keys(reportEntries).length && !latestBrief && !project?.roles().length) {
         status.textContent = "ابتدا دست‌کم یک کاربرگ را ذخیره کنید.";
         return;
       }
@@ -531,7 +613,25 @@ function renderBook(data) {
         field.reportValidity();
         return;
       }
-      status.textContent = saveEntry(unit.ref, entry) ? "کاربرگ در این مرورگر ذخیره شد." : "امکان ذخیره در این مرورگر فراهم نیست.";
+      if (project) {
+        const active = project.readBrief();
+        const activeBaseline = baseline && !baseline.stale && active && !active.stale && active.revision === baseline.revision;
+        if (activeBaseline && (!reconnect || reconnect.checked)) {
+          entry.anchor = {
+            revision: baseline.revision, status: baseline.status,
+            role: baseline.role?.title || "", challenge: baseline.inputs.challenge,
+            contextImpact: baseline.inputs.contextImpact, direction: baseline.inputs.direction,
+            alternative: baseline.inputs.alternative,
+          };
+        } else if (current.anchor) {
+          entry.anchor = current.anchor;
+        }
+      }
+      const persisted = saveEntry(unit.ref, entry);
+      if (persisted) current = entry;
+      status.textContent = persisted
+        ? (entry.anchor ? "کاربرگ با مبنای ثبت‌شده در این پرونده ذخیره شد." : "کاربرگ در این مرورگر ذخیره شد.")
+        : "امکان ذخیره در این مرورگر فراهم نیست.";
     });
     form.addEventListener("input", event => {
       event.target.setCustomValidity?.("");

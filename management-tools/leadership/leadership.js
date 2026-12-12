@@ -174,10 +174,148 @@ function validateTrost(){
  }
  return true;
 }
+const project = window.HBTrostProject;
+let projectFields = [];
+let getProjectFields = () => ({});
+let selectedRole = "";
+
+function validEvidence(text) {
+  return Boolean(text && !/^(?:نامشخص|فاقد شاهد|نداریم|نمی‌دانیم)(?:[.!؟، ]*)$/.test(text.trim()));
+}
+
+function contextHasEvidence() {
+  return [...document.querySelectorAll(".tr-context-row")].some(row => {
+    const [current, desired, evidence] = row.querySelectorAll("select,textarea");
+    return [current.value, desired.value, evidence.value].every(validEvidence);
+  });
+}
+
+function setupProjectStrategy() {
+  const section = $("trost-strategy");
+  const picker = $("tr-role-select");
+  const status = $("tr-role-save-status");
+  const editable = [...section.querySelectorAll("input,textarea,select")];
+  const roleKeys = new Set([
+    "position", "position-choice", "relevance", "relevance-note", "scarcity", "scarcity-note",
+    "volume", "volume-note", "role-proof", "role-proof-choice", "tr-process", "tr-delay",
+    "tr-role-count", "tr-role-horizon", "tr-role-value",
+  ]);
+  const editors = editable.filter(field => roleKeys.has(field.id));
+  const controls = editable.filter(field => field !== picker);
+  controls.forEach(field => {
+    if (field.id) field.dataset.projectField = field.id;
+    else {
+      const row = field.closest(".tr-context-row");
+      const index = [...row.querySelectorAll("select,textarea")].indexOf(field);
+      field.dataset.projectField = "context:" + row.dataset.contextName + ":" + index;
+    }
+  });
+  projectFields = [...controls.map(field => field.dataset.projectField), "selected-role"];
+  getProjectFields = () => Object.fromEntries([
+    ...controls.map(field => [field.dataset.projectField, field.value]), ["selected-role", selectedRole],
+  ]);
+  const savedFields = project.readFields(projectFields);
+  for (const field of controls) field.value = savedFields[field.dataset.projectField];
+  selectedRole = savedFields["selected-role"];
+
+  function setRole(role) {
+    selectedRole = role?.id || "";
+    project.saveField("selected-role", selectedRole);
+    for (const field of editors) {
+      field.value = role?.fields?.[field.id] || "";
+      project.saveField(field.dataset.projectField, field.value);
+    }
+    updateTrostMap();
+  }
+
+  function paintRoles() {
+    const records = project.roles();
+    picker.replaceChildren(new Option("هنوز انتخاب نشده", ""));
+    const list = $("tr-role-portfolio");
+    list.replaceChildren();
+    for (const item of records) {
+      picker.add(new Option(item.title, item.id));
+      const row = document.createElement("li");
+      const axis = value => ({ high: "بالا", low: "محدود", unknown: "نامشخص", __other: "سایر" })[value] || "نامشخص";
+      row.textContent = item.title + " · " + item.priority + " · " + item.count + " نفر در " + item.horizon
+        + " · اهمیت " + axis(item.fields.relevance) + "، دشواری " + axis(item.fields.scarcity)
+        + "، حجم " + axis(item.fields.volume);
+      list.append(row);
+    }
+    picker.value = selectedRole;
+  }
+
+  section.addEventListener("input", event => {
+    const id = event.target.dataset.projectField;
+    if (id && !project.saveField(id, event.target.value)) {
+      $("status").textContent = "مرورگر اجازهٔ ذخیرهٔ تغییر را نمی‌دهد.";
+    }
+  });
+  picker.addEventListener("change", () => {
+    setRole(project.roles().find(item => item.id === picker.value));
+    status.textContent = "";
+  });
+  $("tr-new-role").addEventListener("click", () => {
+    setRole(null);
+    picker.value = "";
+    status.textContent = "مشخصات نقش تازه را بنویسید و ثبت کنید.";
+    $("position-choice").focus();
+  });
+  $("tr-save-role").addEventListener("click", () => {
+    const title = trostValue("position");
+    const countField = $("tr-role-count");
+    const count = countField.value.trim();
+    const horizon = value("tr-role-horizon");
+    if (!title || !validEvidence(value("role-proof")) || !count || !countField.validity.valid || !validEvidence(horizon)
+        || ["relevance", "scarcity", "volume"].some(id => !value(id))) {
+      status.textContent = "نام و شاهد نقش، سه بُعد ماتریس، تعداد و دورهٔ نیاز را تکمیل کنید.";
+      return;
+    }
+    if (value("relevance") === "high" && !validEvidence(value("tr-role-value"))) {
+      status.textContent = "برای نقشِ دارای اهمیت راهبردی بالا، ارزش افزودهٔ عملکرد ممتاز را ثبت کنید.";
+      return;
+    }
+
+    const scenario = hiringScenario();
+    const fields = Object.fromEntries(editors.map(field => [field.id, field.value]));
+    const roleId = project.saveRole({
+      title, count, horizon, fields, scenario, priority: rolePriority(),
+    }, selectedRole);
+    if (!roleId) {
+      status.textContent = "نقش ذخیره نشد. امکان ذخیرهٔ مرورگر را بررسی کنید.";
+      return;
+    }
+    selectedRole = roleId;
+    project.saveField("selected-role", selectedRole);
+    paintRoles();
+    updateTrostMap();
+    status.textContent = "نقش در پرونده ثبت و برای تصمیم انتخاب شد.";
+  });
+  section.querySelector("[data-carry-brief]").addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const brief = project.readBrief();
+    if (brief && !brief.stale) return;
+    event.preventDefault();
+    $("exercise").requestSubmit();
+    const refreshed = project.readBrief();
+    if (refreshed && !refreshed.stale) location.href = event.currentTarget.href;
+  });
+  paintRoles();
+}
+
+function hiringScenario() {
+  const [importance, supply, volume] = ["relevance", "scarcity", "volume"].map(value);
+  if (![importance, supply, volume].every(item => item === "high" || item === "low")) return "نیازمند شواهد بیشتر";
+  if (supply === "low") return "استخدام عملیاتی";
+  if (volume === "high" && importance === "high") return "جذب انبوه دشوار و جست‌وجوی راهبردی، با تفکیک نیازها";
+  if (volume === "high") return "جذب انبوه دشوار";
+  return importance === "high" ? "جست‌وجوی راهبردی" : "جذب متخصص";
+}
+
 if(bookId==="trost") {
   setupTrost();
   setupContext();
-
+  if (project && !params.has("chapter")) setupProjectStrategy();
 }
 
 function showModule() {
@@ -206,7 +344,13 @@ function updateTrostMap() {
   updateRoleMatrix();
   for (const stage of $("trost-map").querySelectorAll("[data-stage]")) {
     const values = stage.dataset.stage.split(" ").map(id=>value(id)==="unknown"?"unknown":trostValue(id));
-    const status = values.includes("unknown") ? "uncertain" : values.every(Boolean) ? "filled" : values.some(Boolean) ? "partial" : "empty";
+    let status = values.includes("unknown") ? "uncertain" : values.every(Boolean) ? "filled" : values.some(Boolean) ? "partial" : "empty";
+    if (project && status === "filled" && stage.dataset.step === "context"
+        && (!contextHasEvidence() || !validEvidence(value("tr-context-impact"))
+          || !validEvidence(value("tr-hr-role")) || !validEvidence(value("tr-hr-evidence")))) {
+      status = "partial";
+    }
+    if (project && status === "filled" && stage.dataset.step === "roles" && !selectedRole) status = "partial";
     stage.dataset.state = status;
     const label = stage.querySelector("small");
     label.hidden = status === "empty";
@@ -300,6 +444,8 @@ function hrStrategySections() {
     ["مبنای کسب‌وکار", [trostValue("purpose"), trostValue("advantage"), trostValue("business")].join("\n")],
     ...(hrRole ? [["جهت نقش منابع انسانی",hrRole]] : []),
     ...(context ? [["کانتکست | موجود، مطلوب و شاهد",context]] : []),
+    ...(value("tr-context-impact") ? [["اثر زمینه بر انتخاب", value("tr-context-impact")]] : []),
+    ...(value("tr-switch-evidence") ? [["شرط بازنگری تصمیم", value("tr-switch-evidence")]] : []),
     ...(process ? [["فرایند کسب‌وکار | راهنمای HB",process]] : []),
     ["ارزیابی نقش", "اثر راهبردی: "+trostValue("relevance")+"\nدشواری تأمین: "+trostValue("scarcity")+"\nحجم نیاز: "+trostValue("volume")],
     ["اولویت نقش", trostValue("position") + " · " + rolePriority() + "\nشواهد: " + trostValue("role-proof")],
@@ -365,11 +511,40 @@ $("exercise").addEventListener("submit", event => {
   if(strategy){
     const normalize = text => text.normalize("NFKC").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[\s\u200c،.;؛]+/g,"");
     const gaps=[];
+    const role = project?.roles().find(item => item.id === selectedRole);
+    if (project && (!role || role.scenario === "نیازمند شواهد بیشتر" || Object.entries(role.fields).some(([id, field]) => $(id).value !== field))) {
+      gaps.push("نقش این تصمیم و شواهد سه بُعد آن را در پرونده ثبت یا بازبینی کنید.");
+    }
+    if (project && (!contextHasEvidence() || !validEvidence(value("tr-context-impact")))) {
+      gaps.push("دست‌کم یک بُعد مرتبط Context را با وضع فعلی، وضع مطلوب، شاهد و اثر آن بر تصمیم تکمیل کنید.");
+    }
+    if (project && (!validEvidence(value("tr-hr-role")) || !validEvidence(value("tr-hr-evidence")))) {
+      gaps.push("نوع HR و دلیل سازگاری آن با زمینه را ثبت کنید.");
+    }
+    if (project && !validEvidence(value("tr-switch-evidence"))) gaps.push("شرط بازنگری جهت راهبردی را بنویسید.");
     if(normalize(trostValue("selected"))===normalize(trostValue("alternative")))gaps.push("گزینهٔ جایگزین با جهت انتخابی یکسان است.");
     if(["tr-chosen-proof","tr-alternate-proof"].some(id=>!value(id)||/نامشخص|فاقد شاهد|نداریم/.test(value(id))))gaps.push("برای هر دو گزینه هنوز شاهد قابل بررسی ثبت نشده است.");
     if(["tr-owner","tr-metric","tr-review-date"].some(id=>!value(id)))gaps.push("مسئول، خط مبنا و هدف یا موعد بازبینی کامل نیست.");
     $("outtitle").textContent=gaps.length?"پیش‌نویس تصمیم؛ نیازمند تکمیل":"پیشنهاد تصمیم برای بازبینی";
     if(gaps.length)sections.unshift(["پیش از تصمیم چه کم داریم؟",gaps.join("\n")]);
+    if (project) {
+      sections.unshift(["پروندهٔ سازمانی", project.name]);
+      if (role) sections.push(["سناریوی جذب قابل بررسی", role.scenario]);
+      const brief = {
+        status: gaps.length ? "پیش‌نویس؛ نیازمند تکمیل" : "آمادهٔ بازبینی",
+        revision: crypto.randomUUID(),
+        sections,
+        role: role || null,
+        inputs: {
+          purpose: trostValue("purpose"), advantage: trostValue("advantage"),
+          challenge: trostValue("hr-challenge"), context: contextEvidence(),
+          contextImpact: value("tr-context-impact"), direction: trostValue("selected"),
+          alternative: trostValue("alternative"), switchEvidence: value("tr-switch-evidence"),
+        },
+        fields: getProjectFields(),
+      };
+      if (!project.saveBrief(brief)) sections.push(["ذخیرهٔ پرونده","ذخیرهٔ گزارش در این مرورگر انجام نشد. از چاپ گزارش برای نگه‌داری آن استفاده کنید."]);
+    }
   }else $("outtitle").textContent="برنامهٔ اقدام";
   const output = $("output");
   output.replaceChildren();
