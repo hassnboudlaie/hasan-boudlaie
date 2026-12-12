@@ -66,8 +66,10 @@
         "id": "responsibility",
         "en": "Responsibility",
         "fa": "پایبندی به تعهد",
-        "description": "قول داده‌شده را تعهد شخصی می‌بیند و دربارهٔ انجام یا تأخیر آن پاسخ می‌دهد.",
-        "example": "وقتی موعد تحویل در خطر است، پیش از سررسید اطلاع می‌دهد و زمان تازه را روشن می‌کند."
+        "description": "کاری را که قول داده از آنِ خود می‌داند و تا انجامش پیگیری می‌کند. اگر تحویل به خطر بیفتد، زود خبر می‌دهد و دربارهٔ راه جبران یا موعد تازه توافق می‌کند. نشانهٔ این مضمون، عمل به قول مشخص است؛ نه زیاد کار کردن یا قبول هر درخواست.",
+        "example": "مسئول خریدِ یک بیکری زنجیره‌ای قول داده قطعهٔ فر را تا پیش از شیفت شب برساند. وقتی تأمین‌کننده تأخیر را اعلام می‌کند، خودش به مدیر شعبه خبر می‌دهد، زمان تازه را با او هماهنگ می‌کند و رسیدن قطعه را پی می‌گیرد. درخواست خرید دیگری را هم که نمی‌تواند به‌موقع انجام دهد، نمی‌پذیرد.",
+        "exercise": "این هفته یک تعهد کاری را انتخاب کنید. از ابتدا نتیجه و موعد را روشن کنید. در پایان ببینید آیا همان نتیجه را تحویل دادید یا پیش از موعد، تغییر را با طرف مقابل هماهنگ کردید. یک موقعیت مخالف را هم بنویسید: چه وقتی از روی رودربایستی قول دادید و پیگیری نکردید؟",
+        "source": "https://www.gallup.com/cliftonstrengths/en/252320/responsibility-theme.aspx"
       },
       {
         "id": "restorative",
@@ -324,7 +326,7 @@
     if(now.theme){
       const t=themes.get(now.theme)[1];
       const returnTo=(beforeTheme?.domain==="search"&&term)? "search" : d.id;
-      main='<article class="tl-detail tl-'+d.id+'"><p class="tl-kicker">'+esc(d.fa)+' <bdi lang="en">'+esc(d.en)+'</bdi></p><h2 tabindex="-1" id="tl-heading">'+esc(t.fa)+' <bdi lang="en">'+esc(t.en)+'</bdi></h2><p>'+esc(t.description)+'</p><div class="tl-example"><h3>در محیط کار</h3><p>'+esc(t.example)+'</p></div><h3>تمرین مشاهده و پرورش</h3><p>یک موقعیت واقعی شبیه مثال پیدا کنید. بنویسید دقیقاً چه کردید و چه نتیجه‌ای دیدید. سپس یک موقعیت مخالف را هم به یاد بیاورید: چه زمانی این رفتار کمکی نکرد یا اصلاً فرصت بروز نداشت؟ برای هفتهٔ بعد یک اقدام کوچک و نشانه‌ای قابل مشاهده برای نتیجه تعیین کنید.</p><div class="tl-actions"><a class="btn" data-catalog-link href="'+link(returnTo,null)+'">'+(returnTo==="search"?"بازگشت به نتایج جست‌وجو":"بازگشت به "+esc(d.fa))+'</a><a href="'+esc(t.source||d.source)+'" target="_blank" rel="noopener noreferrer">'+(t.source?"مرجع این مضمون در گالوپ":"صفحهٔ رسمی حوزه در گالوپ")+'</a></div></article>';
+      main='<article class="tl-detail tl-'+d.id+'"><p class="tl-kicker">'+esc(d.fa)+' <bdi lang="en">'+esc(d.en)+'</bdi></p><h2 tabindex="-1" id="tl-heading">'+esc(t.fa)+' <bdi lang="en">'+esc(t.en)+'</bdi></h2><p>'+esc(t.description)+'</p><div class="tl-example"><h3>در محیط کار</h3><p>'+esc(t.example)+'</p></div><h3>تمرین مشاهده و پرورش</h3><p>'+esc(t.exercise||"یک موقعیت واقعی شبیه مثال پیدا کنید. بنویسید دقیقاً چه کردید و چه نتیجه‌ای دیدید. سپس یک موقعیت مخالف را هم به یاد بیاورید: چه زمانی این رفتار کمکی نکرد یا اصلاً فرصت بروز نداشت؟ برای هفتهٔ بعد یک اقدام کوچک و نشانه‌ای قابل مشاهده برای نتیجه تعیین کنید.")+'</p><div class="tl-actions"><a class="btn" data-catalog-link href="'+link(returnTo,null)+'">'+(returnTo==="search"?"بازگشت به نتایج جست‌وجو":"بازگشت به "+esc(d.fa))+'</a><a href="'+esc(t.source||d.source)+'" target="_blank" rel="noopener noreferrer">'+(t.source?"مرجع این مضمون در گالوپ":"صفحهٔ رسمی حوزه در گالوپ")+'</a></div></article>';
     }else if(d){
       main='<div class="tl-subhead tl-'+d.id+'"><h2 tabindex="-1" id="tl-heading">'+esc(d.fa)+' <bdi lang="en">'+esc(d.en)+'</bdi></h2><p>'+esc(d.description)+' <strong>'+digits.format(d.themes.length)+' مضمون</strong></p></div>'+list(d.themes.map(t=>[d,t]));
     }else if(now.domain==="search"){
