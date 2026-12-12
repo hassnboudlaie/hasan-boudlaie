@@ -198,6 +198,25 @@ function renderBook(data) {
     diagram.setAttribute("aria-label", "اجزای تصمیم");
     for (const label of unit.visual) diagram.append(node("li", label));
     lesson.append(diagram);
+    if (unit.ref === "11.1") {
+      const routing = details("این کار منابع انسانی را به چه کسی بسپاریم؟");
+      routing.id = "trost-hr-routing";
+      const grid = node("ul", "", "tr-book-diagram");
+      grid.setAttribute("aria-label", "چهار مسیر کار از نظر پیچیدگی تخصصی و پویایی روابط");
+      for (const [label, body] of [
+        ["هر دو کم · خدمت استاندارد", "ثبت کار تکراری با رویهٔ روشن؛ مثلاً به‌روزرسانی کد شیفت."],
+        ["تخصص بالا، روابط کم · خبره", "بررسی یک مسئلهٔ فنی مشخص؛ مثلاً تفسیر یک بند قرارداد با خبرهٔ در دسترس."],
+        ["تخصص کمتر، روابط بالا · مدیر خط", "حل اختلاف شیفت در همان تیم؛ کسی مسئول است که کار و روابط را از نزدیک می‌شناسد."],
+        ["هر دو بالا · خط با کمک خبرگان", "بازطراحی فوق‌العادهٔ شیفت در چند شعبه؛ مدیر خط با متخصص مالی، پرداخت و روابط کار."]
+      ]) {
+        const item = node("li");
+        item.append(node("strong", label), node("p", body));
+        grid.append(item);
+      }
+      routing.append(grid, node("p", "اگر مسیر مبهم است، یک هماهنگ‌کننده می‌تواند ارجاع را روشن کند؛ او جای مدیر خط یا خبره تصمیم نمی‌گیرد."));
+      routing.append(node("p", "بازنمایی تألیفی HB از شکل ۱۱٫۲، ص. ۲۹۵ تا ۲۹۶ چاپی؛ نمونه‌ها فرضی‌اند. این نقشه با مدل سه‌ستونی شکل ۱۱٫۱ یکی نیست."));
+      lesson.append(routing);
+    }
     if (unit.ref === "10.2") {
       const survey = details("هفت تصمیم پیش از نظرخواهی");
       survey.id = "trost-survey-decisions";
@@ -570,6 +589,19 @@ function renderBook(data) {
       field.append(select);
       form.append(field);
     }
+    if (unit.ref === "11.1") {
+      const field = node("label", "مسیر پیشنهادی برای این خدمت");
+      const select = node("select");
+      select.name = "hrRouting";
+      for (const name of ["", "خدمت استاندارد", "خبرهٔ تخصصی", "مدیر خط", "مدیر خط با تیم تخصصی", "مسیر دیگر؛ دلیل را بنویسید", "پیچیدگی یا روابط هنوز روشن نیست"]) {
+        const option = node("option", name || "انتخاب نشده");
+        option.value = name;
+        select.append(option);
+      }
+      select.value = current.hrRouting || "";
+      field.append(select);
+      form.append(field);
+    }
     if (unit.ref === "10.2") {
       const field = node("label", "روش شنیدن متناسب با تصمیم");
       const select = node("select");
@@ -622,7 +654,7 @@ function renderBook(data) {
         const values = reportEntries[record.ref];
         if (!values) continue;
         lines.push("## " + record.ref + " · " + record.title, "",
-          "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), ...(record.ref === "7.4" && values.knowledgeApproach ? ["مسیر انتقال دانش", values.knowledgeApproach, ""] : []), ...(record.ref === "8.2" && values.talentDevelopmentApproach ? ["طراحی تجربهٔ رشد", values.talentDevelopmentApproach, ""] : []), ...(record.ref === "9.1" && values.payPolicyApproach ? ["نخستین تغییر در سیاست پرداخت", values.payPolicyApproach, ""] : []), ...(record.ref === "9.2" && values.basePayDecision ? ["محور بررسی حقوق پایه", values.basePayDecision, ""] : []), ...(record.ref === "10.2" && values.surveyApproach ? ["روش شنیدن", values.surveyApproach, ""] : []), "تصمیم و دلیل", values.choice, "",
+          "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), ...(record.ref === "7.4" && values.knowledgeApproach ? ["مسیر انتقال دانش", values.knowledgeApproach, ""] : []), ...(record.ref === "8.2" && values.talentDevelopmentApproach ? ["طراحی تجربهٔ رشد", values.talentDevelopmentApproach, ""] : []), ...(record.ref === "9.1" && values.payPolicyApproach ? ["نخستین تغییر در سیاست پرداخت", values.payPolicyApproach, ""] : []), ...(record.ref === "9.2" && values.basePayDecision ? ["محور بررسی حقوق پایه", values.basePayDecision, ""] : []), ...(record.ref === "10.2" && values.surveyApproach ? ["روش شنیدن", values.surveyApproach, ""] : []), ...(record.ref === "11.1" && values.hrRouting ? ["مسیر خدمت", values.hrRouting, ""] : []), "تصمیم و دلیل", values.choice, "",
           "مسئول و موعد", values.owner, "", "خط مبنا، هدف و سنجه", values.metric, "");
         if (project) {
           const anchor = values.anchor;
