@@ -213,8 +213,8 @@ function renderBook(data) {
         item.append(node("strong", label), node("p", body));
         grid.append(item);
       }
-      routing.append(grid, node("p", "اگر مسیر مبهم است، یک هماهنگ‌کننده می‌تواند ارجاع را روشن کند؛ او جای مدیر خط یا خبره تصمیم نمی‌گیرد."));
-      routing.append(node("p", "بازنمایی تألیفی HB از شکل ۱۱٫۲، ص. ۲۹۵ تا ۲۹۶ چاپی؛ نمونه‌ها فرضی‌اند. این نقشه با مدل سه‌ستونی شکل ۱۱٫۱ یکی نیست."));
+      routing.append(grid, node("p", "اجرا، نظر تخصصی و تصمیم نهایی یکی نیستند. در مثال فوق‌العادهٔ شیفت، مدیر خط اثر بر شیفت‌ها را می‌سنجد؛ خبره ضابطه و هزینه را بررسی می‌کند؛ مرجع مصوب تصمیم می‌گیرد. هماهنگ‌کننده مسیر ارجاع را روشن می‌کند، نه اینکه مرجع تصمیم تازه‌ای بسازد."));
+      routing.append(node("p", "بازنمایی تألیفی HB از شکل ۱۱٫۲ و بخش ۱۱٫۱، ص. ۲۹۵ تا ۲۹۷ چاپی؛ نمونه‌ها فرضی‌اند. این نقشه با مدل سه‌ستونی شکل ۱۱٫۱ یکی نیست."));
       lesson.append(routing);
     }
     if (unit.ref === "11.2") {
@@ -773,9 +773,22 @@ function renderBook(data) {
       field.append(select);
       form.append(field);
     }
+    if (unit.ref === "11.1") {
+      const field = node("label", "مرجع تصمیم برای این کار");
+      const select = node("select");
+      select.name = "hrDecisionOwner";
+      for (const name of ["", "خدمت مشترک؛ اجرای قاعدهٔ مصوب", "مدیر خط؛ با نظر تخصصی در صورت نیاز", "مدیر خط و تیم بین‌تخصصی؛ در حدود اختیار مصوب", "هنوز معلوم نیست؛ اول اختیار را مستند می‌کنیم"]) {
+        const option = node("option", name || "انتخاب نشده");
+        option.value = name;
+        select.append(option);
+      }
+      select.value = current.hrDecisionOwner || "";
+      field.append(select);
+      form.append(field);
+    }
     const fields = [
-      [unit.prompts[0], "evidence", true],
-      [unit.prompts[1], "choice", true],
+      [unit.ref === "11.1" ? "شاهدِ پیچیدگی و اثر بر روابط کاری" : unit.prompts[0], "evidence", true],
+      [unit.ref === "11.1" ? "چه کسی اجرا می‌کند، چه کسی نظر می‌دهد، چه کسی تصمیم می‌گیرد؟" : unit.prompts[1], "choice", true],
       ["مسئول اقدام و موعد بازبینی", "owner", false],
       ["خط مبنا، هدف و سنجهٔ بازبینی", "metric", false],
     ];
@@ -813,6 +826,7 @@ function renderBook(data) {
         if (!values) continue;
         lines.push("## " + record.ref + " · " + record.title, "",
           "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), ...(record.ref === "7.4" && values.knowledgeApproach ? ["مسیر انتقال دانش", values.knowledgeApproach, ""] : []), ...(record.ref === "8.2" && values.talentDevelopmentApproach ? ["طراحی تجربهٔ رشد", values.talentDevelopmentApproach, ""] : []), ...(record.ref === "9.1" && values.payPolicyApproach ? ["نخستین تغییر در سیاست پرداخت", values.payPolicyApproach, ""] : []), ...(record.ref === "9.2" && values.basePayDecision ? ["محور بررسی حقوق پایه", values.basePayDecision, ""] : []), ...(record.ref === "10.2" && values.surveyApproach ? ["روش شنیدن", values.surveyApproach, ""] : []), ...(record.ref === "11.1" && values.hrRouting ? ["مسیر خدمت", values.hrRouting, ""] : []), ...(record.ref === "11.3" && values.digitalBeneficiary ? ["فایدهٔ اصلی فناوری", values.digitalBeneficiary, ""] : []), ...(record.ref === "11.2" && values.hrMetricPurpose ? ["کاربرد انتخابی شاخص", values.hrMetricPurpose, ""] : []), "تصمیم و دلیل", values.choice, "",
+          ...(record.ref === "11.1" && values.hrDecisionOwner ? ["مرجع تصمیم در سازمان‌دهی HR", values.hrDecisionOwner, ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
           ...(record.ref === "13.2" && values.transformationEntry ? ["نقطهٔ شروع تغییر", values.transformationEntry, ""] : []),
           ...(record.ref === "12.3" && values.changeFirstStep ? ["قدم اول در طراحی تغییر", values.changeFirstStep, ""] : []),
