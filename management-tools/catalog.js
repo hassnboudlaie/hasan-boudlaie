@@ -327,7 +327,7 @@ window.HB_TOOL_CATALOG = [
       },
       {
         "id": "growth-9",
-        "fa": "مطالعه امکان‌سنجی",
+        "fa": "امکان‌سنج کسب‌وکار",
         "en": "Feasibility Study (FS)",
         "desc": "بررسی توجیه بازار، فنی و مالی",
         "href": "../business-model-canvas/fs.html",
@@ -347,7 +347,7 @@ window.HB_TOOL_CATALOG = [
   },
   {
     "id": "product",
-    "fa": "مدیریت محصول و تجاری‌سازی",
+    "fa": "استودیوی محصول",
     "en": "Product management & commercialization",
     "tools": [
       {
@@ -863,7 +863,7 @@ window.HB_TOOL_CATALOG = [
       },
       {
         "id": "people-6",
-        "fa": "مدیریت روابط با استعداد",
+        "fa": "رابطه با استعداد",
         "en": "Talent Relationship Management",
         "desc": "پیگیری و توسعه شبکه استعداد",
         "href": "../trm-workspace/",
@@ -1154,7 +1154,7 @@ window.HB_TOOL_CATALOG = [
       },
       {
         "id": "hb-app-talent",
-        "fa": "آزمایشگاه کشف استعدادها",
+        "fa": "نقشهٔ استعداد",
         "en": "Talent & Strengths Lab",
         "desc": "آشنایی با مضامین و تمرین مشاهده؛ آزمون رسمی گالوپ نیست",
         "href": "../organizational-behavior/talent/",
