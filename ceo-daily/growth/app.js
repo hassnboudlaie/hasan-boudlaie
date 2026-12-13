@@ -4,7 +4,9 @@ const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tehran'}).format
 const key='hb-growth-1', titles=['هنوز انجام نشده','در جلسه مطرح شد','نتیجه بررسی شد'];
 let state={records:{},start:today(),focus:'strategy',role:0,industry:0};
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)))}catch{}
+cases.sort((a,b)=>preferred.indexOf(a.id)-preferred.indexOf(b.id));
 const records=state.records;
+for(const c of cases)if(features[c.id])c.title=features[c.id][0];
 function save(){
  try{localStorage.setItem(key,JSON.stringify(state))}
  catch{$('notice').hidden=false;$('notice').textContent='مرورگر اجازهٔ ذخیره نمی‌دهد. با خروج از صفحه سوابق این جلسه از دست می‌رود.'}
@@ -30,7 +32,7 @@ function dashboard(){
  list.forEach(c=>{
    const r=records[c.id], btn=document.createElement('button');
    btn.setAttribute('aria-current',String(c===current));
-   btn.innerHTML=c.icon+' '+c.area+' · '+c.skill+'<small>'+(r?'✓ '+titles[r.status]+' · '+(r.met?'هر دو حد تأمین شد':'نیاز به بازبینی تخصیص'):c.title)+'</small>';
+   btn.innerHTML=c.icon+' '+c.area+' · '+c.skill+'<small>'+(r?'✓ '+titles[r.status]+' · '+(r.version===2?'تصمیم ثبت شد':r.met?'هر دو حد تأمین شد':'نیاز به بازبینی تخصیص'):c.title)+'</small>';
    btn.onclick=()=>openCase(c);
    $('map').append(btn);
  });
@@ -56,9 +58,12 @@ function scene(c,tag,title,story){
 }
 function openCase(c,again=false,move=true){
  current=c;
+ if(move){const u=new URL(location.href);u.searchParams.set('case',c.id);history.replaceState(null,'',u)}
  $('panel').close();
  $('journey').open=false;
  dashboard();
+ $('cover').hidden=true;
+ if(features[c.id])return startFeature(c,again);
  if(records[c.id]&&!again){report(c);return}
  const [title,story,question]=hooks[c.id];
  scene(c,(daily()===c?'تمرین امروز':'تمرین')+' · حدود ۱ دقیقه',title,story);
@@ -134,4 +139,6 @@ $('apply').onclick=()=>{
  state.focus=$('focus').value;state.role=$('role').selectedIndex;state.industry=$('industry').selectedIndex;state.start=today();
  save();$('profile').open=false;openCase(daily());
 };
-save();openCase(daily(),false,false);
+save();
+const requested=new URLSearchParams(location.search).get('case');
+openCase(cases.find(c=>c.id===requested)||daily(),false,false);
