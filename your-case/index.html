@@ -5,7 +5,7 @@
 <main class="wrap"><section class="intro"><span class="kicker">خدمت مستقل HB</span><h1>مسئلهٔ شما</h1><p id="entry" hidden></p></section>
 <section id="hb-saved" hidden aria-labelledby="hb-saved-title"><h2 id="hb-saved-title">پیگیری من</h2>
 <p id="hb-saved-summary"></p>
-<label for="hb-saved-state">نتیجهٔ بازبینی<select id="hb-saved-state"><option value="pending">هنوز بررسی نکرده‌ام</option><option value="better">بهتر شد</option><option value="same">تغییری نکرد</option><option value="worse">بدتر شد</option><option value="unknown">شاهد کافی ندارم</option></select></label>
+<label for="hb-saved-state">نتیجهٔ بازبینی<select id="hb-saved-state" aria-describedby="hb-saved-guide"><option value="pending">هنوز بررسی نکرده‌ام</option><option value="better">بهتر شد</option><option value="same">تغییری نکرد</option><option value="worse">بدتر شد</option><option value="unknown">شاهد کافی ندارم</option></select></label>
 <p id="hb-saved-guide"></p>
 <p id="hb-saved-legacy" class="hint" hidden>در پیگیری قدیمی، نوع توقف ذخیره نشده است. هنگام باز کردن، دوباره شاهد را انتخاب کنید.</p>
 <section id="hb-saved-plan" hidden aria-labelledby="hb-saved-plan-title"><h3 id="hb-saved-plan-title" tabindex="-1">اقدام و معیار بازبینی</h3><p id="hb-saved-action"></p><h4>چه چیزی را مقایسه کنید؟</h4><p id="hb-saved-metric"></p></section>
@@ -31,6 +31,32 @@ document.addEventListener("DOMContentLoaded",()=>{
  const by=id=>document.getElementById(id), key="hb-clinic-followup-v1", states=["pending","better","same","worse","unknown"];
  const select=by("quick-task"), form=by("caseform"), out=by("result"), panel=by("hb-saved"), state=by("hb-saved-state"), note=by("hb-followup-msg");
  const guide={pending:"همان معیاری را که در برنامه آمده، قبل و بعد ثبت کنید.",better:"قبل از گسترش، ببینید بهبود در یک دورهٔ مشابه هم تکرار می‌شود یا نه.",same:"یک مانع مشخص را پیدا کنید و در آزمون بعدی فقط یک عامل را تغییر دهید.",worse:"اقدام را گسترش ندهید؛ شرایط اجرا و هزینه‌های ناخواسته را بررسی کنید.",unknown:"نتیجه‌گیری نکنید؛ ابتدا دادهٔ قابل‌مقایسه جمع کنید."};
+ const delayReview={
+  "approval": {
+    "better": "اگر انتظار کمتر شده و برگشت سفارش برای تکمیل اطلاعات بیشتر نشده، همین زمان مرور را یک هفتهٔ دیگر برای سفارش‌های مشابه تکرار کنید.",
+    "same": "برای سفارش‌های مانده بررسی کنید اطلاعات ناقص بوده یا زمان مرور رعایت نشده است. در آزمون بعد فقط همان مانع را اصلاح کنید.",
+    "worse": "روش آزمایشی را گسترش ندهید. ببینید زمان ثابت مرور باعث شده سفارش‌های فوری تا نوبت بعد بمانند یا نه. کنترل تأیید را حذف نکنید.",
+    "unknown": "برای سفارش‌های مشابه، زمان ارجاع و تأیید را در هر دو دوره ثبت کنید. نبودِ زمان ثبت‌شده به معنی نبودِ انتظار نیست."
+  },
+  "dispatch": {
+    "better": "اگر سفارش‌های جامانده کمتر شده و خطای تحویل بالا نرفته، همین هماهنگی را در یک شیفت مشابه هم امتحان کنید.",
+    "same": "برای سفارش‌های جامانده، ساعت آماده‌شدن و ساعت تحویل به حمل را جدا ببینید. فقط نقطه‌ای را اصلاح کنید که عقب افتاده است.",
+    "worse": "روش آزمایشی را گسترش ندهید. اول بررسی کنید مرور فهرست، وقتِ تحویل به حمل را گرفته یا خطای جابه‌جایی سفارش بیشتر شده است.",
+    "unknown": "برای سفارش‌های مشابه، هم مهلت تحویل به حمل و هم ساعت تحویل واقعی را ثبت کنید. سفارش بدون زمان را «به‌موقع» حساب نکنید."
+  },
+  "mixed": {
+    "better": "فقط همان دسته‌ای را که آزمودید دوباره بسنجید. بهترشدن یک دسته را به همهٔ سفارش‌ها تعمیم ندهید.",
+    "same": "دسته‌های تأیید و ارسال را جدا نگه دارید. اگر هر دو توقف در یک سفارش هست، ترتیب رخدادشان را دوباره بررسی کنید.",
+    "worse": "آزمون همان دسته را گسترش ندهید. بررسی کنید آیا با رفع توقف اول، انتظار فقط به مرحلهٔ بعد منتقل شده است.",
+    "unknown": "ابتدا زمان اولین و دومین توقف را برای سفارش‌های هم‌گروه ثبت کنید. قبل و بعد هر دسته را جدا مقایسه کنید."
+  },
+  "unknown": {
+    "better": "کامل‌تر شدن ثبت یعنی شواهد بهتر، نه تحویل سریع‌تر. اگر توقف مشترکی با شاهد پیدا کردید، یک پیگیری تازه با همان شاخه بسازید.",
+    "same": "ببینید کدام زمان بیش از همه ثبت نشده است. یک نفر را مسئول ثبت همان زمان کنید؛ هنوز رویهٔ تأیید یا ارسال را عوض نکنید.",
+    "worse": "اگر ثبت زمان‌ها ناقص‌تر شده، ثبت را ساده کنید: اول فقط زمانِ ورود و خروجِ مرحلهٔ مشکوک را بگیرید. این نتیجه دربارهٔ سرعت تحویل نیست.",
+    "unknown": "فعلاً سه سفارش بعدی را دنبال کنید و زمان‌های نامعلوم را خالی بگذارید. تا پیش از ثبت زمان‌ها، علت یا بهبود را قطعی ندانید."
+  }
+};
  const getTask=id=>window.HB_QUICK_TASKS?.get(id);
  const delayPlans=new Set(["approval","dispatch","mixed","unknown"]);
  const read=()=>{try{
@@ -48,7 +74,7 @@ document.addEventListener("DOMContentLoaded",()=>{
    const route=x.plan?window.HB_QUICK_TASKS.delayFor(x.plan):null;
    by("hb-saved-summary").textContent=name+(route?" · "+route.label:"")+" | تاریخ بازبینی: "+new Intl.DateTimeFormat("fa-IR",{dateStyle:"medium"}).format(new Date(x.review));
    by("hb-saved-legacy").hidden=x.task!=="delay"||!!route;
-   state.value=x.state;by("hb-saved-guide").textContent=guide[x.state];
+   state.value=x.state;by("hb-saved-guide").textContent=(x.plan&&delayReview[x.plan][x.state])||guide[x.state];
  };
  form.addEventListener("submit",()=>{
    const candidate=select.value;
