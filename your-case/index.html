@@ -7,7 +7,9 @@
 <p id="hb-saved-summary"></p>
 <label for="hb-saved-state">نتیجهٔ بازبینی<select id="hb-saved-state"><option value="pending">هنوز بررسی نکرده‌ام</option><option value="better">بهتر شد</option><option value="same">تغییری نکرد</option><option value="worse">بدتر شد</option><option value="unknown">شاهد کافی ندارم</option></select></label>
 <p id="hb-saved-guide"></p>
-<div class="actions"><button type="button" id="hb-saved-review">باز کردن دوبارهٔ اقدام</button><button type="button" id="hb-saved-delete">حذف از این دستگاه</button></div><p id="hb-saved-msg" role="status"></p></section>
+<p id="hb-saved-legacy" class="hint" hidden>در پیگیری قدیمی، نوع توقف ذخیره نشده است. هنگام باز کردن، دوباره شاهد را انتخاب کنید.</p>
+<section id="hb-saved-plan" hidden aria-labelledby="hb-saved-plan-title"><h3 id="hb-saved-plan-title" tabindex="-1">اقدام و معیار بازبینی</h3><p id="hb-saved-action"></p><h4>چه چیزی را مقایسه کنید؟</h4><p id="hb-saved-metric"></p></section>
+<div class="actions"><button type="button" id="hb-saved-review" aria-controls="hb-saved-plan">باز کردن دوبارهٔ اقدام</button><button type="button" id="hb-saved-delete">حذف از این دستگاه</button></div><p id="hb-saved-msg" role="status"></p></section>
 <form id="caseform"><h2>۱. از مسئله خود شروع کنید</h2><label for="quick-task">مسئله شما به کدام مورد نزدیک‌تر است؟<select id="quick-task"><option value="">مسئله دیگری دارم / انتخاب اختیاری</option><option value="performance">عملکرد کارکنان پایین است</option><option value="motivation">کارکنان انگیزه ندارند</option><option value="conflict">بین اعضای تیم تعارض وجود دارد</option><option value="delegation">همه تصمیم‌ها به مدیر ارجاع می‌شود</option><option value="delay">تحویل کار یا سفارش دیر می‌شود</option><option value="sales">فروش مغازه یا آنلاین کم شده</option><option value="waste">جنس می‌ماند یا دورریز دارم</option><option value="price">نمی‌دانم قیمت فروش چقدر باشد</option><option value="repeat">مشتری دوباره برنمی‌گردد</option><option value="cash">پول کم می‌آورم با اینکه فروش دارم</option></select></label><div id="delay-branch" hidden><label for="delay-evidence">در سفارش‌های دیررس، کدام توقف را دیده‌اید؟<select id="delay-evidence" aria-describedby="delay-help"><option value="">هنوز دادهٔ کافی ندارم</option><option value="mixed">برای سفارش‌های مختلف، توقف‌های متفاوت ثبت کرده‌ایم</option><option value="approval">سفارش آمادهٔ بررسی بود، اما منتظر تأیید ماند</option><option value="dispatch">سفارش آماده بود، اما به نوبت ارسال نرسید</option></select></label><p class="hint" id="delay-help">اگر برای چند سفارش زمان ثبت کرده‌اید و توقف‌ها فرق دارند، گزینهٔ «توقف‌های متفاوت» را بزنید. اگر هنوز زمان‌ها را ندارید، گزینهٔ اول را نگه دارید.</p></div><p class="hint" id="quick-task-hint">انتخاب یک مورد، راهنمای اقدام مرتبط را آماده می‌کند. می‌توانید شرح نمونه را ویرایش کنید.</p><p class="privacy">گزارش اولیه با قواعد آموزشی و انتخاب شما ساخته می‌شود؛ تحلیل اختصاصی هوش مصنوعی نیست. متن و گزارش در همین مرورگر پردازش می‌شوند.</p>
 <div class="grid"><label>حوزه<select id="topic"><option value="">هنوز مطمئن نیستم</option><option value="people">رفتار سازمانی و منابع انسانی</option><option value="strategy">راهبرد و اجرا</option><option value="customer">بازاریابی و مشتری</option><option value="model">استارتاپ و مدل کسب‌وکار</option><option value="change">فرایند و تحول سازمانی</option><option value="lead">رهبری و تصمیم مدیرعامل</option><option value="public">رفتار و رهبری در بخش دولتی</option><option value="hr-strategy">استراتژی منابع انسانی</option><option value="finance">مالی و سرمایه‌گذاری</option><option value="other">موضوع دیگر</option></select></label>
 <label>نوع پاسخ<select id="depth"><option value="quick">گام اول و تمرین کوتاه</option><option value="whole">طرح اولیهٔ چندمرحله‌ای</option></select></label></div>
@@ -17,7 +19,7 @@
 <button type="submit" class="primary">دریافت اولین اقدام پیشنهادی</button><p id="message" role="status"></p></form>
 <section id="result" hidden aria-labelledby="outtitle"><h2 id="outtitle" tabindex="-1">۲. پاسخ اولیهٔ شما</h2><p class="hint">پیشنهاد اولیه است؛ پیش از اجرا با شواهد خود بررسی‌اش کنید.</p><div id="output"></div><div class="actions"><button type="button" class="primary" id="download">دانلود گزارش</button><button type="button" id="print">چاپ یا ذخیره PDF</button></div><aside id="hb-followup" hidden aria-labelledby="hb-followup-title">
 <h3 id="hb-followup-title">این اقدام را هفتهٔ بعد بازبینی کنید</h3>
-<p>فقط موضوع آماده، تاریخ و وضعیت روی همین مرورگر می‌ماند؛ متن پرونده، فایل و گزارش ذخیره نمی‌شوند.</p>
+<p>فقط شناسهٔ راهنمای آماده، تاریخ و وضعیت بازبینی روی همین مرورگر می‌ماند؛ متن، فایل و گزارش ذخیره نمی‌شوند.</p>
 <div class="actions"><button type="button" id="hb-followup-save">ذخیرهٔ پیگیری روی همین دستگاه</button></div>
 <p id="hb-followup-msg" role="status"></p></aside></section>
 <section class="contact"><h2>مداخلهٔ اختصاصی</h2><div class="actions direct-intervention" aria-label="راه‌های تماس مستقیم">
@@ -30,28 +32,41 @@ document.addEventListener("DOMContentLoaded",()=>{
  const select=by("quick-task"), form=by("caseform"), out=by("result"), panel=by("hb-saved"), state=by("hb-saved-state"), note=by("hb-followup-msg");
  const guide={pending:"همان معیاری را که در برنامه آمده، قبل و بعد ثبت کنید.",better:"قبل از گسترش، ببینید بهبود در یک دورهٔ مشابه هم تکرار می‌شود یا نه.",same:"یک مانع مشخص را پیدا کنید و در آزمون بعدی فقط یک عامل را تغییر دهید.",worse:"اقدام را گسترش ندهید؛ شرایط اجرا و هزینه‌های ناخواسته را بررسی کنید.",unknown:"نتیجه‌گیری نکنید؛ ابتدا دادهٔ قابل‌مقایسه جمع کنید."};
  const getTask=id=>window.HB_QUICK_TASKS?.get(id);
- const read=()=>{try{const x=JSON.parse(localStorage.getItem(key));return x&&getTask(x.task)&&states.includes(x.state)&&Number.isSafeInteger(x.review)&&Number.isFinite(new Date(x.review).getTime())?x:null;}catch{return null;}};
+ const delayPlans=new Set(["approval","dispatch","mixed","unknown"]);
+ const read=()=>{try{
+   const x=JSON.parse(localStorage.getItem(key));
+   if(!x||!getTask(x.task)||!states.includes(x.state)||!Number.isSafeInteger(x.review)||!Number.isFinite(new Date(x.review).getTime()))return null;
+   const {task,review,state}=x;
+   return task==="delay"&&delayPlans.has(x.plan)?{task,review,state,plan:x.plan}:{task,review,state};
+ }catch{return null;}};
  const write=x=>{try{if(x)localStorage.setItem(key,JSON.stringify(x));else localStorage.removeItem(key);return true;}catch{return false;}};
- let resultTask=null;
+ let resultTask=null,resultPlan=null;
+ const savedMatches=x=>!!resultTask&&x?.task===resultTask&&(x.plan??null)===resultPlan;
+ const closePlan=()=>{by("hb-saved-plan").hidden=true;};
  const show=()=>{const x=read();panel.hidden=!x;if(!x)return;
    const name=Array.from(select.options).find(o=>o.value===x.task)?.textContent;
-   by("hb-saved-summary").textContent=name+" | تاریخ بازبینی: "+new Intl.DateTimeFormat("fa-IR",{dateStyle:"medium"}).format(new Date(x.review));
+   const route=x.plan?window.HB_QUICK_TASKS.delayFor(x.plan):null;
+   by("hb-saved-summary").textContent=name+(route?" · "+route.label:"")+" | تاریخ بازبینی: "+new Intl.DateTimeFormat("fa-IR",{dateStyle:"medium"}).format(new Date(x.review));
+   by("hb-saved-legacy").hidden=x.task!=="delay"||!!route;
    state.value=x.state;by("hb-saved-guide").textContent=guide[x.state];
  };
  form.addEventListener("submit",()=>{
    const candidate=select.value;
-   resultTask=!out.hidden&&getTask(candidate)?candidate:null;
+   const preset=getTask(candidate);
+   resultTask=!out.hidden&&preset?.topic===by("topic").value?candidate:null;
+   const option=by("delay-evidence").value;
+   resultPlan=resultTask==="delay"?(delayPlans.has(option)?option:"unknown"):null;
    by("hb-followup").hidden=!resultTask;
    note.textContent="";
    const x=read();const btn=by("hb-followup-save");
-   btn.disabled=!!resultTask&&x?.task===resultTask;
+   btn.disabled=savedMatches(x);
    btn.textContent=btn.disabled?"این اقدام برای بازبینی ذخیره شده است":x?"جایگزینی پیگیری قبلی روی این دستگاه":"ذخیرهٔ پیگیری روی همین دستگاه";
  });
  by("hb-followup-save").onclick=()=>{
    if(!getTask(resultTask)||out.hidden)return;
    const date=new Date();date.setDate(date.getDate()+7);date.setHours(12,0,0,0);
-   if(!write({task:resultTask,review:date.getTime(),state:"pending"})){note.textContent="مرورگر اجازهٔ ذخیره نداد. از دانلود گزارش استفاده کنید.";return;}
-   show();note.textContent="ثبت شد. برای بازبینی، دوباره همین صفحه را در همین مرورگر باز کنید.";
+   if(!write({task:resultTask,review:date.getTime(),state:"pending",...(resultPlan?{plan:resultPlan}:{})})){note.textContent="مرورگر اجازهٔ ذخیره نداد. از دانلود گزارش استفاده کنید.";return;}
+   closePlan();show();note.textContent="ثبت شد. برای بازبینی، دوباره همین صفحه را در همین مرورگر باز کنید.";
    const b=by("hb-followup-save");b.disabled=true;b.textContent="این اقدام برای بازبینی ذخیره شده است";
  };
  state.onchange=()=>{const x=read();if(!x||!states.includes(state.value))return;
@@ -59,11 +74,16 @@ document.addEventListener("DOMContentLoaded",()=>{
    by("hb-saved-msg").textContent="وضعیت روی همین دستگاه ثبت شد.";show();
  };
  by("hb-saved-review").onclick=()=>{const x=read();if(!x)return;
+   if(x.plan){
+     const route=window.HB_QUICK_TASKS.delayFor(x.plan);
+     by("hb-saved-action").textContent=route.action;by("hb-saved-metric").textContent=route.metric;
+     by("hb-saved-plan").hidden=false;by("hb-saved-plan-title").focus();return;
+   }
    const typed=by("problem").value.trim();
    if(typed&&!Array.from(select.options).some(o=>getTask(o.value)?.example===typed)){by("hb-saved-msg").textContent="متن جاری پاک نمی‌شود. ابتدا متن خود را کپی یا پاک کنید، بعد اقدام قبلی را باز کنید.";return;}
-   by("problem").value="";by("delay-evidence").value="";select.value=x.task;select.dispatchEvent(new Event("change",{bubbles:true}));form.requestSubmit();
+   by("problem").value="";by("delay-evidence").value="";select.value=x.task;select.dispatchEvent(new Event("change",{bubbles:true}));if(x.task==="delay"){by("delay-evidence").focus();return;}form.requestSubmit();
  };
- by("hb-saved-delete").onclick=()=>{if(!write(null)){by("hb-saved-msg").textContent="حذف انجام نشد.";return;}show();select.focus();const b=by("hb-followup-save");b.disabled=false;b.textContent="ذخیرهٔ پیگیری روی همین دستگاه";note.textContent="پیگیری محلی حذف شد.";};
+ by("hb-saved-delete").onclick=()=>{if(!write(null)){by("hb-saved-msg").textContent="حذف انجام نشد.";return;}closePlan();show();select.focus();const b=by("hb-followup-save");b.disabled=false;b.textContent="ذخیرهٔ پیگیری روی همین دستگاه";note.textContent="پیگیری محلی حذف شد.";};
  show();
 });
 </script></html>
