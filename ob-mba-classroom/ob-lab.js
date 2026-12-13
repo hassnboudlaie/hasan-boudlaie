@@ -102,6 +102,7 @@ function simulator(i){
  input.oninput=()=>{state.sim=Number(input.value);update();};update();label.append(out,input);
  el.append(h,label,stats,make("p",m.tip,"lab-sim-note"));return el;
 }
+const case52Review=[["در بازبینی فرضی، پاداش برای قطعهٔ ثبت‌شده پرداخت شده، اما مرجوعی دو روز بعد وارد گزارش می‌شود. در نتیجه کارگر نمی‌بیند کیفیت چه اثری بر پاداشش دارد.","برای یک شیفت، ثبت نقص را مستقل از پرداخت کنید و گزارش کنترل کیفیت را با مرجوعی‌ها تطبیق دهید.","تعداد گزارش‌های زودهنگام و اختلاف شمار قطعات تأییدشده با کنترل مستقل.","نرخ مرجوعیِ هر سری و گزارش نقص در همان شیفت، با سقف بودجهٔ ثابت.","سهم قطعات ثبت‌شده‌ای که تا پایان همان شیفت نتیجهٔ کنترل کیفیتشان مشخص است."],["در بازبینی فرضی، هر دو شیفت معیار یکسان دارند، اما شیفت شب به تمرین دستگاه دوم کمتر دسترسی داشته است. هنوز معلوم نیست جانشین در زمان غیبت آزاد باشد.","در شیفتی با غیبت مشابه، دسترسی واقعی به جانشین را ثبت کنید؛ آموزش را به‌تنهایی مداخلهٔ کافی فرض نکنید.","دقایق توقف در غیبت اپراتور و درصد همان بازه‌ها که جانشین آزاد بوده است.","فرصت تمرین و سهم افراد واجد مهارت، جداگانه برای هر شیفت.","سهم ساعت‌های غیبت که جانشین ماهر واقعاً در دسترس است، به تفکیک شیفت."],["در بازبینی فرضی، فرم مرجوعی شمارهٔ دستگاه و زمان تعویض قالب را ندارد. فعلاً نمی‌شود نقص را به فشار پاداش یا به دستگاه نسبت داد.","در یک تعویض قالب دیگر، عیب قطعهٔ اول را با همان محصول و دستگاه مقایسه کنید؛ هنوز قاعده را گسترش ندهید.","سهم قطعات اولِ معیوب پس از تعویض قالب، جدا برای هر دستگاه.","سهم نمونه‌های نقص که دستگاه، شیفت و نوع قطعه در آن‌ها ثبت شده است.","سهم مرجوعی‌های دارای شمارهٔ دستگاه و زمان تعویض قالب، نه خود نرخ مرجوعی."]];
 function renderCase(el,c){
  const pane=make("article","","lab-card lab-case"),h=make("h2",c.title);h.tabIndex=-1;h.id="lab-case-heading";
  const stepNames=["","چه کار می‌کنید؟","خبر تازه","تصمیم‌تان را جمع‌بندی کنید","نتیجهٔ کیس"];
@@ -116,6 +117,12 @@ function renderCase(el,c){
   const details=pane.querySelector(".lab-detail");if(details)pane.append(details);
  }else{
   const [lens,evidence,action,outcome,revision,metric]=c.branches[state.lens];
+  const track=c.id===52?case52Review[state.lens]:null;
+  const inquiry=track?.[0]??"شاهد اولیه روشن‌تر شد، اما هنوز اقدامی انجام نشده که اثرش را بسنجید. مدیر از شما می‌پرسد چه آزمون کوچکی را شروع می‌کنید.";
+  const retry=track?.[1]??"طرح فعلی را در یک گروه مشابه دوباره می‌آزمایم؛ هنوز آن را گسترش نمی‌دهم.";
+  const nextMetric=track?state.decision===0?(state.revision===0?metric:track[2]):(state.revision===0?track[3]:track[4]):metric;
+  const more=track?["برای یک شیفت دیگر، زمان ثبت تولید و زمان رسیدن نتیجهٔ کنترل را تطبیق دهید.","در دورهٔ بعد، ساعت‌های غیبت و آزادبودن جانشین را جداگانه ثبت کنید.","شمارهٔ دستگاه و زمان تعویض قالب را در فرم مرجوعی ثبت کنید."][state.lens]:"یک دور دیگر، فقط برای گروهی که داده‌اش ناقص است، شواهد بیشتری جمع می‌کنم.";
+  const nextAction=state.revision===0?(state.decision===0?revision:action):state.decision===0&&track?retry:more;
   pane.append(make("span",lens,"lab-pill"));
   if(state.view===1){
     pane.append(feedback("شاهد اولیه",evidence));
@@ -124,20 +131,20 @@ function renderCase(el,c){
       options([action,"پیش از تغییر رویه، یک دورهٔ کوتاه همین شاهد را ثبت و بررسی می‌کنم."],state.decision,i=>{state.decision=i;state.revision=null;next(2);}));
   }
   if(state.view===2){
-    pane.append(feedback("نقطهٔ عطف · نتیجهٔ فرضی تمرین",state.decision===0?outcome:"شاهد اولیه روشن‌تر شد، اما هنوز اقدامی انجام نشده که اثرش را بسنجید. مدیر از شما می‌پرسد چه آزمون کوچکی را شروع می‌کنید."),make("h3","با این خبر، تصمیمتان را چطور بازبینی می‌کنید؟"),
-      options(state.decision===0?[revision,"طرح فعلی را در یک گروه مشابه دوباره می‌آزمایم؛ هنوز آن را گسترش نمی‌دهم."]:[action,"یک دور دیگر، فقط برای گروهی که داده‌اش ناقص است، شواهد بیشتری جمع می‌کنم."],state.revision,i=>{state.revision=i;next(3);}));
+    pane.append(feedback("نقطهٔ عطف · نتیجهٔ فرضی تمرین",state.decision===0?outcome:inquiry),make("h3","با این خبر، تصمیمتان را چطور بازبینی می‌کنید؟"),
+      options(state.decision===0?[revision,retry]:[action,more],state.revision,i=>{state.revision=i;next(3);}));
   }
   if(state.view===3){
     const reason=state.revision===0?(state.decision===0?"اقدام را با خبر تازه تغییر دادید. سنجهٔ مرحلهٔ بعد باید همین فرضیهٔ اصلاح‌شده را بررسی کند.":"از مشاهدهٔ صرف به یک آزمون کوچک رسیده‌اید. هنوز دادهٔ کافی برای ادعای اثر ندارید."):"تکرار محدود وقتی مفید است که شواهد فعلی ضعیف یا دو گروه ناهماهنگ باشند. مشخص کنید چه داده‌ای کم است و در چه شرایطی انتظار را به یک آزمون کوچک تبدیل می‌کنید.";
-    const help=make("details","","lab-detail");help.append(make("summary","راهنمای نوشتن پاسخ"),make("p",reason),keyLine("سنجهٔ پیشنهادی",metric));pane.append(help);
+    const help=make("details","","lab-detail");help.append(make("summary","راهنمای نوشتن پاسخ"),make("p",reason),keyLine("سنجهٔ پیشنهادی",nextMetric));pane.append(help);
     const label=make("label","چه شاهدی باعث می‌شود نظرتان را عوض کنید؟"),input=make("textarea");input.rows=3;input.maxLength=500;input.placeholder="مثلاً اگر … تغییر نکند، … را دوباره بررسی می‌کنم.";input.value=state.note;label.append(input);
     const finish=button(canEarn()?"پایان کیس و ثبت امتیاز":"دیدن نتیجهٔ کیس",()=>{if(input.value.trim().length<12){input.reportValidity();return;}state.done=true;next(4);if(canEarn())award(c);},"lab-primary");
     input.required=true;input.minLength=12;input.oninput=()=>{state.note=input.value;finish.disabled=state.note.trim().length<12;};finish.disabled=state.note.trim().length<12;pane.append(label,finish);
   }
   if(state.view===4){
     pane.append(feedback("خروجی شما",state.revision===0?"شاهد را به نظریه و آزمون بعدی پیوند دادید.":"مسیر را کامل کردید؛ برای یادگیری بیشتر پیامد گزینهٔ دیگر را هم امتحان کنید."),
-      keyLine("بر اساس",lens),keyLine("اقدام بعدی",state.revision===0?(state.decision===0?revision:action):"یک دور دیگر در گروه مشابه شاهد جمع کنید؛ شرط تغییر مسیر را پیشاپیش بنویسید."),
-      keyLine("از کجا بفهمیم؟",metric),keyLine("شرط بازبینی شما",state.note));
+      keyLine("بر اساس",lens),keyLine("اقدام بعدی",nextAction),
+      keyLine("از کجا بفهمیم؟",nextMetric),keyLine("شرط بازبینی شما",state.note));
     if(c.id===52&&miniModels[state.lens])pane.append(keyLine("نکته‌ای که می‌برید",miniModels[state.lens].insight));
     if(canEarn()){
       if(seen.has(c.id))pane.append(feedback("۱ امتیاز مثبت ثبت شد","این کیس فقط یک‌بار امتیاز دارد."));
