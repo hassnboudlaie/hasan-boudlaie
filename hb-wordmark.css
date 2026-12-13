@@ -1,0 +1,10 @@
+/* HB product identities. Keep the existing headings, links and navigation. */
+[data-hbw-ink]{--hbw-1:#0c746a;--hbw-2:#91ccb3;letter-spacing:-.018em}
+[data-hbw-ink="learn"]{--hbw-1:#6545a1;--hbw-2:#c3a9ed}
+[data-hbw-ink="growth"]{--hbw-1:#8b551b;--hbw-2:#edbf6c}
+[data-hbw-ink="strategy"]{--hbw-1:#315fa6;--hbw-2:#96c4ed}
+[data-hbw-ink="client"]{--hbw-1:#826c37;--hbw-2:#d5c38e}
+[data-hbw-ink]::before{content:"";display:inline-block;width:.78em;height:.78em;flex:none;margin-inline-end:.42em;vertical-align:-.005em;border-radius:.20em .04em .20em .04em;background:linear-gradient(145deg,var(--hbw-1) 0 52%,transparent 52% 62%,var(--hbw-2) 62%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hbw-1),transparent 30%)}
+.hbw-product-line{display:block;width:fit-content;max-width:100%;margin-block:0 .45rem;font-family:inherit;font-weight:850;font-size:clamp(1.05rem,3.8vw,1.42rem);line-height:1.55;overflow-wrap:anywhere}
+.hbw-product-head{padding:.45rem max(1rem,env(safe-area-inset-right));}
+@media print{.hbw-product-line::before,[data-hbw-ink]::before{box-shadow:none;background:none;border:1px solid currentColor}}
