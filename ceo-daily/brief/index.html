@@ -55,6 +55,20 @@ output{font-size:17px}
 .good i{background:#20765b}
 #adjust{margin-top:8px;width:100%;border-style:dashed}
 @media(max-width:420px){main{padding:6px 9px 24px}section{padding:12px}nav{margin:0}h1{font-size:21px}}
+
+#basis .grid{margin:4px 0}.grid b{font-size:16px;overflow-wrap:anywhere}
+#basis small{display:block;text-align:center}
+#scope{display:flex;padding:4px;background:#edf0e9;border-radius:14px;gap:3px;margin:6px 0 10px}
+#scope button{flex:1;padding:4px;border:none;background:transparent;font-size:15px}
+#scope button[aria-pressed=true]{background:#164e46;color:white;box-shadow:0 2px 6px #1233}
+#scope button:hover:not([aria-pressed=true]){color:#144d46;background:white}
+#compare{border-radius:12px;padding:12px;background:#163c39;color:white;margin-bottom:12px}
+#compare small{color:#ffdc9e}
+#compare button{width:100%;margin-top:8px;color:#143d38;background:#fff2cf}
+#effect b{font-size:17px}
+#effect{margin-top:0}
+#goal{font-size:16px}
+#adjust{font-size:14px}
 </style>
 <main>
 <nav><strong>صبح مدیرعامل</strong><a href="../">چالش روزانه ←</a></nav>
@@ -64,7 +78,9 @@ output{font-size:17px}
 <section>
 <div id="basis"></div>
 <p id="goal"></p>
-<div class="line"><label for="discount">تخفیف روی کل سفارش</label><output id="rate"></output></div>
+<div id="scope" role="group" aria-label="تخفیف شامل کدام بخش باشد؟">
+<button id="all">کل سفارش</button><button id="extra"></button></div>
+<div class="line"><label for="discount">تخفیف پیشنهادی</label><output id="rate"></output></div>
 <input id="discount" type="range" min="0" max="25" value="10" step=".5">
 <div class="line"><label for="growth">📦 تعداد سفارش</label><output id="volume"></output></div>
 <input id="growth" type="range">
@@ -80,7 +96,7 @@ output{font-size:17px}
 </section>
 <section id="memo" hidden>
 <h2 tabindex="-1">پیام پیشنهادی برای مدیر فروش</h2>
-<p id="lesson"></p>
+<div id="compare"></div><p id="lesson"></p>
 <textarea id="message" aria-label="متن قابل ویرایش"></textarea>
 <button id="copy">کپی پیام</button> <button id="save">پیگیری فردا</button>
 <p id="status" role="status"></p>
@@ -88,6 +104,6 @@ output{font-size:17px}
 </section></article>
 <details><summary>مبنای محاسبه و ریسک تصمیم</summary>
 <p>حاشیهٔ مشارکت هر واحد، قیمت پس از تخفیف منهای هزینهٔ متغیر آن است. حداقل تعداد لازم برای حفظ حاشیهٔ مشارکت کل، حاصل تقسیم حاشیهٔ کل قبلی بر حاشیهٔ جدید هر واحد، با گرد کردن به بالاست.</p>
-<p>تخفیف شامل کل سفارش است. هزینهٔ متغیر واحد ثابت فرض شده است. پیش از امضا، ظرفیت، هزینهٔ اضافه‌کاری و موعد وصول را بررسی کنید. تغییر سود خالص به هزینه‌های ثابت و سایر اقلام هم بستگی دارد.</p></details>
+<p>در حالت خرید اضافه، تعداد قبلی با قیمت کامل و فقط تعداد اضافه با تخفیف محاسبه می‌شود. در این حالت برای حفظ مانده، قیمت هر واحد اضافه باید حداقل برابر هزینهٔ متغیر باشد. هزینهٔ متغیر واحد ثابت فرض شده است. پیش از امضا، ظرفیت، هزینهٔ اضافه‌کاری و موعد وصول را بررسی کنید. تغییر سود خالص به هزینه‌های ثابت و سایر اقلام هم بستگی دارد.</p></details>
 <details><summary>مرور هفت روز اخیر</summary><div id="log"></div></details>
-</main><script src="brief.js?v=3"></script></html>
+</main><script src="brief.js?v=4"></script></html>

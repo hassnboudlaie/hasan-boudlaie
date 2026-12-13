@@ -21,6 +21,10 @@ function historyView(){
   pending.hidden=true;
   const recent = Object.keys(records).filter(date=>date<=today() && Date.parse(today())-Date.parse(date)<7*86400000).sort().reverse();
   log.textContent=recent.length?'':'پس از ثبت اولین پیگیری، تصمیم‌ها اینجا دیده می‌شوند.';
+  if(recent.length){
+    const closed=recent.filter(d=>records[d].result);
+    log.textContent=fmt(recent.length)+' پیگیری ‌· '+fmt(closed.filter(d=>records[d].result==='پذیرفته شد').length)+' پذیرش ‌· '+fmt(recent.length-closed.length)+' در انتظار نتیجه';
+  }
   for(const date of recent){
     const row=document.createElement('p');
     const record=records[date];
@@ -50,7 +54,10 @@ function historyView(){
 }
 const cash=n=>fmt(n)+' تومان';
 const money=n=>Math.abs(n)>=1e6 && Number.isInteger(n/10)?fmt(n/1e6)+' میلیون تومان':cash(n);
-let best=-1;
+let extra=false;
+by('all').onclick=()=>{extra=false;calculate()};
+by('extra').onclick=()=>{extra=true;calculate()};
+
 function calculate(){
   const [price,cost,qty]=inputs;
   const unit=inputs===defaultInputs?'جعبه':'واحد';
@@ -61,12 +68,22 @@ function calculate(){
   const base=(P-C)*200n*BigInt(qty);
   const net=P*BigInt(200-discount*2);
   const margin=net-C*200n;
-  const current=margin*BigInt(count);
+  const added=count-qty;
+  if(!added) extra=false;
+  by('extra').disabled=!added;
+  by('extra').textContent=added?'فقط '+fmt(added)+' '+unit+' اضافه':'بدون خرید اضافه';
+  by('extra').setAttribute('aria-pressed',String(extra));
+  by('all').setAttribute('aria-pressed',String(!extra));
+  const whole=margin*BigInt(count);
+  const tier=base+margin*BigInt(added);
+  const current=extra?tier:whole;
   const required=margin>0n?(base+margin-1n)/margin:null;
-  const limit=Math.min(25,Number(((P-C)*200n*BigInt(count)-base)/(P*BigInt(count)))/2);
+  const limit=Math.min(25,Number(extra?(P-C)*200n/P:((P-C)*200n*BigInt(added))/(P*BigInt(count)))/2);
   const ok=current>=base;
-  const delta=Number(current-base)/20000;
+  const value=n=>money(Number(n)/20000);
   const sale=cash(Number(net)/20000);
+
+  const rebate=(P*200n-net)*BigInt(extra?added:count);
   const volume=fmt(count)+' '+unit;
   by('rate').textContent=fmt(discount)+'٪';
   by('volume').textContent=volume;
@@ -74,42 +91,48 @@ function calculate(){
   by('discount').setAttribute('aria-valuetext',by('rate').textContent);
   const effect=by('effect');
   effect.classList.toggle('good',ok);
-  if(ok && count<=Math.round(qty*1.3))best=Math.max(best,discount);
-  const badge=ok && discount>0 && discount===limit?'🏅 بیشترین تخفیف مجاز روی اسلایدر':ok?'✅ هدف حفظ شد':'';
-  const hint=margin<=0n?'ماندهٔ هر واحد صفر یا منفی است. تخفیف را کم کنید.':!ok?
-    'با این تخفیف حداقل '+fmt(required)+' '+unit+' لازم است.':
-    count>Math.round(qty*1.3)?'تعداد بیشتر را با مشتری قطعی کنید.':discount<limit?'هنوز جا برای تخفیف دارید.':'';
-  effect.innerHTML='<b>ماندهٔ شما‌ · '+money(Number(current)/20000)+'</b><div class="track"><i style="width:'+Math.min(100,Math.max(0,Number(current)/Number(base)*100))+'%"></i></div>'+
-    (delta===0?'برابر با قبل':money(Math.abs(delta))+(ok?' بیشتر':' کمتر')+' از قبل')+
-    '<small>هر '+unit+' با تخفیف '+sale+'</small><small>'+badge+' '+hint+'</small>'+
-    (best>0?'<small>⭐ بهترین تخفیف شما تا سقف '+fmt(Math.round(qty*1.3))+' '+unit+' · '+fmt(best)+'٪</small>':'');
-  const restore=discount===limit;
-  by('adjust').textContent=restore?'↺ بازگشت به درخواست مشتری':'سقف تخفیف را برای '+volume+' پیدا کن';
+  const badge=ok && rebate>0n?'🏅 تخفیف با حفظ مانده':'';
+  const hint=margin<=0n?'ماندهٔ هر واحد تخفیف‌دار صفر یا منفی است.':!ok?
+    'با این تخفیف حداقل '+fmt(required)+' '+unit+' لازم است.':'';
+  effect.innerHTML='<b>برای شما '+value(current)+' می‌ماند</b><div class="track"><i style="width:'+Math.min(100,Math.max(0,Number(current)/Number(base)*100))+'%"></i></div>'+
+    (current===base?'برابر با قبل':value(current>base?current-base:base-current)+(ok?' بیشتر':' کمتر')+' از قبل')+
+    '<small>تخفیف مشتری‌ · '+value(rebate)+'</small><small>'+badge+' '+hint+'</small>';
+  const restore=discount===limit || extra;
+  by('adjust').textContent=restore?'↺ بازگشت به پیشنهاد اولیه':'محاسبهٔ سقف تخفیف روی کل سفارش';
   by('adjust').onclick=()=>{
     by('discount').value=restore?10:limit;
-    if(restore)by('growth').value=Math.round(qty*1.3);
+    if(restore){extra=false;by('growth').value=Math.round(qty*1.3)}
     calculate();
   };
+  const proposal=extra?fmt(qty)+' '+unit+' با قیمت قبلی و '+fmt(added)+' '+unit+' اضافه با '+fmt(discount)+'٪ تخفیف، هر '+unit+' '+sale:
+    volume+' با '+fmt(discount)+'٪ تخفیف، هر '+unit+' '+sale;
   by('message').value=(inputs===defaultInputs?'جعبهٔ هدیه | ':'')+
-    (ok?'برای '+volume+'، تخفیف '+fmt(discount)+'٪ یعنی هر '+unit+' '+sale+' قابل بررسی است.':
-    'برای '+volume+'، به‌جای '+fmt(discount)+'٪، تخفیف '+fmt(limit)+'٪ پیشنهاد دهید (هر '+unit+' '+cash(Number(P*BigInt(200-limit*2))/20000)+'). '+
-    (required?'برای تخفیف درخواستی حداقل '+fmt(required)+' '+unit+' لازم داریم.':'با تخفیف درخواستی هزینهٔ متغیر به‌زحمت پوشش داده می‌شود یا کسری داریم.'))+
+    (ok?'پیشنهاد ما برای این ماه، '+proposal+'. مبلغ کل '+value(current+C*200n*BigInt(count))+' است.':
+    'پیشنهاد '+proposal+' را فعلاً تأیید نکنید. برای '+(extra?'خرید اضافه':volume)+' تا '+fmt(limit)+'٪ تخفیف پیشنهاد دهید.'+
+    (required?' برای تخفیف درخواستی حداقل '+fmt(required)+' '+unit+' لازم داریم.':''))+
     ' پیش از تأیید، ظرفیت تحویل، هزینهٔ اضافه‌کاری و موعد وصول را بررسی کنید.';
+  const compare=by('compare');
+  compare.hidden=!added||!discount;
+  compare.innerHTML='<small>همان تعداد، همان درصد تخفیف</small><div>مانده با تخفیف روی کل خرید ‌· '+value(whole)+'</div><div>مانده با تخفیف روی خرید اضافه ‌· '+value(tier)+'</div><button>تغییر به '+(extra?'تخفیف روی کل سفارش':'تخفیف فقط روی خرید اضافه')+'</button>';
+  compare.querySelector('button').onclick=()=>{extra=!extra;calculate();by('prepare').click()};
+  by('lesson').textContent=compare.hidden?'تعداد را بیشتر از خرید قبلی و تخفیف را بالاتر از صفر بگذارید تا دو پیشنهاد را مقایسه کنید.':
+    'با محدود کردن تخفیف به خرید اضافه، '+value(tier-whole)+' بیشتر برای شما می‌ماند. مشتری هم به همین اندازه کمتر تخفیف می‌گیرد. در عوض چه امتیازی می‌توانید بدهید؟';
   by('memo').hidden=true;
   by('status').textContent='';
 }
 function apply(values){
   inputs=values;
-  best=-1;
+  extra=false;
   const [price,cost,qty]=values;
   const demo=values===defaultInputs;
   const unit=demo?'جعبه':'واحد';
   fields.forEach((f,i)=>f.value=values[i]);
   by('source').textContent=demo?'صبح مدیرعامل　·　روایت فرضی　·　۱ دقیقه':'محاسبه با اعداد شما';
   by('headline').textContent=demo?'۱٬۳۰۰ جعبهٔ هدیه، با ۱۰٪ تخفیف؟':'چه تخفیفی به مشتری بدهیم؟';
-  by('story').textContent=demo?'ساعت ۸:۴۰ است. فروشگاه زنجیره‌ای هر ماه ۱٬۰۰۰ جعبه از شما می‌خرد. خرید این ماه را تا ساعت ۹ قطعی می‌کند.':'سفارش قبلی '+fmt(qty)+' واحد بوده است. تعداد و تخفیف پیشنهادی را تنظیم کنید.';
-  by('basis').textContent='هر '+unit+' را '+cash(price)+' می‌فروشید. '+(demo?'مقوا و چاپ':'هزینهٔ متغیر هر واحد')+' '+cash(cost)+' تمام می‌شود. از هر '+unit+' '+cash(Math.round((price-cost)*100)/100)+' برای هزینه‌های ثابت و سود می‌ماند.';
-  by('goal').textContent='🎯 چقدر تخفیف می‌دهید تا مثل قبل حداقل '+money(Math.round((price-cost)*100)*qty/100)+' بماند؟';
+  by('story').textContent=demo?'مدیر فروش می‌پرسد «فروشگاه این ماه به‌جای ۱٬۰۰۰ جعبه، ۱٬۳۰۰ تا می‌خرد. تخفیف را روی همه بدهم یا فقط روی ۳۰۰ تای اضافه؟»':'سفارش قبلی '+fmt(qty)+' واحد بوده است. تعداد و تخفیف پیشنهادی را تنظیم کنید.';
+  by('basis').innerHTML='<small>هر '+unit+' به تومان، پیش از تخفیف</small><div class="grid">'+
+    ['قیمت فروش',demo?'مقوا و چاپ':'هزینهٔ متغیر','مانده'].map((label,i)=>'<div>'+label+'<b>'+fmt([price,cost,Math.round((price-cost)*100)/100][i])+'</b></div>').join('')+'</div><small>مانده برای پوشش هزینه‌های ثابت و سود است.</small>';
+  by('goal').textContent='🎯 به مشتری تخفیف بدهید و حداقل '+money(Math.round((price-cost)*100)*qty/100)+' نگه دارید.';
   Object.assign(by('growth'),{min:qty,max:qty*2,step:1,value:Math.round(qty*1.3)});
   by('discount').value=10;
   by('custom').open=false;
@@ -133,7 +156,6 @@ by('reset').onclick=()=>{by('discount').value=10;by('growth').value=30;apply(def
 for(const id of ['discount','growth'])by(id).oninput=calculate;
 by('prepare').onclick=()=>{
   by('memo').hidden=false;
-  by('lesson').textContent=inputs===defaultInputs?'در درخواست اولیه، فروش ۱۷٪ بیشتر می‌شود اما مانده ۲۲٪ کم می‌شود. چون روی هزار جعبهٔ قبلی هم تخفیف می‌دهید. اگر مشتری نپذیرفت، تخفیف را فقط برای ۳۰۰ جعبهٔ اضافه پیشنهاد کنید.':'پیش از تأیید، هزینهٔ تخفیف روی خرید قبلی را با ماندهٔ حاصل از فروش اضافه مقایسه کنید.';
   by('memo').querySelector('h2').focus();
   by('memo').scrollIntoView({block:'nearest'});
 };
