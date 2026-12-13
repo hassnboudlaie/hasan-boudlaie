@@ -269,3 +269,19 @@ footer[hidden]{display:none}footer a{font-weight:700}#return-copy{margin:0}
 .quick .again{background:none;color:#19483e}
 .quick .again:hover{color:#fff}
 .quick .tasks button{padding:9px}
+.handover .phase{background:linear-gradient(115deg,#154e46,#22393b);color:white;padding:18px 20px}
+.handover .phase small{color:#f3d9ac}
+.handover h1{font-size:24px;margin:0}
+.rail{display:flex;gap:6px;margin:13px 0}
+.rail i{height:4px;flex:1;background:#ffffff30;border-radius:4px}
+.rail .lit{background:#ffcf80}
+.handover .job{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px}
+.handover .job small{font-weight:400}
+.handover .job[aria-pressed=true],.handover .primary{background:#15584c;color:white}
+.handover .job[aria-pressed=true] small:before{content:'✓ '}
+.handover .primary{text-align:center}
+.handover .primary:disabled{background:#e5e5db;color:#53645c;cursor:default}
+.handover [role=status],#outcome{font-size:15px;margin:12px 0;color:#31574d}
+.handover #outcome{padding:10px;background:#dceee4;border-radius:10px}
+.handover .subtle{background:none;color:#31574d;border:none;text-align:center}
+.handover button{margin-bottom:5px}

@@ -209,7 +209,9 @@ function show(days) {
     library.append(by('archive'), by('settings'));
     by('menu').onclick = () => library.showModal();
     by('close').onclick = () => library.close();
-    if (active.quick) {
+    if (active.id === 2 && active.quick) {
+      room = handover();
+    } else if (active.quick) {
       room = quickCase();
     } else {
       write('start', 'بررسی مسئله  ←');
@@ -483,4 +485,107 @@ function quickCase() {
   footer.hidden = true;
   document.body.classList.remove('in-game');
   return {home:reset, enter:reset};
+}
+
+function handover() {
+  const panel = document.createElement('section');
+  panel.className = 'quick handover';
+  const hero = document.querySelector('.hero');
+  hero.hidden = true;
+  hero.before(panel);
+  by('decision-room').hidden = true;
+  by('footer').hidden = true;
+  const jobs = [
+    ['ارسال سفارش‌ها','فردا ۷ صبح','سرپرست شیفت'],
+    ['رسیدگی به مرجوعی‌ها','فردا ۹ صبح','مسئول خدمات مشتری'],
+    ['گزارش هفتگی','سه روز دیگر','تحلیلگر فروش']
+  ];
+  const selected = new Set();
+  let tested;
+  let previous;
+  function screen(step, title, copy) {
+    panel.innerHTML = `<div class="phase"><small>روز ۲ · شرکت پخش مواد غذایی · فرضی</small>
+      <div class="rail" aria-hidden="true">${[1,2,3].map(n=>n<=step?'<i class="lit"></i>':'<i></i>').join('')}</div>
+      <h1 tabindex="-1">${title}</h1></div><div class="quick-body"><p>${copy}</p></div>`;
+    panel.querySelector('h1').focus({preventScroll:true});
+    window.scrollTo(0,0);
+    return panel.querySelector('.quick-body');
+  }
+  function control(parent, label, name, fn) {
+    const button = document.createElement('button');
+    button.className = name;
+    button.textContent = label;
+    button.onclick = fn;
+    parent.append(button);
+    return button;
+  }
+  function start() {
+    selected.clear();
+    const body = screen(1,'«فردا دیگر اینجا نیستم.»','مدیر عملیات در آخرین شیفتش فقط برای دو کار وقت دارد. کدام دو کار را امروز به جانشین‌ها می‌سپارید؟');
+    const status = document.createElement('p');
+    status.setAttribute('role','status');
+    const commit = control(body,'تأیید برنامه','primary',verify);
+    commit.id = 'commit';
+    function update() {
+      const remaining = 2 - selected.size;
+      commit.disabled = remaining > 0;
+      status.textContent = remaining ? fa(remaining)+' فرصت باقی مانده' : 'به تعویق افتاد · '+jobs.find((_,i)=>!selected.has(i))[0];
+    }
+    jobs.forEach(([name,time],i)=>{
+      const job = control(body,name,'job',()=>{
+        if (selected.has(i)) selected.delete(i);
+        else if (selected.size < 2) selected.add(i);
+        else {
+          status.textContent = 'برای تغییر، یکی از دو کار انتخاب‌شده را لمس کنید.';
+          return;
+        }
+        job.setAttribute('aria-pressed',String(selected.has(i)));
+        update();
+      });
+      job.setAttribute('aria-pressed','false');
+      const deadline = document.createElement('small');
+      deadline.textContent = time;
+      job.append(deadline);
+      body.insertBefore(job,commit);
+    });
+    body.insertBefore(status,commit);
+    update();
+  }
+  function verify() {
+    const names = [...selected].map(i=>jobs[i][2]).join(' و ');
+    const body = screen(2,'«هردو آموزش دیدند. امضا کنم؟»',names+' دستورالعمل را گرفته‌اند. ۲۰ دقیقه مانده. برای تأیید تحویل چه می‌خواهید؟');
+    control(body,'هر نفر یک مورد واقعی را بدون کمک تا آخر انجام دهد','verify',()=>review(true));
+    control(body,'هر نفر مراحل را توضیح دهد و صورت‌جلسه را امضا کند','verify',()=>review(false));
+    control(body,'تغییر دو کار','subtle',start);
+  }
+  function review(executed) {
+    tested = executed ? [...selected].filter(i=>i<2).length : 0;
+    const missing = [0,1].filter(i=>!selected.has(i)).map(i=>jobs[i][0]);
+    const reason = executed ? 'هر دو نفر کار خود را مستقل انجام دادند.' : 'هر دو مراحل را درست گفتند. هنوز اجرای مستقل را ندیده‌اید.';
+    const body = screen(3,fa(tested)+' از ۲ کار حیاتی آزموده شد',reason+(missing.length?' '+missing[0]+' برای فردا مسئول آزموده‌شده ندارد. گزارش سه روز فرصت داشت.':''));
+    body.insertAdjacentHTML('beforeend','<h2>حالا در شعبهٔ دیگر</h2><p>مسئول پرداخت حقوق مرخصی می‌رود. کدام شاهد برای واگذاری کار قوی‌تر است؟</p>');
+    control(body,'جانشین فهرست کنترل را از حفظ توضیح می‌دهد','transfer',()=>finish(false));
+    control(body,'جانشین در محیط آزمایشی یک مغایرت را پیدا و اصلاح می‌کند','transfer',()=>finish(true));
+  }
+  function finish(correct) {
+    const score = tested + Number(correct);
+    const body = screen(3,correct?'مغایرت را پیدا کردید':'یک مرحله جا ماند',correct?'جانشین در عمل نشان داد از پس یک خطا برمی‌آید.':'توضیح مراحل، توان اصلاح خطا را نشان نمی‌دهد. یک اجرای آزمایشی با مغایرت بخواهید.');
+    const summary = document.createElement('div');
+    summary.id = 'outcome';
+    summary.textContent = 'پوشش فردا '+fa(tested)+' از ۲ · تشخیص شاهد '+fa(Number(correct))+' از ۱';
+    if (previous !== undefined) summary.textContent += ' · قبلی '+fa(previous)+' از ۳';
+    previous = score;
+    body.append(summary);
+    const takeaway = document.createElement('p');
+    takeaway.textContent = 'در تحویل بعدی بپرسید «آخرین بار چه کسی این کار را بدون کمک شما انجام داد؟»';
+    body.append(takeaway);
+    if (!answerFor(active)) recordAnswer(score === 3 ? 0 : tested ? 1 : 2);
+    renderProgress();
+    control(body,score===3?'بررسی یک مسیر دیگر':'اصلاح برنامهٔ تحویل','primary',start).id='retry';
+    const next = document.createElement('small');
+    next.textContent = 'پروندهٔ بعدی · '+active.teaser;
+    body.append(next);
+  }
+  start();
+  return {home:()=>{previous=undefined;start();},enter:start};
 }
