@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>صبح مدیرعامل | HB Hub</title>
+<style>
+@font-face{font-family:V;src:url(../../assets/fonts/Vazirmatn.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1e9;color:#183735;font:17px/1.7 V,Tahoma,sans-serif}
+main{width:min(100%,620px);padding:12px 15px 40px;margin:auto}
+nav,.line{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+nav{margin-bottom:10px;font-size:15px}
+a{color:inherit;text-decoration:none;padding:10px 0}
+article,details{border-radius:18px;background:#fffefa;overflow:hidden;border:1px solid #dedcd0}
+header{background:linear-gradient(90deg,#0c252560,#102e2dee 85%),url(../images/day-001.webp) center/cover;color:#fff;padding:22px}
+header small{color:#ffdc9e}
+h1{font-size:clamp(23px,5vw,32px);line-height:1.45;margin:10px 0}
+p{margin:6px 0}
+section,details{padding:16px}
+h2{font-size:18px;margin:0 0 6px}
+small,.hint{font-size:14px;color:#51665e}
+input,button,textarea{font:inherit;color:inherit}
+button,summary{cursor:pointer;min-height:44px}
+button{border:1px solid #b6c8c0;background:#fffefa;border-radius:10px;font-size:15px;padding:8px 12px;font-weight:bold}
+button:hover,button[aria-pressed=true],.primary{background:#145348;color:white}
+.primary{width:100%;margin-top:10px;font-size:17px}
+:focus-visible{outline:3px solid #bc8733;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.grid div{padding:9px 5px;background:#f1f3eb;border-radius:9px;text-align:center}
+.grid b{display:block;font-size:20px}
+input[type=range]{width:100%;accent-color:#195b50;height:32px;direction:ltr}
+output{font-weight:bold;font-size:20px}
+#effect{border-right:4px solid #b57835;background:#faf0df;padding:10px 13px;border-radius:8px;margin-top:8px}
+#effect.good{background:#e5f2e7;border-color:#20765b}
+details{margin-top:10px;padding-block:6px}
+summary{font-weight:bold;align-content:center}
+input[type=text],textarea{border:1px solid #bfcfc4;padding:8px;border-radius:8px;width:100%;background:white}
+textarea{min-height:165px;font-size:16px}
+label{font-weight:bold}
+#custom label{display:block;font-size:15px;margin-bottom:8px}
+#memo{border-top:1px solid #ddd6c9}
+#pending{margin-bottom:12px;border:1px solid #d6bd89;border-radius:12px;padding:12px;background:#fff8e9}
+#log p{border-bottom:1px solid #ddd6c9;padding-bottom:8px}
+[hidden]{display:none!important}
+</style>
+<main>
+<nav><strong>صبح مدیرعامل</strong><a href="../">چالش روزانه ←</a></nav>
+<div id="pending" hidden></div>
+<article>
+<header><small>پیش از جلسهٔ فروش　·　نسخهٔ آزمایشی</small>
+<h1>«برای سفارش بزرگ‌تر تخفیف بدهیم؟»</h1>
+<p>مدیر فروش پشت خط است. «مشتری برای ۳۰٪ سفارش بیشتر، ۱۰٪ تخفیف می‌خواهد.» تا ساعت ۹ چه جوابی می‌دهید؟</p></header>
+<section>
+<div class="line"><h2>سه عدد برای تصمیم</h2><small id="source">مثال فرضی</small></div>
+<div class="grid"><div><small>قیمت واحد</small><b id="price"></b></div><div><small>هزینهٔ متغیر</small><b id="cost"></b></div><div><small>تعداد فعلی</small><b id="qty"></b></div></div>
+<div class="line"><label for="discount">تخفیف شما</label><output id="rate"></output></div>
+<input id="discount" type="range" min="0" max="25" value="10" step=".5">
+<div class="line"><label for="growth">رشد تعداد سفارش</label><output id="volume"></output></div>
+<input id="growth" type="range" min="0" max="100" step="5" value="30">
+<div id="effect" aria-live="polite"></div>
+<button class="primary" id="prepare">شرط من برای تأیید سفارش</button>
+<details id="custom"><summary>محاسبه با اعداد شرکت من</summary>
+<form><p class="hint">قیمت و هزینه را با یک واحد پولی وارد کنید. محاسبه در مرورگر انجام می‌شود.</p>
+<label>قیمت هر واحد<input type="text" inputmode="decimal" required></label>
+<label>هزینهٔ متغیر هر واحد<input type="text" inputmode="decimal" required></label>
+<label>تعداد فروش مبنا<input type="text" inputmode="numeric" required></label>
+<p id="error" role="alert"></p><button>اعمال اعداد</button> <button type="button" id="reset">مثال اولیه</button></form></details>
+</section>
+<section id="memo" hidden>
+<h2 tabindex="-1">پیام پیشنهادی برای مدیر فروش</h2>
+<textarea id="message" aria-label="متن قابل ویرایش"></textarea>
+<button id="copy">کپی پیام</button> <button id="save">پیگیری فردا</button>
+<p id="status" role="status"></p>
+<p class="hint">با ثبت پیگیری، متن پیام در همین مرورگر می‌ماند. دفعهٔ بعد که از فردا این صفحه را باز کنید، نتیجه را می‌پرسیم.</p>
+</section></article>
+<details><summary>مبنای محاسبه و ریسک تصمیم</summary>
+<p>حاشیهٔ مشارکت هر واحد، قیمت پس از تخفیف منهای هزینهٔ متغیر آن است. حداقل تعداد لازم برای حفظ حاشیهٔ مشارکت کل، حاصل تقسیم حاشیهٔ کل قبلی بر حاشیهٔ جدید هر واحد، با گرد کردن به بالاست.</p>
+<p>تخفیف شامل کل سفارش است. هزینهٔ متغیر واحد ثابت فرض شده است. پیش از امضا، ظرفیت، هزینهٔ اضافه‌کاری و موعد وصول را بررسی کنید. تغییر سود خالص به هزینه‌های ثابت و سایر اقلام هم بستگی دارد.</p></details>
+<details><summary>مرور هفت روز اخیر</summary><div id="log"></div></details>
+</main><script src="brief.js"></script></html>
