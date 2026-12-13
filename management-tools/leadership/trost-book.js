@@ -786,6 +786,43 @@ function renderBook(data) {
       field.append(select);
       form.append(field);
     }
+    if (unit.ref === "11.1") {
+      const brand = details("برند کارفرمایی: اختیار با ستاد باشد یا واحدها؟");
+      brand.id = "trost-brand-governance";
+      const grid = node("ul", "", "tr-book-diagram");
+      grid.setAttribute("aria-label", "دو محور: اختیار تصمیم، و میزان یکسان‌بودن وعدهٔ کارفرمایی");
+      const approaches = [
+        ["ستاد · وعده‌های متفاوت", "ستاد با توجه به نیاز هر بازار، وعده‌ای جدا طراحی می‌کند؛ مثلاً برای کارخانه و دفتر فروش."],
+        ["ستاد · وعدهٔ مشترک", "ستاد یک وعده برای همه تعیین می‌کند؛ واحد می‌تواند شیوهٔ بیان آن را متناسب با بازارش انتخاب کند."],
+        ["واحدها · وعده‌های متفاوت", "هر واحد با شواهد بازار و تجربهٔ کارکنان خودش تصمیم می‌گیرد؛ ستاد در صورت نیاز هماهنگ می‌کند."],
+        ["واحدها · وعدهٔ مشترک", "واحدها با هم بر یک وعده توافق می‌کنند؛ یکسان‌بودن وعده به معنی تصمیم‌گیری ستاد نیست."]
+      ];
+      for (const [label, description] of approaches) {
+        const item = node("li");
+        item.append(node("strong", label), node("p", description));
+        grid.append(item);
+      }
+      const field = node("label", "کدام مسیر را بررسی می‌کنید؟");
+      const select = node("select");
+      select.name = "employerBrandGovernance";
+      for (const label of ["", ...approaches.map(item => item[0]), "هنوز شواهد کافی نداریم"]) {
+        const option = node("option", label || "انتخاب نشده");
+        option.value = label;
+        select.append(option);
+      }
+      select.value = current.employerBrandGovernance || "";
+      field.append(select);
+      const evidence = node("label", "شاهد و آزمون: کدام واحد موافق است، مسئول کیست و چه چیزی را می‌سنجید؟");
+      const input = node("textarea");
+      input.name = "employerBrandEvidence";
+      input.rows = 3;
+      input.maxLength = 600;
+      input.value = current.employerBrandEvidence || "";
+      input.placeholder = "مثلاً منابع انسانی دو شعبه، طی دو هفته، یک وعدهٔ مشترک را با کارکنان و داوطلبان بررسی کند؛ مواردی که وعده با تجربهٔ واقعی نمی‌خواند را ثبت کند.";
+      evidence.append(input);
+      brand.append(node("p", "اول جدا کنید چه کسی اختیار دارد و وعده تا چه حد مشترک است."), grid, field, evidence, node("p", "بازنمایی تألیفی HB از شکل ۱۱٫۳ و بخش ۱۱٫۱ کتاب، ص. ۳۰۰ تا ۳۰۱ چاپی؛ مثال و کاربرگ از HB است."));
+      form.append(brand);
+    }
     const fields = [
       [unit.ref === "11.1" ? "شاهدِ پیچیدگی و اثر بر روابط کاری" : unit.prompts[0], "evidence", true],
       [unit.ref === "11.1" ? "چه کسی اجرا می‌کند، چه کسی نظر می‌دهد، چه کسی تصمیم می‌گیرد؟" : unit.prompts[1], "choice", true],
@@ -827,6 +864,7 @@ function renderBook(data) {
         lines.push("## " + record.ref + " · " + record.title, "",
           "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), ...(record.ref === "7.4" && values.knowledgeApproach ? ["مسیر انتقال دانش", values.knowledgeApproach, ""] : []), ...(record.ref === "8.2" && values.talentDevelopmentApproach ? ["طراحی تجربهٔ رشد", values.talentDevelopmentApproach, ""] : []), ...(record.ref === "9.1" && values.payPolicyApproach ? ["نخستین تغییر در سیاست پرداخت", values.payPolicyApproach, ""] : []), ...(record.ref === "9.2" && values.basePayDecision ? ["محور بررسی حقوق پایه", values.basePayDecision, ""] : []), ...(record.ref === "10.2" && values.surveyApproach ? ["روش شنیدن", values.surveyApproach, ""] : []), ...(record.ref === "11.1" && values.hrRouting ? ["مسیر خدمت", values.hrRouting, ""] : []), ...(record.ref === "11.3" && values.digitalBeneficiary ? ["فایدهٔ اصلی فناوری", values.digitalBeneficiary, ""] : []), ...(record.ref === "11.2" && values.hrMetricPurpose ? ["کاربرد انتخابی شاخص", values.hrMetricPurpose, ""] : []), "تصمیم و دلیل", values.choice, "",
           ...(record.ref === "11.1" && values.hrDecisionOwner ? ["مرجع تصمیم در سازمان‌دهی HR", values.hrDecisionOwner, ""] : []),
+          ...(record.ref === "11.1" && (values.employerBrandGovernance || values.employerBrandEvidence) ? ["اختیار و یکپارچگی برند کارفرمایی", values.employerBrandGovernance || "انتخاب نشده", "شاهد و آزمون", values.employerBrandEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
           ...(record.ref === "13.2" && values.transformationEntry ? ["نقطهٔ شروع تغییر", values.transformationEntry, ""] : []),
           ...(record.ref === "12.3" && values.changeFirstStep ? ["قدم اول در طراحی تغییر", values.changeFirstStep, ""] : []),
