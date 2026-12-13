@@ -42,25 +42,37 @@ label{font-weight:bold}
 #pending{margin-bottom:12px;border:1px solid #d6bd89;border-radius:12px;padding:12px;background:#fff8e9}
 #log p{border-bottom:1px solid #ddd6c9;padding-bottom:8px}
 [hidden]{display:none!important}
+header{padding:14px 18px;font-size:16px;background-color:#102e2d}
+h1{margin:4px 0;font-size:24px}
+#basis{font-size:15px;margin-bottom:12px}
+#goal{font-weight:bold;margin:0 0 8px}
+input[type=range]{margin:0;height:37px;cursor:pointer}
+output{font-size:17px}
+#effect{font-size:15px;overflow-wrap:anywhere}
+#effect small{display:block;color:inherit}
+.track{height:7px;background:#0001;border-radius:8px;margin:6px 0;overflow:hidden}
+.track i{display:block;height:100%;background:#c08237;transition:width .18s}
+.good i{background:#20765b}
+#adjust{margin-top:8px;width:100%;border-style:dashed}
+@media(max-width:420px){main{padding:6px 9px 24px}section{padding:12px}nav{margin:0}h1{font-size:21px}}
 </style>
 <main>
 <nav><strong>صبح مدیرعامل</strong><a href="../">چالش روزانه ←</a></nav>
 <div id="pending" hidden></div>
 <article>
-<header><small>پیش از جلسهٔ فروش　·　نسخهٔ آزمایشی</small>
-<h1>«برای سفارش بزرگ‌تر تخفیف بدهیم؟»</h1>
-<p>مدیر فروش پشت خط است. «مشتری برای ۳۰٪ سفارش بیشتر، ۱۰٪ تخفیف می‌خواهد.» تا ساعت ۹ چه جوابی می‌دهید؟</p></header>
+<header><small id="source"></small><h1 id="headline"></h1><p id="story"></p></header>
 <section>
-<div class="line"><h2>سه عدد برای تصمیم</h2><small id="source">مثال فرضی</small></div>
-<div class="grid"><div><small>قیمت واحد</small><b id="price"></b></div><div><small>هزینهٔ متغیر</small><b id="cost"></b></div><div><small>تعداد فعلی</small><b id="qty"></b></div></div>
-<div class="line"><label for="discount">تخفیف شما</label><output id="rate"></output></div>
+<div id="basis"></div>
+<p id="goal"></p>
+<div class="line"><label for="discount">تخفیف روی کل سفارش</label><output id="rate"></output></div>
 <input id="discount" type="range" min="0" max="25" value="10" step=".5">
-<div class="line"><label for="growth">رشد تعداد سفارش</label><output id="volume"></output></div>
-<input id="growth" type="range" min="0" max="100" step="5" value="30">
+<div class="line"><label for="growth">📦 تعداد سفارش</label><output id="volume"></output></div>
+<input id="growth" type="range">
 <div id="effect" aria-live="polite"></div>
-<button class="primary" id="prepare">شرط من برای تأیید سفارش</button>
+<button id="adjust"></button>
+<button class="primary" id="prepare">🤝 ساخت پیام برای مدیر فروش</button>
 <details id="custom"><summary>محاسبه با اعداد شرکت من</summary>
-<form><p class="hint">قیمت و هزینه را با یک واحد پولی وارد کنید. محاسبه در مرورگر انجام می‌شود.</p>
+<form><p class="hint">مبالغ را به تومان وارد کنید. محاسبه در مرورگر انجام می‌شود.</p>
 <label>قیمت هر واحد<input type="text" inputmode="decimal" required></label>
 <label>هزینهٔ متغیر هر واحد<input type="text" inputmode="decimal" required></label>
 <label>تعداد فروش مبنا<input type="text" inputmode="numeric" required></label>
@@ -68,6 +80,7 @@ label{font-weight:bold}
 </section>
 <section id="memo" hidden>
 <h2 tabindex="-1">پیام پیشنهادی برای مدیر فروش</h2>
+<p id="lesson"></p>
 <textarea id="message" aria-label="متن قابل ویرایش"></textarea>
 <button id="copy">کپی پیام</button> <button id="save">پیگیری فردا</button>
 <p id="status" role="status"></p>
@@ -77,4 +90,4 @@ label{font-weight:bold}
 <p>حاشیهٔ مشارکت هر واحد، قیمت پس از تخفیف منهای هزینهٔ متغیر آن است. حداقل تعداد لازم برای حفظ حاشیهٔ مشارکت کل، حاصل تقسیم حاشیهٔ کل قبلی بر حاشیهٔ جدید هر واحد، با گرد کردن به بالاست.</p>
 <p>تخفیف شامل کل سفارش است. هزینهٔ متغیر واحد ثابت فرض شده است. پیش از امضا، ظرفیت، هزینهٔ اضافه‌کاری و موعد وصول را بررسی کنید. تغییر سود خالص به هزینه‌های ثابت و سایر اقلام هم بستگی دارد.</p></details>
 <details><summary>مرور هفت روز اخیر</summary><div id="log"></div></details>
-</main><script src="brief.js"></script></html>
+</main><script src="brief.js?v=3"></script></html>
