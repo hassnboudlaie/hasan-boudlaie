@@ -17,6 +17,8 @@ const seedResources=Array.isArray(seed.resources)?seed.resources:[];
 const oldResources=(Array.isArray(old.resources)?old.resources:[]).filter(r=>n!==2||!(r?.id==="armin-trost-ebnmlfrdy6m"||/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/embed\/)EBnmLFRdy6M(?:[&#?\/]|$)/i.test(String(r?.url||""))));
 merged.resources=[...seedResources,...oldResources.filter(x=>!seedResources.some(y=>y.id===x?.id||(y.url&&y.url===x?.url)))];
 if(seed.published)merged.published=true;
+const priorSlides=window.OB_MOTIVATION_PREVIOUS_SLIDES?.[n];
+if(priorSlides&&JSON.stringify(old.presentation)===JSON.stringify(priorSlides))merged.presentation=seed.presentation;
 if(window.OB_MOTIVATION_SESSIONS?.[n]&&Number(raw.version||1)<11){
  for(const key of ["title","outcomes","presentation","originalUrl","sourceLabel"])merged[key]=seed[key];
 }

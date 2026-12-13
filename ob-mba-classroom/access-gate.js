@@ -158,10 +158,10 @@ function unlock(role){
  (async()=>{
   for(const src of scripts)await loadScript(src);
   await optionalReady;
-  await loadScript("./motivation-content.js?v=7");
+  await loadScript("./motivation-content.js?v=8");
   await loadScript("./session-terminology.js?v=1");
   await Promise.allSettled([loadScript("./lab-bank.js?v=1"),loadScript("./ob-lab.js?v=4")]);
-  await loadScript("./app.js?v=80");
+  await loadScript("./app.js?v=81");
  })().catch(()=>{loaded=false;error="server_error";present()});
 }
 async function check(){

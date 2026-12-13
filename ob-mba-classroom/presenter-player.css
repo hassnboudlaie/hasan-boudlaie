@@ -131,3 +131,6 @@
 @media(max-width:670px){.ob-session3-files-grid{grid-template-columns:1fr}.ob-session3-source-card{padding:12px}.ob-session3-actions a,.ob-session3-actions button{flex:1 1 155px}.ob-session3-assessment{align-items:flex-start;flex-direction:column}}
 
 .case-method-steps{padding-inline-start:24px;display:grid;gap:14px}.case-method-steps li{line-height:1.9;overflow-wrap:anywhere}.case-method-steps p{margin:5px 0}.app-release{color:var(--muted);font-size:13px}
+
+/* Let longer Persian teaching headings keep their line height on phones. */
+#presenterStage:is([data-lesson="4"],[data-lesson="5"]) .presenter-fa-slide{grid-template-rows:auto auto minmax(min-content,1fr) auto}
