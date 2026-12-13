@@ -38,16 +38,8 @@ function fixture(c){
 }
 function appendIntro(el,c){
  const d=fixture(c)?.caseStudy;
- el.append(make("p",c.id===52?"سرپرست می‌گوید: «پاداش را بدهیم، تولید بالاتر می‌رود.» مسئول کیفیت می‌پرسد: «پس با مرجوعی‌ها چه کنیم؟» بودجهٔ پاداش ثابت است.":c.hook,"lab-hook"));
+ el.append(make("p",c.id===52?"پاداشِ تعداد، تولید را روزی ۱۴۰ قطعه بالا برده. اما مرجوعی از ۲٪ به ۴٫۷٪ رسیده. شما مدیر کارگاهید؛ اول دنبال چه می‌گردید؟":c.hook,"lab-hook"));
  if(!d)return;
- if(c.id===52){
-  const grid=make("dl","","lab-kpis");
-  for(const [name,before,after] of [["قطعه در روز","۹۸۰","۱٬۱۲۰"],["مرجوعی","۲٪","۴٫۷٪"],["توقف هفتگی","۶ ساعت","۷ ساعت"]]){
-   const item=make("div"),title=make("dt",name),dd=make("dd"),v1=make("span",before),v2=make("strong",after);
-   dd.append(v1,make("span","←","lab-arrow"),v2);dd.setAttribute("aria-label","از "+before+" به "+after);item.append(title,dd);grid.append(item);
-  }
-  el.append(grid);
- }
  const details=make("details","","lab-detail");details.append(make("summary","شرح و داده‌های دقیق"));
  (d.facts||[]).forEach(f=>details.append(make("p",f)));
  if(d.dataTable?.length){
@@ -94,7 +86,7 @@ function contrastingClues(i){
   ["شاهد از تیم تولید","«توقف‌ها در غیاب اپراتور دوم هم تکرار شده‌اند؛ توقف خط و مرجوعی لزوماً یک علت ندارند.»"]
  ];
  const el=make("section","","lab-sim lab-clues");el.append(make("h3","قبل از انتخاب، دو شاهد را کنار هم بگذارید"));
- for(const [label,body] of deck){const d=make("details");d.append(make("summary",label),make("p",body));el.append(d);}
+ for(const [label,body] of deck)el.append(keyLine(label,body));
  return el;
 }
 function simulator(i){
@@ -112,20 +104,22 @@ function simulator(i){
 }
 function renderCase(el,c){
  const pane=make("article","","lab-card lab-case"),h=make("h2",c.title);h.tabIndex=-1;h.id="lab-case-heading";
- const stepNames=["دیدن مسئله","تصمیم اول","خبر تازه","جمع‌بندی شما","نتیجه"];
- const name=make("p",state.view<4?"گام "+F.format(state.view+1)+" از ۴ · "+stepNames[state.view]:"نتیجهٔ کیس","lab-stage");
- pane.append(name,h);
- if(state.view<4){const meter=make("div","","lab-meter");meter.setAttribute("aria-hidden","true");for(let i=0;i<4;i++)meter.append(make("i","",i<=state.view?"filled":""));pane.append(meter);}
+ const stepNames=["","چه کار می‌کنید؟","خبر تازه","تصمیم‌تان را جمع‌بندی کنید","نتیجهٔ کیس"];
+ if(!state.view){pane.append(make("p",mode==="start"?"🧪 آزمایشگاه رفتار سازمانی":"کیس تمرینی","lab-stage"),h);}
+ else {h.textContent=stepNames[state.view];pane.append(make("p",state.view===1?"۲ از ۳":state.view<4?"۳ از ۳":"تمرین کامل شد","lab-stage"),h);}
  const next=(n)=>{state.view=n;render(true);};
  if(!state.view){
   appendIntro(pane,c);
-  pane.append(make("h3","از کدام زاویه بررسی می‌کنید؟"),options(c.branches.map(b=>b[0]),state.lens,i=>{if(state.lens!==i){state.note="";state.sim=null;}state.lens=i;state.decision=state.revision=null;state.done=false;next(1);}));
+  const prompts=c.id===52?["رابطهٔ عملکرد با پاداش را بررسی می‌کنم","فرصت دو شیفت را با هم مقایسه می‌کنم","ردّ نقص را از کنترل کیفیت می‌گیرم"]:c.branches.map(b=>b[0]);
+  pane.append(options(prompts,state.lens,i=>{if(mode==="start"){mode="case";fromMode="start";}
+   if(state.lens!==i){state.note="";state.sim=null;}state.lens=i;state.decision=state.revision=null;state.done=false;next(1);}));
+  const details=pane.querySelector(".lab-detail");if(details)pane.append(details);
  }else{
   const [lens,evidence,action,outcome,revision,metric]=c.branches[state.lens];
   pane.append(make("span",lens,"lab-pill"));
   if(state.view===1){
     pane.append(feedback("شاهد اولیه",evidence));
-    if(c.id===52) pane.append(state.lens===0?simulator(0):contrastingClues(state.lens));
+    if(c.id===52){const peek=make("details","","lab-detail lab-tool");peek.append(make("summary",state.lens===0?"مقایسهٔ پاداش‌ها با اسلایدر":"شنیدن دو روایت کارگاه"),state.lens===0?simulator(0):contrastingClues(state.lens));pane.append(peek);}
     pane.append(make("h3","کدام اقدام را امتحان می‌کنید؟"),
       options([action,"پیش از تغییر رویه، یک دورهٔ کوتاه همین شاهد را ثبت و بررسی می‌کنم."],state.decision,i=>{state.decision=i;state.revision=null;next(2);}));
   }
@@ -135,7 +129,7 @@ function renderCase(el,c){
   }
   if(state.view===3){
     const reason=state.revision===0?(state.decision===0?"اقدام را با خبر تازه تغییر دادید. سنجهٔ مرحلهٔ بعد باید همین فرضیهٔ اصلاح‌شده را بررسی کند.":"از مشاهدهٔ صرف به یک آزمون کوچک رسیده‌اید. هنوز دادهٔ کافی برای ادعای اثر ندارید."):"تکرار محدود وقتی مفید است که شواهد فعلی ضعیف یا دو گروه ناهماهنگ باشند. مشخص کنید چه داده‌ای کم است و در چه شرایطی انتظار را به یک آزمون کوچک تبدیل می‌کنید.";
-    pane.append(feedback("بازخورد تحلیل",reason),keyLine("سنجهٔ پیشنهادی",metric));
+    const help=make("details","","lab-detail");help.append(make("summary","راهنمای نوشتن پاسخ"),make("p",reason),keyLine("سنجهٔ پیشنهادی",metric));pane.append(help);
     const label=make("label","چه شاهدی باعث می‌شود نظرتان را عوض کنید؟"),input=make("textarea");input.rows=3;input.maxLength=500;input.placeholder="مثلاً اگر … تغییر نکند، … را دوباره بررسی می‌کنم.";input.value=state.note;label.append(input);
     const finish=button(canEarn()?"پایان کیس و ثبت امتیاز":"دیدن نتیجهٔ کیس",()=>{if(input.value.trim().length<12){input.reportValidity();return;}state.done=true;next(4);if(canEarn())award(c);},"lab-primary");
     input.required=true;input.minLength=12;input.oninput=()=>{state.note=input.value;finish.disabled=state.note.trim().length<12;};finish.disabled=state.note.trim().length<12;pane.append(label,finish);
@@ -153,7 +147,7 @@ function renderCase(el,c){
     pane.append(button("امتحان یک نظریهٔ دیگر",()=>{state=fresh(c.id);render(true);}));
     const transfer=make("a","این تمرین را به مسئلهٔ خودم وصل کنم","lab-transfer");transfer.href="../your-case/?from=app&tool=ob-mba-classroom";pane.append(transfer);
   }
-  if(state.view<4)pane.append(button("بازگشت یک گام",()=>next(state.view-1)));
+  if(state.view<4)pane.append(button("گام قبلی",()=>next(state.view-1),"lab-textbtn"));
  }
  if(state.view===4)rubric(pane,c);el.append(pane);
 }
@@ -182,26 +176,14 @@ function goBack(label,to){
 function marker(icon,txt,cls){
  const p=make("span","",cls),q=make("span",icon,"lab-emoji");q.setAttribute("aria-hidden","true");p.append(q,document.createTextNode(txt));return p;
 }
-function heroMark(){
- const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
- svg.setAttribute("class","lab-hero-mark");svg.setAttribute("viewBox","0 0 90 90");svg.setAttribute("aria-hidden","true");svg.setAttribute("fill","none");
- const c=document.createElementNS(svg.namespaceURI,"circle");c.setAttribute("cx","45");c.setAttribute("cy","45");c.setAttribute("r","40");c.setAttribute("fill","#d4f4e3");svg.append(c);
- const p=document.createElementNS(svg.namespaceURI,"path");p.setAttribute("d","M33 24h24m-19 0v15L27 61a4 4 0 0 0 4 6h28a4 4 0 0 0 4-6L52 39V24M32 55h26m-17-7h1m8 13h1");p.setAttribute("stroke","#17595a");p.setAttribute("stroke-width","3.5");p.setAttribute("stroke-linecap","round");p.setAttribute("stroke-linejoin","round");svg.append(p);return svg;
-}
 function home(el){
- const hero=make("header","","lab-hero lab-home");
- const title=make("h1","آزمایشگاه رفتار سازمانی");title.id="lab-screen-heading";title.tabIndex=-1;
- hero.append(make("span","تمرین کوتاه · انگیزش","lab-pill"),title,make("p","نظریه‌تان را انتخاب کنید و ببینید تصمیم شما چه رفتاری را تغییر می‌دهد."),heroMark());
- const pick=make("section","","lab-starter");
- pick.append(marker("🏭","پیشنهاد برای شروع · حدود ۴ دقیقه","lab-eyebrow"),make("h2","تولید بالا رفت؛ چرا مرجوعی هم بالا رفت؟"),
- make("p","بودجه ثابت است. به تعدادِ قطعه پاداش می‌دهید یا به کیفیت؟"),button("شروع تمرین",()=>startCase(52),"lab-primary"));
- if(state.id!==null&&!state.done&&state.view>0){
-  pick.replaceChildren(make("span","تمرین نیمه‌تمام","lab-eyebrow"),make("h2",caseBy(state.id).title),button("ادامهٔ تمرین",()=>{fromMode="start";changeMode("case");},"lab-primary"));
- }
+ if(state.id!==52||state.view!==0||state.done)state=fresh(52);
+ renderCase(el,caseBy(52));
+ const drawer=make("details","","lab-other");drawer.append(make("summary","کیس‌های دیگر و مرور نظریه‌ها"));
  const menu=make("div","","lab-jumps");
  menu.append(button("همهٔ کیس‌ها",()=>changeMode("cases"),"lab-textbtn"),button("مرور نظریه‌ها",()=>changeMode("topics"),"lab-textbtn"));
  if(["student","teacher"].includes(role()))menu.append(button(role()==="teacher"?"امتیازهای دانشجویان":"امتیازهای من",()=>changeMode("points"),"lab-textbtn"));
- el.append(hero,pick,menu);
+ drawer.append(menu);el.append(drawer);
 }
 function library(el){
  const top=make("h1","کیس‌های تمرینی");top.id="lab-screen-heading";top.tabIndex=-1;
@@ -244,7 +226,7 @@ function points(el){
 function render(focus){
  if(!root||!root.isConnected)return;
  const wrap=make("div","","lab-wrapper lab-mode-"+mode);
- if(mode==="case"){wrap.append(goBack(fromMode==="cases"?"فهرست کیس‌ها":"آزمایشگاه",fromMode));renderCase(wrap,caseBy(state.id));}
+ if(mode==="case"){renderCase(wrap,caseBy(state.id));wrap.append(goBack(fromMode==="cases"?"فهرست کیس‌ها":"آزمایشگاه",fromMode));}
  else if(mode==="cases")library(wrap);
  else if(mode==="topics")topics(wrap);
  else if(mode==="points")points(wrap);
