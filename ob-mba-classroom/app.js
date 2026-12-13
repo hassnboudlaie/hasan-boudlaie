@@ -463,6 +463,9 @@ function updateContextNav(){
 
 function navRender(){
  updateContextNav();
+ const desktopLabNav=document.getElementById("labDesktopNav");
+ if(desktopLabNav){desktopLabNav.hidden=ui.role==="projector"||["presentation","original"].includes(ui.page);
+ desktopLabNav.querySelectorAll("button").forEach(control=>{const current=control.dataset.page===ui.page||(control.dataset.page==="sessions"&&["session","edit","resources"].includes(ui.page));if(current)control.setAttribute("aria-current","page");else control.removeAttribute("aria-current");});}
  if(ui.role==="projector"||ui.page==="presentation"||ui.page==="original"){nav.innerHTML="";nav.style.display="none";return}
  nav.style.display="";
  const items=ui.role==="student"?(isGuest()?[["home","خانه"],["sessions","جلسات"],["lab","آزمایشگاه"]]:[["home","خانه"],["sessions","جلسات"],["lab","آزمایشگاه"],["live","حضور","./attendance.html"],["results","پرونده","./participation.html?v=4"]]):[["home","خانه"],["sessions","جلسات"],["lab","آزمایشگاه"],["attendance","حضور و عضویت","./attendance.html"],["grades","ارزیابی"]];
