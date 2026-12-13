@@ -53,6 +53,7 @@ const sessionPodcasts={
 try{
  const params=new URLSearchParams(window.location.search);
  if(params.get("view")==="caseReviews" && window.OB_ACCESS?.role==="teacher") ui.page="caseReviews";
+ if(params.get("view")==="lab") ui.page="lab";
  const sid=Number(params.get("session"));
  if(Number.isInteger(sid)&&sid>=1&&sid<=16){
   ui.session=sid;
@@ -401,6 +402,7 @@ const navIcon=id=>{
  const paths={
   home:'<path d="m5 25 19-17 19 17v19H29V31H19v13H5V25Z" />',
   sessions:'<rect x="8" y="6" width="34" height="40" rx="5"/><path d="M16 17h19M16 25h19M16 33h13M3 17h7M3 31h7"/>',
+  lab:'<path d="M18 5h12m-9 0v15L10 38a4 4 0 0 0 3 6h22a4 4 0 0 0 3-6L27 20V5M16 30h16m-12 5h1m7 4h1"/>',
   live:'<rect x="6" y="11" width="36" height="34" rx="5"/><path d="M6 22h36M16 5v12M32 5v12m-17 18 6 6 13-14"/>',
   attendance:'<rect x="6" y="11" width="36" height="34" rx="5"/><path d="M6 22h36M16 5v12M32 5v12m-17 18 6 6 13-14"/>',
   results:'<path d="M7 44V27h8v17M20 44V18h8v26M33 44V9h8v35M3 44h42"/>',
@@ -453,7 +455,7 @@ function updateContextNav(){
  ui.page==="resources"?"منابع جلسه "+pf(ui.session):
  ui.page==="session"?"جلسه "+pf(ui.session):
  ui.page==="presentation"||ui.page==="original"?"نمایش اسلایدها":
- ({home:"خانه",sessions:"جلسات درس",syllabus:"طرح درس",attendance:"حضور و غیاب",students:"دانشجویان",live:"حضور",grades:"نمرات",results:"عملکرد",groups:"گروه‌ها",feedback:"بازخوردها",caseReviews:"تحلیل کیس",quizAdmin:"آزمون‌های پایان جلسه"}[ui.page]||"فضای کلاس");
+ ({home:"خانه",sessions:"جلسات درس",lab:"آزمایشگاه رفتار سازمانی",syllabus:"طرح درس",attendance:"حضور و غیاب",students:"دانشجویان",live:"حضور",grades:"نمرات",results:"عملکرد",groups:"گروه‌ها",feedback:"بازخوردها",caseReviews:"تحلیل کیس",quizAdmin:"آزمون‌های پایان جلسه"}[ui.page]||"فضای کلاس");
  contextNav.hidden=ui.page==="home"&&ui.role!=="teacher";contextLocation.textContent=label;
  contextHome.disabled=ui.page==="home";
  contextBack.disabled=ui.page==="home"&&viewHistoryIndex===0;
@@ -463,16 +465,16 @@ function navRender(){
  updateContextNav();
  if(ui.role==="projector"||ui.page==="presentation"||ui.page==="original"){nav.innerHTML="";nav.style.display="none";return}
  nav.style.display="";
- const items=ui.role==="student"?(isGuest()?[["home","خانه"],["sessions","جلسات"]]:[["home","خانه"],["sessions","جلسات"],["live","حضور","./attendance.html"],["results","پرونده","./participation.html?v=4"]]):[["home","خانه"],["sessions","جلسات"],["attendance","حضور و عضویت","./attendance.html"],["grades","ارزیابی"]];
+ const items=ui.role==="student"?(isGuest()?[["home","خانه"],["sessions","جلسات"],["lab","آزمایشگاه"]]:[["home","خانه"],["sessions","جلسات"],["lab","آزمایشگاه"],["live","حضور","./attendance.html"],["results","پرونده","./participation.html?v=4"]]):[["home","خانه"],["sessions","جلسات"],["lab","آزمایشگاه"],["attendance","حضور و عضویت","./attendance.html"],["grades","ارزیابی"]];
  nav.innerHTML=items.map(([id,label,href])=>{
   const active=ui.page===id||(id==="sessions"&&["session","edit","resources"].includes(ui.page))
     ||(id==="grades"&&assessmentPages.includes(ui.page));
   const link=href?' href="'+href+'"':' type="button" data-action="navigate"';
   const tag=href?"a":"button";
-  return '<'+tag+link+' data-page="'+id+'" class="'+(active?"active":"")+'" aria-label="'+label+'"'+(active?' aria-current="page"':'')+'><span class="nav-icon" aria-hidden="true">'+navIcon(id)+'</span>'+label+'</'+tag+'>';
+  return '<'+tag+link+' data-page="'+id+'" class="'+(active?"active":"")+'" aria-label="'+(id==="lab"?"آزمایشگاه رفتار سازمانی":label)+'"'+(active?' aria-current="page"':'')+'><span class="nav-icon" aria-hidden="true">'+navIcon(id)+'</span>'+label+'</'+tag+'>';
  }).join("");
 }
-function render(){if(isGuest()&&["live","results"].includes(ui.page))ui.page="home";if(!window.OB_ACCESS?.approved){app.innerHTML="";nav.innerHTML="";return}const summary=document.querySelector("#roleSummary");if(summary)summary.textContent=(ui.role==="student"?"دانشجو":ui.role==="teacher"?"مدرس":"پروژکتور");rolebar.querySelectorAll("[data-role]").forEach(b=>{const active=b.dataset.role===ui.role;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});app.innerHTML=ui.role==="student"?(ui.page==="syllabus"?syllabusRender():ui.page==="sessions"?sessionsStudent():ui.page==="session"?sessionStudent():ui.page==="presentation"?presentationPage():ui.page==="original"?originalEnglishPage():ui.page==="feedback"?feedbackStudent():homeStudent()):ui.role==="teacher"?teacherRender():ui.page==="presentation"?presentationPage():ui.page==="original"?originalEnglishPage():projectRender();navRender();if(ui.role==="student"&&!isGuest()&&ui.page==="session"&&ui.tab==="case"&&!isSessionFourDraft(current()))window.OB_CASE?.refreshStudent(activeCaseKey(current()));if(ui.role==="student"&&!isGuest()&&ui.page==="session"&&ui.tab==="finalQuiz"&&!isSessionFourDraft(current()))window.OB_QUIZ?.refreshStudent(ui.session);if(ui.role==="teacher"&&ui.page==="quizAdmin")window.OB_QUIZ?.refreshTeacher();if(ui.role==="teacher"&&ui.page==="edit"&&!isSessionFourDraft(current()))window.OB_QUIZ?.refreshTeacherPreview(ui.session);if(ui.role==="student"&&!isGuest()&&ui.page==="session"&&ui.tab==="case"&&Number(ui.session)!==3&&!isSessionFourDraft(current()))window.OB_ASSIGNMENTS?.refreshStudent(ui.session);if(ui.role==="teacher"&&["grades","caseReviews"].includes(ui.page)){window.OB_CASE?.refreshTeacher();window.OB_ASSIGNMENTS?.refreshTeacher()}window.OB_ANALYTICS?.onRender({page:ui.page,tab:ui.tab,session:ui.session});editorBaseline=editorSignature()}
+function render(){if(isGuest()&&["live","results"].includes(ui.page))ui.page="home";if(!window.OB_ACCESS?.approved){app.innerHTML="";nav.innerHTML="";return}const summary=document.querySelector("#roleSummary");if(summary)summary.textContent=(ui.role==="student"?"دانشجو":ui.role==="teacher"?"مدرس":"پروژکتور");rolebar.querySelectorAll("[data-role]").forEach(b=>{const active=b.dataset.role===ui.role;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});app.innerHTML=ui.page==="lab"?'<section id="atuObLab" class="page"></section>':ui.role==="student"?(ui.page==="syllabus"?syllabusRender():ui.page==="sessions"?sessionsStudent():ui.page==="session"?sessionStudent():ui.page==="presentation"?presentationPage():ui.page==="original"?originalEnglishPage():ui.page==="feedback"?feedbackStudent():homeStudent()):ui.role==="teacher"?teacherRender():ui.page==="presentation"?presentationPage():ui.page==="original"?originalEnglishPage():projectRender();navRender();if(ui.page==="lab"){const slot=document.getElementById("atuObLab");if(window.ATU_OB_LAB&&window.ATU_OB_LAB_BANK)window.ATU_OB_LAB.mount(slot);else slot.textContent="آزمایشگاه بارگیری نشد. صفحه را دوباره بارگیری کنید.";}if(ui.role==="student"&&!isGuest()&&ui.page==="session"&&ui.tab==="case"&&!isSessionFourDraft(current()))window.OB_CASE?.refreshStudent(activeCaseKey(current()));if(ui.role==="student"&&!isGuest()&&ui.page==="session"&&ui.tab==="finalQuiz"&&!isSessionFourDraft(current()))window.OB_QUIZ?.refreshStudent(ui.session);if(ui.role==="teacher"&&ui.page==="quizAdmin")window.OB_QUIZ?.refreshTeacher();if(ui.role==="teacher"&&ui.page==="edit"&&!isSessionFourDraft(current()))window.OB_QUIZ?.refreshTeacherPreview(ui.session);if(ui.role==="student"&&!isGuest()&&ui.page==="session"&&ui.tab==="case"&&Number(ui.session)!==3&&!isSessionFourDraft(current()))window.OB_ASSIGNMENTS?.refreshStudent(ui.session);if(ui.role==="teacher"&&["grades","caseReviews"].includes(ui.page)){window.OB_CASE?.refreshTeacher();window.OB_ASSIGNMENTS?.refreshTeacher()}window.OB_ANALYTICS?.onRender({page:ui.page,tab:ui.tab,session:ui.session});editorBaseline=editorSignature()}
 function navigate(page){
  if(!page||isGuest()&&["live","results"].includes(page))return;
  if(page===ui.page){window.scrollTo({top:0,behavior:"instant"});return}

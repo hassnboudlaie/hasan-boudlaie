@@ -1,0 +1,1 @@
+alter table public.mba_ob_lab_completions drop constraint mba_ob_lab_completions_case_id_check, add constraint mba_ob_lab_completions_case_id_check check (case_id in (40,41,42,43,44,45,50,51,52,53,54,55));
