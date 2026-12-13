@@ -54,7 +54,7 @@ function historyView(){
 }
 const cash=n=>fmt(n)+' تومان';
 const money=n=>Math.abs(n)>=1e6 && Number.isInteger(n/10)?fmt(n/1e6)+' میلیون تومان':cash(n);
-let extra=false;
+let extra=false, draft=null;
 by('all').onclick=()=>{extra=false;calculate()};
 by('extra').onclick=()=>{extra=true;calculate()};
 
@@ -117,6 +117,8 @@ function calculate(){
   compare.querySelector('button').onclick=()=>{extra=!extra;calculate();by('prepare').click()};
   by('lesson').textContent=compare.hidden?'تعداد را بیشتر از خرید قبلی و تخفیف را بالاتر از صفر بگذارید تا دو پیشنهاد را مقایسه کنید.':
     'با محدود کردن تخفیف به خرید اضافه، '+value(tier-whole)+' بیشتر برای شما می‌ماند. مشتری هم به همین اندازه کمتر تخفیف می‌گیرد. در عوض چه امتیازی می‌توانید بدهید؟';
+  draft=inputs===defaultInputs && ok && discount>0 ? {count,discount,extra,total:Number(current+C*200n*BigInt(count))/20000} : null;
+  by('continueDeal').hidden=!draft;
   by('memo').hidden=true;
   by('status').textContent='';
 }
@@ -127,7 +129,7 @@ function apply(values){
   const demo=values===defaultInputs;
   const unit=demo?'جعبه':'واحد';
   fields.forEach((f,i)=>f.value=values[i]);
-  by('source').textContent=demo?'صبح مدیرعامل　·　روایت فرضی　·　۱ دقیقه':'محاسبه با اعداد شما';
+  by('source').textContent=demo?'صبح مدیرعامل　·　۱ از ۲　·　روایت فرضی':'محاسبه با اعداد شما';
   by('headline').textContent=demo?'۱٬۳۰۰ جعبهٔ هدیه، با ۱۰٪ تخفیف؟':'چه تخفیفی به مشتری بدهیم؟';
   by('story').textContent=demo?'مدیر فروش می‌پرسد «فروشگاه این ماه به‌جای ۱٬۰۰۰ جعبه، ۱٬۳۰۰ تا می‌خرد. تخفیف را روی همه بدهم یا فقط روی ۳۰۰ تای اضافه؟»':'سفارش قبلی '+fmt(qty)+' واحد بوده است. تعداد و تخفیف پیشنهادی را تنظیم کنید.';
   by('basis').innerHTML='<small>هر '+unit+' به تومان، پیش از تخفیف</small><div class="grid">'+
@@ -155,7 +157,9 @@ document.querySelector('form').onsubmit=event=>{
 by('reset').onclick=()=>{by('discount').value=10;by('growth').value=30;apply(defaultInputs);};
 for(const id of ['discount','growth'])by(id).oninput=calculate;
 by('prepare').onclick=()=>{
+  if(draft) logPractice('pricing',draft);
   by('memo').hidden=false;
+  if(inputs===defaultInputs && !draft && !by('lesson').textContent.includes('برای ادامه')) by('lesson').textContent+=' برای ادامه، تخفیفی انتخاب کنید که ماندهٔ قبلی را حفظ کند.';
   by('memo').querySelector('h2').focus();
   by('memo').scrollIntoView({block:'nearest'});
 };
@@ -172,3 +176,82 @@ by('save').onclick=()=>{
 };
 apply(defaultInputs);
 historyView();
+
+// Keep simulation progress separate from real follow-ups. Never persist custom prices here.
+const practiceKey='hb-brief-practice-v1';
+let practice={};
+try {practice=JSON.parse(localStorage.getItem(practiceKey)) || {}}catch{}
+function showPractice(){
+  const dates=Object.keys(practice).filter(d=>d<=today() && Date.parse(today())-Date.parse(d)<7*86400000).sort().reverse();
+  const prices=dates.filter(d=>practice[d].pricing);
+  const funds=dates.filter(d=>practice[d].funding);
+  const last=prices[0];
+  by('skills').textContent='تمرین شبیه‌سازی‌شده در ۷ روز اخیر · قیمت‌گذاری '+fmt(prices.length)+' روز، مدیریت نقدینگی '+fmt(funds.length)+' روز. '+(funds.length?'در جلسهٔ بعد بپرسید کدام پرداخت پیش از وصول پول مشتری سررسید می‌شود؟':prices.length?'قدم بعدی شما تعیین شرط شروع تولید است.':'');
+  by('resume').hidden=!last || !by('funding').hidden;
+  by('resume').onclick=()=>openFunding(practice[last].pricing);
+}
+function logPractice(skill,data){
+  const day=today();
+  practice[day]={...practice[day],[skill]:data};
+  for(const d in practice)if(Date.parse(day)-Date.parse(d)>=7*86400000)delete practice[d];
+  try{localStorage.setItem(practiceKey,JSON.stringify(practice))}catch{by('skills').textContent='ذخیرهٔ تمرین در این مرورگر ممکن نشد.';return}
+  showPractice();
+}
+function openFunding(deal){
+  const {count,total,discount,extra}=deal;
+  by('pricing').hidden=by('math').hidden=by('resume').hidden=true;
+  by('funding').hidden=false;
+  by('order').textContent=fmt(count)+' جعبه با '+fmt(discount)+'٪ تخفیف روی '+(extra?'خرید اضافه':'کل سفارش')+'، جمعاً '+money(total)+'. فروشگاه حداکثر ۳۰٪ را امروز و بقیه را ۳۰ روز بعد می‌دهد.';
+  const cost=count*75000;
+  by('supplier').textContent='برای شروع، باید ۴۰٪ هزینهٔ تولید یعنی '+money(cost*4/10)+' بپردازید. 🎯 بدون برداشت از ذخیرهٔ شرکت، کمترین پیش‌پرداخت ممکن را پیدا کنید.';
+  const advance=by('advance'), defer=by('defer');
+  advance.value=20;
+  defer.checked=false;
+  function preview(){
+    const pct=Number(advance.value);
+    const due=cost*(defer.checked?3:4)/10;
+    const paid=total*pct/100;
+    const min=Math.ceil(due*100/total);
+    const gap=paid-due;
+    const box=by('cashResult');
+    by('percent').textContent=fmt(pct)+'٪';
+    advance.setAttribute('aria-valuetext',by('percent').textContent);
+    box.classList.toggle('good',gap>=0);
+    box.innerHTML='<small>دریافت امروز ‌· '+money(paid)+'</small><small>پرداخت امروز ‌· '+money(due)+'</small><b>'+(gap===0?'تراز دقیق':money(Math.abs(gap))+(gap<0?' کسری':' مازاد'))+'</b><small>'+
+      (min>30?'حتی ۳۰٪ کافی نیست. مهلت پرداخت را تغییر دهید.':gap<0?'پیش‌پرداخت را بیشتر کنید یا مهلت بگیرید.':pct>min?'می‌توانید پیش‌پرداخت کمتری بخواهید.':'✅ حداقل درصد کامل برای این شرایط')+'</small>';
+    by('review').hidden=true;
+    by('confirmCash').disabled=gap<0;
+    by('confirmCash').textContent=gap<0?'هنوز پول شروع تولید کافی نیست':'ثبت شرط شروع تولید';
+    by('confirmCash').onclick=()=>{
+      if(gap<0)return;
+      logPractice('funding',{pct,deferred:defer.checked});
+      by('review').hidden=false;
+      by('award').textContent=pct===Math.ceil(cost*30/total)?'🏅 کمترین پیش‌پرداخت ممکن':'✅ هزینهٔ شروع پوشش داده شد';
+      by('insight').textContent='با مهلت تأمین‌کننده حداقل '+fmt(Math.ceil(cost*30/total))+'٪ و بدون مهلت '+fmt(Math.ceil(cost*40/total))+'٪ لازم است. مهلت پرداخت، هزینه را حذف نمی‌کند.';
+      by('terms').value='برای سفارش '+fmt(count)+' جعبه به مبلغ '+money(total)+'، تولید فقط پس از وصول '+fmt(pct)+'٪ ('+money(paid)+')'+(defer.checked?' و تأیید کتبی تعویق '+money(cost/10)+' تا وصول ماندهٔ مشتری':'')+' شروع شود. ماندهٔ فاکتور، '+money(total-paid)+'، در ۳۰ روز تسویه شود.';
+      by('copied').textContent='';
+      by('award').focus();
+    };
+  }
+  advance.oninput=defer.onchange=preview;
+  preview();
+  by('funding').querySelector('h1').focus();
+  by('funding').scrollIntoView();
+  by('back').onclick=()=>{
+    by('funding').hidden=true;
+    by('pricing').hidden=by('math').hidden=false;
+    apply(defaultInputs);
+    by('growth').value=count;
+    by('discount').value=discount;
+    restoreScope(deal.extra);
+    showPractice();
+    by('pricing').scrollIntoView();
+  };
+}
+function restoreScope(scope){extra=scope;calculate()}
+by('continueDeal').onclick=()=>{if(draft)openFunding(draft)};
+by('copyTerms').onclick=async()=>{
+  try{await navigator.clipboard.writeText(by('terms').value);by('copied').textContent='کپی شد.'}
+  catch{by('terms').select();by('copied').textContent='متن انتخاب شد. کپی را بزنید.'}
+};
+showPractice();
