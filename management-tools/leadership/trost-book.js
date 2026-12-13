@@ -707,6 +707,43 @@ function renderBook(data) {
       select.value = current.hrMetricPurpose || "";
       field.append(select);
       form.append(field);
+      const cost = details("هزینهٔ هر جذب: آیا دو عدد قابل مقایسه‌اند؟");
+      cost.id = "trost-hire-cost";
+      const grid = node("ul", "", "tr-book-diagram");
+      grid.setAttribute("aria-label", "سه نوع هزینه برای بررسی؛ مستقیم، مشترک و پیامدهای دشوارسنج");
+      for (const [label, body] of [
+        ["هزینهٔ مستقیم", "هزینه‌ای که به همان جذب وصل است، مثل انتشار آگهی یا ارزیابی آن نقش."],
+        ["هزینهٔ مشترک", "هزینهٔ تیم جذب و سامانه که به چند استخدام خدمت می‌دهد. اگر سهمی منظور می‌کنید، مبنای تقسیم را مشخص کنید."],
+        ["هزینه و پیامد دشوارسنج", "زمانی که مدیر خط از کار اصلی می‌گذارد یا تجربهٔ بد داوطلب. موارد بی‌برآورد را جدا ذکر کنید؛ صفر نگیرید."]
+      ]) {
+        const card = node("li");
+        card.append(node("strong", label), node("p", body));
+        grid.append(card);
+      }
+      const choice = node("label", "برای تصمیم بعدی کدام مسیر مناسب است؟");
+      const method = node("select");
+      method.name = "hireCostBasis";
+      for (const name of ["", "مقایسهٔ هزینهٔ مستقیم با تعریف یکسان، برای انتخاب کانال جذب", "هزینهٔ مستقیم و سهم هزینهٔ مشترک، برای بودجه‌ریزی", "فعلاً مقایسه نمی‌کنیم؛ تعریف جذب یا اقلام هزینه همسان نیست", "شواهد کافی نداریم یا روش دیگری پیشنهاد می‌کنیم"]) {
+        const option = node("option", name || "انتخاب نشده");
+        option.value = name;
+        method.append(option);
+      }
+      method.value = current.hireCostBasis || "";
+      choice.append(method);
+      const notes = node("label", "چه چیزی را یکسان می‌کنید؟ چه کسی و تا چه زمانی بررسی می‌کند؟");
+      const input = node("textarea");
+      input.name = "hireCostEvidence";
+      input.rows = 3;
+      input.maxLength = 600;
+      input.value = current.hireCostEvidence || "";
+      input.placeholder = "مثلاً مالی و جذب تا پایان ماه هزینهٔ مستقیم هر دو واحد و تعداد افرادی را که واقعاً کار را شروع کرده‌اند، برای دوره و نقش مشابه تطبیق دهند.";
+      notes.append(input);
+      cost.append(
+        node("p", "مثال فرضی HB: کارخانه برای ۶ جذب، ۹۰ میلیون تومان هزینهٔ مستقیم گزارش کرده؛ دفتر فروش برای ۶ جذب، ۱۲۰ میلیون تومان با سهم هزینهٔ مشترک. ۱۵ و ۲۰ میلیون تومان به‌ازای هر جذب، فعلاً ملاک ارزان‌تر بودن نیستند."),
+        grid, choice, notes,
+        node("p", "مبنا: بخش ۱۱٫۲، شکل ۱۱٫۵، ص. ۳۰۴ چاپی کتاب تروست. نمودار، مثال و گزینه‌ها طراحی HB هستند.")
+      );
+      form.append(cost);
     }
     if (unit.ref === "10.3") {
       const field = node("label", "با شواهد فعلی، اقدام اول مناسب‌تر چیست؟");
@@ -863,6 +900,7 @@ function renderBook(data) {
         if (!values) continue;
         lines.push("## " + record.ref + " · " + record.title, "",
           "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), ...(record.ref === "7.4" && values.knowledgeApproach ? ["مسیر انتقال دانش", values.knowledgeApproach, ""] : []), ...(record.ref === "8.2" && values.talentDevelopmentApproach ? ["طراحی تجربهٔ رشد", values.talentDevelopmentApproach, ""] : []), ...(record.ref === "9.1" && values.payPolicyApproach ? ["نخستین تغییر در سیاست پرداخت", values.payPolicyApproach, ""] : []), ...(record.ref === "9.2" && values.basePayDecision ? ["محور بررسی حقوق پایه", values.basePayDecision, ""] : []), ...(record.ref === "10.2" && values.surveyApproach ? ["روش شنیدن", values.surveyApproach, ""] : []), ...(record.ref === "11.1" && values.hrRouting ? ["مسیر خدمت", values.hrRouting, ""] : []), ...(record.ref === "11.3" && values.digitalBeneficiary ? ["فایدهٔ اصلی فناوری", values.digitalBeneficiary, ""] : []), ...(record.ref === "11.2" && values.hrMetricPurpose ? ["کاربرد انتخابی شاخص", values.hrMetricPurpose, ""] : []), "تصمیم و دلیل", values.choice, "",
+          ...(record.ref === "11.2" && (values.hireCostBasis || values.hireCostEvidence) ? ["مبنای مقایسهٔ هزینهٔ جذب", values.hireCostBasis || "انتخاب نشده", "شاهد و اقدام", values.hireCostEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "11.1" && values.hrDecisionOwner ? ["مرجع تصمیم در سازمان‌دهی HR", values.hrDecisionOwner, ""] : []),
           ...(record.ref === "11.1" && (values.employerBrandGovernance || values.employerBrandEvidence) ? ["اختیار و یکپارچگی برند کارفرمایی", values.employerBrandGovernance || "انتخاب نشده", "شاهد و آزمون", values.employerBrandEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
