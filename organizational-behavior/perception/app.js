@@ -87,6 +87,17 @@ function render(moveFocus = false) {
     const details = element('div', null, 'state evidence-reveal');
     details.append(element('strong', 'شاهد تکمیلی'), element('p', item.evidence), element('p', item.reason));
     exercise.append(summary, review, details);
+    const practice = element('details', null, 'feedback');
+    practice.append(element('summary', 'در کار واقعی چه کنم؟'), element('p', item.decisions[0]),
+      element('p', 'مسئول و موعد پیشنهادی: ' + item.next[0]), element('p', 'سنجهٔ پیگیری: ' + item.next[1]));
+    exercise.append(practice);
+    const consulting = element('details', null, 'feedback');
+    const caseLink = element('a', 'این ابزار برای مسئلهٔ من ←');
+    caseLink.href = '../../your-case/?from=perception&tool=hb-app-perception';
+    caseLink.style.cssText = 'display:inline-flex;align-items:center;min-height:44px';
+    consulting.append(element('summary', 'بازبینی تخصصی یک تصمیم واقعی'),
+      element('p', 'تمرین و نتیجه رایگان‌اند. بررسی شواهد و بازطراحی معیار تصمیم با مشاور، اختیاری و پس از توافق هزینه است. چیزی از پاسخ‌ها منتقل نمی‌شود.'), caseLink);
+    exercise.append(consulting);
     const actions = element('div', null, 'actions');
     if (completed < scenarios.length) {
       actions.append(button('کیس تمرین‌نشدهٔ بعدی', () => {
