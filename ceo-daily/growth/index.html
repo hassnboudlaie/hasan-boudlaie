@@ -18,16 +18,33 @@ small{font-size:14px;color:#52675f}.box{background:#edf3ed;padding:10px;border-r
 #trail i{flex:1;height:6px;border-radius:6px;background:#d7dfd9}#trail .done{background:#178069}#trail .active{background:#c69539}
 #map button{text-align:right;font-size:15px}#map small{display:block}#map button[aria-current=true]{border:2px solid #12765a}
 footer{text-align:center;font-size:14px;padding:10px}label{display:block;margin:6px 0}textarea{height:110px}
+
+dialog{border:none;border-radius:20px;background:#f4f2eb;color:inherit;width:min(94vw,540px)}
+dialog::backdrop{background:#102e3199}
+#menu,#close{font-size:23px;background:transparent;border:0;width:46px;padding:0}
+main{max-width:510px}nav{padding:10px 4px}
+nav img{background:transparent!important;width:159px!important}
+header{padding:22px}#story{font-size:18px;line-height:1.75}
+h1{font-size:25px}section{padding:18px}
+.pick{text-align:right;padding:13px 15px;border-color:#ccd8d1;background:white}
+.pick small{display:block;font-weight:400}.pick:hover,.pick:focus-visible{background:#edf4ed;border-color:#176451}
+.pick{position:relative;padding:10px 12px 10px 31px;font-size:15px}.pick span{display:block}.pick:after{content:"←";position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#176451}
+#body details{margin:12px 0;padding:10px}
+#body .box{font-size:14px}
+#body .row{direction:ltr}#body .box{direction:rtl}
+#edit,#retry{border:none;background:none;text-decoration:underline;font-size:14px}
+@media(min-height:760px){main{padding-top:2vh}}
+@media(max-width:355px){header,section{padding:13px}#story{font-size:16px}h1{font-size:22px}.pick{font-size:14px}}
 </style>
-<main><nav><a href="../../hub/">HB Hub</a><img src="../morning.webp" alt="صبح مدیرعامل" style="display:block;width:clamp(128px,40vw,184px);height:auto;background:#fffaf0;border-radius:12px;padding:0 6px"><a href="../">تصمیم امروز</a></nav>
+<main><nav><img src="../morning.webp" alt="صبح مدیرعامل" style="display:block;width:clamp(128px,40vw,184px);height:auto;background:#fffaf0;border-radius:12px;padding:0 6px"><button id="menu" aria-label="منو و مسیر من">☰</button></nav>
 <div id="notice" hidden></div>
-<div class="row"><small id="progress"></small><small>دورهٔ اول · ۸ حوزه</small></div><div id="trail"></div>
 <article><header><small id="topic"></small><h1 tabindex="-1" id="title"></h1><p id="story"></p></header><section id="body"></section></article>
+<dialog id="panel"><div class="row"><a href="../../hub/">HB Hub</a><button id="close" aria-label="بستن">×</button></div><div class="row"><small id="progress"></small><small>دورهٔ اول · ۸ حوزه</small></div><div id="trail"></div>
 <details id="journey"><summary>مسیر من و نتیجهٔ پیگیری‌ها</summary><p class="hint">هر حوزه یک پرونده دارد. ثبت تمرین نشان‌دهندهٔ میزان تسلط نیست.</p><div id="map"></div></details>
 <details id="profile"><summary>تنظیم مسیر من</summary>
 <label>اولویت فعلی<select id="focus"></select></label>
 <label>نقش من<select id="role"><option>مدیرعامل</option><option>مالک کسب‌وکار</option><option>مدیر ارشد</option></select></label>
 <label>محیط کار<select id="industry"><option>عمومی</option><option>تولید</option><option>خدمات</option><option>بازرگانی</option></select></label>
 <button id="apply">شروع از اولویت من</button><small>ترتیب تمرین و پرسش جلسه با انتخاب شما تنظیم می‌شود. سوابق فقط در همین مرورگر می‌ماند.</small></details>
-<footer><a href="../brief/">ابزار مذاکره و نقدینگی با اعداد شرکت من</a></footer>
-</main><script src="cases.js"></script><script src="app.js"></script></html>
+<footer><a href="../brief/">ابزار مذاکره و نقدینگی با اعداد شرکت من</a></footer><footer><a href="../">چالش‌های قبلی</a></footer></dialog>
+</main><script src="cases.js"></script><script src="app.js?v=6"></script></html>
