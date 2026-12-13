@@ -190,6 +190,11 @@ function home(el){
  const menu=make("div","","lab-jumps");
  menu.append(button("همهٔ کیس‌ها",()=>changeMode("cases"),"lab-textbtn"),button("مرور نظریه‌ها",()=>changeMode("topics"),"lab-textbtn"));
  if(["student","teacher"].includes(role()))menu.append(button(role()==="teacher"?"امتیازهای دانشجویان":"امتیازهای من",()=>changeMode("points"),"lab-textbtn"));
+ const talent=make("a","آزمایشگاه کشف و توسعهٔ استعدادها ↗","lab-textbtn");
+ talent.href="../organizational-behavior/talent/#learn";
+ talent.target="_blank";
+ talent.rel="noopener";
+ menu.append(talent);
  drawer.append(menu);el.append(drawer);
 }
 function library(el){

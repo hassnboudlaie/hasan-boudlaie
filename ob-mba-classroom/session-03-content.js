@@ -105,6 +105,16 @@ const third={
   "caseSourceLabel": "",
   "resources": [
     {
+      "id": "clifton-strengths-discovery",
+      "type": "book",
+      "title": "کشف و پرورش استعدادها در رویکرد کلیفتون و گالوپ",
+      "sourceEnTitle": "Now, Discover Your Strengths",
+      "author": "مارکوس باکینگهام و دونالد کلیفتون (۲۰۰۱)",
+      "url": "https://news.gallup.com/businessjournal/553/traces-talent.aspx",
+      "note": "در این گزیده از کتاب، گالوپ به واکنش‌های خودجوش به‌عنوان سرنخی برای کشف استعداد می‌پردازد. برای مرور یک نمونهٔ کاربردی، داستان سارا را در بخش مثال‌های همین جلسه ببینید.",
+      "optional": true
+    },
+    {
   "id": "armin-trost-ebnmlfrdy6m",
   "type": "video",
   "title": "The Real Meaning of Diversity | معنای واقعی تنوع",

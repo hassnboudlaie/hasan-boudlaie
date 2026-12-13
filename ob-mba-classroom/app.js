@@ -328,7 +328,14 @@ else if(ui.tab==="album")c=sessionAlbum(s);
 else if(ui.tab==="podcast")c=sessionPodcast(s);
 else if(ui.tab==="sdtLab")c=sessionSDTLab(s);
 else if(ui.tab==="flowLab")c=sessionFlowLab();
-else if(ui.tab==="examples")c=x?guidedPanel(s,x,"examples"):lessonSection("مثال‌ها",s.model);
+else if(ui.tab==="examples"){
+ const story=Number(s.id)===3 ? `<article class="card stack">
+ <h3>داستان یک استعداد؛ از کشف تا پرورش نقاط قوت</h3>
+ <p>در ۱۳ پوستر ببینید سارا چگونه استعدادش را در آموزش کارکنان به کار می‌گیرد. در پوستر آخر، تجربهٔ خودتان را مرور کنید.</p>
+ <a class="btn secondary" href="../organizational-behavior/talent/sara/" target="_blank" rel="noopener">مشاهدهٔ آلبوم سارا ↗</a>
+ </article>` : "";
+ c=story+(x?guidedPanel(s,x,"examples"):lessonSection("مثال‌ها",s.model));
+}
 else if(ui.tab==="case")c=caseWorkspace(s,x);
 else if(ui.tab==="finalQuiz")c=window.OB_QUIZ?.studentHTML(s.id)||'<p role="alert">بخش آزمون بارگذاری نشد. پیش از شروع آزمون، صفحه را دوباره باز کنید.</p>';
 return '<div class="page lesson-page ob-reading-workspace"><header class="ob-lesson-header"><div><span class="ob-lesson-session-number">جلسه '+pf(s.id)+' از ۱۶</span><h2>'+esc(titleOf(s))+'</h2></div>'+button("جلسات درس","backSessions","btn secondary")+'</header>'
