@@ -26,6 +26,7 @@
 .catalog-results{padding-block:20px 36px}.catalog-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.catalog-bar h2{margin:0;font-size:22px;scroll-margin-block-start:12px}.catalog-bar button{min-height:44px;background:#e4eddd;color:#215347;font-weight:800}.catalog-bar h2:focus-visible{outline:2px solid #a34a24;outline-offset:3px}.catalog-options{margin:8px 0;border:1px solid #c9d4c3;border-radius:10px;background:#fffdf6;padding:0 12px}.catalog-options summary{display:list-item;cursor:pointer;min-height:44px;padding-block:7px;color:#245747;font-weight:750}.catalog-options .filters{padding-top:5px}.catalog-results .group h2{font-size:18px;margin-block:10px 5px}
 .catalog-results .card{padding:0;overflow:hidden;border-inline-start:1px solid #ded5c4;box-shadow:0 2px 8px #183f350b}.catalog-results .card-link{display:flex;min-height:110px;flex-direction:column;justify-content:space-between;text-decoration:none;padding:12px 14px;color:#173c36;gap:6px}.catalog-results .card-link h3{line-height:1.5;margin:0;font-size:19px}.catalog-results .card-link:focus-visible{outline-offset:-4px}.catalog-results .card-action{font-weight:800;font-size:15px;color:#265f4b}.catalog-results .card-link:hover .card-action{text-decoration:underline}.catalog-results .card-source{font-size:14px;color:#456259}.reader-cover .byline bdi{direction:ltr;unicode-bidi:isolate}
 @media(max-width:850px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.catalog-header{margin-block:16px 10px;padding:13px 15px;min-height:110px;border-radius:15px}.catalog-header p{font-size:15px}.catalog-badge{width:43px;height:43px;font-size:25px}.category-grid{gap:7px}.category-card{padding:8px;min-height:64px;gap:5px;border-radius:10px;font-size:14.5px}.cat-icon{height:27px;width:27px;font-size:16px}.cat-arrow{font-size:13px}.catalog-results .card-link{min-height:94px}.catalog-results .catalog-bar h2{font-size:19px}}@media(prefers-reduced-motion:reduce){.category-card{transition:none}}
+.catalog-results .card-source{display:flex;flex-wrap:wrap;gap:3px 8px;line-height:1.55}.card-source span,.card-source time{font-size:14px}.card-source time{white-space:nowrap}.source-evidence{color:#40554e;font-size:15px;line-height:1.7;margin-block:8px}.readview .decision-flow{border-inline-start:4px solid #347660;background:#edf4e9;padding:12px 15px}.decision-flow ol{margin:8px 0 0;padding-inline-start:25px}.decision-flow li+li{margin-block-start:5px}.reader-conclusion{margin-block:10px;padding-block:4px}.reader-conclusion p,.reader-conclusion li{margin-block:4px}.reader-conclusion ul{padding-inline-start:23px;margin-block:4px}.reader-conclusion a{display:inline-flex;align-items:center;min-height:44px}.source-extra{margin-block:8px}
 </style>
 <header><div class="wrap bar"><a class="logo" href="../hub/" aria-label="بازگشت به اچ‌بی هاب"><b>HB</b> HUB</a><a href="../hub/">بازگشت به هاب ←</a></div></header>
 <main class="wrap"><div id="reading" class="readview" hidden></div><div id="catalog">
@@ -62,8 +63,11 @@ function chooseCategory(key){
 function card(d){
  const a=E("article");a.className="card";a.id=d.id;
  const link=E("a");link.className="card-link";link.href=d.story?"?read="+encodeURIComponent(d.id):d.url;
- const name=E("h3",d.title), meta=E("bdi",d.publisher), action=E("span",d.story?"خواندن مقاله ←":"مشاهدهٔ منبع اصلی ←");
- meta.className="card-source";action.className="card-action";link.append(meta,name,action);a.append(link);return a;
+ const name=E("h3",d.title), meta=E("span"), action=E("span",d.story?"خواندن مقاله ←":"مشاهدهٔ منبع اصلی ←");
+ meta.className="card-source";meta.append(E("bdi",d.publisher));if(d.type)meta.append(E("span",d.type));
+ const date=d.sourceDateLabel?E("span",d.sourceDateLabel):d.sourceDate?E("time",fa(d.sourceDate)):E("span","تاریخ منبع تأیید نشده");
+ if(date.tagName==="TIME")date.dateTime=d.sourceDate;meta.append(date);
+ action.className="card-action";link.append(name,meta,action);a.append(link);return a;
 }
 function iconHeading(title, symbol, id){
  const h=E("h2"), icon=E("span",symbol);icon.className="reader-icon";icon.setAttribute("aria-hidden","true");h.append(icon,document.createTextNode(title));if(id){h.id=id;h.tabIndex=-1;}return h;
@@ -86,12 +90,12 @@ function readerJump(d){
  });return n;
 }
 
-function decisionLab(d){
+function decisionLab(d,onChoice){
  const sect=E("section");sect.className="decision";
  d.story.decisions.forEach(([title,question,opts,basis],i)=>{
   const panel=E("details"), field=E("fieldset"), feedback=E("p");feedback.className="choice-feedback";feedback.hidden=true;feedback.setAttribute("aria-live","polite");feedback.setAttribute("aria-atomic","true");
   field.append(E("legend",question));
-  opts.forEach(([title,reason,kind],j)=>{const label=E("label"), choice=E("input");choice.type="radio";choice.name=d.id+"-decision-"+i;choice.value=String(j);choice.addEventListener("change",()=>{feedback.replaceChildren(E("strong",kind+": "),document.createTextNode(reason));feedback.hidden=false});label.append(choice,E("span",title));field.append(label)});
+  opts.forEach(([title,reason,kind],j)=>{const label=E("label"), choice=E("input");choice.type="radio";choice.name=d.id+"-decision-"+i;choice.value=String(j);choice.addEventListener("change",()=>{feedback.replaceChildren(E("strong",kind+": "),document.createTextNode(reason));feedback.hidden=false;onChoice(i,j)});label.append(choice,E("span",title));field.append(label)});
   panel.append(E("summary",title),field,feedback);
   if(basis){const ref=E("p","مبنای تمرین در مقاله: ");const link=E("a",basis);link.href=d.url;ref.append(link);panel.append(ref);}
   sect.append(panel);
@@ -121,23 +125,35 @@ function readStory(d){
  const b=$("reading"), back=E("a","بازگشت به مقالات ←");back.className="readlink";back.href="./#"+d.id;
  const article=E("article"), box=E("div");box.className="storybox";
  const by=E("p"), authors=Array.isArray(d.authors)?d.authors.filter(x=>typeof x==="string"&&x.trim()):[];by.className="byline";
- if(authors.length){by.append("نوشتهٔ ");authors.forEach((name,i)=>{if(i)by.append("، ");by.append(E("bdi",name))});by.append(" · ");}
- by.append(E("bdi",d.publisher));if(d.sourceDate)by.append(" · "+fa(d.sourceDate));if(d.type)by.append(" · "+d.type);
+ const selectedOptions=new Map();let updateConclusion=()=>{};
+ if(authors.length){by.append("نویسنده یا ارائه‌دهندهٔ منبع: ");authors.forEach((name,i)=>{if(i)by.append("، ");by.append(E("bdi",name))});by.append(" · ");}
+ by.append(E("bdi",d.publisher));if(d.sourceDateLabel||d.sourceDate)by.append(" · "+(d.sourceDateLabel||fa(d.sourceDate)));if(d.type)by.append(" · "+d.type);
  const cover=E("div"), copy=E("div");cover.className="reader-cover";copy.append(E("h1",d.title),by);cover.append(copy,readerSticker());article.append(cover);
  if(d.story.lede){const glance=E("aside"),copy=E("div"),icon=E("span","💡");glance.className="reader-glance";icon.className="reader-icon";icon.setAttribute("aria-hidden","true");copy.append(E("strong","در یک نگاه"),E("p",d.story.lede));glance.append(icon,copy);article.append(glance)}
- if(d.attention&&typeof d.attention.label==="string"&&/^https:\/\//.test(d.attention.url||"")){const note=E("p"),link=E("a",d.attention.label);link.href=d.attention.url;note.append(link);article.append(note);}
+ if(d.attention&&typeof d.attention.label==="string"&&/^https:\/\//.test(d.attention.url||"")){const note=E("p"),link=E("a",d.attention.label);note.className="source-evidence";link.href=d.attention.url;note.append(link);article.append(note);}
+ if(d.readershipNote){const note=E("p",d.readershipNote);note.className="source-evidence";article.append(note);}
  article.append(readerJump(d),box);
  box.append(iconHeading(d.story.openingTitle||"یک موقعیت فرضی","☕","read-story"),E("p",d.story.opening));
  box.append(iconHeading(authors.length===1?"نویسنده چه می‌گوید؟":authors.length>1?"نویسندگان چه می‌گویند؟":"حرف اصلی مقاله","💡"),E("p",d.story.idea));
- box.append(iconHeading(d.story.decisions?"شما چه تصمیمی می‌گیرید؟":"تمرین تصمیم","🧭","read-decisions"));if(d.story.decisions)box.append(decisionLab(d));
+ box.append(iconHeading(d.story.decisions?"شما چه تصمیمی می‌گیرید؟":"تمرین تصمیم","🧭","read-decisions"));if(d.story.decisions)box.append(decisionLab(d,(i,j)=>{selectedOptions.set(i,j);updateConclusion()}));
  const table=E("table"), head=E("thead"), row=E("tr"), body=E("tbody");
  (d.story.columns||(d.id==="ceo-priorities"?["مسئولیت مدیرعامل","سؤال کاربردی برای مدیر"]:["موضوع","سؤال کاربردی"])).forEach(t=>{const cell=E("th",t);cell.scope="col";row.append(cell)});head.append(row);
  d.story.rows.forEach(([a,b])=>{const r=E("tr"),cell=E("th",a);cell.scope="row";r.append(cell,E("td",b));body.append(r)});table.append(head,body);const tableTitle=d.story.tableTitle||(d.id==="ceo-priorities"?"شش مسئولیت در یک جدول":"جدول کاربردی");table.setAttribute("aria-label",tableTitle);box.append(iconHeading(tableTitle,"▦","read-reference"),table);
- box.append(E("h2","کاربرد در ایران"),E("p",d.iran)); const fig=E("figure"), ol=E("ol");d.story.flow.forEach(t=>ol.append(E("li",t)));fig.append(E("figcaption",d.story.flowTitle||"مسیر تصمیم"),ol);box.append(d.story.diagram?decisionDiagram(d.story.diagram):fig);
+ box.append(E("h2","کاربرد در ایران"),E("p",d.iran)); const fig=E("figure"), ol=E("ol");d.story.flow.forEach(t=>ol.append(E("li",t)));fig.className="decision-flow";fig.append(E("figcaption",d.story.flowTitle||"مسیر تصمیم"),ol);box.append(fig);if(d.story.diagram)box.append(decisionDiagram(d.story.diagram));
  box.append(E("h2","از این هفته چه کار کنیم؟"),E("p",d.story.action),E("h2","از کجا بفهمیم جواب داده؟"),E("p",d.story.measure));
  if(d.story.metric)box.append(metricChart(d.story.metric));
  if(Array.isArray(d.story.questions)&&d.story.questions.length){const quiz=E("section");quiz.className="storyquestions";quiz.append(E("h2","دو سؤال برای مرور"));d.story.questions.forEach(({q,a})=>{if(typeof q!=="string"||typeof a!=="string")return;const item=E("details");item.append(E("summary",q),E("p",a));quiz.append(item)});box.append(quiz)}
- if(d.story.takeaway){const closing=E("section");closing.className="storytakeaway";closing.append(iconHeading("جمع‌بندی","✓","read-takeaway"),E("p",d.story.takeaway));box.append(closing)}
+ if(d.story.takeaway){const closing=E("section");closing.className="storytakeaway";closing.append(iconHeading("جمع‌بندی","✓","read-takeaway"),E("p",d.story.takeaway));
+ if(Array.isArray(d.story.summaryByChoice)){
+   const custom=E("div");custom.className="reader-conclusion";custom.setAttribute("aria-live","polite");custom.setAttribute("aria-atomic","true");
+   updateConclusion=()=>{
+     const lines=[...selectedOptions].sort(([i],[k])=>i-k).map(([i,j])=>[i,d.story.summaryByChoice[i]?.[j]]).filter(([,line])=>typeof line==="string"&&line.trim());
+     if(!lines.length){const jump=E("a","برای گرفتن پیشنهاد متناسب، یک گزینه را در تمرین انتخاب کنید ↑");jump.href="#read-decisions";custom.replaceChildren(jump);return}
+     const list=E("ul");lines.forEach(([i,line])=>{const el=E("li"),label=d.story.decisions[i]?.[0];if(label)el.append(E("strong",label+": "));el.append(document.createTextNode(line));list.append(el)});
+     custom.replaceChildren(E("strong","گام بعدی بر اساس انتخاب شما"),list);
+   };closing.append(custom);updateConclusion();
+ }box.append(closing)}
+ if(d.researchSource&&typeof d.researchSource.label==="string"&&/^https:\/\//.test(d.researchSource.url||"")){const wrapper=E("p"),link=E("a",d.researchSource.label);wrapper.className="source-extra";link.href=d.researchSource.url;wrapper.append(link);box.append(wrapper);}
  const source=E("a","خواندن مقالهٔ اصلی در "+d.publisher+" ←");source.className="readlink";source.href=d.url;box.append(source);
  b.replaceChildren(back,article);$("catalog").hidden=true;b.hidden=false;document.title=d.title+" | HB Hub";if(/^#read-/.test(location.hash))requestAnimationFrame(()=>$(location.hash.slice(1))?.scrollIntoView());
 }
