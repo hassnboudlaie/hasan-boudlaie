@@ -1,0 +1,100 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ممیزی صبح مدیرعامل | HB Hub</title>
+<style>
+@font-face{font-family:v;src:url(../../assets/fonts/Vazirmatn.woff2)}
+*{box-sizing:border-box}body{background:#f5f2eb;color:#163833;font:16px/1.8 v,Tahoma,sans-serif;margin:0}main{max-width:740px;margin:auto;padding:14px}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+a{color:inherit}header{background:#103935;color:white;padding:18px;border-radius:20px;margin:12px 0}
+h1,h2,p{margin:5px 0}h1{font-size:23px}h2{font-size:18px}header small{color:#f5d490}
+progress{width:100%;accent-color:#e4b356;height:10px}
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px;background:white;border:1px solid #b5c8bf;border-radius:10px;padding:6px;max-width:100%}
+button,summary{cursor:pointer;font-weight:bold}details{background:#fffefa;border:1px solid #dfded4;margin:9px 0;border-radius:14px}summary{padding:13px}summary span{float:left;color:#48675b;font-size:13px}summary{display:flow-root}
+section{padding:12px;border-top:1px solid #e6e5df}section p{font-weight:bold}
+small{font-size:14px}em{color:#934109;font-style:normal;font-size:13px}
+textarea,input{width:100%}textarea{height:74px}select{flex:1}
+section button{flex:1;font-size:14px}button[aria-pressed=true],#export{color:white;background:#136151}
+button[data-v="0"][aria-pressed=true]{background:#973f25}button[data-v="1"][aria-pressed=true]{background:#815615}
+#finding{background:#fff3d8;padding:12px;border-radius:12px;margin:12px 0}
+#storage{color:#9e4228}#label{margin-bottom:8px}#list small{display:block;color:#567065}
+</style>
+<main><nav><img src="../morning.webp" alt="صبح مدیرعامل" width="154"><a href="../growth/" target="_blank" rel="noopener">مشاهدهٔ محصول ↗</a></nav>
+<header><small>ممیزی محصول · ۱۲ محور</small><h1 id="score"></h1><progress id="bar" max="48"></progress><div id="coverage"></div><small id="gate"></small></header>
+<div class="row"><select id="runs" aria-label="انتخاب ممیزی"></select><button id="new">+ ممیزی تازه</button></div>
+<label>نام نسخه، پرونده یا گروه تست<input id="label" maxlength="120"></label>
+<small>برای هر پاسخ، شاهد کوتاه ثبت کنید. پاسخ بدون شاهد در امتیاز نمی‌آید. با لمس دوبارهٔ پاسخ، آن را لغو کنید.</small>
+<div id="storage" role="status"></div>
+<div id="finding"></div>
+<div id="list"></div>
+<details><summary>روش ارزیابی و آزمون ۱۰ ثانیه</summary><section>صفحه را بدون توضیح به مدیر نشان دهید. پس از ۱۰ ثانیه آن را بپوشانید و بپرسید «چه مسئله‌ای داشتید و اول چه می‌کردید؟» سپس زمان اولین انتخاب و پایان را ثبت کنید. پاسخ خودجوش، مکث و نقطهٔ خروج را بنویسید. سه نقش پیشنهادی برای مرور اولیه، مدیر کارخانه، مدیر شرکت پخش و مدیر خدمات هستند. مرور فرضی را جدا از تست واقعی ثبت کنید.<p>هر معیار برابر است. از ۳ تا ۵ دقیقه برای زمان تکمیل، پاسخ ناقص ثبت کنید. برای تست فرضی، شاخص‌های رفتار واقعی و خرید را خالی بگذارید. خیر صفر، ناقص یک و بله دو امتیاز دارد. درصد از مجموع امتیازهای مستند تقسیم بر دو برابر تعداد پاسخ‌های مستند به دست می‌آید. موارد حیاتی برای عبور از ممیزی باید پاسخ مثبت مستند داشته باشند. این ابزار کیفیت شواهد را خودکار تأیید نمی‌کند.</p></section></details>
+<label>اصلاح بعدی، مسئول و موعد بازآزمایی<textarea id="action"></textarea></label>
+<div class="row"><button id="export">دریافت گزارش متنی</button><button id="delete">حذف این ممیزی</button></div>
+<small>سوابق فقط در این مرورگر ذخیره می‌شوند. اطلاعات هویتی و محرمانه وارد نکنید.</small></main>
+<script>
+const groups=[
+['ورود و سرعت','مدیر در ۱۰ ثانیه مسئله و اولین اقدام را بازگو می‌کند؟','اولین تصمیم بدون راهنمایی در کمتر از ۳۰ ثانیه است؟','روی موبایل، سؤال و انتخاب‌ها بدون اسکرول دیده می‌شوند؟','تمرین در ۳ دقیقه تمام می‌شود و از ۵ دقیقه نمی‌گذرد؟'],
+['کیفیت پرونده','تصمیم در اختیار مدیرعامل است و میان دو منفعت تعارض وجود دارد؟','روایت کوتاه، مشتری یا ذی‌نفع، موضوع و فوریت را در فضای کسب‌وکار ایران روشن می‌کند؟','اعداد، واحد، مبنای مقایسه و فرضی یا واقعی بودن داده مشخص‌اند؟','برای هر انتخاب دلیل قابل دفاع و هزینهٔ فرصت وجود دارد؟'],
+['تعامل و پیامد','مدیر منبعی را تخصیص می‌دهد یا شرطی را تغییر می‌دهد؟','اثر تغییر فوراً و با واحد روشن دیده می‌شود؟','با تغییر تصمیم اول، پیامد یا وضعیت بعدی واقعاً فرق می‌کند؟','خبر تازه به همان مسئله مربوط است و بازنگری و مقایسه ممکن است؟'],
+['تجربه و هویت','هر صفحه یک کار اصلی دارد و جزئیات فرعی کنار رفته‌اند؟','واژه‌ها در تمام مراحل یک معنا دارند و لحن مدیریتی است؟','لوگو، رنگ، تصویر و نشانه‌ها به تشخیص موضوع کمک می‌کنند؟','فارسی، اعداد، راست‌چین، کنتراست و لمس در موبایل درست‌اند؟'],
+['یادگیری و کاربرد','یک شایستگی و یک اصل مدیریتی قابل دفاع پشت تصمیم است؟','بازخورد دلیل، ریسک و اقدام بعدی همان انتخاب را می‌گوید؟','مدیر بدون کمک می‌گوید چه آموخت و کجا استفاده می‌کند؟','یک خروجی قابل استفاده در جلسه و یک سنجهٔ پیگیری دارد؟'],
+['انگیزه و بازگشت','هدف، محدودیت و پیشرفت بدون اصطلاحات بازی حس می‌شوند؟','بازنگری و بهبود تصمیم ارزش دارد و تکرار کلیک پاداش نمی‌گیرد؟','مدیر پایان روز نکتهٔ تصمیم را بدون یادآوری به خاطر می‌آورد؟','بازگشت داوطلبانهٔ فردا و روز هفتم در یک گروه واقعی سنجیده شده؟'],
+['رشد و استمرار','نقش، صنعت یا اولویت مدیر روی تمرین یا خروجی اثر دارد؟','تمرین، عملکرد و اجرای واقعی جدا ثبت می‌شوند و سابقه قابل بازیابی است؟','در هر هشت پرونده هر حوزه یک بار پوشش داده می‌شود؟','پروندهٔ تازه قبل از ۷ صبح تهران منتشر، در نسخهٔ آنلاین تست و بایگانی می‌شود؟'],
+['اعتبارسنجی بازار','مدیر می‌تواند ارزش اضافهٔ اشتراک نسبت به نسخهٔ رایگان را شرح دهد؟','نرخ شروع، تکمیل، زمان و رضایت با نمونه و بازهٔ مشخص ثبت می‌شوند؟','پیشنهاد با قیمت مشخص به مشتری هدف ارائه و واکنش ثبت شده؟','پرداخت واقعی یا پایلوت پولی مستند وجود دارد؟'],
+['مدیریت محصول','گروه خریدار، کاربر و مسئلهٔ پرتکرارش در مصاحبهٔ واقعی مشخص شده؟','وعدهٔ محصول در یک جمله می‌گوید مدیر پیش از جلسه چه چیزی به دست می‌آورد؟','لحظهٔ دریافت اولین ارزش تعریف و زمان رسیدن به آن اندازه‌گیری شده؟','برای قابلیت بعدی فرضیه، معیار موفقیت و تصمیم حفظ، اصلاح یا حذف داریم؟'],
+['بازی‌وارسازی','مدیر با تخصیص محدود منابع میان دو منفعت انتخاب می‌کند؟','رخداد تازه فرض اولیه را به چالش می‌کشد و امکان جبران دارد؟','رکورد، نشان یا بازخورد به کیفیت تصمیم وصل است و علتش روشن است؟','مسیرهای متنوع و قابل تکرار وجود دارد و همهٔ کیس‌ها یک تمرین عددی نیستند؟'],
+['مدل درآمد و فروش','جایگزین فعلی مشتری، هزینهٔ آن و مزیت متمایز ما مشخص است؟','بسته‌های رایگان، حرفه‌ای و اجرایی مرز روشن و هزینهٔ ارائهٔ قابل محاسبه دارند؟','از تجربهٔ رایگان تا پیشنهاد، خرید و فعال‌سازی مسیر قابل سنجش وجود دارد؟','درآمد، هزینهٔ جذب، هزینهٔ خدمت، تمدید و ریزش با دادهٔ واقعی بررسی شده‌اند؟'],
+['عملیات و بهبود محصول','ورود از هاب، ادامه، بازگشت، آرشیو و خروج بدون بن‌بست کار می‌کنند؟','سرعت بارگذاری و خطاها روی موبایل واقعی و اینترنت ضعیف بررسی شده‌اند؟','محل ذخیره، رضایت، حذف سوابق و حفاظت از اطلاعات شرکت روشن و قابل آزمون‌اند؟','ایرادهای تست با سه تیپ مدیر اولویت‌بندی و پس از اصلاح دوباره آزموده شده‌اند؟']
+];
+const critical=[0,1,4,6,10,16,18,27,31,32,42,46], labels=['خیر','ناقص','بله'], $=id=>document.getElementById(id), fa=n=>n.toLocaleString('fa-IR'),key='hb-morning-audit-1';
+const fresh=()=>({name:'ممیزی '+new Date().toLocaleDateString('fa-IR',{timeZone:'Asia/Tehran'}),action:'',items:groups.flat().filter((_,i)=>i%5).map(()=>({v:null,e:''}))});
+let runs=[],index=0,r;
+try{runs=JSON.parse(localStorage.getItem(key))||[]}catch{}
+if(!runs.length)runs.push(fresh());
+const valid=a=>a.v!==null&&a.e.trim().length>0;
+const question=i=>groups[Math.floor(i/4)][1+i%4];
+function axis(j){
+ const a=r.items.slice(j*4,j*4+4).filter(valid);
+ return fa(a.length)+' از ۴'+(a.length?' · '+fa(Math.round(a.reduce((s,t)=>s+t.v,0)*50/a.length))+'٪':'');
+}
+function update(){
+ const done=r.items.filter(valid),pending=r.items.filter(a=>a.v!==null&&!valid(a)).length;
+ const block=critical.filter(i=>!valid(r.items[i])||r.items[i].v!==2);
+ const priority=[...block.filter(i=>valid(r.items[i])),...block,...r.items.map((a,i)=>i).filter(i=>!valid(r.items[i])||r.items[i].v!==2)][0];
+ $('score').textContent=done.length?'امتیاز بخش مستند · '+fa(Math.round(done.reduce((s,a)=>s+a.v,0)*50/done.length))+'٪':'ممیزی صبح مدیرعامل';
+ $('coverage').textContent=fa(done.length)+' از ۴۸ مستند · '+fa(pending)+' پاسخ بدون شاهد';
+ $('bar').value=done.length;
+ $('gate').textContent=block.length?fa(block.length)+' معیار حیاتی باز است':done.length===48?'معیارهای حیاتی تأیید شدند':'معیارهای حیاتی تأیید شدند؛ بررسی ادامه دارد';
+ $('finding').textContent=priority===undefined?'تمام موارد تأیید شده‌اند.':'اولویت بررسی · '+fa(priority+1)+' ـ '+question(priority);
+ groups.forEach((g,j)=>$('n'+j).textContent=axis(j));
+ $('runs').options[index].textContent=fa(index+1)+' · '+r.name;
+ try{localStorage.setItem(key,JSON.stringify(runs))}catch{$('storage').textContent='ذخیره ممکن نشد. گزارش را دریافت کنید.'}
+}
+function render(){
+ r=runs[index];$('label').value=r.name;$('action').value=r.action;
+ $('runs').replaceChildren(...runs.map((a,i)=>new Option(fa(i+1)+' · '+a.name,i,false,i===index)));
+ $('list').replaceChildren();
+ groups.forEach((g,j)=>{
+ const d=document.createElement('details');d.open=j===0;d.innerHTML='<summary><span id="n'+j+'"></span>'+fa(j+1)+' · '+g[0]+'</summary>';
+ g.slice(1).forEach((q,k)=>{
+ const i=j*4+k,a=r.items[i],el=document.createElement('section');
+ const hint=i===26?'استراتژی، تولید، بازاریابی، فروش، رفتار سازمانی، منابع انسانی، ساختار و فرهنگ سازمانی':i===31?'علاقه، کلیک یا وعدهٔ خرید، پرداخت محسوب نمی‌شود.':i===23?'تعداد برگشتی‌ها، کل گروه و تاریخ شروع را ثبت کنید.':i===10?'دو مسیر را اجرا و پیامدها را مقایسه کنید.':'';
+ el.innerHTML='<p>'+fa(i+1)+' · '+q+(critical.includes(i)?' <em>حیاتی</em>':'')+'</p><small>'+hint+'</small><div class="row"></div><input maxlength="500" aria-label="شاهد معیار '+(i+1)+'" placeholder="شاهد، ایراد یا نتیجهٔ تست">';
+ const input=el.querySelector('input');input.value=a.e;input.oninput=()=>{a.e=input.value;update()};
+ const buttons=labels.map((text,v)=>{
+ const b=document.createElement('button');b.textContent=text;b.dataset.v=v;b.setAttribute('aria-pressed',a.v===v);
+ b.onclick=()=>{a.v=a.v===v?null:v;buttons.forEach((btn,n)=>btn.setAttribute('aria-pressed',a.v===n));update()};
+ el.querySelector('.row').append(b);return b});
+ d.append(el)
+ });$('list').append(d)
+ });update()
+}
+$('runs').onchange=()=>{index=+$('runs').value;render()};
+$('label').oninput=()=>{r.name=$('label').value;update()};
+$('action').oninput=()=>{r.action=$('action').value;update()};
+$('new').onclick=()=>{index=runs.push(fresh())-1;render();$('label').select()};
+$('delete').onclick=()=>{if(confirm('این ممیزی حذف شود؟')){runs.splice(index,1);if(!runs.length)runs.push(fresh());index=0;render()}};
+$('export').onclick=()=>{
+ const lines=[r.name,...['score','coverage','gate','finding'].map(id=>$(id).textContent),r.action];
+ r.items.forEach((a,i)=>{if(i%4===0)lines.push('\n'+groups[i/4][0]+" · "+axis(i/4));lines.push(fa(i+1)+' '+question(i)+(critical.includes(i)?' (حیاتی)':'')+' — '+(labels[a.v]||'بررسی نشده')+(a.v!==null&&!valid(a)?' (بدون شاهد)':'')+' — '+a.e)});
+ const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\n')],{type:'text/plain;charset=utf-8'}));link.download='CEO-Morning-Audit-'+(index+1)+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)
+};render()
+</script></html>
