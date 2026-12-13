@@ -343,6 +343,8 @@
   const pick = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g,c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let term = "";
+  let searchEntry = 0;
+  const searchTerms = new Map();
   let prior = null;
   let beforeTheme = null;
   function locationFor(domain,theme) {
@@ -372,7 +374,7 @@
   const list = rows => '<ul class="tl-tiles">'+rows.map(tile).join("")+'</ul>';
   function render(focus=false){
     const now=state(), d=domainMap.get(now.domain);
-    if (d) { const details = panel.closest("details"); if (details) details.open = true; }
+    if (d || now.domain==="search") { const details = panel.closest("details"); if (details) details.open = true; }
     const requestedHome=prior && !now.domain && prior.domain;
     const requestedList=prior?.theme && !now.theme && now.domain===prior.domain;
     let main="";
@@ -398,11 +400,13 @@
     prior=now;
   }
   function go(path) {
-    history.pushState(null,"",path);
+    const entry = ++searchEntry;
+    if(term) searchTerms.set(entry,term);
+    history.pushState({hbTalentEntry:entry},"",path);
     render(true);
   }
   panel.addEventListener("click", e=>{
-    if(e.target.closest("[data-catalog-clear]")){term="";render(false);pick("tl-query")?.focus();return;}
+    if(e.target.closest("[data-catalog-clear]")){const entry=history.state?.hbTalentEntry;if(entry)searchTerms.delete(entry);term="";render(false);pick("tl-query")?.focus();return;}
     const a=e.target.closest("a[data-catalog-link]");
     if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
     if(new URL(a.href).searchParams.has("talent-theme") && !state().theme) beforeTheme=state();
@@ -413,6 +417,6 @@
     e.preventDefault();term=pick("tl-query").value.trim().slice(0,60);
     go(locationFor("search",null));
   });
-  window.addEventListener("popstate",()=>{ if(!location.hash||location.hash==="#learn")setTimeout(()=>{if(!location.hash||location.hash==="#learn")render(true);},0); });
+  window.addEventListener("popstate",event=>{ term=searchTerms.get(event.state?.hbTalentEntry)||""; if(!location.hash||location.hash==="#learn")setTimeout(()=>{if(!location.hash||location.hash==="#learn")render(true);},0); });
   render();
 })();
