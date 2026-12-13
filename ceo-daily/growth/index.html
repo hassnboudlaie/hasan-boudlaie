@@ -1,0 +1,33 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسیر رشد مدیرعامل | HB Hub</title>
+<style>
+@font-face{font-family:V;src:url(../../assets/fonts/Vazirmatn.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#f4f2eb;color:#173c36;font:16px/1.8 V,Tahoma,sans-serif}
+main{width:min(600px,96%);margin:auto;padding:12px 4px 40px}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}nav{padding:5px 3px 14px}a{color:inherit;text-underline-offset:5px}
+article,details{background:#fffefa;border:1px solid #deded5;border-radius:20px;overflow:hidden;margin-bottom:12px}
+header{background:radial-gradient(ellipse at top left,#346758,#102e31 76%);color:white;padding:18px}
+header small{color:#ffdc9e}h1{font-size:clamp(21px,5vw,27px);line-height:1.55;margin:6px 0}p,h2{margin:6px 0}h2{font-size:18px}
+section,details{padding:14px}summary,button{cursor:pointer;font-weight:bold}summary{min-height:32px}
+button,select,input,textarea{font:inherit;color:inherit;width:100%;border:1px solid #bacdc4;border-radius:12px;background:white;padding:9px;min-height:46px}
+button{font-weight:bold;margin:5px 0}button.primary{background:#135748;color:white;border:0}
+input[type=range]{accent-color:#136556;direction:ltr;margin:2px 0;padding:0;cursor:pointer}
+small{font-size:14px;color:#52675f}.box{background:#edf3ed;padding:10px;border-radius:12px;margin:6px 0;flex:1;text-align:center}
+.box b{display:block;font-size:23px}.gold,#notice{background:#fff1d2;border-radius:12px;padding:10px;margin-bottom:8px}
+#effect{font-weight:bold;font-size:15px}#trail{display:flex;gap:4px;margin:5px 0 12px}
+#trail i{flex:1;height:6px;border-radius:6px;background:#d7dfd9}#trail .done{background:#178069}#trail .active{background:#c69539}
+#map button{text-align:right;font-size:15px}#map small{display:block}#map button[aria-current=true]{border:2px solid #12765a}
+footer{text-align:center;font-size:14px;padding:10px}label{display:block;margin:6px 0}textarea{height:110px}
+</style>
+<main><nav><a href="../../hub/">HB Hub</a><strong>مسیر رشد مدیرعامل</strong><a href="../">چالش روزانه</a></nav>
+<div id="notice" hidden></div>
+<div class="row"><small id="progress"></small><small>دورهٔ اول · ۸ حوزه</small></div><div id="trail"></div>
+<article><header><small id="topic"></small><h1 tabindex="-1" id="title"></h1><p id="story"></p></header><section id="body"></section></article>
+<details id="journey"><summary>مسیر من و نتیجهٔ پیگیری‌ها</summary><p class="hint">هر حوزه یک پرونده دارد. ثبت تمرین نشان‌دهندهٔ میزان تسلط نیست.</p><div id="map"></div></details>
+<details id="profile"><summary>تنظیم مسیر من</summary>
+<label>اولویت فعلی<select id="focus"></select></label>
+<label>نقش من<select id="role"><option>مدیرعامل</option><option>مالک کسب‌وکار</option><option>مدیر ارشد</option></select></label>
+<label>محیط کار<select id="industry"><option>عمومی</option><option>تولید</option><option>خدمات</option><option>بازرگانی</option></select></label>
+<button id="apply">شروع از اولویت من</button><small>ترتیب تمرین و پرسش جلسه با انتخاب شما تنظیم می‌شود. سوابق فقط در همین مرورگر می‌ماند.</small></details>
+<footer><a href="../brief/">ابزار مذاکره و نقدینگی با اعداد شرکت من</a></footer>
+</main><script src="cases.js"></script><script src="app.js"></script></html>
