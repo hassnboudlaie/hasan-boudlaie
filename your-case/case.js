@@ -166,9 +166,16 @@ $("transcribe").addEventListener("click",async()=>{
 });
 const quickTask=$("quick-task");
 let lastExample="";
-function applyQuickTask(){const task=window.HB_QUICK_TASKS?.get(quickTask.value);if(!task)return; $("topic").value=task.topic;const text=$("problem");if(!text.value.trim()||text.value===lastExample)text.value=task.example;lastExample=task.example;}
+function syncDelayBranch(){
+ const active=quickTask.value==="delay";
+ $("delay-branch").hidden=!active;
+ $("delay-evidence").disabled=!active;
+ if(!active)$("delay-evidence").value="";
+}
+function applyQuickTask(){syncDelayBranch();const task=window.HB_QUICK_TASKS?.get(quickTask.value);if(!task)return; $("topic").value=task.topic;const text=$("problem");if(!text.value.trim()||text.value===lastExample)text.value=task.example;lastExample=task.example;}
 quickTask?.addEventListener("change",applyQuickTask);
-$("topic").addEventListener("change",()=>{const t=window.HB_QUICK_TASKS?.get(quickTask?.value);if(t&&t.topic!==$("topic").value)quickTask.value="";});
+$("topic").addEventListener("change",()=>{const t=window.HB_QUICK_TASKS?.get(quickTask?.value);if(t&&t.topic!==$("topic").value)quickTask.value="";syncDelayBranch();});
+syncDelayBranch();
 if(quickTask&&window.HB_QUICK_TASKS?.get(params.get("task"))){quickTask.value=params.get("task");applyQuickTask();}
 function choose(topic,text){
  if(Object.hasOwn(blueprints,topic))return {key:topic,auto:false};
@@ -184,11 +191,11 @@ $("caseform").addEventListener("submit",e=>{
   msg("message","برای ساخت پاسخ، مسئله را در یک جمله یا با دو فیلد «نتیجهٔ مطلوب» و «شاهد فعلی» توضیح دهید. برای ورودی صوتی، نخست متن را آماده و مرور کنید.");$("problem").focus();return;
  }
  msg("message","");
- const picked=choose(clean("topic"),[problem,goal,proof].join(" "));const preset=window.HB_QUICK_TASKS?.get(quickTask?.value);const selected=preset&&preset.topic===picked.key?preset:null;const [name,,baseTheory,baseAction,baseExercise,baseHref,baseKit]=blueprints[picked.key];const [theory,action,exercise,href,kit]=selected?[selected.lens,selected.action,selected.metric,selected.href,selected.kit]:[baseTheory,baseAction,baseExercise,baseHref,baseKit];
+ const picked=choose(clean("topic"),[problem,goal,proof].join(" "));const preset=window.HB_QUICK_TASKS?.get(quickTask?.value);const selected=preset&&preset.topic===picked.key?preset:null;const delay=selected&&quickTask.value==="delay"?window.HB_QUICK_TASKS.delayFor?.($("delay-evidence").value):null;const route=delay?{...selected,...delay}:selected;const [name,,baseTheory,baseAction,baseExercise,baseHref,baseKit]=blueprints[picked.key];const [theory,action,exercise,href,kit]=route?[route.lens,route.action,route.metric,route.href,route.kit]:[baseTheory,baseAction,baseExercise,baseHref,baseKit];
  const whole=clean("depth")==="whole";
  const decision=clean("decision");
- const relevantModule=module&&picked.key===book.topic?module:null;
- const c="حوزه: "+name+(picked.auto?" (پیشنهاد سامانه؛ از منوی حوزه قابل تغییر)":"")+(role?"\nنقش: "+role:"")+(scope?"\nدامنه: "+scope:"")+"\nموقعیت: "+(problem||"با نتیجهٔ مطلوب و شاهد زیر توضیح داده شده است.")+"\nنتیجهٔ مطلوب: "+(goal||"هنوز تعریف نشده؛ یک تغییر قابل‌اندازه‌گیری بنویسید.")+"\nشاهد فعلی: "+(proof||"ثبت نشده؛ یک نمونهٔ واقعی و بی‌نام ثبت کنید.")+(lim?"\nقید اجرا: "+lim:"");
+ const relevantModule=!delay&&module&&picked.key===book.topic?module:null;
+ const c="حوزه: "+name+(picked.auto?" (پیشنهاد سامانه؛ از منوی حوزه قابل تغییر)":"")+(role?"\nنقش: "+role:"")+(scope?"\nدامنه: "+scope:"")+(delay?"\nشاهد انتخاب‌شده: "+delay.label:"")+"\nموقعیت: "+(problem||"با نتیجهٔ مطلوب و شاهد زیر توضیح داده شده است.")+"\nنتیجهٔ مطلوب: "+(goal||"هنوز تعریف نشده؛ یک تغییر قابل‌اندازه‌گیری بنویسید.")+"\nشاهد فعلی: "+(proof||"ثبت نشده؛ یک نمونهٔ واقعی و بی‌نام ثبت کنید.")+(lim?"\nقید اجرا: "+lim:"");
  sections=[["اقدام اول",relevantModule?relevantModule.action:action],["چگونه نتیجه را بسنجید؟",(relevantModule?relevantModule.question+"\nمعیار: "+relevantModule.metric:exercise)+(lim?" پیش از شروع کنترل کنید اقدام در این محدودیت شدنی باشد.":"")],["صورت‌مسئلهٔ قابل بررسی",c],["لنز نظری",relevantModule?relevantModule.lens+" ("+book.source+"، "+relevantModule.ref+")":theory]];
  if(Object.hasOwn(toolPrompt,entryKey)&&picked.key==="people")sections.push(["تمرین مرتبط با ابزار مبدأ",toolPrompt[entryKey]]);
  if(whole)sections.push(["کیس تصمیم‌گیری برای تمرین",
