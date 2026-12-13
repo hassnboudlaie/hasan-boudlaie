@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>داستان یک استعداد | سارا · آزمایشگاه کشف و توسعه استعدادها</title>
+<style>
+@font-face{font-family:Vazirmatn;src:url('../../../assets/fonts/Vazirmatn.woff2');font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#f8f4ec;color:#193c31;font:16px/1.6 Vazirmatn,Tahoma,sans-serif}
+main{width:min(100%,760px);margin:auto;text-align:center;padding:10px 6px 24px}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px}
+a{color:inherit;text-underline-offset:4px}
+button,select{font:inherit;border:1px solid #afbeb2;border-radius:10px;background:white;color:inherit;padding:8px;min-height:44px;cursor:pointer}
+select{max-width:100%;width:100%;margin:6px 0}
+button{min-width:24%}
+#next{background:#193c31;color:white}
+button:disabled,#next:disabled{opacity:.42;cursor:default}
+img{display:block;width:min(100%,max(400px,calc(80dvh - 156px)));height:auto;margin:4px auto;box-shadow:0 2px 12px #193c311a}
+#full{cursor:zoom-in}
+p{font-size:14px;margin:10px 0}
+</style>
+</head>
+<body>
+<main aria-label="داستان یک استعداد">
+<header><a href="../#learn">بازگشت به مبانی علمی</a><a id="zoom" href="1.webp" target="_blank" rel="noopener">اندازهٔ اصلی ↗</a></header>
+<select aria-label="انتخاب پوستر">
+<option value="1">۱ · سارا فکر می‌کرد همه همین‌طورند</option>
+<option value="2">۲ · قبلاً هم این اتفاق افتاده؟</option>
+<option value="3">۳ · استعداد واقعاً چیست؟</option>
+<option value="4">۴ · یک اجرای خوب یا یک الگوی تکرارشونده؟</option>
+<option value="5">۵ · دو سرنخ در لحظهٔ انتخاب</option>
+<option value="6">۶ · یادگیری سریع و میل به دوباره انجام‌دادن</option>
+<option value="7">۷ · سارا برای الگویش نامی پیدا می‌کند</option>
+<option value="8">۸ · آیا بیان خوب برای آموزش خوب کافی است؟</option>
+<option value="9">۹ · سارا وقت توسعه‌اش را کجا صرف کند؟</option>
+<option value="10">۱۰ · سارا برای استعدادش هدف می‌گذارد</option>
+<option value="11">۱۱ · اولین جلسه طبق انتظار پیش نرفت</option>
+<option value="12">۱۲ · شش ماه بعد، این بار تازه‌وارد توضیح می‌دهد</option>
+<option value="13">۱۳ · حالا نوبت شماست</option>
+</select>
+<a href="1.webp" id="full" target="_blank" rel="noopener"><img src="1.webp" alt="سارا فکر می‌کرد همه همین‌طورند" width="1200" height="1500"></a>
+<nav aria-label="مرور آلبوم">
+<button id="prev" disabled>قبلی</button>
+<span id="count" aria-live="polite">۱ از ۱۳</span>
+<button id="next">بعدی</button>
+</nav>
+<p>روایت آموزشی بر پایهٔ مفاهیم کلیفتون و گالوپ. شخصیت‌ها و داده‌های موردکاوی فرضی‌اند.</p>
+<a href="../?talent-theme=communication#learn">مطالعهٔ مضمون <bdi>Communication</bdi> در دانشنامه</a>
+</main>
+<script>
+const picker = document.querySelector('select');
+const poster = document.querySelector('img');
+const previous = document.querySelector('#prev');
+const next = document.querySelector('#next');
+const total = picker.length;
+const digits = new Intl.NumberFormat('fa-IR');
+function show(number) {
+  const page = Number.isInteger(number) && number >= 1 && number <= total ? number : 1;
+  picker.value = String(page);
+  poster.alt = picker.selectedOptions[0].textContent;
+  poster.src = page + '.webp';
+  document.querySelector('#zoom').href = poster.src;
+  document.querySelector('#full').href = poster.src;
+  document.querySelector('#count').textContent = digits.format(page) + ' از ' + digits.format(total);
+  previous.disabled = page === 1;
+  next.disabled = page === total;
+  history.replaceState(null, '', '#' + page);
+}
+picker.onchange = () => show(Number(picker.value));
+previous.onclick = () => show(Number(picker.value) - 1);
+next.onclick = () => show(Number(picker.value) + 1);
+function openPage() { show(Number(location.hash.slice(1))); }
+window.addEventListener('hashchange', openPage);
+openPage();
+</script>
+</body>
+</html>
