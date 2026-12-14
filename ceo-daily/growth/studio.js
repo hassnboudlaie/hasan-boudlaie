@@ -12,7 +12,9 @@ function persist(){
 }
 function frame(c,n,title,story){
  $('cover').hidden=n!==1;
- $('cover').style.backgroundPosition='center '+({strategy:'0%',behavior:'50%',sales:'100%'})[c.id];
+ const row=Object.keys(edition).indexOf(c.id);
+ $('cover').style.backgroundImage=row<0?'url(dawn.webp)':'url(edition.webp)';
+ $('cover').style.backgroundPosition=row>=0?'center '+[0.4,25.1,50,74.9,99.6][row]+'%':'center '+({strategy:'0%',behavior:'50%',sales:'100%'})[c.id];
  scene(c,n===1?'روایت فرضی · ۱ دقیقه':n===2?'تصمیم دوم':'نتیجهٔ شما',title,story);
  $('body').replaceChildren();
  $('title').focus({preventScroll:true});
@@ -27,7 +29,8 @@ function startFeature(c,retry){
  if(retry){delete drafts[c.id];persist()}
  if(drafts[c.id])return second(c,drafts[c.id]);
  if(records[c.id]?.version===2&&!retry)return outcome(c,records[c.id]);
- const data={
+ const entry=edition[c.id];
+ const data=entry?[entry[3],entry[4][0],entry[5][0],entry[4][1],entry[5][1]]:{
  strategy:['برای پخش محصولاتتان در شیراز ۶ میلیارد تومان دارید. تا ظهر باید بین شعبهٔ اختصاصی و پخش آزمایشی انتخاب کنید.','شعبهٔ اختصاصی · تعهد ۶ میلیاردی','پخش سه‌ماهه · سقف هزینه ۱ میلیارد','کنترل قیمت و توزیع با شماست','مشتریان در اختیار پخش‌کننده می‌مانند'],
  behavior:['بعد از سرزنش یک همکار، گزارش خطاها از ۹ به ۲ رسید. مرجوعی دو برابر شد. مهندس کیفیت می‌گوید «می‌دانم چرا.»','«چه اتفاقی افتاد؟ فعلاً اسم نمی‌خواهم.»','«گزارش رسمی بده تا همین امروز پیگیری کنم.»','گفت‌وگو در اتاق شما','ثبت مستند برای رسیدگی'],
  sales:['فروشگاه سفارش جعبهٔ هدیه را از ۱٬۰۰۰ به ۱٬۳۰۰ رسانده. هر جعبه ۱۰۰ هزار تومان می‌فروشید و ۷۵ هزار تومان هزینه دارد.','۱۰٪ روی هر ۱٬۳۰۰ جعبه','۱۰٪ فقط روی ۳۰۰ جعبهٔ اضافه','قیمت یکسان برای کل خرید','قیمت سفارش قبلی ثابت می‌ماند']
@@ -48,7 +51,8 @@ function second(c,d){
  if(old){r.previous=old.summary||'تمرین تخصیص قبلی';r.status=old.task===task?old.status:0}
  records[c.id]=r;save();delete drafts[c.id];persist();dashboard();outcome(c,r)
  };
- if(c.id==='strategy'){
+ if(edition[c.id])extended(c,d,finish);
+ else if(c.id==='strategy'){
  frame(c,2,i?'فقط یک خریدار برگشت':'دو فروشگاه پای قراردادند',i?'از ۱۲ فروشگاه، فقط یکی خرید دوم داشت. پخش‌کننده برای ادامه، انحصار یک‌ساله می‌خواهد. ۵ میلیارد از بودجه مانده.':'مالک برای رزرو محل ۲ میلیارد بیعانهٔ سوخت‌شدنی می‌خواهد. دو خریدار فقط قول شفاهی داده‌اند. هنوز پولی نپرداخته‌اید.');
  if(i){
  button('انحصار را به تکرار خرید مشروط می‌کنم',()=>finish(0,'ماندهٔ بودجه ۵ میلیارد تومان است. انحصار هنوز قطعی نشده.','خرید اول ممکن است نتیجهٔ تخفیف باشد. فروش تکراری را پیش از واگذاری بازار بسنجید.','توسعه فقط در صورت خرید مجدد حداقل ۴ فروشگاه تا ماه آینده بررسی شود.','شرط پیشنهادی شما به پذیرش پخش‌کننده وابسته است.'));
@@ -83,7 +87,7 @@ function second(c,d){
  function balance(){return total*10000*range.value-(d.defer?29250000:39000000)}
  function update(){
  d.p=+range.value;persist();
- label.textContent='پیش‌پرداخت '+num(d.p)+'٪ از سقف ۳۰٪';
+ label.textContent='پیش‌پرداخت '+num(d.p)+'٪ · سقف مشتری ۳۰٪';
  defer.setAttribute('aria-pressed',String(!!d.defer));
  defer.textContent=d.defer?'✓ مهلت گرفتم · نیاز امروز ۲۹٫۲۵ میلیون':'تعویق ۹٫۷۵ میلیون تا زمان وصول مشتری';
  const g=balance();cash.textContent='دریافت '+money(total*10000*d.p)+' · '+(g===0?'تراز':money(Math.abs(g))+(g<0?' کسری':' مازاد'));

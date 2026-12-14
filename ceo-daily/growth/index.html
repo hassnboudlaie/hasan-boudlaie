@@ -47,10 +47,13 @@ h1{font-size:23px}#story{font-size:16px;margin-bottom:0}
 .strong{font-weight:bold;margin:4px 0}.gold{border-right:3px solid #bf9044;background:#faf0da}
 @media(max-height:700px){nav{padding:2px 6px}#cover{aspect-ratio:3.85}#body,header{padding:11px 15px}h1{font-size:20px}#story{font-size:15px}.pick{padding-block:7px}nav img{width:136px!important}}
 #title:focus{outline:none}.pick small{padding-left:0}.pick{padding-left:30px}
+#cover{aspect-ratio:3.3!important}#issue{padding:1px 5px}#issue a{display:inline-block;padding:8px;color:#245449;text-underline-offset:5px}
+@media(min-height:701px){#cover{aspect-ratio:3.12!important}}
+@media(max-height:650px){#cover{aspect-ratio:3.75!important}}
 </style>
 <main><nav><img src="../morning.webp" alt="صبح مدیرعامل" style="display:block;width:clamp(128px,40vw,184px);height:auto;background:#fffaf0;border-radius:12px;padding:0 6px"><button id="menu" aria-label="منو و مسیر من">☰</button></nav>
 <div id="notice" hidden></div>
-<article><div id="cover" hidden></div><header><small id="topic"></small><h1 tabindex="-1" id="title"></h1><p id="story"></p></header><section id="body"></section></article>
+<article><div id="cover" hidden></div><header><small id="topic"></small><h1 tabindex="-1" id="title"></h1><p id="story"></p></header><section id="body"></section></article><footer id="issue" hidden><a id="issueLink" href="../"></a></footer>
 <dialog id="panel"><div class="row"><a href="../../hub/">HB Hub</a><button id="close" aria-label="بستن">×</button></div><div class="row"><small id="progress"></small><small>دورهٔ اول · ۸ حوزه</small></div><div id="trail"></div>
 <details id="journey"><summary>مسیر من و نتیجهٔ پیگیری‌ها</summary><p class="hint">هر حوزه یک پرونده دارد. ثبت تمرین نشان‌دهندهٔ میزان تسلط نیست.</p><div id="map"></div></details>
 <details id="profile"><summary>تنظیم مسیر من</summary>
@@ -58,5 +61,5 @@ h1{font-size:23px}#story{font-size:16px;margin-bottom:0}
 <label>نقش من<select id="role"><option>مدیرعامل</option><option>مالک کسب‌وکار</option><option>مدیر ارشد</option></select></label>
 <label>محیط کار<select id="industry"><option>عمومی</option><option>تولید</option><option>خدمات</option><option>بازرگانی</option></select></label>
 <button id="apply">شروع از اولویت من</button><small>ترتیب تمرین و پرسش جلسه با انتخاب شما تنظیم می‌شود. سوابق فقط در همین مرورگر می‌ماند.</small></details>
-<footer><a href="../brief/">ابزار مذاکره و نقدینگی با اعداد شرکت من</a></footer><footer><a href="../">چالش‌های قبلی</a></footer></dialog>
-</main><script src="cases.js"></script><script src="studio.js?v=7"></script><script src="app.js?v=7"></script></html>
+<footer><a href="../brief/">ابزار مذاکره و نقدینگی با اعداد شرکت من</a></footer><footer><a href="../">چالش روزانه و آرشیو</a></footer></dialog>
+</main><script src="cases.js?v=8"></script><script src="studio.js?v=8"></script><script src="edition.js?v=8"></script><script src="app.js?v=8"></script></html>
