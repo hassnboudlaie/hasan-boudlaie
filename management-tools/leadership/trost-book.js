@@ -744,6 +744,50 @@ function renderBook(data) {
         node("p", "مبنا: بخش ۱۱٫۲، شکل ۱۱٫۵، ص. ۳۰۴ چاپی کتاب تروست. نمودار، مثال و گزینه‌ها طراحی HB هستند.")
       );
       form.append(cost);
+      const review = details("این شاخص در گزارش بماند یا نه؟");
+      review.id = "trost-metric-relevance";
+      review.append(node("p", "مثال فرضی HB: گزارش ماهانه، تعداد رزومه‌های دریافتی را نشان می‌دهد. اگر تیم جذب فقط می‌خواهد کانال مناسب یک نقش کمیاب را پیدا کند، اول روشن کنید این عدد چه تصمیمی را عوض می‌کند."));
+      const questions = [
+        ["هدف مشخصی که برای سازمان مهم است داریم؟", "metricGoalFit"],
+        ["کسی مشخصاً مسئول رسیدن به آن هدف است؟", "metricOwnerFit"],
+        ["اگر شاخص بدتر شود، اقدام اصلاحی مشخصی داریم؟", "metricActionFit"]
+      ];
+      const selectors = [];
+      for (const [label, name] of questions) {
+        const field = node("label", label);
+        const select = node("select");
+        select.name = name;
+        for (const value of ["", "بله", "نه", "هنوز معلوم نیست"]) {
+          const option = node("option", value || "انتخاب نشده");
+          option.value = value;
+          select.append(option);
+        }
+        select.value = current[name] || "";
+        selectors.push(select);
+        field.append(select);
+        review.append(field);
+      }
+      const result = node("p", "", "tr-work-status");
+      result.setAttribute("role", "status");
+      const update = () => {
+        const answers = selectors.map(select => select.value);
+        result.textContent = answers.includes("نه")
+          ? "این شاخص فعلاً از گزارش تصمیم‌گیری کنار بماند یا بازطراحی شود. گزارش الزامی را جدا نگه دارید."
+          : answers.every(value => value === "بله")
+          ? "برای استفاده قابل بررسی است؛ تعریف شاخص و کیفیت داده را جدا کنترل کنید."
+          : "هنوز شواهد کافی ندارید. هدف، مسئول یا اقدام نامشخص را پیش از تصمیم روشن کنید.";
+      };
+      for (const select of selectors) select.addEventListener("change", update);
+      update();
+      const rationale = node("label", "هدف، مسئول و اقدام را بنویسید. اگر چیزی روشن نیست، چه کسی تا چه زمانی بررسی می‌کند؟");
+      const rationaleText = node("textarea");
+      rationaleText.name = "metricFitEvidence";
+      rationaleText.rows = 3;
+      rationaleText.maxLength = 600;
+      rationaleText.value = current.metricFitEvidence || "";
+      rationale.append(rationaleText);
+      review.append(result, rationale, node("p", "مبنا: بخش ۱۱٫۲، ص. ۳۰۸ چاپی کتاب تروست. پرسش‌ها برگرفته از کتاب‌اند؛ مثال، کاربرگ و بازخورد طراحی HB هستند."));
+      form.append(review);
     }
     if (unit.ref === "10.3") {
       const field = node("label", "با شواهد فعلی، اقدام اول مناسب‌تر چیست؟");
@@ -901,6 +945,11 @@ function renderBook(data) {
         lines.push("## " + record.ref + " · " + record.title, "",
           "شواهد", values.evidence, "", ...(record.ref === "7.1" && values.trainingApproach ? ["نوع طراحی آموزش", values.trainingApproach, ""] : []), ...(record.ref === "7.2" && values.developmentApproach ? ["نوع توسعهٔ مدیران", values.developmentApproach, ""] : []), ...(record.ref === "7.3" && values.continuousApproach ? ["ترکیب آموزش و یادگیری در کار", values.continuousApproach, ""] : []), ...(record.ref === "7.4" && values.knowledgeApproach ? ["مسیر انتقال دانش", values.knowledgeApproach, ""] : []), ...(record.ref === "8.2" && values.talentDevelopmentApproach ? ["طراحی تجربهٔ رشد", values.talentDevelopmentApproach, ""] : []), ...(record.ref === "9.1" && values.payPolicyApproach ? ["نخستین تغییر در سیاست پرداخت", values.payPolicyApproach, ""] : []), ...(record.ref === "9.2" && values.basePayDecision ? ["محور بررسی حقوق پایه", values.basePayDecision, ""] : []), ...(record.ref === "10.2" && values.surveyApproach ? ["روش شنیدن", values.surveyApproach, ""] : []), ...(record.ref === "11.1" && values.hrRouting ? ["مسیر خدمت", values.hrRouting, ""] : []), ...(record.ref === "11.3" && values.digitalBeneficiary ? ["فایدهٔ اصلی فناوری", values.digitalBeneficiary, ""] : []), ...(record.ref === "11.2" && values.hrMetricPurpose ? ["کاربرد انتخابی شاخص", values.hrMetricPurpose, ""] : []), "تصمیم و دلیل", values.choice, "",
           ...(record.ref === "11.2" && (values.hireCostBasis || values.hireCostEvidence) ? ["مبنای مقایسهٔ هزینهٔ جذب", values.hireCostBasis || "انتخاب نشده", "شاهد و اقدام", values.hireCostEvidence || "ثبت نشده", ""] : []),
+          ...(record.ref === "11.2" && (values.metricGoalFit || values.metricOwnerFit || values.metricActionFit || values.metricFitEvidence) ? [
+            "تناسب شاخص با تصمیم", "هدف مشخص: " + (values.metricGoalFit || "نامشخص"),
+            "مسئول هدف: " + (values.metricOwnerFit || "نامشخص"), "اقدام هنگام انحراف: " + (values.metricActionFit || "نامشخص"),
+            "شاهد و پیگیری", values.metricFitEvidence || "ثبت نشده", ""
+          ] : []),
           ...(record.ref === "11.1" && values.hrDecisionOwner ? ["مرجع تصمیم در سازمان‌دهی HR", values.hrDecisionOwner, ""] : []),
           ...(record.ref === "11.1" && (values.employerBrandGovernance || values.employerBrandEvidence) ? ["اختیار و یکپارچگی برند کارفرمایی", values.employerBrandGovernance || "انتخاب نشده", "شاهد و آزمون", values.employerBrandEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
