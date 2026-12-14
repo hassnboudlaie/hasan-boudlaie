@@ -57,13 +57,42 @@ document.addEventListener("DOMContentLoaded",()=>{
     "unknown": "فعلاً سه سفارش بعدی را دنبال کنید و زمان‌های نامعلوم را خالی بگذارید. تا پیش از ثبت زمان‌ها، علت یا بهبود را قطعی ندانید."
   }
 };
+ const wasteReview={
+  stockout:{
+   better:"اگر ساعات کمبود کمتر شده و سهم دورریز بالا نرفته، زمان تازه را یک هفتهٔ مشابه دیگر برای همان قلم آزمایش کنید.",
+   same:"زمان دقیق کمبود را کنار ساعت رسیدن سفارش بگذارید. فقط زمان یک نوبت را دوباره تنظیم کنید؛ مقدار خرید را تغییر ندهید.",
+   worse:"زمان تازه را به اقلام دیگر تعمیم ندهید. بررسی کنید آیا کمبود جابه‌جا شده یا دورریز بالا رفته است.",
+   unknown:"برای همان قلم، ساعت کمبود و مقدار دورریز را در دو دورهٔ مشابه با واحد یکسان ثبت کنید."
+  },
+  spoilage:{
+   better:"اگر سهم دورریز ناشی از خرابی کمتر شده و کمبود بالا نرفته، همان روش نگهداری یا اولویت محموله را یک هفتهٔ مشابه دیگر تکرار کنید.",
+   same:"علت خرابی را کنار زمان دریافت و محل نگهداری مقایسه کنید. در آزمون بعد فقط یک علتِ دارای شاهد را هدف بگیرید.",
+   worse:"روش تازه را گسترش ندهید. دمای مجاز یا ترتیب محموله‌ها را بررسی کنید؛ کالای نامطمئن عرضه نشود.",
+   unknown:"مقدار دریافت، موجودی اول و دورریز ناشی از خرابی را ثبت کنید. اگر مخرج صفر یا نامعلوم است، درصد مقایسه نکنید."
+  },
+  leftover:{
+   better:"اگر ماندهٔ سالم کمتر شده و کمبود تازه‌ای نیست، همان کاهش محدود سفارش را یک هفتهٔ مشابه دیگر آزمایش کنید.",
+   same:"اندازه سفارش را دوباره کم نکنید تا معلوم شود مانده با ساعت فروش یا تقاضای همان روز مرتبط بوده یا نه.",
+   worse:"اگر کمبود تازه رخ داده، سفارش کوچک‌تر را گسترش ندهید. مقدار قبلی را در همان نوبت مبنای مقایسه قرار دهید.",
+   unknown:"برای همان قلم، ماندهٔ سالم و ساعت کمبود را جدا ثبت کنید. ماندهٔ سالم را دورریز نشمارید."
+  },
+  unknown:{
+   better:"ثبت کامل‌تر یعنی شواهد بهتر، نه دورریز کمتر. اگر علت روشن شد، یک اقدام تازه با شاهد مناسب بسازید.",
+   same:"از یک نفر بخواهید فقط قلمی را که ثبتش جا می‌افتد کامل کند. فعلاً رویهٔ خرید یا نگهداری را تغییر ندهید.",
+   worse:"دامنهٔ ثبت را کوچک کنید: یک قلم، یک نوبت ثابت ثبت، و جدا کردن خرابی، ماندهٔ سالم و کمبود.",
+   unknown:"هفت روز برای یک قلم ثبت کنید. مقدار یا ساعت نامعلوم را خالی بگذارید؛ هنوز نتیجه‌گیری نکنید."
+  }
+ };
  const getTask=id=>window.HB_QUICK_TASKS?.get(id);
  const delayPlans=new Set(["approval","dispatch","mixed","unknown"]);
+ const wastePlans=new Set(["stockout","spoilage","leftover","unknown"]);
+ const allowedPlan=(task,plan)=>task==="delay"?delayPlans.has(plan):task==="waste"&&wastePlans.has(plan);
+ const savedRoute=x=>!x.plan?null:x.task==="waste"?window.HB_QUICK_TASKS.wasteFor(x.plan):window.HB_QUICK_TASKS.delayFor(x.plan);
  const read=()=>{try{
    const x=JSON.parse(localStorage.getItem(key));
    if(!x||!getTask(x.task)||!states.includes(x.state)||!Number.isSafeInteger(x.review)||!Number.isFinite(new Date(x.review).getTime()))return null;
    const {task,review,state}=x;
-   return task==="delay"&&delayPlans.has(x.plan)?{task,review,state,plan:x.plan}:{task,review,state};
+   return allowedPlan(task,x.plan)?{task,review,state,plan:x.plan}:{task,review,state};
  }catch{return null;}};
  const write=x=>{try{if(x)localStorage.setItem(key,JSON.stringify(x));else localStorage.removeItem(key);return true;}catch{return false;}};
  let resultTask=null,resultPlan=null;
@@ -71,19 +100,20 @@ document.addEventListener("DOMContentLoaded",()=>{
  const closePlan=()=>{by("hb-saved-plan").hidden=true;};
  const show=()=>{const x=read();panel.hidden=!x;if(!x)return;
    const name=Array.from(select.options).find(o=>o.value===x.task)?.textContent;
-   const route=x.plan?window.HB_QUICK_TASKS.delayFor(x.plan):null;
+   const route=savedRoute(x);
    by("hb-saved-summary").textContent=name+(route?" · "+route.label:"")+" | تاریخ بازبینی: "+new Intl.DateTimeFormat("fa-IR",{dateStyle:"medium"}).format(new Date(x.review));
    const legacy=by("hb-saved-legacy");
    legacy.hidden=!["delay","waste"].includes(x.task)||!!route;
-   legacy.textContent=x.task==="waste"?"موضوع ذخیره شده است؛ هنگام بازبینی، شاهد را دوباره انتخاب کنید.":"در پیگیری قدیمی، نوع توقف ذخیره نشده است. هنگام باز کردن، دوباره شاهد را انتخاب کنید.";
-   state.value=x.state;by("hb-saved-guide").textContent=(x.plan&&delayReview[x.plan][x.state])||guide[x.state];
+   legacy.textContent=x.task==="waste"?"در پیگیری قدیمی، شاهد دورریز ذخیره نشده است. هنگام باز کردن، دوباره آن را انتخاب کنید.":"در پیگیری قدیمی، نوع توقف ذخیره نشده است. هنگام باز کردن، دوباره شاهد را انتخاب کنید.";
+   state.value=x.state;by("hb-saved-guide").textContent=((x.task==="waste"?wasteReview:delayReview)[x.plan]?.[x.state])||guide[x.state];
  };
  form.addEventListener("submit",()=>{
    const candidate=select.value;
    const preset=getTask(candidate);
    resultTask=!out.hidden&&preset?.topic===by("topic").value?candidate:null;
-   const option=by("delay-evidence").value;
-   resultPlan=resultTask==="delay"?(delayPlans.has(option)?option:"unknown"):null;
+   const branchTask=resultTask==="delay"||resultTask==="waste";
+   const option=branchTask?by(resultTask+"-evidence").value:null;
+   resultPlan=branchTask?(allowedPlan(resultTask,option)?option:"unknown"):null;
    by("hb-followup").hidden=!resultTask;
    note.textContent="";
    const x=read();const btn=by("hb-followup-save");
@@ -94,7 +124,7 @@ document.addEventListener("DOMContentLoaded",()=>{
    if(!getTask(resultTask)||out.hidden)return;
    const date=new Date();date.setDate(date.getDate()+7);date.setHours(12,0,0,0);
    if(!write({task:resultTask,review:date.getTime(),state:"pending",...(resultPlan?{plan:resultPlan}:{})})){note.textContent="مرورگر اجازهٔ ذخیره نداد. از دانلود گزارش استفاده کنید.";return;}
-   closePlan();show();note.textContent=resultTask==="waste"?"موضوع ذخیره شد؛ هنگام بازبینی، شاهد را دوباره انتخاب کنید.":"ثبت شد. برای بازبینی، دوباره همین صفحه را در همین مرورگر باز کنید.";
+   closePlan();show();note.textContent="ثبت شد. برای بازبینی همین اقدام، دوباره همین صفحه را در همین مرورگر باز کنید.";
    const b=by("hb-followup-save");b.disabled=true;b.textContent="این اقدام برای بازبینی ذخیره شده است";
  };
  state.onchange=()=>{const x=read();if(!x||!states.includes(state.value))return;
@@ -103,7 +133,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  };
  by("hb-saved-review").onclick=()=>{const x=read();if(!x)return;
    if(x.plan){
-     const route=window.HB_QUICK_TASKS.delayFor(x.plan);
+     const route=savedRoute(x);
      by("hb-saved-action").textContent=route.action;by("hb-saved-metric").textContent=route.metric;
      by("hb-saved-plan").hidden=false;by("hb-saved-plan-title").focus();return;
    }
