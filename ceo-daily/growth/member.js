@@ -8,6 +8,7 @@ function reportText(){
  return ['صبح مدیرعامل · گزارش شخصی این مرورگر · '+today(),'تکمیل '+num(done.length)+' از ۸ | پیگیری کامل '+num(done.filter(c=>ledger[c.id].status===2).length),
  ...done.map(c=>{
  const r=ledger[c.id],{n,i,date}=r.last,b=board[c.id];
+ if(c.id==='behavior'&&r.last.e!=null)return [date+' · سنجش اعتبار عملکرد',factoryText(r.last),factoryEvidence[r.last.e].gap,factoryQuestion(),titles[r.status||0]].join('\n');
  return [date+' · '+coaching[c.id][0],b.title,(b.range?b.calc(n):b.options[n])[0]+' ← '+b.paths[i][0],b.paths[i][2],coaching[c.id][1],b.paths[i][3],titles[r.status||0]].join('\n')
  }), 'تمرین پیشنهادی · '+(order().find(c=>!ledger[c.id]?.last)||daily()).title].join('\n\n')
 }

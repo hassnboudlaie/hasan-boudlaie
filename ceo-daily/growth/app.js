@@ -34,7 +34,7 @@ function dashboard(){
    const r=records[c.id], btn=document.createElement('button');
    btn.setAttribute('aria-current',String(c===current));
    const entry=ledger[c.id];
-   btn.innerHTML=c.icon+' '+c.area+' · '+c.title+'<small>'+reading[c.id][8]+(entry?.pending!=null?' · ادامهٔ پرونده':entry?.last?' · '+titles[entry.status||0]:'')+(entry?.paths?.length===2?' · 🏅 مقایسه شد':'')+'</small>';
+   btn.innerHTML=c.icon+' '+c.area+' · '+c.title+'<small>'+(c.id==='behavior'?'Edmondson · ۱۹۹۹':reading[c.id][8])+(entry?.draft||entry?.pending!=null?' · ادامهٔ پرونده':entry?.last?' · '+titles[entry.status||0]:'')+(entry?.last?.checked?' · ✦ سنجش شواهد':'')+(entry?.paths?.length===2?' · 🏅 مقایسه شد':'')+'</small>';
    btn.dataset.search=[c.title,c.area,board[c.id].story,board[c.id].lens,...coaching[c.id]].join(' ');
    btn.onclick=()=>openCase(c);
    $('map').append(btn);
@@ -66,7 +66,11 @@ $('archive').onclick=()=>{$('panel').close();startFeature(current,false)};
 $('returnBtn').onclick=()=>readStory(current);
 save();
 const requested=new URLSearchParams(location.search).get('case');
-openCase(cases.find(c=>c.id===requested)||daily(),false,false);
+openCase(cases.find(c=>c.id===requested)||(dueFactory()?cases.find(c=>c.id==='behavior'):daily()),false,false);
+if(current.id!=='behavior'&&dueFactory()){
+ const follow=button('پیامد تصمیم مدیر کارخانه آماده است',()=>openCase(cases.find(c=>c.id==='behavior')),'quiet');
+ $('body').prepend(follow);
+}
 
 fetch('../days.json',{cache:'no-store'}).then(res=>res.json()).then(list=>{
  const last=list.filter(c=>c.date<=today()).sort((a,b)=>b.id-a.id)[0];

@@ -109,6 +109,7 @@ function page(c,n,t,msg){
  frame(c,n,t,msg);$('returnRead').hidden=true;$('topic').textContent=c.area+' · سناریوی فرضی · '+num(n)+' از ۳';
 }
 function readStory(c,resume=true){
+ if(c.id==="behavior"&&!(resume&&ledger.behavior?.pending!=null))return factory(c,resume);
  const b=board[c.id],r=ledger[c.id]??={};
  if(resume&&r.pending!=null)return updateBoard(c,r.pending);
  page(c,1,b.title,b.story);
