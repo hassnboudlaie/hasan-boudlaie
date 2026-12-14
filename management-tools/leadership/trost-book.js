@@ -788,6 +788,51 @@ function renderBook(data) {
       rationale.append(rationaleText);
       review.append(result, rationale, node("p", "مبنا: بخش ۱۱٫۲، ص. ۳۰۸ چاپی کتاب تروست. پرسش‌ها برگرفته از کتاب‌اند؛ مثال، کاربرگ و بازخورد طراحی HB هستند."));
       form.append(review);
+      const risk = details("پیش از اجرا فرض کنید طرح شکست خورده");
+      risk.id = "trost-premortem";
+      risk.append(node("p", "مثال فرضی HB: کارخانه برای یافتن تعمیرکار شیفت شب، پاداش معرفی را راه انداخته است. سه ماه بعد درخواست‌ها زیاد شده‌اند، اما شیفت هنوز نیروی کافی ندارد. چرا؟"));
+      const steps = node("ol", "", "tr-book-diagram");
+      steps.setAttribute("aria-label", "سه گام پیش‌مرگ: فرض شکست، شنیدن نقد و بازنگری تصمیم");
+      for (const [title, body] of [
+        ["۱. شکست را فرض کنید", "هر نفر مستقل یک علت محتمل بنویسد؛ فقط از طرح دفاع نکنید."],
+        ["۲. صدای بیرون تیم را بشنوید", "مثلاً سرپرست شیفت یا یکی از کارکنان بگوید کدام فرض تیم جذب را قبول ندارد و چرا."],
+        ["۳. تصمیم را تغییر دهید", "برای یک علت مهم، شاهد قابل بررسی، مسئول و موعد بگذارید و تصمیم بعدی را ثبت کنید."]
+      ]) {
+        const card = node("li");
+        card.append(node("strong", title), node("p", body));
+        steps.append(card);
+      }
+      const gate = node("label", "بعد از شنیدن نقدها چه می‌کنید؟");
+      const decision = node("select");
+      decision.name = "premortemDecision";
+      const paths = [
+        ["", "اول سناریوی شکست و شاهد را روشن کنید."],
+        ["بازطراحی پیش از اجرا", "یک فرض یا بخش مشخص طرح را عوض کنید و بگویید چه چیزی تغییر را توجیه می‌کند."],
+        ["آزمایش محدود با معیار توقف", "با یک شیفت شروع کنید؛ قبل از اجرا، معیار ادامه یا توقف را مشخص کنید."],
+        ["توقف تا روشن شدن شواهد", "چه شاهدی لازم است و چه کسی تا چه زمانی آن را بررسی می‌کند؟"]
+      ];
+      for (const [value] of paths) {
+        const option = node("option", value || "انتخاب نشده");
+        option.value = value;
+        decision.append(option);
+      }
+      decision.value = current.premortemDecision || "";
+      gate.append(decision);
+      const prompt = node("p", "", "tr-work-status");
+      prompt.setAttribute("role", "status");
+      const guide = () => { prompt.textContent = paths.find(([value]) => value === decision.value)?.[1] || paths[0][1]; };
+      decision.addEventListener("change", guide);
+      guide();
+      const reason = node("label", "علت فرضی شکست، نقد مخالف، شاهد، مسئول و موعد بازبینی");
+      const note = node("textarea");
+      note.name = "premortemEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.premortemEvidence || "";
+      note.placeholder = "مثلاً: منشأ مشکل توان رفت‌وآمد شبانه است، نه کمبود معرفی؛ عملیات تا پنج‌شنبه دلیل انصراف‌ها را بررسی کند.";
+      reason.append(note);
+      risk.append(steps, gate, prompt, reason, node("p", "مبنا: بخش ۱۱٫۲ کتاب تروست، ص. ۳۱۱–۳۱۲ چاپی؛ در اسلایدهای «فعالیت‌های یادگیری چابک» هم به پیش‌مرگ اشاره شده است. نمودار، مثال و گزینه‌ها طراحی HB هستند."));
+      form.append(risk);
     }
     if (unit.ref === "10.3") {
       const field = node("label", "با شواهد فعلی، اقدام اول مناسب‌تر چیست؟");
@@ -950,6 +995,7 @@ function renderBook(data) {
             "مسئول هدف: " + (values.metricOwnerFit || "نامشخص"), "اقدام هنگام انحراف: " + (values.metricActionFit || "نامشخص"),
             "شاهد و پیگیری", values.metricFitEvidence || "ثبت نشده", ""
           ] : []),
+          ...(record.ref === "11.2" && (values.premortemDecision || values.premortemEvidence) ? ["پیش‌مرگ طرح پیش از اجرا", values.premortemDecision || "هنوز تصمیم ثبت نشده", "نقد، شاهد و پیگیری", values.premortemEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "11.1" && values.hrDecisionOwner ? ["مرجع تصمیم در سازمان‌دهی HR", values.hrDecisionOwner, ""] : []),
           ...(record.ref === "11.1" && (values.employerBrandGovernance || values.employerBrandEvidence) ? ["اختیار و یکپارچگی برند کارفرمایی", values.employerBrandGovernance || "انتخاب نشده", "شاهد و آزمون", values.employerBrandEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
