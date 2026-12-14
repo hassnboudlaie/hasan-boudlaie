@@ -228,19 +228,21 @@ const terminologyPanel=sessionId=>{
   +(links?'<ul>'+links+'</ul>':"")+'</div></div></details>';
 };
 const resourcePanel=s=>{
- const list=resourcesOf(s);
- return '<section class="card resource-panel" aria-label="منابع تکمیلی جلسه"><div class="resource-panel-head"><div><span class="resource-caption">Additional Resources</span><h3>منابع تکمیلی جلسه '+pf(s.id)+'</h3><p>منابع انتخابی مدرس، همراه با ارتباط آن‌ها با مباحث درس</p></div><span class="pill">'+list.length+' منبع</span></div>'
- +terminologyPanel(s.id)+(list.length?'<div class="resource-list">'+list.map(x=>
- '<article class="resource-item"><div class="resource-item-top"><span class="resource-kind">'+esc(resourceType(x.type))+'</span>'+(x.optional?'<span class="pill">اختیاری · Optional</span>':"")+(x.duration?'<span class="resource-duration">'+esc(x.duration)+'</span>':"")+'</div>'
- +'<h4>'+esc(x.title)+'</h4>'+(x.sourceEnTitle?'<p class="resource-original-title" lang="en" dir="ltr">'+esc(x.sourceEnTitle)+'</p>':"")
+ const list=resourcesOf(s),compact=[3,4,5].includes(Number(s.id))&&ui.role==="student";
+ return '<section class="card resource-panel" aria-label="منابع تکمیلی جلسه"><div class="resource-panel-head"><div>'+(compact?"":'<span class="resource-caption">Additional Resources</span>')+'<h3>منابع تکمیلی جلسه '+pf(s.id)+'</h3>'+(compact?"":'<p>منابع انتخابی مدرس، همراه با ارتباط آن‌ها با مباحث درس</p>')+'</div><span class="pill">'+list.length+' منبع</span></div>'
+ +terminologyPanel(s.id)+(list.length?'<div class="resource-list">'+list.map(x=>{
+ const card='<article class="resource-item"><div class="resource-item-top"><span class="resource-kind">'+esc(resourceType(x.type))+'</span>'+(x.optional?'<span class="pill">اختیاری · Optional</span>':"")+(x.duration?'<span class="resource-duration">'+esc(x.duration)+'</span>':"")+'</div>';
+ const facts=(x.sourceEnTitle?'<p class="resource-original-title" lang="en" dir="ltr">'+esc(x.sourceEnTitle)+'</p>':"")
  +(x.author?'<p class="resource-author">'+esc(x.author)+'</p>':"")+resourceCovers(x)
  +(x.fileType?'<p class="resource-filemeta">'+esc(x.fileType)+(x.pages?' · '+esc(String(x.pages))+' صفحه':"")+(x.slides?' · '+esc(String(x.slides))+' اسلاید':"")+(x.fileSize?' · '+esc(x.fileSize):"")+'</p>':"")
  +(x.topic?'<p class="resource-topic"><strong>مرتبط با:</strong> '+esc(x.topic)+'</p>':"")
  +(x.note?'<p class="resource-note">'+esc(x.note)+'</p>':"")
  +(x.prompt?'<p class="resource-prompt"><strong>پرسش برای گفت‌وگوی کلاسی:</strong> '+esc(x.prompt)+'</p>':"")
- +(x.relatedSession?'<span class="resource-related">پیوند تکمیلی: جلسه '+pf(x.relatedSession)+'</span>':"")
- +(x.accessNote?'<p class="resource-access-note">'+esc(x.accessNote)+'</p>':"")
- +resourceLinks(x,[3,4,5].includes(Number(s.id)))+'</article>').join("")+'</div>':'<div class="resource-empty"><h4>هنوز منبع تکمیلی ثبت نشده است.</h4><p>کتاب‌ها، مقالات و ویدئوهای منتخب مدرس در این بخش قرار می‌گیرند.</p></div>')+'</section>';
+ +(x.relatedSession?'<span class="resource-related">پیوند تکمیلی: جلسه '+pf(x.relatedSession)+'</span>':"");
+ const access=(x.accessNote?'<p class="resource-access-note">'+esc(x.accessNote)+'</p>':"");
+ const actions=resourceLinks(x,[3,4,5].includes(Number(s.id)));
+ return card+'<h4>'+esc(x.title)+'</h4>'+(compact?access+actions+(facts?'<details class="disclosure resource-source-details"><summary aria-label="'+esc("جزئیات منبع؛ "+x.title)+'">جزئیات منبع</summary><div class="disclosure-body">'+facts+'</div></details>':""):facts+access+actions)+'</article>';
+ }).join("")+'</div>':'<div class="resource-empty"><h4>هنوز منبع تکمیلی ثبت نشده است.</h4><p>کتاب‌ها، مقالات و ویدئوهای منتخب مدرس در این بخش قرار می‌گیرند.</p></div>')+'</section>';
 };
 const sessionResources=s=>resourcePanel(s)+(s.id===3?'<section class="card stack"><h4>فایل تکمیلی ارزیابی تیپ شخصیت</h4>'+fileAnchor(session03Paths.assessment,"دانلود فایل XLS",true)+'</section>':"");
 const resourceFields=r=>{
