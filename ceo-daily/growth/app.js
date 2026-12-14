@@ -6,7 +6,7 @@ let state={records:{},start:today(),focus:'marketing',role:0,industry:0};
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)))}catch{}
 cases.sort((a,b)=>preferred.indexOf(a.id)-preferred.indexOf(b.id));
 const records=state.records;
-for(const c of cases)if(features[c.id])c.title=reading[c.id][0];
+for(const c of cases)if(features[c.id])c.title=moments[c.id][0];
 function save(){
  try{localStorage.setItem(key,JSON.stringify(state))}
  catch{$('notice').hidden=false;$('notice').textContent='مرورگر اجازهٔ ذخیره نمی‌دهد. با خروج از صفحه سوابق این جلسه از دست می‌رود.'}
@@ -32,7 +32,7 @@ function dashboard(){
  list.forEach(c=>{
    const r=records[c.id], btn=document.createElement('button');
    btn.setAttribute('aria-current',String(c===current));
-   btn.innerHTML=c.icon+' '+c.area+' · '+c.title+'<small>'+reading[c.id][8]+(state.reads?.[c.id]?' · مطالعه شد':'')+(r?.version===2?' · '+titles[r.status]:r?' · تمرین قبلی':'')+'</small>';
+   btn.innerHTML=c.icon+' '+c.area+' · '+c.title+'<small>'+reading[c.id][8]+(state.reads?.[c.id]?' · مرور شد':'')+(state.reads?.[c.id]?.award?' · 🏅 '+state.reads[c.id].award:'')+(r?.version===2?' · '+titles[r.status]:r?' · تمرین قبلی':'')+'</small>';
    btn.onclick=()=>openCase(c);
    $('map').append(btn);
  });

@@ -60,6 +60,18 @@ h1{font-size:23px}#story{font-size:16px;margin-bottom:0}
 #body .quiet{display:inline-block;width:49%;padding-inline:1px}
 #issue a{color:#145548}
 @media(max-width:355px){.answer{font-size:14px}.prompt{font-size:15px}}
+.dial{margin:8px 0;padding:8px 12px;border-radius:14px;background:#f3f5ef}
+.value{font-size:19px;color:#0f5145;font-weight:bold;text-align:center}
+.dial input{display:block;direction:ltr;margin:0;height:40px;min-height:40px;accent-color:#136556}
+.marks{display:flex;direction:ltr;justify-content:space-between;margin-top:-3px}
+.marks button{direction:rtl;width:auto;min-width:40px;padding:2px 6px;font-size:13px;font-weight:500;min-height:32px;background:transparent;border:0;margin:0;color:#425e55}
+.marks button[aria-pressed=true]{background:#d6e7dc;color:#154938;font-weight:bold}
+.dial .hint{border-top:1px solid #d5dfd9;padding:7px 0 2px;font-size:15px;margin-top:5px;text-align:center}
+.credit{text-align:center;color:#5d645e;font-size:13px}.stamp{color:#865511;font-weight:bold}.compare{font-size:14px;padding-block:6px}
+.again{background:#f9eed6;border:1px solid #ddbd77;color:#603e0f}
+@media(max-height:700px){#body{padding:10px 14px}#body .prompt{font-size:15px;line-height:1.55}.dial{padding:4px 8px;margin:6px 0}.dial .hint{font-size:14px;line-height:1.55}#cover{aspect-ratio:4.15!important}}
+@media(max-width:355px){.marks button{font-size:12px;padding:2px 3px}}
+@media(prefers-reduced-motion:no-preference){.stamp{animation:appear .32s ease-out}@keyframes appear{from{transform:translateY(6px);opacity:0}}}
 </style>
 <main><nav><img src="../morning.webp" alt="صبح مدیرعامل" style="display:block;width:clamp(128px,40vw,184px);height:auto;background:#fffaf0;border-radius:12px;padding:0 6px"><button id="menu" aria-label="منو و مسیر من">☰</button></nav>
 <div id="notice" hidden></div>
@@ -72,4 +84,4 @@ h1{font-size:23px}#story{font-size:16px;margin-bottom:0}
 <label>محیط کار<select id="industry"><option>عمومی</option><option>تولید</option><option>خدمات</option><option>بازرگانی</option></select></label>
 <button id="apply">شروع از اولویت من</button><small>ترتیب تمرین و پرسش جلسه با انتخاب شما تنظیم می‌شود. سوابق فقط در همین مرورگر می‌ماند.</small></details>
 <footer><a href="../brief/">ابزار مذاکره و نقدینگی با اعداد شرکت من</a></footer><footer><a href="../">چالش روزانه و آرشیو</a></footer></dialog>
-</main><script src="cases.js?v=8"></script><script src="studio.js?v=9"></script><script src="edition.js?v=8"></script><script src="journal.js?v=9"></script><script src="app.js?v=9"></script></html>
+</main><script src="cases.js?v=8"></script><script src="studio.js?v=9"></script><script src="edition.js?v=8"></script><script src="journal.js?v=10"></script><script src="app.js?v=10"></script></html>

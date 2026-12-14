@@ -49,27 +49,80 @@ culture:[
 'پیامد ناخواستهٔ مشوق','اگر پاداش فقط با صدور فاکتور بالا برود، هزینهٔ وعدهٔ غیرواقعی فروش به انبار و خدمات منتقل می‌شود. یک شاخص کیفیت کنار شاخص حجم بگذارید.',
 'اگر کسی فقط برای بیشترین پاداش کار کند، کدام هزینه را به واحد دیگری منتقل می‌کند؟','Chief Executive','۳ فوریهٔ ۲۰۱۲','The Limits of Monetary Incentives','https://chiefexecutive.net/the-limits-of-monetary-incentives/','تغییر قاعدهٔ پاداش']
 };
+const moments={
+ marketing:['این ۱۲۰ خرید کارِ تبلیغ بود؟','مدیر بازاریابی پیام داده «بودجه را دو برابر کنیم؟» از هزار نفری که تبلیغ را دیدند ۱۲۰ نفر خرید کردند. در گروه مشابه بدون تبلیغ، ۱۰۰ نفر.','حدس شما از خریدهای اضافه',0,120,5,60,'دیدن گزارش مالی',n=>[num(n)+' خرید','یعنی '+num(120-n)+' خرید حتی بدون تبلیغ اتفاق می‌افتاد.','مالی می‌گوید «روی هر خرید ۴۰۰ هزار تومان می‌ماند. تبلیغ ۱۰ میلیون خرج برداشته.» اختلاف دو گروه فقط ۲۰ خرید است. با این برآورد، ۲ میلیون تومان کم آورده‌ایم.',Math.abs(n-20),'تفکیک اثر تبلیغ']],
+ production:['تخفیف خوب است، تا کِی؟','فروشنده می‌گوید «فقط از من بخرید، ۴ میلیارد تخفیف می‌دهم.» مدیر کارخانه آرام می‌گوید «اگر بار نرسد، روزی ۲ میلیارد از دست می‌دهیم.»','چند روز توقف، تخفیف را می‌بلعد؟',0,6,1,1,'حساب قرارداد را ببینم',n=>[num(n)+' روز','زیان توقف در این مدت · '+num(n*2)+' میلیارد تومان','روز دوم، تخفیف و زیان برابر می‌شوند. روز سوم، خرید ارزان ۲ میلیارد تومان گران‌تر تمام می‌شود. از مدیر تولید بپرسید تأمین‌کنندهٔ دوم چند روزه می‌رسد.',Math.abs(n-2),'تشخیص نقطهٔ سربه‌سر']],
+ sales:['«فقط ده درصد تخفیف می‌خواهم!»','مشتری هر ماه هزار جعبه می‌خرد. این بار ۳۰۰ تا بیشتر می‌خواهد. قیمت هر جعبه ۱۰۰ هزار تومان است. حاضرید برای این سفارش حداکثر ۳ میلیون تخفیف بدهید.','تخفیف ۱۰٪ را روی چند جعبه می‌دهید؟',0,1300,50,650,'پیشنهادم را بررسی کنم',n=>[num(n)+' جعبه','هزینهٔ تخفیف · '+num(n*10000)+' تومان',n===300?'تمام ۳۰۰ جعبهٔ اضافه تخفیف گرفتند و قیمت خرید قبلی دست‌نخورده ماند.':n>300?'از سقف خودتان '+num((n-300)*10000)+' تومان عبور کردید. با تخفیف فقط روی ۳۰۰ جعبهٔ اضافه، کل امتیاز در همان سقف می‌ماند.':'هنوز '+num((300-n)*10000)+' تومان تا سقف مذاکره جا دارید. با این فاصله می‌توانید کل خرید اضافه را پوشش دهید.',Math.abs(n-300),'بیشترین امتیاز در سقف بودجه']],
+ behavior:['«اگر اسمم را بگویید، انکار می‌کنم.»','مهندس کیفیت دم در مکث می‌کند. «از وقتی سرپرست جلوی جمع داد زد، کسی خطاها را نمی‌گوید.» چه می‌گویید؟','لحن پاسخ را انتخاب کنید',[
+ ['شنیدن','«از آخرین باری که این اتفاق افتاد برایم بگو.»','می‌نشیند. «آخر شیفت، برگ کنترل را قبل از بررسی امضا کردیم.» حالا یک سرنخ دارید. وقت و محل را بپرسید، قضاوت را عقب بیندازید.'],
+ ['حمایت','«قبل از گفتن جزئیات، دربارهٔ محرمانگی توافق کنیم.»','می‌پرسد «چه کسی گزارش را می‌بیند؟» اگر قولی بدهید که نتوانید نگه دارید، گفت‌وگوی بعدی سخت‌تر می‌شود. حدود دسترسی را روشن کنید.'],
+ ['رسیدگی رسمی','«شمارهٔ محموله را بده تا همین حالا پیگیری کنم.»','شماره را می‌دهد، اما می‌گوید «اسم مرا ننویسید.» می‌توانید محموله را بررسی کنید. برای فهم علت سکوت، به گفت‌وگوی دیگری نیاز دارید.']],'واکنش او را ببینم'],
+ strategy:['کلید شعبه روی میز است','مالک ملک شیراز تا ظهر مهلت داده. شعبه ۶ میلیارد تومان می‌خواهد. دو مشتری قول خرید داده‌اند. مدیر مالی می‌پرسد «برای دو قول، چقدر جلو برویم؟»','راهبرد ورود را انتخاب کنید',[
+ ['صبر تا سفارش','اول تعهد خرید، بعد قرارداد ملک.','ظهر، مالک با رقیب وارد مذاکره شد. پولتان آزاد ماند. آیا مشتری‌ها بدون شعبه حاضرند به شما سفارش بدهند؟'],
+ ['آزمون محدود','یک میلیارد برای سه ماه فروش آزمایشی.','پخش‌کننده اولین فاکتورها را فرستاد. فعلاً فقط یک فروشگاه دوباره سفارش داده. پنج میلیارد فرصت دارید تا پیش از گسترش، علت را بفهمید.'],
+ ['ورود کامل','شش میلیارد برای شعبهٔ اختصاصی.','تابلو بالا رفت. یکی از دو مشتری پرداخت سه‌ماهه می‌خواهد. حالا علاوه بر هزینهٔ شعبه، باید برای سرمایهٔ در گردش هم تصمیم بگیرید.']],'نتیجهٔ انتخابم را ببینم'],
+ hr:['آخرین امضا با چه کسی است؟','تا رفتن شما از شرکت خانوادگی سه ماه مانده. مشتری قدیمی تلفن می‌زند «قرارداد را فقط با خود شما می‌بندم.» مدیر عملیات روبه‌رویتان نشسته و منتظر است.','چقدر اختیار می‌دهید؟',[
+ ['همراهی','خودم مذاکره می‌کنم، او کنارم می‌نشیند.','قرارداد بسته شد. مشتری موقع رفتن گفت «سال بعد هم با خودتان هماهنگ می‌کنم.» یک فروش را حفظ کردید. وابستگی هنوز سر جایش است.'],
+ ['اختیار محدود','تا سقف توافق‌شده، خودش تصمیم بگیرد.','مشتری دو درصد بیشتر خواست. مدیر عملیات به‌جای امتیاز بیشتر، تحویل مرحله‌ای پیشنهاد داد. حالا برای هیئت‌مدیره شاهدی از قضاوت او دارید.'],
+ ['واگذاری کامل','مذاکره و امضا را به او می‌سپارم.','قرارداد تمدید شد، با مهلت پرداختی که مالی پیش‌بینی نکرده بود. استقلال را آزمودید. حالا اثر تصمیم روی نقدینگی را بررسی کنید.']],'پایان مذاکره را ببینم'],
+ structure:['امضای شما سه روز است عقب افتاده','رئیس شعبه می‌گوید «اگر تا ظهر جواب ندهیم، مشتری می‌رود.» خرید ۴۸۰ میلیون تومان است، زیر سقف ۵۰۰ میلیون. فروشنده را تازه پیدا کرده‌اند.','حرف آخر را چه کسی بزند؟',[
+ ['شعبه','همان سقف مبلغ ملاک باشد.','سفارش امروز ثبت شد. بعدازظهر معلوم شد فروشنده سابقهٔ تحویل عمده ندارد. چه کسی پیش از پرداخت کیفیت تأمین را تأیید می‌کند؟'],
+ ['مدیر مالی','فقط فروشندهٔ جدید به مالی ارجاع شود.','مالی تا ظهر سابقهٔ فروشنده را خواست. پرونده‌های تکراری معطل نشدند. برای استثناها چه مهلتی می‌گذارید؟'],
+ ['مدیرعامل','اولین خرید هر فروشنده با امضای خودم باشد.','این خرید را همان روز امضا کردید. صبح بعد هفت پروندهٔ تازه روی میزتان بود. کدامشان واقعاً به قضاوت شما نیاز دارد؟']],'پیامد تفویض را ببینم'],
+ culture:['جشن فروش، پشت درِ انبار','هنوز کیک رکورد فروش روی میز است که مدیر انبار عکس ۲۰ جعبه را می‌فرستد. «از هر صد سفارش، این‌ها برگشته‌اند. پاداش را کامل بدهیم؟»','چه سهمی از پاداش تا بررسی برگشت‌ها بماند؟',0,100,10,50,'علت برگشت‌ها را ببینم',n=>[num(n)+'٪ معوق','از هر ۱۰ میلیون، '+num((100-n)/10)+' میلیون امروز پرداخت می‌شود.','۱۲ سفارش دیر رسید و ۸ سفارش با وعدهٔ اشتباه فروخته شد. '+(n===0?'پرداخت کامل، هزینهٔ وعده‌های اشتباه را پنهان می‌کند.':n===100?'تیم فروش بابت تأخیر انبار هم منتظر می‌ماند.':'بخشی از پاداش را نگه داشتید. پیش از تسویه، سهم هر واحد در برگشت‌ها را روشن کنید.')]]
+};
 function readStory(c){
- const [title,lead,prompt,options,feedback,concept,lesson,meeting,publisher,date,name,url,cta]=reading[c.id];
- frame(c,1,title,lead);
- $('topic').textContent=c.area+'  ·  '+publisher+'  ·  '+(c===daily()?'مطالعهٔ امروز':'گزیدهٔ تحریریه');
-
+ const [title,story,question,config,max,step,initial,action,compute]=moments[c.id];
+ const [,,,,,concept,lesson,meeting,publisher,date,name,url,cta]=reading[c.id];
+ const discrete=Array.isArray(config),previous=state.reads?.[c.id]?.last;
+ const point=n=>discrete?config[n]:compute(n);
+ frame(c,1,title,story);
+ $('topic').textContent=c.area+' · روایت فرضی · ۱ از ۲';
  $('returnRead').hidden=true;
- block(prompt,'prompt');
- const row=block('','answers');
+ const label=block(question,'prompt');label.id='q';
+ const dial=block('','dial');
+ const value=block('','value'),slider=document.createElement('input'),hint=block('','hint');
+ dial.append(value,slider,hint);
+ Object.assign(slider,{type:'range',min:discrete?0:config,max:discrete?config.length-1:max,step:discrete?1:step,value:previous?.n??(discrete?1:initial),id:'dial'});
+ slider.setAttribute('aria-labelledby','q');hint.setAttribute('aria-live','polite');
+ const marks=document.createElement('div');marks.className='marks';dial.insertBefore(marks,hint);
+ const stops=discrete?config.map((x,i)=>i):[+slider.min,+slider.max];
+ stops.forEach(n=>{const b=document.createElement('button');b.textContent=discrete?config[n][0]:num(n);b.onclick=()=>{slider.value=n;paint()};marks.append(b)});
+ function paint(){
+ const n=+slider.value,[v,h]=point(n);value.textContent=v;hint.textContent=h;slider.setAttribute('aria-valuetext',v);
+ [...marks.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(n===stops[j])));
+ }
+ slider.oninput=paint;paint();
  const cite=()=>{
  const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener';link.className='citation';link.textContent=publisher+' · '+date+' ↗';link.title=name;link.setAttribute('aria-label',name+' '+date);$('body').append(link)
  };
- options.forEach((text,i)=>row.append(button(text,()=>{
-  state.reads??={};state.reads[c.id]={i,date:today()};save();
-  frame(c,2,concept,feedback[i]);$('returnRead').hidden=true;$('topic').textContent='برداشت تحریریه · '+c.area;
-  block(lesson,'lesson');
-  block('برای جلسهٔ امروز','eyebrow');block(meeting,'gold');
-  const label=drafts[c.id]?'ادامهٔ تصمیم قبلی':records[c.id]?.version===2?'مرور نتیجهٔ من':cta;
-  button(label+' ←',()=>{startFeature(c,false)},'primary');
-  const copy=button('کپی برای جلسه',async()=>{try{await navigator.clipboard.writeText(meeting);copy.textContent='کپی شد'}catch{const t=document.createElement('textarea');t.value=meeting;$('body').append(t);t.select()}},'quiet');
-  button('بازگشت به مطلب',()=>readStory(c),'quiet');
-  cite();
- },'answer')));
- cite();
+ button(discrete?max:action,()=>{
+ const n=+slider.value,[v,h,response,error,badge]=point(n);
+ state.reads??={};const old=state.reads[c.id]||{};
+ const seen=[...new Set([...(old.seen||[]),n])];
+ const earned=badge?error===0:discrete?seen.length===config.length:seen.some(x=>x<50)&&seen.some(x=>x>50);
+ const prize=badge||'بررسی چند دیدگاه';
+ const best=badge?Math.min(old.best??Infinity,error):null;
+ state.reads[c.id]={last:{n},first:old.first??n,date:today(),seen,best,award:old.award||(earned?prize:null)};
+ save();dashboard();
+ frame(c,2,concept,response);$('returnRead').hidden=true;$('topic').textContent=c.area+' · '+v+' · ۲ از ۲';
+ const reward=state.reads[c.id].award;
+ const message=badge?(error===0?'🏅 '+prize:error<(old.best??error)?'⭐ به پاسخ نزدیک‌تر شدید':'یک بار دیگر با عدد تازه امتحان کنید'):reward?'🏅 '+reward:discrete?num(seen.length)+' از '+num(config.length)+' دیدگاه بررسی شد':'دو سوی ۵۰٪ را مقایسه کنید';
+ block(message,'stamp');
+ if(previous&&previous.n!==n){
+ const compare=block('','compare');
+ compare.textContent='قبلی · '+point(previous.n)[0]+'   ←   اکنون · '+v;
+ const detail=document.createElement('details');detail.open=discrete;detail.innerHTML='<summary>پیامد انتخاب قبلی</summary><p></p>';detail.querySelector('p').textContent=point(previous.n)[2];$('body').append(detail)
+ }
+ button('↻ تغییر انتخاب و مقایسه',()=>readStory(c),'again');
+ block(publisher+'  ·  '+date,'eyebrow');block(reading[c.id][1],'lesson');
+ block('برای جلسهٔ امروز','eyebrow');block(meeting,'gold');
+ const next=drafts[c.id]?'ادامهٔ تصمیم قبلی':records[c.id]?.version===2?'مرور نتیجهٔ من':cta;
+ button(next+' ←',()=>startFeature(c,false),'primary');
+ const copy=button('کپی برای جلسه',async()=>{try{await navigator.clipboard.writeText(meeting);copy.textContent='کپی شد'}catch{const t=document.createElement('textarea');t.value=meeting;$('body').append(t);t.select()}},'quiet');
+ const info=document.createElement('details');info.innerHTML='<summary>نکتهٔ مدیریتی</summary><p></p>';info.querySelector('p').textContent=lesson;$('body').append(info);cite()
+ },'primary').id='reveal';
+ const note=state.reads?.[c.id];
+ const cue=note?.award?'🏅 '+note.award:discrete?'بررسی دیدگاه‌ها · '+num(note?.seen?.length||0)+' از '+num(config.length):c.id==='culture'?'اثر دو سوی ۵۰٪ را مقایسه کنید':note?'انتخاب اول · '+point(note.first)[0]:'';
+ block((cue?cue+'  ·  ':'')+publisher,'credit');
 }
