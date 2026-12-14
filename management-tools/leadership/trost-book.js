@@ -877,6 +877,8 @@ function renderBook(data) {
       const field = node("label", "فایدهٔ اصلی‌ای که باید جدا بسنجیم");
       const select = node("select");
       select.name = "digitalBeneficiary";
+      field.style.minWidth = "0";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
       for (const name of ["", "حذف دوباره‌کاری تیم منابع انسانی", "بهترشدن تجربهٔ کارکنان یا مدیر خط", "هر دو، با سنجهٔ جداگانه", "هنوز معلوم نیست یا گزینهٔ دیگر؛ شرح در کادر تصمیم"]) {
         const option = node("option", name || "انتخاب نشده");
         option.value = name;
@@ -885,6 +887,54 @@ function renderBook(data) {
       select.value = current.digitalBeneficiary || "";
       field.append(select);
       form.append(field);
+
+      const fit = details("سامانهٔ یکپارچه یا ابزار تخصصی؟");
+      fit.id = "trost-hr-platform-fit";
+      const grid = node("ul", "", "tr-book-diagram");
+      grid.setAttribute("aria-label", "مقایسهٔ تناسب با شیوهٔ کار و هزینهٔ یکپارچه‌سازی");
+      for (const [title, body] of [
+        ["سامانهٔ یکپارچه", "یک مسیر مشترک و اتصال کمتر. بررسی کنید آیا گردش پیش‌فرض سامانه، اختیار و شیوهٔ کار مطلوب شما را محدود می‌کند."],
+        ["ابزار تخصصی", "تناسب بهتر با یک نیاز مشخص. هزینهٔ اتصال، دسترسی، پشتیبانی و کار دستی بین سامانه‌ها را هم بسنجید."]
+      ]) {
+        const card = node("li");
+        card.append(node("strong", title), node("p", body));
+        grid.append(card);
+      }
+      const gate = node("label", "با شواهد فعلی، کدام مسیر را پیش می‌برید؟");
+      const platform = node("select");
+      platform.name = "hrPlatformChoice";
+      gate.style.minWidth = "0";
+      Object.assign(platform.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      const paths = [
+        ["", "اول یک کار مشترک برای مقایسه تعیین کنید."],
+        ["اول سامانهٔ یکپارچه را بسنجیم", "مسئول فرایند یک کار را از درخواست تا بستن آن اجرا کند. ثبت تکراری، تغییر غیرضروری اختیار و زمان انجام را یادداشت کند."],
+        ["اول ابزار تخصصی را بسنجیم", "صاحب فرایند و فناوری یک فرایند را با دادهٔ ساختگی اجرا کنند. علاوه بر تناسب با کار، زمان کار دستی و خطاهای اتصال را ثبت کنند."],
+        ["پیش از انتخاب هر دو را روی یک کار مقایسه کنیم", "برای هر دو مسیر، یک سناریو و یک معیار یکسان بگذارید. هزینهٔ راه‌اندازی، نگهداری و اختیار تصمیم را در کنار زمان انجام مقایسه کنید."],
+        ["هنوز شاهد کافی نداریم", "پیش از انتخاب فروشنده، یک کار پرتکرار و یک استثنای واقعی پیدا کنید. مسئول بررسی و موعد را ثبت کنید."]
+      ];
+      for (const [value] of paths) {
+        const option = node("option", value || "انتخاب نشده");
+        option.value = value;
+        platform.append(option);
+      }
+      platform.value = current.hrPlatformChoice || "";
+      gate.append(platform);
+      const guide = node("p", "", "tr-work-status");
+      guide.setAttribute("role", "status");
+      const refresh = () => { guide.textContent = paths.find(([value]) => value === platform.value)?.[1] || paths[0][1]; };
+      platform.addEventListener("change", refresh);
+      refresh();
+      const reason = node("label", "کار مشترک، شاهد قابل بررسی، مسئول و موعد تصمیم");
+      const note = node("textarea");
+      note.name = "hrPlatformEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.hrPlatformEvidence || "";
+      note.placeholder = "مثلاً مدیر عملیات و فناوری، تا هفتهٔ بعد، درخواست جابه‌جایی یک شیفت را در هر دو گزینه با دادهٔ فرضی اجرا کنند؛ زمان کار دستی و موارد ارجاع اضافه را ثبت کنند.";
+      reason.append(note);
+      fit.append(node("p", "مثال فرضی HB: یک فروشگاه زنجیره‌ای ثبت درخواست‌ها را یکپارچه می‌خواهد؛ اما شعبه باید بتواند در چارچوب پوشش مشتری، جابه‌جایی شیفت را خودش تأیید کند."), grid, gate, guide, reason,
+        node("p", "مبنا: بخش ۱۱٫۳ کتاب تروست، ص. ۳۲۵ و شکل ۱۱٫۹، ص. ۳۲۷ چاپی. مثال، گزینه‌ها و کاربرگ طراحی HB هستند؛ این تمرین برای خرید سامانه توصیهٔ قطعی نمی‌دهد."));
+      form.append(fit);
     }
     if (unit.ref === "10.2") {
       const field = node("label", "روش شنیدن متناسب با تصمیم");
@@ -995,6 +1045,7 @@ function renderBook(data) {
             "مسئول هدف: " + (values.metricOwnerFit || "نامشخص"), "اقدام هنگام انحراف: " + (values.metricActionFit || "نامشخص"),
             "شاهد و پیگیری", values.metricFitEvidence || "ثبت نشده", ""
           ] : []),
+          ...(record.ref === "11.3" && (values.hrPlatformChoice || values.hrPlatformEvidence) ? ["انتخاب معماری فناوری منابع انسانی", values.hrPlatformChoice || "هنوز تصمیم ثبت نشده", "شاهد و موعد تصمیم", values.hrPlatformEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "11.2" && (values.premortemDecision || values.premortemEvidence) ? ["پیش‌مرگ طرح پیش از اجرا", values.premortemDecision || "هنوز تصمیم ثبت نشده", "نقد، شاهد و پیگیری", values.premortemEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "11.1" && values.hrDecisionOwner ? ["مرجع تصمیم در سازمان‌دهی HR", values.hrDecisionOwner, ""] : []),
           ...(record.ref === "11.1" && (values.employerBrandGovernance || values.employerBrandEvidence) ? ["اختیار و یکپارچگی برند کارفرمایی", values.employerBrandGovernance || "انتخاب نشده", "شاهد و آزمون", values.employerBrandEvidence || "ثبت نشده", ""] : []),
