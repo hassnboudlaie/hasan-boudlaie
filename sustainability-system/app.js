@@ -199,13 +199,15 @@ function renderRoadmap() {
 
 const views = new Set(['home', 'roadmap', 'overview', 'indicators', 'assessment']);
 const sections = { scope: 'roadmap', method: 'overview' };
+const missionRoutes = new Map(['work', 'coop', 'welfare'].map(mission => ['mission-' + mission, mission]));
 const destinations = [...document.querySelectorAll('[data-view]')];
 const indicatorRoutes = new Set(indicators.map(item => 'indicator-' + item.id));
 
 function showRoute(hash, moveFocus = false) {
   const section = Object.hasOwn(sections, hash) ? sections[hash] : null;
   const indicatorRoute = indicatorRoutes.has(hash);
-  const active = indicatorRoute ? 'indicators' : section ?? (views.has(hash) ? hash : 'home');
+  const routeMission = missionRoutes.get(hash);
+  const active = indicatorRoute || routeMission ? 'indicators' : section ?? (views.has(hash) ? hash : 'home');
 
   for (const id of views) byId(id).hidden = id !== active;
   for (const link of destinations) {
@@ -213,6 +215,12 @@ function showRoute(hash, moveFocus = false) {
     else link.removeAttribute('aria-current');
   }
 
+  if (routeMission) {
+    byId('mission').value = routeMission;
+    byId('dimension').value = 'all';
+    byId('indicator-search').value = '';
+    renderIndicators();
+  }
   if (indicatorRoute && !byId(hash)) {
     byId('mission').value = byId('dimension').value = 'all';
     byId('indicator-search').value = '';
@@ -230,7 +238,7 @@ document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="#"]');
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
   const route = link.hash.slice(1);
-  if (!views.has(route) && !Object.hasOwn(sections, route) && !indicatorRoutes.has(route)) return;
+  if (!views.has(route) && !Object.hasOwn(sections, route) && !indicatorRoutes.has(route) && !missionRoutes.has(route)) return;
   event.preventDefault();
   if (link.hash !== location.hash) history.pushState(null, '', link.hash);
   if (route === 'indicators' && (link.dataset.missionFilter || link.closest('#overview'))) {

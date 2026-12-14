@@ -8,7 +8,7 @@
   <title>سامانهٔ یکپارچهٔ پایداری وزارت تعاون، کار و رفاه اجتماعی | HB Hub</title>
   <link rel="icon" href="../sustainability-intake/ministry-profile.jpg">
   <link rel="stylesheet" href="style.css?v=14">
-  <script type="module" src="app.js?v=15"></script>
+  <script type="module" src="app.js?v=16"></script>
 <script type="module">
 const local=new URLSearchParams(location.search).get('mode')==='local';
 import(local?'./assessment.js?v=4':'./central.js?v=5').catch(e=>{const n=document.getElementById('assessment-workspace');if(n){const p=document.createElement('p');p.textContent='ارتباط با ماژول ارزیابی برقرار نشد. صفحه را دوباره بارگذاری کنید.';n.append(p)}});
@@ -110,9 +110,9 @@ import(local?'./assessment.js?v=4':'./central.js?v=5').catch(e=>{const n=documen
         <section class="panel mission-panel" aria-labelledby="mission-title">
           <div class="panel-head"><div><h3 id="mission-title">سه مأموریت وزارتخانه</h3></div></div>
           <div class="mission-tiles">
-              <a class="mission-tile work" href="#indicators" data-mission-filter="work"><span class="chart-glyph" aria-hidden="true">◈</span><strong>کار و اشتغال</strong><span>تداوم خدمات کار و پیامدهای اشتغال و ایمنی</span><span class="mission-action" aria-hidden="true">←</span></a>
-              <a class="mission-tile coop" href="#indicators" data-mission-filter="coop"><span class="chart-glyph" aria-hidden="true">◇</span><strong>تعاون</strong><span>دوام فعالیت تعاونی‌ها و دسترسی به خدمات</span><span class="mission-action" aria-hidden="true">←</span></a>
-              <a class="mission-tile welfare" href="#indicators" data-mission-filter="welfare"><span class="chart-glyph" aria-hidden="true">✦</span><strong>رفاه و تأمین اجتماعی</strong><span>تداوم خدمات و پوشش حمایت اجتماعی</span><span class="mission-action" aria-hidden="true">←</span></a>
+              <a class="mission-tile work" href="#mission-work" data-mission-filter="work"><span class="chart-glyph" aria-hidden="true">◈</span><strong>کار و اشتغال</strong><span>تداوم خدمات کار و پیامدهای اشتغال و ایمنی</span><span class="mission-action" aria-hidden="true">←</span></a>
+              <a class="mission-tile coop" href="#mission-coop" data-mission-filter="coop"><span class="chart-glyph" aria-hidden="true">◇</span><strong>تعاون</strong><span>دوام فعالیت تعاونی‌ها و دسترسی به خدمات</span><span class="mission-action" aria-hidden="true">←</span></a>
+              <a class="mission-tile welfare" href="#mission-welfare" data-mission-filter="welfare"><span class="chart-glyph" aria-hidden="true">✦</span><strong>رفاه و تأمین اجتماعی</strong><span>تداوم خدمات و پوشش حمایت اجتماعی</span><span class="mission-action" aria-hidden="true">←</span></a>
           </div>
         </section>
         <section class="panel attention-panel" aria-labelledby="attention-title">
