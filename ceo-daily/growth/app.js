@@ -2,11 +2,11 @@
 const $=id=>document.getElementById(id), num=n=>n.toLocaleString('fa-IR');
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tehran'}).format(new Date());
 const key='hb-growth-1', titles=['هنوز انجام نشده','در جلسه مطرح شد','نتیجه بررسی شد'];
-let state={records:{},start:today(),focus:'strategy',role:0,industry:0};
+let state={records:{},start:today(),focus:'marketing',role:0,industry:0};
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)))}catch{}
 cases.sort((a,b)=>preferred.indexOf(a.id)-preferred.indexOf(b.id));
 const records=state.records;
-for(const c of cases)if(features[c.id])c.title=features[c.id][0];
+for(const c of cases)if(features[c.id])c.title=reading[c.id][0];
 function save(){
  try{localStorage.setItem(key,JSON.stringify(state))}
  catch{$('notice').hidden=false;$('notice').textContent='مرورگر اجازهٔ ذخیره نمی‌دهد. با خروج از صفحه سوابق این جلسه از دست می‌رود.'}
@@ -25,14 +25,14 @@ function daily(){
  return list[offset%list.length];
 }
 function dashboard(){
- const list=order(), count=list.filter(c=>records[c.id]).length;
- $('progress').textContent=(count===8?'🏅 ':'')+num(count)+' از ۸ تمرین تکمیل شد';
- $('trail').innerHTML=list.map(c=>'<i class="'+(records[c.id]?'done':c===current?'active':'')+'"></i>').join('');
- $('map').innerHTML='<small>تمرین دوره · '+daily().area+' | پیگیری نتیجه '+num(list.filter(c=>records[c.id]?.status===2).length)+' از '+num(count)+'</small>';
+ const list=order(), count=list.filter(c=>records[c.id]?.version===2).length;
+ $('progress').textContent=(count===8?'🏅 ':'')+num(Object.keys(state.reads||{}).length)+' مطلب مرور شده · '+num(count)+' تمرین';
+ $('trail').innerHTML=list.map(c=>'<i class="'+(records[c.id]?.version===2?'done':c===current?'active':'')+'"></i>').join('');
+ $('map').innerHTML='<small>تمرین دوره · '+daily().area+' | پیگیری نتیجه '+num(list.filter(c=>records[c.id]?.version===2&&records[c.id].status===2).length)+' از '+num(count)+'</small>';
  list.forEach(c=>{
    const r=records[c.id], btn=document.createElement('button');
    btn.setAttribute('aria-current',String(c===current));
-   btn.innerHTML=c.icon+' '+c.area+' · '+c.skill+'<small>'+(r?'✓ '+titles[r.status]+' · '+(r.version===2?'تصمیم ثبت شد':r.met?'هر دو حد تأمین شد':'نیاز به بازبینی تخصیص'):c.title)+'</small>';
+   btn.innerHTML=c.icon+' '+c.area+' · '+c.title+'<small>'+reading[c.id][8]+(state.reads?.[c.id]?' · مطالعه شد':'')+(r?.version===2?' · '+titles[r.status]:r?' · تمرین قبلی':'')+'</small>';
    btn.onclick=()=>openCase(c);
    $('map').append(btn);
  });
@@ -53,12 +53,13 @@ function openCase(c,again=false,move=true){
  $('journey').open=false;
  dashboard();
  $('cover').hidden=true;
- startFeature(c,again);
+ if(again||drafts[c.id])startFeature(c,again);else readStory(c);
 }
 $('apply').onclick=()=>{
  state.focus=$('focus').value;state.role=$('role').selectedIndex;state.industry=$('industry').selectedIndex;state.start=today();
  save();$('profile').open=false;openCase(daily());
 };
+$('returnBtn').onclick=()=>readStory(current);
 save();
 const requested=new URLSearchParams(location.search).get('case');
 openCase(cases.find(c=>c.id===requested)||daily(),false,false);
@@ -67,6 +68,6 @@ fetch('../days.json',{cache:'no-store'}).then(res=>res.json()).then(list=>{
  const last=list.filter(c=>c.date<=today()).sort((a,b)=>b.id-a.id)[0];
  if(!last)return;
  $('issueLink').href='../?day='+last.id;
- $('issueLink').textContent=(last.date===today()?'امروز':'آخرین شماره')+' · '+last.title+' ←';
+ $('issueLink').textContent=(last.date===today()?'چالش امروز':'آخرین چالش')+' · '+last.title+' ←';
  $('issue').hidden=false;
 }).catch(()=>{});

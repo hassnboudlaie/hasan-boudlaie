@@ -11,6 +11,7 @@ function persist(){
  try{localStorage.setItem(draftKey,JSON.stringify(drafts))}catch{$('notice').hidden=false;$('notice').textContent='ادامهٔ تمرین در این مرورگر ذخیره نشد.'}
 }
 function frame(c,n,title,story){
+ $('returnRead').hidden=false;
  $('cover').hidden=n!==1;
  const row=Object.keys(edition).indexOf(c.id);
  $('cover').style.backgroundImage=row<0?'url(dawn.webp)':'url(edition.webp)';
