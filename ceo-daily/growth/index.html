@@ -72,16 +72,18 @@ h1{font-size:23px}#story{font-size:16px;margin-bottom:0}
 @media(max-height:700px){#body{padding:10px 14px}#body .prompt{font-size:15px;line-height:1.55}.dial{padding:4px 8px;margin:6px 0}.dial .hint{font-size:14px;line-height:1.55}#cover{aspect-ratio:4.15!important}}
 @media(max-width:355px){.marks button{font-size:12px;padding:2px 3px}}
 @media(prefers-reduced-motion:no-preference){.stamp{animation:appear .32s ease-out}@keyframes appear{from{transform:translateY(6px);opacity:0}}}
+#body details p{white-space:pre-line}#body details a{overflow-wrap:anywhere}#body details{font-size:15px}#body .quiet{width:100%}
+@media(max-height:700px){#story{line-height:1.55}#body .prompt{font-size:15px}.marks button{padding-inline:3px}}
 </style>
 <main><nav><img src="../morning.webp" alt="صبح مدیرعامل" style="display:block;width:clamp(128px,40vw,184px);height:auto;background:#fffaf0;border-radius:12px;padding:0 6px"><button id="menu" aria-label="منو و مسیر من">☰</button></nav>
 <div id="notice" hidden></div>
 <article><div id="cover" hidden></div><header><small id="topic"></small><h1 tabindex="-1" id="title"></h1><p id="story"></p></header><section id="body"></section></article><footer id="returnRead" hidden><button class="quiet" id="returnBtn">بازگشت به مطلب</button></footer>
 <dialog id="panel"><div class="row"><a href="../../hub/">HB Hub</a><button id="close" aria-label="بستن">×</button></div><div class="row"><small id="progress"></small><small>دورهٔ اول · ۸ حوزه</small></div><div id="trail"></div>
-<footer id="issue" hidden><a id="issueLink" href="../"></a></footer><details id="journey"><summary>مطالب و تصمیم‌های من</summary><p class="hint">مطالعه و تمرین جداگانه ثبت می‌شوند.</p><div id="map"></div></details>
+<footer id="issue" hidden><a id="issueLink" href="../"></a></footer><details id="journey"><summary>مطالب و تصمیم‌های من</summary><p class="hint">نشان مقایسه یعنی هر دو مسیر را دیده‌اید.</p><div id="map"></div></details>
 <details id="profile"><summary>تنظیم مسیر من</summary>
 <label>اولویت فعلی<select id="focus"></select></label>
 <label>نقش من<select id="role"><option>مدیرعامل</option><option>مالک کسب‌وکار</option><option>مدیر ارشد</option></select></label>
 <label>محیط کار<select id="industry"><option>عمومی</option><option>تولید</option><option>خدمات</option><option>بازرگانی</option></select></label>
 <button id="apply">شروع از اولویت من</button><small>ترتیب تمرین و پرسش جلسه با انتخاب شما تنظیم می‌شود. سوابق فقط در همین مرورگر می‌ماند.</small></details>
-<footer><a href="../brief/">ابزار مذاکره و نقدینگی با اعداد شرکت من</a></footer><footer><a href="../">چالش روزانه و آرشیو</a></footer></dialog>
-</main><script src="cases.js?v=8"></script><script src="studio.js?v=9"></script><script src="edition.js?v=8"></script><script src="journal.js?v=10"></script><script src="app.js?v=10"></script></html>
+<button id="archive">تمرین و سابقهٔ نسخهٔ پیشین این حوزه</button><footer><a href="../brief/">ابزار مذاکره و نقدینگی با اعداد شرکت من</a></footer><footer><a href="../">چالش روزانه و آرشیو</a></footer></dialog>
+</main><script src="cases.js?v=8"></script><script src="studio.js?v=9"></script><script src="edition.js?v=8"></script><script src="journal.js?v=11"></script><script src="board.js?v=11"></script><script src="app.js?v=11"></script></html>
