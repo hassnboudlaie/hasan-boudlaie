@@ -153,7 +153,28 @@ const wasteRoutes={
   metric:"پایان هفته تعداد روزهای دارای ثبت کامل را بررسی کنید. اگر ساعت نبود کالا یا مقدار دورریز نامعلوم است، آن را صفر نگیرید. بعد از ثبت، شاهد مناسب را دوباره انتخاب کنید."
  }
 };
+const cashRoutes={
+ receipts:{
+  label:"دریافتِ عقب‌افتاده یا نامطمئن",
+  lens:"فروش ثبت‌شده یا وعدهٔ مشتری را معادل پول در دسترس نگیرید. دریافتِ نامطمئن ممکن است روز کسری را جابه‌جا کند.",
+  action:"مالک یا مسئول دریافت، امروز تاریخ دریافت سه طلب بزرگ را بررسی کند. یک پیش‌بینی ۱۴روزه با تاریخ تأییدشده و یکی با تأخیر محتمل بنویسد. مبلغ نامطمئن را وارد ماندهٔ قطعی نکند.",
+  metric:"پایان هفته، تاریخ وعده و تاریخ وصول واقعی و کمترین ماندهٔ روزانه را مقایسه کنید. ببینید روز کسری در فرض تأخیر چه تغییری می‌کند."
+ },
+ payments:{
+  label:"تجمع پرداخت‌های زودتر از دریافت",
+  lens:"اگر دریافت‌ها طبق برنامه‌اند، ممکن است مسئله زمان خروج پول باشد، نه افت فروش.",
+  action:"مالک و مسئول پرداخت، امروز سررسیدهای ۱۴ روز را کنار دریافت‌های قطعی بگذارند. اول پرداخت‌های غیرقابل‌تعویق را جدا کنند. فقط برای یک پرداخت قابل‌مذاکره، اثر جابه‌جایی را روی کاغذ بسنجند؛ تاریخ را بدون توافق تغییر ندهند.",
+  metric:"کمترین مانده و روز آن را قبل و بعد از سناریو مقایسه کنید؛ اگر جریمه، هزینه یا اختلال تأمین ایجاد می‌شود جدا ثبت کنید. پایان هفته با گردش واقعی تطبیق دهید."
+ },
+ unknown:{
+  label:"شاهد ناکافی یا چند علت",
+  lens:"کسری را به فروش کم یا دیرکرد نسبت ندهید. ابتدا روز کسری را پیدا کنید تا علت قابل بررسی شود.",
+  action:"مالک تا فردا ماندهٔ در دسترس امروز، دریافت‌های قطعی و پرداخت‌های تاریخ‌دار ۱۴ روز را ثبت کند. موارد نامطمئن را جدا بگذارد و مبلغ نامعلوم را صفر نگیرد.",
+  metric:"اولین روزِ ماندهٔ منفی و بزرگ‌ترین اختلاف پیش‌بینی با گردش واقعی را در بازبینی هفته ثبت کنید. اگر تاریخ‌ها یا مبالغ مهم نامعلوم‌اند، هنوز برای نتیجه‌گیری زود است."
+ }
+};
+const cashFor=id=>Object.hasOwn(cashRoutes,id)?cashRoutes[id]:cashRoutes.unknown;
 const get=id=>Object.hasOwn(tasks,id)?tasks[id]:null;
 const delayFor=id=>Object.hasOwn(delayRoutes,id)?delayRoutes[id]:delayRoutes.unknown;
 const wasteFor=id=>Object.hasOwn(wasteRoutes,id)?wasteRoutes[id]:wasteRoutes.unknown;
-const api={tasks,get,delayFor,wasteFor};if(typeof module==='object'&&module.exports)module.exports=api;else root.HB_QUICK_TASKS=api;})(typeof window==='object'?window:globalThis);
+const api={tasks,get,delayFor,wasteFor,cashFor};if(typeof module==='object'&&module.exports)module.exports=api;else root.HB_QUICK_TASKS=api;})(typeof window==='object'?window:globalThis);
