@@ -25,6 +25,7 @@ function daily(){
  return list[offset%list.length];
 }
 function dashboard(){
+ document.getElementById('findCase').value='';
  const list=order(), count=list.filter(c=>ledger[c.id]?.last).length;
  $('progress').textContent=(count===8?'🏅 ':'')+num(count)+' از ۸ تصمیم';
  $('trail').innerHTML=list.map(c=>'<i class="'+(ledger[c.id]?.last?'done':c===current?'active':'')+'"></i>').join('');
@@ -34,6 +35,7 @@ function dashboard(){
    btn.setAttribute('aria-current',String(c===current));
    const entry=ledger[c.id];
    btn.innerHTML=c.icon+' '+c.area+' · '+c.title+'<small>'+reading[c.id][8]+(entry?.pending!=null?' · ادامهٔ پرونده':entry?.last?' · '+titles[entry.status||0]:'')+(entry?.paths?.length===2?' · 🏅 مقایسه شد':'')+'</small>';
+   btn.dataset.search=[c.title,c.area,board[c.id].story,board[c.id].lens,...coaching[c.id]].join(' ');
    btn.onclick=()=>openCase(c);
    $('map').append(btn);
  });

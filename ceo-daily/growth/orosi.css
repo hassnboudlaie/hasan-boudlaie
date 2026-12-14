@@ -1,0 +1,32 @@
+:root{--ink:#10233e;--gold:#e5bc70;--sea:#057973;--cream:#fffaf0;color-scheme:light}
+body{background:radial-gradient(ellipse at 50% 0,#fffdf7,#f6ead4 56%,#ddc294) fixed;color:var(--ink);min-height:100vh}
+body:before,article>header:after{content:"";display:block;height:14px;background:#10233e url("orosi.svg") repeat-x center/56px 56px}
+article{background:#fffcf6;border:1px solid #dabc87;box-shadow:0 16px 48px #291b0717;border-radius:22px}
+article>header,.hero{background-color:#10233e;color:white}
+article>header{position:relative;background:linear-gradient(115deg,#18395a,#0b1930 84%);padding:14px 20px 21px}
+article>header:after{position:absolute;bottom:0;left:0;right:0;height:7px}
+#topic,.kicker{color:#ffdc94;font-size:14px}#title,#story{color:#fffcf6}#story{font-size:16px;line-height:1.75}
+dialog,details,.dial,.box{background:#fffaf0;color:var(--ink);border-color:#e4cca4}
+#body{padding:13px 17px}.dial{background:linear-gradient(125deg,#fff8eb,#f5e5c7);border:1px solid #e7d0a6}
+button,select,input,.prompt,.dial .value,.hint,#body .hint,summary,.pick,#menu,.quiet,.again{color:var(--ink);border-color:#d6bb88}
+button.primary,#body button.primary,.primary{background:linear-gradient(115deg,#1d4063,#0d1d37);color:#ffe2a5;border:1px solid #c0984b;min-height:50px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.dial input{accent-color:var(--sea)}.marks button{min-height:44px;color:#213553}
+.choices .marks{direction:rtl;display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:0}
+.choices .marks button{font-size:15px;background:#fffdf8;border:1px solid #ceb682}
+.choices .marks button:last-child:nth-child(odd){grid-column:1/-1}
+.marks button[aria-pressed=true],.choices .marks button[aria-pressed=true],#trail .done{background:#086961;color:white}
+.dial.choices input,.choices .value{display:none}.choices .hint{text-align:center;margin:6px 0 0}
+#body .gold,.metrics,.metric{background:#f9ecd4;color:#523912;border-color:#bc8e3f}
+#body .strong,.eyebrow,#body .eyebrow,.again,#issue a{color:#05655f}
+#body .lesson{color:#142944}#menu{background:#10233e;color:#ffe4ae;border-radius:14px;width:47px}
+nav span{font-size:13px;color:#5a4526}nav img{filter:grayscale(1) sepia(1) hue-rotate(165deg) saturate(2);mix-blend-mode:multiply}
+#panel input,#panel select,#panel button{min-height:44px;width:100%;font:inherit}
+#panel small{display:block;color:#54452f}#panel [hidden]{display:none}
+#body .stats{display:flex;gap:6px;margin:0 0 9px}
+.stats span{flex:1;background:#eef5f2;color:#14434b;text-align:center;border-radius:10px;font-size:12px;padding:5px 1px}
+.stats b{display:block;font-size:17px;color:#0c2943}
+#body details{margin:7px 0}#body summary{padding:9px;min-height:44px}
+@media(max-height:820px){#cover{aspect-ratio:5!important}#body,article>header{padding:10px 14px 13px}#story{font-size:15px}#title{font-size:20px}nav{padding-bottom:5px}}
+.marks .pick:after{display:none}.marks .pick{text-align:center}#body #reveal:disabled{background:#e2d6c3;color:#4f473b;border-color:#dbc7a6}
+#panel #close{width:44px}#panel input{border:1px solid #ceba96;border-radius:10px;padding:8px;margin:5px 0}
