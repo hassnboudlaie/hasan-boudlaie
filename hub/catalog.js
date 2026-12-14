@@ -6,6 +6,8 @@
  const categorySelect=document.getElementById('hubCategory');
  const options=[...categorySelect.options];
  const empty=document.getElementById('superEmpty');
+ const expandSearch=document.getElementById('superExpandSearch');
+ const emptyMessage=document.getElementById('superEmptyMessage');
  const reset=document.getElementById('superReset');
  const status=document.getElementById('superResultCount');
  if(!input||!groups.length||!empty)return;
@@ -92,13 +94,15 @@
  expandAll?.addEventListener('click',()=>{const visible=groups.filter(g=>!g.hidden&&groupPanels.has(g));const open=!visible.every(g=>!groupPanels.get(g).grid.hidden);visible.forEach(g=>{if(open)expandedGroups.add(g);else expandedGroups.delete(g);setPanel(g,open)});syncExpand()});
  function update(){
   const query=normalize(input.value),compact=squash(query);
-  let count=0;
+  let count=0,outside=0;
   for(const group of groups){
    let found=0;
    for(const a of group.querySelectorAll('.super-app-link')){
     const href=a.getAttribute('href'),hay=descriptions.get(a)||'';
     const category=active==='all'||(active==='pinned'?saved.includes(href):group.dataset.group===active);
-    const match=category&&(!query||hay.includes(query)||squash(hay).includes(compact));
+    const textMatch=!query||hay.includes(query)||squash(hay).includes(compact);
+    const match=category&&textMatch;
+    if(!category&&textMatch)outside++;
     const card=a.closest('.super-app-entry')||a;
     card.hidden=!match;a.hidden=!match;
     if(match){found++;count++;}
@@ -109,6 +113,14 @@
   }
   syncExpand();
   empty.hidden=count>0;
+  const broaden=!!query&&count===0&&outside>0;
+  if(expandSearch)expandSearch.hidden=!broaden;
+  if(reset)reset.hidden=broaden;
+  if(emptyMessage){
+   emptyMessage.dataset.fa=broaden?'در این بخش پیدا نشد، اما در بخش‌های دیگر نتیجه هست.':'اپی پیدا نشد. عبارت دیگری بنویسید یا فیلترها را پاک کنید.';
+   emptyMessage.dataset.en=broaden?'No matches in this section. Other sections have results.':'No apps match. Try another term or clear the filters.';
+   emptyMessage.textContent=translate(emptyMessage.dataset.en,emptyMessage.dataset.fa);
+  }
   const fa=lang()==='fa';
   if(status)status.textContent=fa?'نمایش '+count.toLocaleString('fa-IR')+' اپلیکیشن':
    'Showing '+count+' application'+(count===1?'':'s');
@@ -152,6 +164,7 @@
  });
  categorySelect.addEventListener('change',()=>setFilter(categorySelect.value));
  input.addEventListener('input',update);
+ expandSearch?.addEventListener('click',()=>{setFilter('all');input.focus();});
  reset?.addEventListener('click',clearFilters);
  document.addEventListener('keydown',e=>{
   const typing=e.target.closest?.('input,textarea,select,[contenteditable="true"]');
