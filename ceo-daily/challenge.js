@@ -373,19 +373,43 @@ function quickCase() {
   find('.reserve').textContent = data.reserve + ' ' + fa(data.target);
   find('.cash-line small').textContent = data.unit;
   find('.quick-options h2').textContent = data.question;
+  if (data.actor) find('.person').textContent = data.actor;
+  let context;
+  if (active.source) {
+    context = document.createElement('details');
+    const summary = document.createElement('summary');
+    const text = document.createElement('p');
+    summary.textContent = 'جزئیات دوراهی';
+    text.textContent = active.story;
+    context.append(summary, text);
+    story.after(context);
+    const source = document.createElement('details');
+    const title = document.createElement('summary');
+    const link = document.createElement('a');
+    const note = document.createElement('p');
+    title.textContent = 'پشتوانهٔ تصمیم';
+    link.textContent = [active.source.title, active.source.publisher, active.source.date].filter(Boolean).join(' · ');
+    if (/^https:\/\//.test(active.source.url)) link.href = active.source.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    note.textContent = active.source.note;
+    source.append(title, link, note);
+    more.append(source);
+  }
   find('.delegation p').textContent = data.prompt;
   find('.next-case').textContent = 'پروندهٔ بعدی · ' + active.teaser;
   meter.style.setProperty('--target', data.target / data.initial * 100 + '%');
 
-  function updateCash(value) {
-    find('.funds').textContent = data.metric + ' ' + fa(value);
+  function updateCash(value, label = data.metric) {
+    find('.funds').textContent = label + ' ' + fa(value);
     meter.style.setProperty('--balance', value / data.initial * 100 + '%');
     meter.classList.toggle('shortfall', value < data.target);
   }
   function reset() {
     story.hidden = false;
+    if (context) context.hidden = false;
     output.replaceChildren();
-    updateCash(data.initial);
+    updateCash(data.initial, data.initialLabel || data.metric);
     options.hidden = false;
     more.hidden = true;
     comparison.hidden = true;
@@ -395,6 +419,7 @@ function quickCase() {
     selected = choice;
     const [label, cash, title, detail] = report || [choice.short, choice.balance, choice.title, choice.detail];
     story.hidden = true;
+    if (context) context.hidden = true;
     options.hidden = true;
     more.hidden = false;
     delegation.hidden = Boolean(report);
@@ -411,6 +436,11 @@ function quickCase() {
     const note = document.createElement('p');
     note.textContent = detail;
     output.replaceChildren(decision, heading, note);
+    if (report && active.source && active.takeaway) {
+      const takeaway = document.createElement('p');
+      takeaway.textContent = 'برای جلسهٔ بعد: ' + active.takeaway;
+      output.append(takeaway);
+    }
     tasks.replaceChildren();
     if (!report) {
       for (const task of choice.tasks) {
