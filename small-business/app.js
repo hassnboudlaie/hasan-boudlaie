@@ -61,6 +61,7 @@ function go(page){
  const finance=$('#financeArea'), host=$(page==='price'?'#quickPriceArea':'#fullFinanceArea');
  if(finance.parentElement!==host)host.append(finance);
  for(const key of ['cash','burn']) $('[data-fin="'+key+'"]').closest('label').style.display=page==='price'?'none':'';
+ if(page!=='price')$('#priceReview').hidden=true;
  if(page==='price'){
   finance.open=true;
   const summary=finance.querySelector('summary');
@@ -274,6 +275,16 @@ function renderFinance(){
   else if(volume<calc.breakEven)next.textContent='با فروش برآوردی، هزینهٔ ثابت جبران نمی‌شود. قیمت یا هزینه را تغییر دهید و فاصله تا فروش لازم را دوباره بررسی کنید.';
   else if(volume===calc.breakEven)next.textContent='فروش برآوردی روی حداقل تعداد لازم است. یک فروش کمتر را هم امتحان کنید تا حساسیت قیمت روشن شود.';
   else next.textContent='در این برآورد هزینه‌ها پوشش داده می‌شوند. قیمت را محدود امتحان کنید و فروش واقعی و هزینهٔ هر واحد را دوباره بسنجید.';
+ }
+ const trial=$('#priceReview');
+ const testable=activePage==='price'&&calc.margin>0&&calc.breakEven!==null&&Number.isSafeInteger(volume)&&Number.isSafeInteger(calc.breakEven);
+ trial.hidden=!testable;
+ if(!testable)trial.open=false;
+ if(testable){
+  const gap=calc.breakEven-volume;
+  $('#priceReviewDecision').textContent=gap>0?'فعلاً این قیمت را برای همهٔ فروش‌ها اعمال نکنید.':gap===0?'روی مرز سربه‌سر هستید.':'آزمون محدود این قیمت قابل بررسی است.';
+  $('#priceReviewAction').textContent=gap>0?'مالک یا مسئول فروش: ابتدا بررسی کنید تأمین '+faNum(gap)+' فروشِ بیشتر در ماه واقع‌بینانه است یا نه. اگر نیست، یک قیمت یا هزینهٔ جایگزین را در همین‌جا دوباره بسنجید.':gap===0?'مالک یا مسئول فروش: پیش از تغییر سراسری، یک فروش کمتر را در محاسبه امتحان کنید و ببینید قیمت چقدر حاشیهٔ اطمینان دارد.':'مالک یا مسئول فروش: برای یک کالا یا خدمت، قیمت را در یک بازهٔ یک‌هفته‌ای امتحان کنید؛ تعداد فروش واقعی و هزینهٔ هر واحد را ثبت کنید.';
+  $('#priceReviewCheck').textContent='معیار بازبینی: در پایان بازه، قیمت و هزینهٔ واقعی را دوباره وارد کنید. برای سنجش سربه‌سر ماهانه، تعداد واقعی و هزینهٔ ثابتِ همان ماه را کنار هم بگذارید؛ فروش یک هفته را مستقیم با حداقل ماهانه مقایسه نکنید.';
  }
  for(const row of lines){const div=document.createElement('div');div.className='fin-cell';
   const value=document.createElement('b');value.textContent=row[1];const label=document.createElement('span');label.textContent=row[0];div.append(value,label);root.append(div)}
