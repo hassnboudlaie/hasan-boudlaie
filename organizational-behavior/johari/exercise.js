@@ -14,6 +14,23 @@ function show(i){Array.from($('quadrants').children).forEach((el,k)=>el.setAttri
 q.forEach((v,i)=>{const b=document.createElement('button');b.type='button';const s=document.createElement('strong');s.textContent=v[0];const en=document.createElement('span');en.textContent=v[1];en.dir='ltr';const p=document.createElement('span');p.textContent=v[2];b.append(s,en,p);b.onclick=()=>show(i);$('quadrants').append(b)});show(0);
 function render(){const c=cases[+$('case').value];$('scenario').textContent=c[1];$('choices').replaceChildren();$('feedback').hidden=true;c[2].forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.setAttribute('aria-pressed','false');b.onclick=()=>{Array.from($('choices').children).forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));$('feedback').hidden=false;$('feedback').textContent=(i===c[3]?'انتخاب مناسب. ':'پیشنهاد بهتر: '+c[2][c[3]]+'. ')+c[4]};$('choices').append(b)})}
 cases.forEach((c,i)=>$('case').add(new Option(c[0],i)));$('case').onchange=render;render();
-$('analyze').onclick=()=>{const a=$('self').value,b=$('others').value,i=quadrant(a,b),r=$('report');r.hidden=false;const behavior=$('behavior').value.trim();r.textContent=(!a||!b)?'ابتدا هر دو پرسش را پاسخ دهید.':i<0?'هنوز شاهد کافی برای تعیین ناحیه ندارید. یک نمونهٔ رفتاری و بازخورد داوطلبانه جمع‌آوری کنید.':(behavior?'رفتار: '+behavior+' | ':'')+'برداشت اولیه: '+q[i][0]+'. '+q[i][4]+(i===3?' این صرفاً فرضیه‌ای دربارهٔ ناشناخته بودن است، نه کشف ویژگی پنهان.':'');};
-$('clear').onclick=()=>{for(const id of ['behavior','self','others'])$(id).value='';$('report').hidden=true;$('report').textContent=''};
+const actions=[
+  'در دو جلسهٔ بعد، مدیر رفتار مورد توافق را تکرار کند؛ از یک همکار داوطلب بپرسد چه نمونه‌ای دیده و کجا رفتار هنوز روشن نبوده است.',
+  'با اجازهٔ یک همکار، نمونه‌ای از جلسهٔ اخیر بخواهید. در دو جلسهٔ بعد یک رفتار جایگزین را امتحان و با همان همکار مرور کنید؛ مثلاً صبر کنید حرف طرف تمام شود و تعداد دفعات قطع صحبت را یادداشت کنید.',
+  'پیش از جلسهٔ بعد، فقط درخواست کاری لازم را بگویید؛ مثلاً ارسال اطلاعات تا روز قبل. در دو نوبت بعد بررسی کنید اطلاعات به‌موقع رسید یا نه. توضیح خصوصی لازم نیست.',
+  'یک تجربهٔ کوچک و کم‌ریسک انتخاب کنید. در همان هفته، خودتان و یک ناظر داوطلب بعد از تمرین فقط رفتارهای مشاهده‌شده را مرور کنید، نه ویژگی‌های حدسی.'
+];
+function clearReport(){const r=$('report');r.hidden=true;r.replaceChildren();}
+function line(el,label,text){const p=document.createElement('p');if(label){const strong=document.createElement('strong');strong.textContent=label+' ';p.append(strong);}p.append(document.createTextNode(text));el.append(p);}
+$('analyze').onclick=()=>{
+  const a=$('self').value,b=$('others').value,i=quadrant(a,b),r=$('report');r.replaceChildren();r.hidden=false;
+  if(!a||!b){line(r,'','ابتدا هر دو پرسش را پاسخ دهید.');return;}
+  if(i<0){line(r,'فعلاً نامشخص.','شاهد ناکافی، به‌معنی ناآگاهی فرد یا همکار نیست. اگر گفت‌وگو امن و داوطلبانه است، تا جلسهٔ بعد یک نمونهٔ مشخص از همان موقعیت بگیرید؛ تا آن زمان ناحیه تعیین نکنید.');return;}
+  const behavior=$('behavior').value.trim();
+  if(behavior)line(r,'رفتار مورد بررسی:',behavior);
+  line(r,i===3?'فرضیه:':'برداشت اولیه:',q[i][0]+'. '+(i===3?'این انتخاب نشان نمی‌دهد ویژگی پنهانی کشف شده است.':q[i][2]));
+  line(r,'گام بعد:',actions[i]);
+};
+for(const id of ['behavior','self','others'])$(id).addEventListener('input',clearReport);
+$('clear').onclick=()=>{for(const id of ['behavior','self','others'])$(id).value='';clearReport();$('behavior').focus();};
 })();
