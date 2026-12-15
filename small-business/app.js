@@ -49,15 +49,24 @@ function addProject(){
 }
 function closeMenu(){const menu=$('#mainMenu');if(menu?.open)menu.open=false}
 function go(page){
- if(!['home','profile','wizard','status','plan'].includes(page))page='home';
+ if(!['home','profile','wizard','status','plan','price'].includes(page))page='home';
  activePage=page;
  $$('.screen').forEach(el=>el.classList.toggle('active',el.id==='page-'+page));
  $$('[data-nav]').forEach(el=>{el.classList.toggle('selected',el.dataset.nav===page);el.setAttribute('aria-current',el.dataset.nav===page?'page':'false')});
- const heads={home:'راه‌اندازی کسب‌وکار من',profile:'معرفی کسب‌وکار',wizard:'پرسش‌های راه‌اندازی',status:'وضعیت کسب‌وکار من',plan:'برنامه کسب‌وکار من'};
+ const heads={home:'راه‌اندازی کسب‌وکار من',profile:'معرفی کسب‌وکار',wizard:'پرسش‌های راه‌اندازی',status:'وضعیت کسب‌وکار من',plan:'برنامه کسب‌وکار من',price:'تعیین قیمت فروش'};
  $('#pageHeading').textContent=heads[page];
  if(page==='home')renderHome();
  if(page==='wizard')renderStep();
  if(page==='status')renderStatus();
+ const finance=$('#financeArea'), host=$(page==='price'?'#quickPriceArea':'#fullFinanceArea');
+ if(finance.parentElement!==host)host.append(finance);
+ for(const key of ['cash','burn']) $('[data-fin="'+key+'"]').closest('label').style.display=page==='price'?'none':'';
+ if(page==='price'){
+  finance.open=true;
+  const summary=finance.querySelector('summary');
+  summary.focus({preventScroll:true});
+  renderFinance();
+ }
  if(page==='plan')renderPlan();
  window.scrollTo({top:0,behavior:'instant'});
 }
@@ -254,6 +263,18 @@ function renderFinance(){
  ['سود یا زیان ماهانه برآوردی',calc.profit===null?'نیازمند تعداد فروش و هزینه‌های معتبر':formatMoney(calc.profit,calc.currency)],
  ['دوام نقدینگی',calc.runway===null?'نیازمند موجودی نقد و خروج ماهانه':faNum(calc.runway)+' ماه']
  ];
+ if(activePage==='price')lines.pop();
+ const next=$('#priceNext'), volume=parseAmount(state.finance.volume);
+ next.hidden=activePage!=='price';
+ if(!next.hidden){
+  if(calc.margin===null)next.textContent='قدم اول: قیمت و هزینهٔ متغیر هر فروش را وارد کنید.';
+  else if(calc.margin<=0)next.textContent='قدم بعد: قبل از تلاش برای فروش بیشتر، یک قیمت یا هزینهٔ متغیر جایگزین را امتحان کنید.';
+  else if(calc.breakEven===null)next.textContent='هزینهٔ ثابت همان ماه را وارد کنید تا حداقل فروش مشخص شود؛ اگر واقعاً هزینه‌ای ندارید، صفر بنویسید.';
+  else if(!Number.isInteger(volume))next.textContent='فروش ماهانهٔ قابل تحقق را به تعداد کامل وارد کنید و با نقطهٔ سربه‌سر بسنجید.';
+  else if(volume<calc.breakEven)next.textContent='با فروش برآوردی، هزینهٔ ثابت جبران نمی‌شود. قیمت یا هزینه را تغییر دهید و فاصله تا فروش لازم را دوباره بررسی کنید.';
+  else if(volume===calc.breakEven)next.textContent='فروش برآوردی روی حداقل تعداد لازم است. یک فروش کمتر را هم امتحان کنید تا حساسیت قیمت روشن شود.';
+  else next.textContent='در این برآورد هزینه‌ها پوشش داده می‌شوند. قیمت را محدود امتحان کنید و فروش واقعی و هزینهٔ هر واحد را دوباره بسنجید.';
+ }
  for(const row of lines){const div=document.createElement('div');div.className='fin-cell';
   const value=document.createElement('b');value.textContent=row[1];const label=document.createElement('span');label.textContent=row[0];div.append(value,label);root.append(div)}
  if(calc.warning){const note=document.createElement('div');note.className='fin-note';note.textContent=calc.warning;root.append(note)}
@@ -357,7 +378,7 @@ function init(){
  $('#restoreFile').addEventListener('change',event=>{restore(event.target.files[0]);event.target.value=''});
  $('#resetBtn').addEventListener('click',reset);
  $$('[data-fin]').forEach(el=>el.addEventListener('input',()=>{state.finance[el.dataset.fin]=el.value;save();renderFinance()}));
- populateProfile();populateFinance();renderProjectPicker();setupInstall();go('home');
+ populateProfile();populateFinance();renderProjectPicker();setupInstall();go(new URLSearchParams(location.search).get('view')==='price'?'price':'home');
 }
 document.addEventListener('DOMContentLoaded',init);
 })();

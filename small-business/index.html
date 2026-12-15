@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="./style.css?v=1">
 <title>همیار کسب‌وکار | راه‌اندازی کسب‌وکار من</title>
 <script src="./steps.js?v=1" defer></script>
-<script src="./app.js?v=1" defer></script>
+<script src="./app.js?v=2" defer></script>
 <link rel="stylesheet" href="../hb-impeccable-shared.css?v=20261114">
 <style>
  .sb-decisions{margin-block:1.15rem}.sb-decisions h2{font-size:clamp(1.13rem,4vw,1.35rem);margin-block:0 .55rem}.sb-decision-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.5rem;list-style:none;padding:0;margin:0}.sb-decision-list a{display:flex;align-items:center;justify-content:space-between;gap:.45rem;min-height:44px;padding:.45rem .75rem;border-radius:.7rem;border:1px solid #6b9282;background:#f0f8f4;color:#123f37;font-size:1rem;font-weight:700;text-decoration:none}.sb-decision-list a:hover{background:#dceee5}.sb-decision-list a:focus-visible{outline:2px solid #123f37;outline-offset:2px}
@@ -52,7 +52,7 @@
   <h2 id="sb-decisions-title">مسئلهٔ امروز کسب‌وکار</h2>
   <ul class="sb-decision-list">
    <li><a href="../your-case/?task=waste">کم‌کردن موجودی مانده یا دورریز<span aria-hidden="true">←</span></a></li>
-   <li><a href="../your-case/?task=price">تعیین قیمت فروش<span aria-hidden="true">←</span></a></li>
+   <li><a href="./?view=price">تعیین قیمت فروش<span aria-hidden="true">←</span></a></li>
    <li><a href="../your-case/?task=cash">پیش‌بینی کسری نقدینگی<span aria-hidden="true">←</span></a></li>
   </ul>
  </section>
@@ -139,6 +139,10 @@
  </div>
 </section>
 
+<section id="page-price" class="screen">
+ <div id="quickPriceArea"></div>
+ <div class="section-actions"><a class="text-link" href="../your-case/?task=price">این قیمت را برای مسئلهٔ من بررسی کن ←</a> <a class="text-link" href="./">بازگشت به همیار</a></div>
+</section>
 <section id="page-plan" class="screen">
  <div class="paper">
   <div class="section-heading"><div><span class="eyebrow">برنامه اختصاصی</span><h2 id="planTitle">برنامه کسب‌وکار من</h2><p id="planMeta"></p></div></div>
@@ -151,10 +155,10 @@
   <div class="decision-grid" id="decisionGrid"></div>
   <h3 class="subheading">برنامه اقدام ۹۰ روزه</h3>
   <div class="roadmap" id="roadmap"></div>
-  <details class="finance" id="financeArea">
+  <div id="fullFinanceArea"><details class="finance" id="financeArea">
     <summary>محاسبه قیمت، سود و نقطه سربه‌سر <span>اختیاری</span></summary>
     <div class="finance-body">
-      <p class="muted-note">برای محاسبه، عدد واقعی وارد کنید. همه ارقام متعلق به یک واحد فروش یا خدمت و یک ماه هستند.</p>
+      <p class="muted-note">یک کالا یا خدمت را انتخاب کنید. همهٔ مبلغ‌ها هم‌واحد و تعداد فروش و هزینهٔ ثابت برای یک ماه باشند.</p>
       <div class="finance-grid">
         <label class="field"><span>قیمت هر واحد فروش یا خدمت</span><input type="text" inputmode="decimal" data-fin="price" placeholder="مثلاً ۵۰۰۰۰۰"></label>
         <label class="field"><span>هزینه متغیر هر واحد</span><input type="text" inputmode="decimal" data-fin="variable" placeholder="مثلاً ۲۰۰۰۰۰"></label>
@@ -163,10 +167,10 @@
         <label class="field"><span>موجودی نقد آزاد (اختیاری)</span><input type="text" inputmode="decimal" data-fin="cash" placeholder="مثلاً ۵۰۰۰۰۰۰۰"></label>
         <label class="field"><span>خروج نقد ماهانه (اختیاری)</span><input type="text" inputmode="decimal" data-fin="burn" placeholder="مثلاً ۱۰۰۰۰۰۰۰"></label>
       </div>
-      <div class="financial-results" id="financeResults"></div>
+      <div class="financial-results" id="financeResults"></div><p id="priceNext" class="fin-note" role="status" hidden></p>
       <p class="muted-note">این محاسبه ساده است؛ مالیات، هزینه مالی، تغییر قیمت و محدودیت ظرفیت به‌طور خودکار در آن لحاظ نمی‌شود.</p>
     </div>
-  </details>
+  </details></div>
  </div>
 </section>
 <p class="page-footer">اطلاعات فقط در مرورگر همین دستگاه ذخیره می‌شود. برای انتقال به دستگاه دیگر از فایل پشتیبان استفاده کنید.</p>
