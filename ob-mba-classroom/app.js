@@ -324,7 +324,13 @@ if(!tabs.some(([id])=>id===ui.tab))ui.tab=tabs[0][0];
 let c="";
 if(!s.published)c='<div class="empty-study"><h3>هنوز منتشر نشده</h3></div>';
 else if(ui.tab==="theory"){c=x?lessonSection("اهداف یادگیری",s.outcomes)+guidedPanel(s,x,"concepts"):lessonSection("اهداف یادگیری",s.outcomes)+lessonSection("مفاهیم و نظریه‌ها",s.theory,true)+lessonSection("مدل نظری",s.model);if(!isGuest()&&window.OB_JOURNEY)c+='<details class="disclosure"><summary>سفر یادگیری همین جلسه</summary><div class="disclosure-body">'+window.OB_JOURNEY.homeHTML(s.id,s.published)+'</div></details>';}
-else if(ui.tab==="resources")c=sessionResources(s);
+if(ui.tab==="theory"&&[4,5].includes(Number(s.id))){
+ const reinforcementCheck=Number(s.id)===4
+ ?{title:"تفاوت هدف و تقویت در یک مثال",body:"در یک شیفت فرضی، سرپرست قبل از شروع کار می‌گوید هدف این است که کنترل کیفیت هر قطعه قبل از تحویل ثبت شود. این هدف جهتِ عمل را روشن می‌کند. پس از ثبت، بازخورد مشخص می‌دهد. برای اینکه بدانیم این پیامد نقش تقویت‌کننده داشته یا نه، باید تکرار همان رفتار را در فرصت‌های بعدی ببینیم؛ صرف تشکر یا ثبت همان روز کافی نیست.",source:"رابینز و جاج، مبانی رفتار سازمانی، ویرایش ۱۵، فصل ۷، صفحه‌های ۱۱۲ و ۱۱۳؛ رفتار سازمانی، ویرایش جهانی ۱۸، فصل ۷، بخش نظریهٔ تقویت."}
+ :{title:"قدردانی یا تقویت؟ چطور در عمل بسنجیم؟",body:"در یک کارگاه فرضی، سرپرست همان شیفت از گزارش دقیق نقص قدردانی می‌کند. چند شیفت هم‌نوع را قبل و بعد مقایسه کنید: چه سهمی از نقص‌هایی که در وارسی مستقل پیدا شد، پیش از تحویل ثبت شده بود؟ اگر حجم کار، روش کشف نقص یا سامانه هم عوض شده، افزایش ثبت را فقط به قدردانی نسبت ندهید. برای سنجش کیفیت، برگشت قطعه را جدا پیگیری کنید.",source:"رابینز و جاج، مبانی رفتار سازمانی، ویرایش ۱۵ و رفتار سازمانی، ویرایش جهانی ۱۸، فصل ۸، بخش برنامه‌های قدردانی کارکنان؛ این مثال و سنجه تألیفی‌اند."};
+ c+=sessionDisclosure(reinforcementCheck.title,'<p>'+esc(reinforcementCheck.body)+'</p><p class="resource-caption">'+esc(reinforcementCheck.source)+'</p>');
+}
+if(ui.tab==="resources")c=sessionResources(s);
 else if(ui.tab==="slides")c=lectureFileCards(s);
 else if(ui.tab==="album")c=sessionAlbum(s);
 else if(ui.tab==="podcast")c=sessionPodcast(s);
