@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='hb-small-business-independent-v5-price-review-20261215';
+const CACHE='hb-small-business-independent-v6-first-sale-20261215';
 const PREFIX='hb-small-business-independent-';
 const FILES=['./','./index.html','./style.css','./steps.js','./app.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./install.html','./pwa-install.js'];
 const BASE=new URL('./',self.registration.scope);
