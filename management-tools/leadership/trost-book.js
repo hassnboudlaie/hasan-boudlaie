@@ -860,6 +860,52 @@ function renderBook(data) {
       field.append(select);
       form.append(field);
     }
+    if (unit.ref === "12.1") {
+      const exercise = details("روال را عوض می‌کنیم یا منطق اداره را؟");
+      exercise.id = "trost-change-spheres";
+      const grid = node("ol", "", "tr-book-diagram");
+      grid.setAttribute("aria-label", "چهار مسیر تغییر بین دو سپهر");
+      const paths = [
+        ["از سلسله‌مراتب به سلسله‌مراتب", "نقشهٔ تأیید خرید عوض می‌شود، اما مرجع تصمیم همان مدیریت مرکزی است.", "نقشهٔ اختیار قبل و بعد را مقایسه کنید. مدیر پروژه در نخستین موج، دوباره‌کاری و موارد ارجاع را بسنجد."],
+        ["از شبکه به شبکه", "تیم‌هایی که از قبل اختیار دارند، روش خرید را محلی امتحان می‌کنند و یافته‌ها را با همتاها به اشتراک می‌گذارند.", "دو تیم، چرخهٔ خرید و استثناها را با تعریف مشترک ثبت کنند. پیش از گسترش، ببینید تجربه در کدام تیم قابل تکرار است."],
+        ["از سلسله‌مراتب به شبکه", "مدیریت مرکزی آغاز را مجاز می‌کند؛ تیم‌ها بخشی از اختیار و مسئولیت تصمیم را واقعاً به عهده می‌گیرند.", "مدیرعامل حد اختیار و مسئول پاسخ‌گو را مشخص کند. در یک دورهٔ کوتاه بسنجید چه تصمیم‌هایی واقعاً در تیم گرفته شد و چه مواردی هنوز ارجاع شد."],
+        ["از شبکه به سلسله‌مراتب", "اختیاری که در تیم‌ها بود به مرکز برمی‌گردد. تروست این جهت فرض‌شدنی را در شکل نشان می‌دهد، اما آن را در کتاب بسط نمی‌دهد.", "اگر شواهد انتقال اختیار به مرکز را نشان می‌دهد، زمان تصمیم، کیفیت کنترل و موارد ارجاع را پایش کنید؛ پیامد را از پیش قطعی ندانید."],
+        ["هنوز شواهد کافی نداریم", "", "یک نمونهٔ تصمیم واقعی از قبل و یک نمونه از وضع مطلوب بردارید. بنویسید چه کسی پیشنهاد می‌دهد، چه کسی تصویب می‌کند و چه کسی پاسخ‌گوست."]
+      ];
+      for (const [title, body] of paths.slice(0, 4)) {
+        const card = node("li");
+        card.append(node("strong", title), node("p", body));
+        grid.append(card);
+      }
+      const gate = node("label", "این پرونده به کدام مسیر نزدیک‌تر است؟");
+      const select = node("select");
+      select.name = "changeSphereChoice";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      select.add(new Option("انتخاب نشده", ""));
+      for (const [title] of paths) select.add(new Option(title, title));
+      select.value = current.changeSphereChoice || "";
+      gate.append(select);
+      const feedback = node("p", "", "tr-work-status");
+      feedback.setAttribute("role", "status");
+      const update = () => {
+        feedback.textContent = paths.find(([title]) => title === select.value)?.[2] ||
+          "نوع تغییر را با جایگاه واقعی اختیار و پاسخ‌گویی تشخیص دهید، نه با نام پروژه.";
+      };
+      select.addEventListener("change", update);
+      update();
+      const evidence = node("label", "شاهد تغییر اختیار، مسئول و موعد بررسی");
+      const note = node("textarea");
+      note.name = "changeSphereEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.changeSphereEvidence || "";
+      note.placeholder = "مثلاً مدیر خرید تا پایان ماه بررسی کند چند خرید در سقف مصوب بدون امضای ستاد انجام شده و چند مورد به ستاد برگشته است.";
+      evidence.append(note);
+      const source = node("p", "مبنا: بخش ۱۲٫۱، شکل ۱۲٫۱، ص. ۳۳۰ تا ۳۳۲ چاپی. نمودار، مثال و سنجه‌ها بازنمایی تألیفی HB هستند. ");
+      source.append(link("فصل تغییر و تحول در کتاب تروست", "https://link.springer.com/chapter/10.1007/978-3-030-30592-5_12"));
+      exercise.append(node("p", "مثال فرضی HB: یک شرکت توزیع مسیر خریدهای کوچک را عوض می‌کند. بعضی شعب می‌گویند فقط فرم تازه است؛ بعضی انتظار دارند دیگر برای هر خرید از ستاد امضا نگیرند."), grid, gate, feedback, evidence, source);
+      form.append(exercise);
+    }
     if (unit.ref === "12.3") {
       const field = node("label", "قدم اول برای این تغییر چیست؟");
       const select = node("select");
@@ -1051,6 +1097,7 @@ function renderBook(data) {
           ...(record.ref === "11.1" && (values.employerBrandGovernance || values.employerBrandEvidence) ? ["اختیار و یکپارچگی برند کارفرمایی", values.employerBrandGovernance || "انتخاب نشده", "شاهد و آزمون", values.employerBrandEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
           ...(record.ref === "13.2" && values.transformationEntry ? ["نقطهٔ شروع تغییر", values.transformationEntry, ""] : []),
+          ...(record.ref === "12.1" && (values.changeSphereChoice || values.changeSphereEvidence) ? ["مسیر تغییر و گذار", values.changeSphereChoice || "انتخاب نشده", "شاهد تغییر اختیار و پیگیری", values.changeSphereEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "12.3" && values.changeFirstStep ? ["قدم اول در طراحی تغییر", values.changeFirstStep, ""] : []),
           "مسئول و موعد", values.owner, "", "خط مبنا، هدف و سنجه", values.metric, "");
         if (project) {
