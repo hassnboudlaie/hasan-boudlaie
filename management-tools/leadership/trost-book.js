@@ -982,6 +982,51 @@ function renderBook(data) {
         node("p", "مبنا: بخش ۱۱٫۳ کتاب تروست، ص. ۳۲۵ و شکل ۱۱٫۹، ص. ۳۲۷ چاپی. مثال، گزینه‌ها و کاربرگ طراحی HB هستند؛ این تمرین برای خرید سامانه توصیهٔ قطعی نمی‌دهد."));
       form.append(fit);
     }
+    if (unit.ref === "4.5") {
+      const exercise = details("مشکل از یک مرحله است یا از همکاری بین تیم‌ها؟");
+      exercise.id = "trost-task-handoff";
+      const grid = node("ul", "", "tr-book-diagram");
+      grid.setAttribute("aria-label", "بازنمایی تألیفی دو الگوی تقسیم کار و وابستگی متقابل");
+      for (const [title, body] of [
+        ["نتیجه از جمع کارها به دست می‌آید", "سه تیم، سه قطعهٔ مستقل را با معیار روشن آماده می‌کنند؛ مسئول مونتاژ خروجی‌ها را کنار هم می‌گذارد."],
+        ["نتیجه به رابطهٔ کارها بستگی دارد", "تحلیل ← گزارش برای عملیات؛ عملیات ← نتیجهٔ بررسی برای تحلیل. وقتی قالب گزارش مانع اقدام است، کامل‌شدن کار هر تیم به‌تنهایی کافی نیست."]
+      ]) {
+        const card = node("li");
+        card.append(node("strong", title), node("p", body));
+        grid.append(card);
+      }
+      const label = node("label", "با شواهد فعلی، نخست چه چیزی را می‌آزمایید؟");
+      const select = node("select");
+      select.name = "handoffDiagnosis";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      const paths = [
+        ["", "پیش از تغییر ساختار، ببینید خطا در خود مرحله رخ می‌دهد یا در تحویل و بازخورد."],
+        ["کیفیت یک مرحله را جدا بسنجیم", "اگر همان مرحله خروجی را خارج از معیار تحویل می‌دهد، مسئول همان مرحله علت را بررسی کند. نمونه‌هایی را با معیار ثابت مقایسه کنید."],
+        ["چرخهٔ مشترک تحویل و بازخورد را بیازماییم", "تحلیل و عملیات روی چند پرونده، تعریف «قابل اقدام» را مشترک کنند. پذیرش در بار اول و زمان برگشت برای تکمیل را ثبت کنند."],
+        ["کارهای استاندارد و موارد استثنا را جدا کنیم", "اگر گزارش‌های روتین پذیرفته می‌شوند و فقط موارد تازه برمی‌گردند، روال ثابت را نگه دارید و برای استثناها بازبینی دونفره بگذارید."],
+        ["هنوز شاهد کافی نداریم", "علت برگشت چند پروندهٔ اخیر را از فرستنده و گیرنده بپرسید. تا پیش از این بررسی، تشخیص و تغییر مسئولیت را قطعی نکنید."]
+      ];
+      for (const [value] of paths) select.add(new Option(value || "انتخاب نشده", value));
+      select.value = current.handoffDiagnosis || "";
+      label.append(select);
+      const feedback = node("p", "", "tr-work-status");
+      feedback.setAttribute("role", "status");
+      const update = () => { feedback.textContent = paths.find(([value]) => value === select.value)?.[1] || paths[0][1]; };
+      select.addEventListener("change", update);
+      update();
+      const reason = node("label", "نمونهٔ تحویل، گیرنده، شاهد و ملاک بازبینی");
+      const note = node("textarea");
+      note.name = "handoffEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.handoffEvidence || "";
+      note.placeholder = "مثلاً در پنج پروندهٔ برگشتی هفتهٔ پیش، مشخص کنید اطلاعات ناقص بود یا قالب گزارش برای عملیات قابل استفاده نبود.";
+      reason.append(note);
+      const source = node("p", "مبنا: بخش ۴٫۵ کتاب، شکل‌های ۴٫۱۴ و ۴٫۱۵، ص. ۷۵–۷۶ چاپی. نمودار، مثال و تصمیم‌ها طراحی آموزشی HB هستند. ");
+      source.append(sourceLink("دیدن اسلاید ۳۸ تروست", originalSlides + "#page=38"));
+      exercise.append(node("p", "مثال فرضی HB: گزارش‌های تحلیل خرابی به‌موقع آماده‌اند، اما عملیات بعضی را برمی‌گرداند. یک مدیر پیشنهاد می‌کند پاداش تیم تحلیل را به تعداد گزارش‌های تحویلی وصل کنیم. نخست چه شاهدی لازم است؟"), grid, label, feedback, reason, source);
+      form.append(exercise);
+    }
     if (unit.ref === "9.3") {
       const exercise = details("برای این کار، پاداش متغیر مناسب است؟");
       exercise.id = "trost-task-certainty";
@@ -1141,6 +1186,7 @@ function renderBook(data) {
           ...(record.ref === "11.2" && (values.premortemDecision || values.premortemEvidence) ? ["پیش‌مرگ طرح پیش از اجرا", values.premortemDecision || "هنوز تصمیم ثبت نشده", "نقد، شاهد و پیگیری", values.premortemEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "11.1" && values.hrDecisionOwner ? ["مرجع تصمیم در سازمان‌دهی HR", values.hrDecisionOwner, ""] : []),
           ...(record.ref === "11.1" && (values.employerBrandGovernance || values.employerBrandEvidence) ? ["اختیار و یکپارچگی برند کارفرمایی", values.employerBrandGovernance || "انتخاب نشده", "شاهد و آزمون", values.employerBrandEvidence || "ثبت نشده", ""] : []),
+          ...(record.ref === "4.5" && (values.handoffDiagnosis || values.handoffEvidence) ? ["تقسیم کار یا وابستگی متقابل", values.handoffDiagnosis || "انتخاب نشده", "نمونهٔ تحویل و شاهد", values.handoffEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "9.3" && (values.taskCertaintyPay || values.taskCertaintyEvidence) ? ["قطعیت کار و انتخاب پاداش", values.taskCertaintyPay || "انتخاب نشده", "دلیل، شاهد، مسئول و موعد", values.taskCertaintyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
           ...(record.ref === "13.2" && values.transformationEntry ? ["نقطهٔ شروع تغییر", values.transformationEntry, ""] : []),
