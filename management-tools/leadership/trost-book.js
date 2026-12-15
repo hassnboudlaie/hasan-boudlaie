@@ -982,6 +982,52 @@ function renderBook(data) {
         node("p", "مبنا: بخش ۱۱٫۳ کتاب تروست، ص. ۳۲۵ و شکل ۱۱٫۹، ص. ۳۲۷ چاپی. مثال، گزینه‌ها و کاربرگ طراحی HB هستند؛ این تمرین برای خرید سامانه توصیهٔ قطعی نمی‌دهد."));
       form.append(fit);
     }
+    if (unit.ref === "9.3") {
+      const exercise = details("برای این کار، پاداش متغیر مناسب است؟");
+      exercise.id = "trost-task-certainty";
+      const grid = node("ul", "", "tr-book-diagram");
+      grid.setAttribute("aria-label", "دو محور قطعیت نتیجه و روش، به همراه دامنهٔ کار");
+      for (const [title, body] of [
+        ["نتیجه چقدر روشن است؟", "آیا قبل از شروع می‌دانیم خروجی قابل قبول چیست و می‌توانیم کیفیت آن را مستقل بسنجیم؟"],
+        ["روش کار چقدر معلوم است؟", "آیا مسیر انجام کار آزموده و تکرارپذیر است یا تیم باید راه‌حل را کشف کند؟"],
+        ["دامنهٔ کار چیست؟", "یک کار کوچک و تکرارشونده را با یک پروژهٔ کامل یکی نگیرید. اگر خروجی جمعی است، سهم فرد را از روی تعداد کارها حدس نزنید."]
+      ]) {
+        const card = node("li");
+        card.append(node("strong", title), node("p", body));
+        grid.append(card);
+      }
+      const gate = node("label", "با شواهد فعلی، چه تصمیمی می‌گیرید؟");
+      const select = node("select");
+      select.name = "taskCertaintyPay";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      const paths = [
+        ["", "اول نتیجه، روش و دامنهٔ همین کار را مشخص کنید."],
+        ["آزمایش محدود پاداش برای کار استاندارد", "این مسیر برای تعویض استاندارد قابل بررسی است؛ کنار تعداد، نرخ دوباره‌کاری را بسنجید و قبل از آزمایش شرط توقف را بنویسید."],
+        ["حقوق پایهٔ رقابتی و بدون پاداش حجمی", "در عیب‌یابی تازه، تعداد پروندهٔ بسته‌شده مشارکت و کیفیت تشخیص را به‌تنهایی نشان نمی‌دهد. نتیجهٔ تیم را جدا مرور کنید."],
+        ["طراحی جدا برای کار استاندارد و پروژه", "تا پایان پایلوت مرز کارهای مشمول را روشن کنید؛ معیار کار تکراری را به کل پروژه تعمیم ندهید."],
+        ["شاهد کافی نداریم؛ فعلاً تصمیم نمی‌گیریم", "مشخص کنید چه شاهدی کم است: کیفیت، قطعیت روش یا سهم افراد؟ مسئول و زمان بررسی را بنویسید."]
+      ];
+      for (const [value] of paths) select.add(new Option(value || "انتخاب نشده", value));
+      select.value = current.taskCertaintyPay || "";
+      gate.append(select);
+      const feedback = node("p", "", "tr-work-status");
+      feedback.setAttribute("role", "status");
+      const update = () => { feedback.textContent = paths.find(([value]) => value === select.value)?.[1] || paths[0][1]; };
+      select.addEventListener("change", update);
+      update();
+      const reason = node("label", "دلیل، شاهد، مسئول و موعد بازبینی");
+      const note = node("textarea");
+      note.name = "taskCertaintyEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.taskCertaintyEvidence || "";
+      note.placeholder = "مثلاً سرپرست تعمیرگاه تا پایان پایلوت دو هفته‌ای نرخ دوباره‌کاری تعویض قطعه را با دورهٔ مشابه مقایسه کند.";
+      reason.append(note);
+      const source = node("p", "مبنا: بخش ۹٫۳ کتاب و اسلاید ۲۱۴ تروست. نمودار و مثال بازنمایی آموزشی HB هستند، نه فرمول تعیین مزد. ");
+      source.append(sourceLink("دیدن اسلاید ۲۱۴ در PDF اصلی", originalSlides + "#page=214"));
+      exercise.append(node("p", "مثال فرضی HB: در تعمیرگاه ناوگان، تعویض قطعه با روش مشخص تکرار می‌شود؛ اما شناسایی علت یک خرابی تازه به آزمون چند فرض و همکاری چند نفر نیاز دارد. مدیر پیشنهاد داده برای هر پروندهٔ بسته‌شده یک پاداش یکسان بدهند."), grid, gate, feedback, reason, source);
+      form.append(exercise);
+    }
     if (unit.ref === "10.2") {
       const field = node("label", "روش شنیدن متناسب با تصمیم");
       const select = node("select");
@@ -1095,6 +1141,7 @@ function renderBook(data) {
           ...(record.ref === "11.2" && (values.premortemDecision || values.premortemEvidence) ? ["پیش‌مرگ طرح پیش از اجرا", values.premortemDecision || "هنوز تصمیم ثبت نشده", "نقد، شاهد و پیگیری", values.premortemEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "11.1" && values.hrDecisionOwner ? ["مرجع تصمیم در سازمان‌دهی HR", values.hrDecisionOwner, ""] : []),
           ...(record.ref === "11.1" && (values.employerBrandGovernance || values.employerBrandEvidence) ? ["اختیار و یکپارچگی برند کارفرمایی", values.employerBrandGovernance || "انتخاب نشده", "شاهد و آزمون", values.employerBrandEvidence || "ثبت نشده", ""] : []),
+          ...(record.ref === "9.3" && (values.taskCertaintyPay || values.taskCertaintyEvidence) ? ["قطعیت کار و انتخاب پاداش", values.taskCertaintyPay || "انتخاب نشده", "دلیل، شاهد، مسئول و موعد", values.taskCertaintyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
           ...(record.ref === "13.2" && values.transformationEntry ? ["نقطهٔ شروع تغییر", values.transformationEntry, ""] : []),
           ...(record.ref === "12.1" && (values.changeSphereChoice || values.changeSphereEvidence) ? ["مسیر تغییر و گذار", values.changeSphereChoice || "انتخاب نشده", "شاهد تغییر اختیار و پیگیری", values.changeSphereEvidence || "ثبت نشده", ""] : []),
