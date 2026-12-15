@@ -174,7 +174,20 @@ function renderIndicators() {
     details.append(summary, body);
     return details;
   }));
-  if (!items.length) byId('indicator-list').append(element('p', 'notice', 'شاخصی با این فیلتر پیدا نشد.'));
+  if (!items.length) {
+    const empty = element('div', 'notice');
+    const reset = element('button', 'text-button', 'نمایش همهٔ شاخص‌ها');
+    reset.type = 'button';
+    reset.id = 'reset-indicator-filters';
+    reset.addEventListener('click', () => {
+      byId('mission').value = byId('dimension').value = 'all';
+      byId('indicator-search').value = '';
+      renderIndicators();
+      byId('indicator-search').focus();
+    });
+    empty.append(element('p', '', 'شاخصی با این جست‌وجو و فیلترها پیدا نشد.'), reset);
+    byId('indicator-list').append(empty);
+  }
 }
 
 function renderRoadmap() {
