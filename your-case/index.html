@@ -145,8 +145,10 @@ document.addEventListener("DOMContentLoaded",()=>{
    by("hb-saved-msg").textContent="وضعیت روی همین دستگاه ثبت شد.";show();
  };
  by("hb-saved-review").onclick=()=>{const x=read();if(!x)return;
-   if(x.plan){
-     const route=savedRoute(x);
+   // A saved, unbranched template is already enough to review the plan.
+   // Do not run the form again, or replace a new draft.
+   const route=x.plan?savedRoute(x):!Object.hasOwn(branches,x.task)?getTask(x.task):null;
+   if(route){
      by("hb-saved-action").textContent=route.action;by("hb-saved-metric").textContent=route.metric;
      by("hb-saved-plan").hidden=false;by("hb-saved-plan-title").focus();return;
    }
