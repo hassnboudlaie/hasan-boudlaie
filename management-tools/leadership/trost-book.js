@@ -982,6 +982,51 @@ function renderBook(data) {
         node("p", "مبنا: بخش ۱۱٫۳ کتاب تروست، ص. ۳۲۵ و شکل ۱۱٫۹، ص. ۳۲۷ چاپی. مثال، گزینه‌ها و کاربرگ طراحی HB هستند؛ این تمرین برای خرید سامانه توصیهٔ قطعی نمی‌دهد."));
       form.append(fit);
     }
+    if (unit.ref === "4.3") {
+      const exercise = details("چه زمانی از برنامه به آزمایش کوتاه برویم؟");
+      exercise.id = "trost-task-cycle";
+      const grid = node("ul", "", "tr-book-diagram");
+      grid.setAttribute("aria-label", "بازنمایی تألیفی از چرخه‌های کار");
+      for (const [title, body] of [
+        ["چرخهٔ بلند", "خروجی و مسیر کار روشن است؛ برنامهٔ اجرا را پیش از شروع مشخص کنید و نتیجه را در موعد توافق‌شده بسنجید."],
+        ["چرخهٔ کوتاه", "یک فرض را انتخاب کنید، در مقیاس محدود بیازمایید، از کاربر بازخورد بگیرید و بعد دربارهٔ دور بعد تصمیم بگیرید."]
+      ]) {
+        const card = node("li");
+        card.append(node("strong", title), node("p", body));
+        grid.append(card);
+      }
+      const gate = node("label", "با این شواهد، کدام روش را انتخاب می‌کنید؟");
+      const select = node("select");
+      select.name = "cycleApproach";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      const paths = [
+        ["", "ببینید کدام بخش کار معلوم است و کدام فرض را می‌شود پیش از تعمیم آزمود."],
+        ["چرخهٔ بلند برای کار تثبیت‌شده", "اگر نیاز و مسیر اجرا قبلاً تأیید شده‌اند، مسئول عملیات ترتیب، کنترل کیفیت و موعد اجرای روال را مشخص کند. این انتخاب برای بخش ناشناخته کافی نیست."],
+        ["چرخهٔ کوتاه برای بخش نامطمئن", "مسئول جذب یک نسخهٔ پرسش‌نامه را با یک گروه کوچک بیازماید. فهم پرسش‌ها و زمان تکمیل را ثبت کند؛ سپس دربارهٔ اصلاح یا دور بعد تصمیم بگیرد."],
+        ["طرح کلی ثابت، اجرای آزمایشی کوتاه", "هدف پروژه و محدودیت‌ها ثابت بمانند. پرسش‌های جدید را در یک شعبه امتحان کنید و فقط با شاهد قابل مقایسه دربارهٔ گسترش تصمیم بگیرید."],
+        ["شاهد کافی نداریم", "یک اجرای واقعیِ روال موجود را مشاهده کنید و از دریافت‌کننده بپرسید چه چیزی مانع اقدام است؛ تا آن موقع طول چرخه را قطعی نکنید."]
+      ];
+      for (const [value] of paths) select.add(new Option(value || "انتخاب نشده", value));
+      select.value = current.cycleApproach || "";
+      gate.append(select);
+      const feedback = node("p", "", "tr-work-status");
+      feedback.setAttribute("role", "status");
+      const refresh = () => { feedback.textContent = paths.find(([value]) => value === select.value)?.[1] || paths[0][1]; };
+      select.addEventListener("change", refresh);
+      refresh();
+      const reason = node("label", "فرض یا شاهد، مسئول، زمان بازبینی و شرط ادامه");
+      const note = node("textarea");
+      note.name = "cycleEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.cycleEvidence || "";
+      note.placeholder = "مثلاً تا پنج‌شنبه مسئول جذب با سه کاربر فرضی بررسی کند هر پرسش چقدر قابل فهم است؛ اگر سؤال کلیدی مبهم ماند، قبل از تعمیم بازنویسی شود.";
+      reason.append(note);
+      const source = node("p", "مبنا: بخش ۴٫۳ تروست، شکل ۴٫۱۰، ص. ۶۸ چاپی. نمودار ساده‌شده، مثال و تصمیم‌ها طراحی آموزشی HB هستند. ");
+      source.append(sourceLink("دیدن اسلاید ۳۴ تروست", originalSlides + "#page=34"));
+      exercise.append(node("p", "مثال فرضی HB: پذیرش مدارک استخدام در شعب طبق روال تثبیت‌شده انجام می‌شود، اما پرسش‌نامهٔ جدید غربال اولیه هنوز با کاربران امتحان نشده است. برای هر بخش چگونه برنامه می‌ریزید؟"), grid, gate, feedback, reason, source);
+      form.append(exercise);
+    }
     if (unit.ref === "4.5") {
       const exercise = details("مشکل از یک مرحله است یا از همکاری بین تیم‌ها؟");
       exercise.id = "trost-task-handoff";
@@ -1186,6 +1231,7 @@ function renderBook(data) {
           ...(record.ref === "11.2" && (values.premortemDecision || values.premortemEvidence) ? ["پیش‌مرگ طرح پیش از اجرا", values.premortemDecision || "هنوز تصمیم ثبت نشده", "نقد، شاهد و پیگیری", values.premortemEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "11.1" && values.hrDecisionOwner ? ["مرجع تصمیم در سازمان‌دهی HR", values.hrDecisionOwner, ""] : []),
           ...(record.ref === "11.1" && (values.employerBrandGovernance || values.employerBrandEvidence) ? ["اختیار و یکپارچگی برند کارفرمایی", values.employerBrandGovernance || "انتخاب نشده", "شاهد و آزمون", values.employerBrandEvidence || "ثبت نشده", ""] : []),
+          ...(record.ref === "4.3" && (values.cycleApproach || values.cycleEvidence) ? ["چرخهٔ فکر و اقدام", values.cycleApproach || "انتخاب نشده", "شاهد و شرط ادامه", values.cycleEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "4.5" && (values.handoffDiagnosis || values.handoffEvidence) ? ["تقسیم کار یا وابستگی متقابل", values.handoffDiagnosis || "انتخاب نشده", "نمونهٔ تحویل و شاهد", values.handoffEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "9.3" && (values.taskCertaintyPay || values.taskCertaintyEvidence) ? ["قطعیت کار و انتخاب پاداش", values.taskCertaintyPay || "انتخاب نشده", "دلیل، شاهد، مسئول و موعد", values.taskCertaintyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
