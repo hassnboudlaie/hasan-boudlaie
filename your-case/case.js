@@ -167,7 +167,7 @@ $("transcribe").addEventListener("click",async()=>{
 const quickTask=$("quick-task");
 let lastExample="";
 function syncEvidenceBranches(){
- for(const id of ["delay","waste","cash"]){
+ for(const id of ["delay","waste","cash","performance"]){
   const active=quickTask.value===id, evidence=$(id+"-evidence");
   const branch=$(id+"-branch");if(!branch||!evidence)continue;
   branch.hidden=!active;evidence.disabled=!active;
@@ -193,7 +193,7 @@ $("caseform").addEventListener("submit",e=>{
   msg("message","برای ساخت پاسخ، مسئله را در یک جمله یا با دو فیلد «نتیجهٔ مطلوب» و «شاهد فعلی» توضیح دهید. برای ورودی صوتی، نخست متن را آماده و مرور کنید.");$("problem").focus();return;
  }
  msg("message","");
- const picked=choose(clean("topic"),[problem,goal,proof].join(" "));const preset=window.HB_QUICK_TASKS?.get(quickTask?.value);const selected=preset&&preset.topic===picked.key?preset:null;const delay=selected&&quickTask.value==="delay"?window.HB_QUICK_TASKS.delayFor?.($("delay-evidence").value):null;const waste=selected&&quickTask.value==="waste"?window.HB_QUICK_TASKS.wasteFor?.($("waste-evidence").value):null;const cash=selected&&quickTask.value==="cash"?window.HB_QUICK_TASKS.cashFor?.($("cash-evidence")?.value):null;const evidenceRoute=delay||waste||cash;const route=evidenceRoute?{...selected,...evidenceRoute}:selected;const [name,,baseTheory,baseAction,baseExercise,baseHref,baseKit]=blueprints[picked.key];const [theory,action,exercise,href,kit]=route?[route.lens,route.action,route.metric,route.href,route.kit]:[baseTheory,baseAction,baseExercise,baseHref,baseKit];
+ const picked=choose(clean("topic"),[problem,goal,proof].join(" "));const preset=window.HB_QUICK_TASKS?.get(quickTask?.value);const selected=preset&&preset.topic===picked.key?preset:null;const delay=selected&&quickTask.value==="delay"?window.HB_QUICK_TASKS.delayFor?.($("delay-evidence").value):null;const waste=selected&&quickTask.value==="waste"?window.HB_QUICK_TASKS.wasteFor?.($("waste-evidence").value):null;const cash=selected&&quickTask.value==="cash"?window.HB_QUICK_TASKS.cashFor?.($("cash-evidence")?.value):null;const performance=selected&&quickTask.value==="performance"?window.HB_QUICK_TASKS.performanceFor?.($("performance-evidence")?.value):null;const evidenceRoute=delay||waste||cash||performance;const route=evidenceRoute?{...selected,...evidenceRoute}:selected;const [name,,baseTheory,baseAction,baseExercise,baseHref,baseKit]=blueprints[picked.key];const [theory,action,exercise,href,kit]=route?[route.lens,route.action,route.metric,route.href,route.kit]:[baseTheory,baseAction,baseExercise,baseHref,baseKit];
  const whole=clean("depth")==="whole";
  const decision=clean("decision");
  const relevantModule=!evidenceRoute&&module&&picked.key===book.topic?module:null;

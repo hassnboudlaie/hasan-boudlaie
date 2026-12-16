@@ -173,8 +173,36 @@ const cashRoutes={
   metric:"اولین روزِ ماندهٔ منفی و بزرگ‌ترین اختلاف پیش‌بینی با گردش واقعی را در بازبینی هفته ثبت کنید. اگر تاریخ‌ها یا مبالغ مهم نامعلوم‌اند، هنوز برای نتیجه‌گیری زود است."
  }
 };
+// Educational application of the capacity/opportunity distinction: https://doi.org/10.5465/AMR.1982.4285240
+const performanceRoutes={
+ "skill": {
+  "label": "خطا در اجرای یک گام با وجود ابزار و دستور روشن",
+  "lens": "کمبود مهارت در همان گام یک فرضیه است، نه حکم دربارهٔ فرد.",
+  "action": "سرپرست تا فردا همان گام را با یک نمونهٔ واقعی نشان دهد؛ فرد یک بار با راهنما و بعد با یک نمونهٔ هم‌سطح بدون کمک تمرین کند.",
+  "metric": "تا پایان هفته نسبت کارهای درست بدون کمک به کل نمونه‌های مشابه را پیش و پس از تمرین مقایسه کنید؛ اگر نمونه‌ها قابل‌مقایسه نیستند، نتیجه را قطعی ندانید."
+ },
+ "blocked": {
+  "label": "مانع ابزار، دسترسی یا تأیید",
+  "lens": "ابتدا امکان انجام کار را بسنجید؛ آموزش جای دسترسی یا اختیار را نمی‌گیرد.",
+  "action": "سرپرست تا فردا یک مانع ثبت‌شده را به مسئول همان دسترسی یا تأیید ارجاع دهد و مسیر مجاز انجام کار را روشن کند؛ همان وظیفه را دوباره مقایسه کنید.",
+  "metric": "زمان انتظار برای همان مانع را قبل و بعد در کارهای مشابه بسنجید؛ زمان انجام خود کار را جدا نگه دارید."
+ },
+ "priority": {
+  "label": "تعارض اولویت دو کار هم‌زمان",
+  "lens": "وقتی دو درخواست هم‌زمان‌اند، تأخیر لزوماً علامت کم‌کاری یا فقدان مهارت نیست.",
+  "action": "مدیر درخواست‌کننده همین امروز با فرد ترتیب دو کار و موعد هر دو را مشخص کند؛ اگر کار تازه فوری شود، صریح بگوید کدام موعد جابه‌جا می‌شود.",
+  "metric": "تا پایان هفته، تأخیر کار اول و اثر بر موعد کار دوم را با موارد مشابه قبلی مقایسه کنید."
+ },
+ "unknown": {
+  "label": "شاهد ناکافی یا چند مانع هم‌زمان",
+  "lens": "الگوی توانایی، انگیزه و فرصت برای ساخت فرضیه است؛ از روی افت عملکرد به فرد برچسب نزنید.",
+  "action": "سرپرست تا پایان هفته سه نمونهٔ بی‌نام از یک وظیفه ثبت کند: انتظار چه بود، چه ابزار یا زمانی در دسترس بود و واقعاً چه شد. پیش از تغییر سیاست یا آموزش اجباری، یک مانع را برای آزمون انتخاب کند.",
+  "metric": "در بازبینی بررسی کنید برای چند نمونه، انتظار و شرایط و نتیجه هر سه ثبت شده‌اند و آیا مانع مشترکی دیده می‌شود؛ این سنجهٔ کیفیت شواهد است، نه بهبود عملکرد."
+ }
+};
+const performanceFor=id=>Object.hasOwn(performanceRoutes,id)?performanceRoutes[id]:performanceRoutes.unknown;
 const cashFor=id=>Object.hasOwn(cashRoutes,id)?cashRoutes[id]:cashRoutes.unknown;
 const get=id=>Object.hasOwn(tasks,id)?tasks[id]:null;
 const delayFor=id=>Object.hasOwn(delayRoutes,id)?delayRoutes[id]:delayRoutes.unknown;
 const wasteFor=id=>Object.hasOwn(wasteRoutes,id)?wasteRoutes[id]:wasteRoutes.unknown;
-const api={tasks,get,delayFor,wasteFor,cashFor};if(typeof module==='object'&&module.exports)module.exports=api;else root.HB_QUICK_TASKS=api;})(typeof window==='object'?window:globalThis);
+const api={tasks,get,delayFor,wasteFor,cashFor,performanceFor};if(typeof module==='object'&&module.exports)module.exports=api;else root.HB_QUICK_TASKS=api;})(typeof window==='object'?window:globalThis);
