@@ -1073,6 +1073,41 @@ function renderBook(data) {
       exercise.append(node("p", "مثال فرضی HB: در انتقال سامانهٔ داخلی شرکت، مدیر سقف هزینه و موعد تحویل را می‌داند؛ تیم اجرا خطای تازهٔ انتقال داده را دیده و می‌تواند دو روش را آزمایش کند. مدیر می‌خواهد روش فنی را خودش انتخاب کند. شما چه تقسیم اختیاری پیشنهاد می‌کنید؟"), grid, gate, feedback, reason, source);
       form.append(exercise);
     }
+    if (unit.ref === "4.4") {
+      const exercise = details("ساعت، محل یا شیوهٔ تقسیم کار: کدام را منعطف کنیم؟");
+      exercise.id = "trost-self-regulation";
+      const choice = node("label", "اول کدام اختیار را در مقیاس کوچک آزمایش می‌کنید؟");
+      const select = node("select");
+      select.name = "autonomyTrial";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      const paths = [
+        ["", "مسئله را از نوع اختیار جدا کنید: این سه اختیار الزاماً با هم تغییر نمی‌کنند."],
+        ["ساعت شروع منعطف با پوشش مشترک", "اگر مشکل تداخل ساعت شروع است، تیم برای دو هفته نوبت پاسخ‌گویی را خودش بچیند. دقیقه‌های بدون پوشش و زمان پاسخ را مقایسه کنید."],
+        ["محل انجام کار برای مراحل قابل‌انتقال", "اگر رفت‌وآمد مانع است، فقط گام‌های قابل انجام خارج از محل را جدا کنید. تحویل به گام حضوری و دسترسی لازم را همان هفته بسنجید."],
+        ["تیم ترتیب کار و تقسیم پرونده‌ها را تعیین کند", "اگر گلوگاه انتظار برای تأیید تقسیم کار است، اختیار همان تصمیم را به تیم بدهید. زمان انتظار و پرونده‌های برگشتی را بسنجید؛ زمان و محل کار لزوماً تغییر نکند."],
+        ["شاهد کافی نداریم؛ فعلاً قاعده را عوض نکنیم", "مسئول عملیات سه پروندهٔ دیرکرد را تا پایان هفته ردیابی کند: مشکل زمان، محل یا انتظار برای تصمیم بوده؟ سپس یک اختیار محدود را انتخاب کنید."]
+      ];
+      for (const [value] of paths) select.add(new Option(value || "انتخاب نشده", value));
+      select.value = current.autonomyTrial || "";
+      choice.append(select);
+      const feedback = node("p", "", "tr-work-status");
+      feedback.setAttribute("role", "status");
+      const refresh = () => { feedback.textContent = paths.find(([value]) => value === select.value)?.[1] || paths[0][1]; };
+      select.addEventListener("change", refresh);
+      refresh();
+      const reason = node("label", "شاهد، اختیار پیشنهادی، مسئول و معیار بازبینی");
+      const note = node("textarea");
+      note.name = "autonomyEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.autonomyEvidence || "";
+      note.placeholder = "مثلاً سرپرست تا دو هفته زمان انتظار برای تقسیم پرونده و تعداد پرونده‌های برگشتی را با هفتهٔ قبل مقایسه کند.";
+      reason.append(note);
+      const source = node("p", "مبنا: اسلاید ۳۷ تروست، سه بُعد خودمختاری و خودتنظیمی؛ سناریو، مرزها و سنجه‌ها طراحی آموزشی HB هستند. ");
+      source.append(sourceLink("دیدن اسلاید ۳۷ تروست", originalSlides + "#page=37"));
+      exercise.append(node("p", "مثال فرضی HB: تیم خدمات برای پاسخ‌گویی ۹ تا ۱۵ تعهد دارد. بخشی از بررسی پرونده از راه دور شدنی است، اما چند پرونده تا تأیید تقسیم کار معطل مانده‌اند. لازم نیست با تغییر یک اختیار، همهٔ قواعد را تغییر دهید."), choice, feedback, reason, source);
+      form.append(exercise);
+    }
     if (unit.ref === "4.5") {
       const exercise = details("مشکل از یک مرحله است یا از همکاری بین تیم‌ها؟");
       exercise.id = "trost-task-handoff";
@@ -1279,6 +1314,7 @@ function renderBook(data) {
           ...(record.ref === "11.1" && (values.employerBrandGovernance || values.employerBrandEvidence) ? ["اختیار و یکپارچگی برند کارفرمایی", values.employerBrandGovernance || "انتخاب نشده", "شاهد و آزمون", values.employerBrandEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "4.3" && (values.cycleApproach || values.cycleEvidence) ? ["چرخهٔ فکر و اقدام", values.cycleApproach || "انتخاب نشده", "شاهد و شرط ادامه", values.cycleEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "4.4" && (values.expertiseLocation || values.expertiseEvidence) ? ["جایگاه تخصص و اختیار تصمیم", values.expertiseLocation || "انتخاب نشده", "شاهد تخصص، حد اختیار و بازبینی", values.expertiseEvidence || "ثبت نشده", ""] : []),
+          ...(record.ref === "4.4" && (values.autonomyTrial || values.autonomyEvidence) ? ["آزمون خودمختاری تیم", values.autonomyTrial || "انتخاب نشده", "شاهد، مسئول و بازبینی", values.autonomyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "4.5" && (values.handoffDiagnosis || values.handoffEvidence) ? ["تقسیم کار یا وابستگی متقابل", values.handoffDiagnosis || "انتخاب نشده", "نمونهٔ تحویل و شاهد", values.handoffEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "9.3" && (values.taskCertaintyPay || values.taskCertaintyEvidence) ? ["قطعیت کار و انتخاب پاداش", values.taskCertaintyPay || "انتخاب نشده", "دلیل، شاهد، مسئول و موعد", values.taskCertaintyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
