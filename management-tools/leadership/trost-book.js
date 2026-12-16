@@ -1027,6 +1027,52 @@ function renderBook(data) {
       exercise.append(node("p", "مثال فرضی HB: پذیرش مدارک استخدام در شعب طبق روال تثبیت‌شده انجام می‌شود، اما پرسش‌نامهٔ جدید غربال اولیه هنوز با کاربران امتحان نشده است. برای هر بخش چگونه برنامه می‌ریزید؟"), grid, gate, feedback, reason, source);
       form.append(exercise);
     }
+    if (unit.ref === "4.4") {
+      const exercise = details("وقتی مدیر و متخصص نظر متفاوتی دارند، چه کسی تصمیم بگیرد؟");
+      exercise.id = "trost-expertise-location";
+      const grid = node("ul", "", "tr-book-diagram");
+      grid.setAttribute("aria-label", "سه وضعیت جایگاه دانش تخصصی");
+      for (const [title, body] of [
+        ["تخصص نزد مدیر", "مدیر دانش مستقیم برای سنجش گزینه‌ها دارد؛ تیم همچنان باید بتواند شواهد مخالف ارائه کند."],
+        ["دید کلی نزد مدیر، تخصص عمیق نزد تیم", "مدیر محدودیت‌های کل پروژه را روشن می‌کند و متخصصان شواهد و گزینه‌های فنی را بررسی می‌کنند."],
+        ["تخصص میان همتایان", "یکی از متخصصان می‌تواند موقتاً هماهنگ کند؛ مسئولیت و اختیار تصمیم باید روشن بماند."]
+      ]) {
+        const card = node("li");
+        card.append(node("strong", title), node("p", body));
+        grid.append(card);
+      }
+      const gate = node("label", "در این تصمیم، دانش لازم کجاست و اختیار را چطور تقسیم می‌کنید؟");
+      const select = node("select");
+      select.name = "expertiseLocation";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      const paths = [
+        ["", "تخصص لازم برای انتخاب را از اختیار تأیید هزینه یا پذیرش ریسک جدا کنید."],
+        ["مدیر تصمیم فنی را بگیرد", "اگر مدیر خودش داده و تخصص تازهٔ لازم را دارد، تصمیم مستقیم قابل بررسی است. در این مثال، تغییر اخیر را تیم دیده؛ ابتدا شواهد آن‌ها را بخواهید."],
+        ["تیم گزینهٔ فنی را انتخاب کند؛ مدیر حدود هزینه را تعیین کند", "تیم دو روش را در محیط آزمایشی مقایسه کند. مدیر سقف هزینه و شرایط ارجاع را تعیین کند؛ عبور از سقف یا تغییر تعهد مشتری نیازمند تصمیم جداست."],
+        ["یک متخصص موقتاً هماهنگ‌کننده باشد", "وقتی تخصص میان همتایان است، فردی برای این تصمیم هماهنگ کند. دورهٔ مأموریت، افراد لازم برای مشورت و صاحب تصمیم نهایی را مشخص کنید."],
+        ["فعلاً محل تخصص روشن نیست", "یک نمونه از خطا و تغییر اخیر را کنار هم بگذارید و مشخص کنید چه کسی می‌تواند علت را با داده نشان دهد. تا آن زمان اختیار دائمی جابه‌جا نشود."]
+      ];
+      for (const [value] of paths) select.add(new Option(value || "انتخاب نشده", value));
+      select.value = current.expertiseLocation || "";
+      gate.append(select);
+      const feedback = node("p", "", "tr-work-status");
+      feedback.setAttribute("role", "status");
+      const refresh = () => { feedback.textContent = paths.find(([value]) => value === select.value)?.[1] || paths[0][1]; };
+      select.addEventListener("change", refresh);
+      refresh();
+      const reason = node("label", "شاهد تخصص، صاحب تصمیم، حد اختیار و موعد بازبینی");
+      const note = node("textarea");
+      note.name = "expertiseEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.expertiseEvidence || "";
+      note.placeholder = "مثلاً تیم اجرا تا پنج‌شنبه دو روش را با دادهٔ آزمایشی مقایسه کند؛ هزینهٔ بیشتر از سقف مصوب دوباره به مدیر ارجاع شود.";
+      reason.append(note);
+      const source = node("p", "مبنا: اسلاید ۳۵ تروست دربارهٔ نسبت دانش مدیر و کارکنان، در کنار بحث نقش رهبری در بخش ۴٫۴. مثال و توصیه‌های اجرایی طراحی آموزشی HB هستند. ");
+      source.append(sourceLink("دیدن اسلاید ۳۵ تروست", originalSlides + "#page=35"));
+      exercise.append(node("p", "مثال فرضی HB: در انتقال سامانهٔ داخلی شرکت، مدیر سقف هزینه و موعد تحویل را می‌داند؛ تیم اجرا خطای تازهٔ انتقال داده را دیده و می‌تواند دو روش را آزمایش کند. مدیر می‌خواهد روش فنی را خودش انتخاب کند. شما چه تقسیم اختیاری پیشنهاد می‌کنید؟"), grid, gate, feedback, reason, source);
+      form.append(exercise);
+    }
     if (unit.ref === "4.5") {
       const exercise = details("مشکل از یک مرحله است یا از همکاری بین تیم‌ها؟");
       exercise.id = "trost-task-handoff";
@@ -1232,6 +1278,7 @@ function renderBook(data) {
           ...(record.ref === "11.1" && values.hrDecisionOwner ? ["مرجع تصمیم در سازمان‌دهی HR", values.hrDecisionOwner, ""] : []),
           ...(record.ref === "11.1" && (values.employerBrandGovernance || values.employerBrandEvidence) ? ["اختیار و یکپارچگی برند کارفرمایی", values.employerBrandGovernance || "انتخاب نشده", "شاهد و آزمون", values.employerBrandEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "4.3" && (values.cycleApproach || values.cycleEvidence) ? ["چرخهٔ فکر و اقدام", values.cycleApproach || "انتخاب نشده", "شاهد و شرط ادامه", values.cycleEvidence || "ثبت نشده", ""] : []),
+          ...(record.ref === "4.4" && (values.expertiseLocation || values.expertiseEvidence) ? ["جایگاه تخصص و اختیار تصمیم", values.expertiseLocation || "انتخاب نشده", "شاهد تخصص، حد اختیار و بازبینی", values.expertiseEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "4.5" && (values.handoffDiagnosis || values.handoffEvidence) ? ["تقسیم کار یا وابستگی متقابل", values.handoffDiagnosis || "انتخاب نشده", "نمونهٔ تحویل و شاهد", values.handoffEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "9.3" && (values.taskCertaintyPay || values.taskCertaintyEvidence) ? ["قطعیت کار و انتخاب پاداش", values.taskCertaintyPay || "انتخاب نشده", "دلیل، شاهد، مسئول و موعد", values.taskCertaintyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
