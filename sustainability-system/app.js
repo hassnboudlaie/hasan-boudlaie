@@ -306,10 +306,17 @@ if (indicatorRoutes.has(initialRoute) || Object.hasOwn(sections, initialRoute)) 
   else window.addEventListener('load', settleInitialFragment, { once: true });
 }
 
+// Blank central values are missing, not measured zero.
+function centralNumber(raw) {
+  if (typeof raw !== 'number' && (typeof raw !== 'string' || raw.trim() === '')) return null;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : null;
+}
+
 window.addEventListener('hb-sus-central-values',event=>{
  const d=event.detail;if(!d||!Array.isArray(d.periods)||!Array.isArray(d.values))return;
  periods.splice(0,periods.length,...d.periods.map(p=>({id:p.id,label:p.label})));
- for(const i of indicators){i.values=periods.map(p=>{const r=d.values.find(v=>v.period_id===p.id&&v.indicator_id===i.id);return r?Number(r.value):null});const first=d.values.find(v=>v.indicator_id===i.id);i.weak=first?Number(first.weak):undefined;i.target=first?Number(first.target):undefined;}
+ for(const i of indicators){i.values=periods.map(p=>{const r=d.values.find(v=>v.period_id===p.id&&v.indicator_id===i.id);return centralNumber(r?.value)});const first=d.values.find(v=>v.indicator_id===i.id);i.weak=centralNumber(first?.weak);i.target=centralNumber(first?.target);}
  allScores=periods.map((_,index)=>calculateIndex(indicators,index));
  periodIndex=periods.length-1;
  periodSelect.replaceChildren(...periods.map(p=>{const o=element('option','',p.label);o.value=p.id;return o}));
