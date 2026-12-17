@@ -97,7 +97,7 @@ async function portfolio(studentId: string, instructor: boolean) {
     const entry = entryBySession.get(session);
     if (entry) return { session, status: "started_no_submission", started_at: entry.started_at };
     let status = "not_ready";
-    if (questionsBySession.get(session) === (session===3?30:10)) {
+    if (questionsBySession.get(session) === (({3:30,4:35,5:35} as Record<number,number>)[session]||10)) {
       status = !window ? "unscheduled" : now < Date.parse(window.opens_at) ? "upcoming"
         : now >= Date.parse(window.closes_at) ? "missed" : "open";
     }
