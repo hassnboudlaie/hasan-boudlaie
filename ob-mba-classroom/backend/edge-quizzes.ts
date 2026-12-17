@@ -27,7 +27,7 @@ async function windowFor(session:number){
 }
 const publicQuestions=(q:any[])=>q.map(x=>({no:x.question_no,text:x.prompt,options:x.options}));
 const grade=(q:any[],answers:number[])=>q.reduce((n,x,i)=>n+(Number(x.correct_index)===answers[i]?1:0),0);
-const expectedCount=(session:number)=>session===3?30:10;
+const expectedCount=(session:number)=>({3:30,4:35,5:35} as Record<number,number>)[session]||10;
 const singleEntry=(session:number)=>session===1||session===2;
 const reviewReleased=(closes:number)=>Number.isFinite(closes)&&closes>0&&Date.now()>=closes;
 async function entryFor(session:number,studentId:string){
