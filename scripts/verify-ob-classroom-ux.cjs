@@ -114,7 +114,7 @@ const perceptionBytes=fs.readFileSync(path.join(root,'ob-mba-classroom/materials
 assert.equal(perceptionBytes.subarray(0,2).toString(),'PK','Uploaded PowerPoint keeps original PPTX signature');
 assert.equal(require('node:crypto').createHash('sha256').update(perceptionBytes).digest('hex'),'104a394687ce3a4ed61222f0b3b58332a785847cd67c6b134d1daee9b1ba5579','Exact user-uploaded presentation remains unchanged');
 assert.ok(js.includes('دانلود PowerPoint')&&js.includes('perception-session-02.pptx')===false,'Download control derives PowerPoint type generically');
-assert.ok(js.includes('resourceLinks(x)')&&js.includes('fileName'),'PPTX download is rendered through the resource card');
+assert.ok(/resourceLinks\(x,\s*\[3,4,5\]\.includes\(Number\(s\.id\)\)\)/.test(js)&&js.includes('localDownload?fileName'),'PPTX download is rendered through the resource card');
 assert.ok(publicCourse.OB_LESSON_ENRICHMENT.sessions.every(s=>s.concepts.length>=6&&s.examples.length>=3&&s.caseStudy.questions.length>=4),'Each chapter has complete topic, examples and documented case');
 assert.ok(publicCourse.OB_LESSON_ENRICHMENT.sessions.every(s=>s.groupWork.steps.length>=5&&s.rolePlay.dialogue.length>=4),'Group exercise and role-play are fully structured');
 assert.equal(publicCourse.OB_COURSE_CONTENT.sessions.length,2,'Only Robbins sessions 1 and 2 populated');
