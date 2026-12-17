@@ -211,6 +211,16 @@ async function verifyTeachingConsole(browser,name,width,height){
   await installAnalyticsFixture(context);
   await context.addInitScript(()=>{
    localStorage.setItem("mba-ob-classroom-attendance-identity-v1",JSON.stringify({role:"teacher",token:"ob-a11y-synthetic-teacher"}));
+   // Isolate synthetic authentication on every navigation. WebKit may repeat
+   // CORS preflights on return to index.html; the local fixture must not call production.
+   const nativeFetch=window.fetch.bind(window);
+   window.fetch=(input,init={})=>{
+    const uri=typeof input==="string"?input:input?.url||"";
+    if(!/\/functions\/v1\/mba-ob-attendance$/.test(uri))return nativeFetch(input,init);
+    let args={};try{args=JSON.parse(init.body||"{}")}catch{}
+    const allowed=args.token==="ob-a11y-synthetic-teacher"&&args.action==="accessState";
+    return Promise.resolve(new Response(JSON.stringify(allowed?{ok:true,role:"teacher",approval_status:"approved"}:{ok:false,error:"unexpected_fixture_request"}),{status:allowed?200:403,headers:{"Content-Type":"application/json"}}));
+   };
   });
   await context.route("**/functions/v1/mba-ob-learning-analytics",async route=>{
    const input=JSON.parse(route.request().postData()||"{}");
