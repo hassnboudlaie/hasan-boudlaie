@@ -229,9 +229,14 @@ const terminologyPanel=sessionId=>{
 };
 const resourcePanel=s=>{
  const list=resourcesOf(s),compact=[3,4,5].includes(Number(s.id))&&ui.role==="student";
- return '<section class="card resource-panel" aria-label="منابع تکمیلی جلسه"><div class="resource-panel-head"><div>'+(compact?"":'<span class="resource-caption">Additional Resources</span>')+'<h3>منابع تکمیلی جلسه '+pf(s.id)+'</h3>'+(compact?"":'<p>منابع انتخابی مدرس، همراه با ارتباط آن‌ها با مباحث درس</p>')+'</div><span class="pill">'+list.length+' منبع</span></div>'
- +terminologyPanel(s.id)+(list.length?'<div class="resource-list">'+list.map(x=>{
- const card='<article class="resource-item"><div class="resource-item-top"><span class="resource-kind">'+esc(resourceType(x.type))+'</span>'+(x.optional?'<span class="pill">اختیاری · Optional</span>':"")+(x.duration?'<span class="resource-duration">'+esc(x.duration)+'</span>':"")+'</div>';
+ const kindOf=x=>RESOURCE_TYPES.some(([kind])=>kind===x.type)?x.type:"other";
+ const kinds=new Set(list.map(kindOf));
+ const filter=compact&&window.OB_ACCESS?.role==="student"&&list.length>=8&&kinds.size>1;
+ const filterId="ob-resource-type-"+s.id;
+ const filterControl=filter?'<div class="field"><label for="'+filterId+'">نوع منبع</label><select id="'+filterId+'" data-action="resourceTypeFilter"><option value="">همهٔ منابع</option>'+RESOURCE_TYPES.filter(([kind])=>kinds.has(kind)).map(([kind,label])=>'<option value="'+kind+'">'+esc(label)+'</option>').join("")+'</select></div>':"";
+ return '<section class="card resource-panel" aria-label="منابع تکمیلی جلسه"><div class="resource-panel-head"><div>'+(compact?"":'<span class="resource-caption">Additional Resources</span>')+'<h3>منابع تکمیلی جلسه '+pf(s.id)+'</h3>'+(compact?"":'<p>منابع انتخابی مدرس، همراه با ارتباط آن‌ها با مباحث درس</p>')+'</div><span class="pill"'+(filter?' data-resource-count role="status"':"")+'>'+(filter?list.length.toLocaleString("fa-IR"):list.length)+' منبع</span></div>'
+ +filterControl+terminologyPanel(s.id)+(list.length?'<div class="resource-list">'+list.map(x=>{
+ const card='<article class="resource-item"'+(filter?' data-resource-kind="'+kindOf(x)+'"':"")+'><div class="resource-item-top"><span class="resource-kind">'+esc(resourceType(x.type))+'</span>'+(x.optional?'<span class="pill">اختیاری · Optional</span>':"")+(x.duration?'<span class="resource-duration">'+esc(x.duration)+'</span>':"")+'</div>';
  const facts=(x.sourceEnTitle?'<p class="resource-original-title" lang="en" dir="ltr">'+esc(x.sourceEnTitle)+'</p>':"")
  +(x.author?'<p class="resource-author">'+esc(x.author)+'</p>':"")+resourceCovers(x)
  +(x.fileType?'<p class="resource-filemeta">'+esc(x.fileType)+(x.pages?' · '+esc(String(x.pages))+' صفحه':"")+(x.slides?' · '+esc(String(x.slides))+' اسلاید':"")+(x.fileSize?' · '+esc(x.fileSize):"")+'</p>':"")
@@ -563,7 +568,24 @@ function handleGuidedInput(e){
 document.addEventListener("input",handleGuidedInput);
 document.addEventListener("change",e=>{if(["radio","checkbox"].includes(e.target?.type)&&e.target.matches?.("[data-guided-key]"))handleGuidedInput(e)});
 
-document.addEventListener("change",e=>{if(e.target.matches('[data-action="presenterGo"]')){ui.slideIndex=Math.max(0,Number(e.target.value||1)-1);updatePresentation();return}if(e.target.matches('[data-action="sessionPicker"]')){ui.tab=e.target.value;render();return}if(e.target.matches('[data-action="feedbackStatus"]')){const idx=Number(e.target.dataset.index);if(state.feedback[idx]){state.feedback[idx].status=e.target.value;saved();toast("وضعیت پیشنهاد ذخیره شد.")}}});
+document.addEventListener("change",e=>{
+ if(e.target.matches('[data-action="resourceTypeFilter"]')){
+  const panel=e.target.closest(".resource-panel");
+  if(!panel)return;
+  const cards=Array.from(panel.querySelectorAll("article[data-resource-kind]"));
+  let visible=0;
+  for(const card of cards){
+   const show=!e.target.value||card.dataset.resourceKind===e.target.value;
+   card.hidden=!show;
+   // Resource cards declare display:grid, so hidden must also override author layout.
+   card.style.display=show?"":"none";
+   if(show)visible++;
+  }
+  const count=panel.querySelector("[data-resource-count]");
+  if(count)count.textContent=e.target.value?visible.toLocaleString("fa-IR")+" از "+cards.length.toLocaleString("fa-IR")+" منبع":cards.length.toLocaleString("fa-IR")+" منبع";
+  return;
+ }
+ if(e.target.matches('[data-action="presenterGo"]')){ui.slideIndex=Math.max(0,Number(e.target.value||1)-1);updatePresentation();return}if(e.target.matches('[data-action="sessionPicker"]')){ui.tab=e.target.value;render();return}if(e.target.matches('[data-action="feedbackStatus"]')){const idx=Number(e.target.dataset.index);if(state.feedback[idx]){state.feedback[idx].status=e.target.value;saved();toast("وضعیت پیشنهاد ذخیره شد.")}}});
 document.addEventListener("keydown",e=>{
  if(ui.page!=="presentation"||!document.querySelector("#presenterStage"))return;
  if(e.altKey||e.ctrlKey||e.metaKey||e.target?.closest?.("button,input,select,textarea,[contenteditable=true]"))return;
