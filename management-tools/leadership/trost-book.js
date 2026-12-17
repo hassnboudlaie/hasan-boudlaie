@@ -1188,6 +1188,50 @@ function renderBook(data) {
       exercise.append(node("p", "مثال فرضی HB: سرپرست پشتیبانی ده درخواست را تأیید و بسته اعلام کرده است. سه مشتری دوباره تماس گرفته‌اند؛ هنوز معلوم نیست همان مشکل پابرجاست یا درخواست تازه‌ای دارند. تیم قرار است معیار بستن پرونده را بازبینی کند."), choice, feedback, reason, source);
       form.append(exercise);
     }
+    if (unit.ref === "4.6") {
+      const exercise = details("وضع موجود را با وضع مطلوب اشتباه نگیرید");
+      exercise.id = "trost-current-future";
+      function addDecision(title, key, paths) {
+        const label = node("label", title);
+        const select = node("select");
+        select.name = key;
+        Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+        for (const [value] of paths) select.add(new Option(value || "انتخاب نشده", value));
+        select.value = current[key] || "";
+        const feedback = node("p", "", "tr-work-status");
+        feedback.setAttribute("role", "status");
+        const refresh = () => { feedback.textContent = paths.find(([value]) => value === select.value)?.[1] || paths[0][1]; };
+        select.addEventListener("change", refresh);
+        refresh();
+        label.append(select);
+        exercise.append(label, feedback);
+      }
+      exercise.append(node("p", "مثال فرضی HB: در شرکت سرویس تجهیزات، دستورالعمل به تیم شیفت اختیار جابه‌جایی سرویس عادی را داده؛ اما در چهار مورد از پنج نمونهٔ هفتهٔ قبل، تیم تا تأیید مدیر منتظر مانده است. هدف کاهش انتظار مشتری است. تصمیم‌های ایمنی و تعهد مالی خارج از اختیار تیم می‌مانند."));
+      addDecision("۱. در این پنج نمونه چه دیدید؟", "contextCurrent", [
+        ["", "وضع موجود را از روی رفتار مشاهده‌شده توصیف کنید، نه صرفاً روی کاغذ."],
+        ["در بیشتر نمونه‌ها تیم منتظر تأیید بوده است", "چهار از پنج، نشانه‌ای از روال همین نمونه است. علت انتظار و الگوی سایر شیفت‌ها هنوز معلوم نیست."],
+        ["تیم در عمل کاملاً مستقل است", "دستورالعمل، اختیار رسمی را نشان می‌دهد. برای استقلال عملی باید شاهدی از تصمیم بدون تأیید داشته باشید."],
+        ["علت انتظار هنوز نامشخص است", "مشاهدهٔ انتظار را ثبت کنید؛ سرپرست و تیم روشن کنند ابهام در اختیار، عادت به تأیید یا علت دیگری در کار بوده است."]
+      ]);
+      addDecision("۲. برای کاهش انتظار، چه وضع مطلوبی را می‌آزمایید؟", "contextFuture", [
+        ["", "هیچ گزینه‌ای ذاتاً بالغ‌تر نیست؛ هدف مشتری و حدود اختیار معیار انتخاب‌اند."],
+        ["اختیار محدود تیم را در سرویس عادی آزمایش کنیم", "سرپرست دو هفته تصمیم‌های عادی در محدوده را به تیم بسپارد؛ زمان انتظار و تعداد ارجاع خارج از محدوده را بازبینی کند."],
+        ["تأیید مدیر را نگه داریم، ولی زمان پاسخ را مشخص کنیم", "اگر خطر خطا بالاست این گزینه می‌تواند مناسب باشد. سرپرست زمان پاسخ را در دو هفتهٔ بعد با خط مبنا مقایسه کند."],
+        ["فعلاً هدف را پس از مشاهدهٔ نمونه‌های بیشتر تعیین کنیم", "تا پایان هفته با دو شیفت نمونهٔ تصمیم را مرور کنید و دلیل ارجاع و زمان انتظار را بنویسید. هنوز هدف عملیاتی ثبت نشده است."]
+      ]);
+      const evidence = node("label", "شاهد وضع موجود و شرط موفقیت آزمون پیشنهادی");
+      const note = node("textarea");
+      note.name = "contextEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.contextEvidence || "";
+      note.placeholder = "مثلاً رسید درخواست‌های هفتهٔ قبل؛ سرپرست تا پایان دو هفته زمان انتظار و موارد ارجاع را ثبت کند.";
+      evidence.append(note);
+      const source = node("p", "مبنا: بخش ۴٫۶ کتاب و اسلایدهای ۴۰ و ۴۱ تروست. مثال و سنجه‌ها طراحی آموزشی HB هستند. ");
+      source.append(sourceLink("دیدن اسلایدهای تروست", originalSlides + "#page=40"));
+      exercise.append(evidence, source);
+      form.append(exercise);
+    }
     if (unit.ref === "9.3") {
       const exercise = details("برای این کار، پاداش متغیر مناسب است؟");
       exercise.id = "trost-task-certainty";
@@ -1352,6 +1396,9 @@ function renderBook(data) {
           ...(record.ref === "4.4" && (values.autonomyTrial || values.autonomyEvidence) ? ["آزمون خودمختاری تیم", values.autonomyTrial || "انتخاب نشده", "شاهد، مسئول و بازبینی", values.autonomyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "4.5" && (values.handoffDiagnosis || values.handoffEvidence) ? ["تقسیم کار یا وابستگی متقابل", values.handoffDiagnosis || "انتخاب نشده", "نمونهٔ تحویل و شاهد", values.handoffEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "4.5" && (values.customerCloseDecision || values.customerCloseEvidence) ? ["پاسخ‌گویی به سرپرست و مشتری", values.customerCloseDecision || "انتخاب نشده", "شاهد، مسئول پیگیری و بازبینی", values.customerCloseEvidence || "ثبت نشده", ""] : []),
+          ...(record.ref === "4.6" && (values.contextCurrent || values.contextFuture || values.contextEvidence) ? [
+            "تشخیص وضع موجود", values.contextCurrent || "انتخاب نشده", "وضع مطلوب و اقدام", values.contextFuture || "انتخاب نشده", "شاهد و شرط موفقیت", values.contextEvidence || "ثبت نشده", ""
+          ] : []),
           ...(record.ref === "9.3" && (values.taskCertaintyPay || values.taskCertaintyEvidence) ? ["قطعیت کار و انتخاب پاداش", values.taskCertaintyPay || "انتخاب نشده", "دلیل، شاهد، مسئول و موعد", values.taskCertaintyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
           ...(record.ref === "13.2" && values.transformationEntry ? ["نقطهٔ شروع تغییر", values.transformationEntry, ""] : []),
