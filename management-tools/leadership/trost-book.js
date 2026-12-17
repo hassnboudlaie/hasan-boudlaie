@@ -1153,6 +1153,41 @@ function renderBook(data) {
       exercise.append(node("p", "مثال فرضی HB: گزارش‌های تحلیل خرابی به‌موقع آماده‌اند، اما عملیات بعضی را برمی‌گرداند. یک مدیر پیشنهاد می‌کند پاداش تیم تحلیل را به تعداد گزارش‌های تحویلی وصل کنیم. نخست چه شاهدی لازم است؟"), grid, label, feedback, reason, source);
       form.append(exercise);
     }
+    if (unit.ref === "4.5") {
+      const exercise = details("کار از نظر تیم بسته شده؛ از نظر مشتری چطور؟");
+      exercise.id = "trost-customer-accountability";
+      const choice = node("label", "این هفته معیار بستن درخواست را چطور آزمایش می‌کنید؟");
+      const select = node("select");
+      select.name = "customerCloseDecision";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      const paths = [
+        ["", "گزارش به سرپرست و نتیجه‌ای که مشتری می‌بیند، دو شاهد متفاوت‌اند."],
+        ["همان رسید تأیید سرپرست کافی است", "رسید نشان می‌دهد مراحل داخلی طی شده؛ نشان نمی‌دهد مشتری توانسته دوباره از خدمت استفاده کند. در بازبینی بعدی، این دو شاهد را جدا گزارش کنید."],
+        ["روال تأیید را حفظ کنیم و نتیجه را با مشتری بررسی کنیم", "در ده پروندهٔ بعد، مسئول پشتیبانی علاوه بر ثبت پایان کار، از مشتری بپرسد آیا مشکل حل شده است. نرخ تأیید حل و بازشدن دوبارهٔ درخواست‌ها تا یک هفته را کنار هم بگذارید."],
+        ["تأیید سرپرست را برای همهٔ پرونده‌ها حذف کنیم", "برای درخواست‌های کم‌خطر می‌توان کاهش تأیید را آزمود؛ کنترل‌های لازم برای موارد حساس را نگه دارید. رضایت مشتری به‌تنهایی جای کنترل فنی را نمی‌گیرد."],
+        ["پیش از تغییر روال، علت باز شدن دوباره را روشن کنیم", "پشتیبانی و سرپرست سه پروندهٔ برگشتی را بررسی کنند: مشکل واقعاً حل نشده، راه‌حل به مشتری نرسیده، یا درخواست تازه‌ای مطرح شده است؟ بعد معیار بستن را انتخاب کنید."]
+      ];
+      for (const [value] of paths) select.add(new Option(value || "انتخاب نشده", value));
+      select.value = current.customerCloseDecision || "";
+      choice.append(select);
+      const feedback = node("p", "", "tr-work-status");
+      feedback.setAttribute("role", "status");
+      const refresh = () => { feedback.textContent = paths.find(([value]) => value === select.value)?.[1] || paths[0][1]; };
+      select.addEventListener("change", refresh);
+      refresh();
+      const reason = node("label", "شاهد حل مسئله از نگاه مشتری، مسئول پیگیری و موعد بازبینی");
+      const note = node("textarea");
+      note.name = "customerCloseEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.customerCloseEvidence || "";
+      note.placeholder = "مثلاً پشتیبانی تا پایان هفته، تأیید مشتری و بازگشت همان مشکل را جداگانه ثبت کند.";
+      reason.append(note);
+      const source = node("p", "مبنا: اسلاید ۳۹ تروست و تفاوت جهت تعهد به سرپرست و مشتری. سناریو، گزینه‌ها و سنجه‌ها طراحی آموزشی HB هستند. ");
+      source.append(sourceLink("دیدن اسلاید ۳۹ تروست", originalSlides + "#page=39"));
+      exercise.append(node("p", "مثال فرضی HB: سرپرست پشتیبانی ده درخواست را تأیید و بسته اعلام کرده است. سه مشتری دوباره تماس گرفته‌اند؛ هنوز معلوم نیست همان مشکل پابرجاست یا درخواست تازه‌ای دارند. تیم قرار است معیار بستن پرونده را بازبینی کند."), choice, feedback, reason, source);
+      form.append(exercise);
+    }
     if (unit.ref === "9.3") {
       const exercise = details("برای این کار، پاداش متغیر مناسب است؟");
       exercise.id = "trost-task-certainty";
@@ -1316,6 +1351,7 @@ function renderBook(data) {
           ...(record.ref === "4.4" && (values.expertiseLocation || values.expertiseEvidence) ? ["جایگاه تخصص و اختیار تصمیم", values.expertiseLocation || "انتخاب نشده", "شاهد تخصص، حد اختیار و بازبینی", values.expertiseEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "4.4" && (values.autonomyTrial || values.autonomyEvidence) ? ["آزمون خودمختاری تیم", values.autonomyTrial || "انتخاب نشده", "شاهد، مسئول و بازبینی", values.autonomyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "4.5" && (values.handoffDiagnosis || values.handoffEvidence) ? ["تقسیم کار یا وابستگی متقابل", values.handoffDiagnosis || "انتخاب نشده", "نمونهٔ تحویل و شاهد", values.handoffEvidence || "ثبت نشده", ""] : []),
+          ...(record.ref === "4.5" && (values.customerCloseDecision || values.customerCloseEvidence) ? ["پاسخ‌گویی به سرپرست و مشتری", values.customerCloseDecision || "انتخاب نشده", "شاهد، مسئول پیگیری و بازبینی", values.customerCloseEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "9.3" && (values.taskCertaintyPay || values.taskCertaintyEvidence) ? ["قطعیت کار و انتخاب پاداش", values.taskCertaintyPay || "انتخاب نشده", "دلیل، شاهد، مسئول و موعد", values.taskCertaintyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
           ...(record.ref === "13.2" && values.transformationEntry ? ["نقطهٔ شروع تغییر", values.transformationEntry, ""] : []),
