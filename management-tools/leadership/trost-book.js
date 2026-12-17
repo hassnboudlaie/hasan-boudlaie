@@ -1232,6 +1232,41 @@ function renderBook(data) {
       exercise.append(evidence, source);
       form.append(exercise);
     }
+    if (unit.ref === "5.1") {
+      const exercise = details("قبل از انتشار آگهی، وعده را با یک نمونه بسنجید");
+      exercise.id = "trost-evp-proof";
+      const label = node("label", "فردا با این وعده چه می‌کنید؟");
+      const select = node("select");
+      select.name = "evpProofDecision";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      const paths = [
+        ["", "یک تجربهٔ واقعی پیدا کنید. بعد جداگانه بسنجید آیا برای داوطلب مهم است و رقبا هم همان را عرضه می‌کنند."],
+        ["همین وعدهٔ کلی را منتشر کنیم", "رضایت یک مدیر شاهد تجربهٔ کارشناس نیست. پیش از انتشار عبارت «مسیر رشد سریع»، مثال مشخص و حدود اعتبارش را پیدا کنید."],
+        ["قبل از بازنویسی، نمونهٔ واقعی جمع کنیم", "مسئول جذب این هفته با سه کارشناس از دو شیفت گفت‌وگو کند: آخرین بار چه کسی، چه زمانی و با چه پشتیبانی‌ای کار تازه‌ای انجام داد؟ پاسخ کلی را با مثال واقعی پیگیری کند."],
+        ["فعلاً فقط مزیت تأییدشدهٔ این نقش را بنویسیم", "اگر همراهی سرپرست در ماه اول مستند است، همان را با دامنه‌اش بنویسید. تجربهٔ یک شیفت را به کل شرکت تعمیم ندهید."],
+        ["این وعده را تا تأیید نگه داریم", "اگر همکاران نمونه‌های متناقض دارند، وعده به آگهی نرود. مسئول جذب زمان بررسی دو شیفت و معیار تصمیم را ثبت کند."]
+      ];
+      for (const [value] of paths) select.add(new Option(value || "انتخاب نشده", value));
+      select.value = current.evpProofDecision || "";
+      label.append(select);
+      const feedback = node("p", "", "tr-work-status");
+      feedback.setAttribute("role", "status");
+      const refresh = () => { feedback.textContent = paths.find(([value]) => value === select.value)?.[1] || paths[0][1]; };
+      select.addEventListener("change", refresh);
+      refresh();
+      const evidence = node("label", "سؤال پیگیری، شاهد مورد انتظار، مسئول و موعد");
+      const note = node("textarea");
+      note.name = "evpProofEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.evpProofEvidence || "";
+      note.placeholder = "مثلاً آخرین نمونهٔ واگذاری کار تخصصی چه بود؟ مسئول جذب تا پنج‌شنبه دو نمونهٔ مستقل ثبت کند.";
+      evidence.append(note);
+      const source = node("p", "مبنا: اسلاید ۵۳ تروست و پیگیری پاسخ با درخواست نمونه و شاهد. سناریو و تصمیم‌ها طراحی آموزشی HB هستند. ");
+      source.append(sourceLink("دیدن اسلاید ۵۳ تروست", originalSlides + "#page=53"));
+      exercise.append(node("p", "مثال فرضی HB: در پیش‌نویس آگهی کارشناس تعمیرات نوشته‌اند «مسیر رشد سریع». مدیر فنی موافق است، اما اولین همکاری که می‌پرسید می‌گوید فرصت یادگیری به شیفت بستگی دارد. هنوز نمونه‌ای از رشد واقعی کسی ثبت نشده است."), label, feedback, evidence, source);
+      form.append(exercise);
+    }
     if (unit.ref === "9.3") {
       const exercise = details("برای این کار، پاداش متغیر مناسب است؟");
       exercise.id = "trost-task-certainty";
@@ -1399,6 +1434,7 @@ function renderBook(data) {
           ...(record.ref === "4.6" && (values.contextCurrent || values.contextFuture || values.contextEvidence) ? [
             "تشخیص وضع موجود", values.contextCurrent || "انتخاب نشده", "وضع مطلوب و اقدام", values.contextFuture || "انتخاب نشده", "شاهد و شرط موفقیت", values.contextEvidence || "ثبت نشده", ""
           ] : []),
+          ...(record.ref === "5.1" && (values.evpProofDecision || values.evpProofEvidence) ? ["تصمیم دربارهٔ وعدهٔ آگهی", values.evpProofDecision || "انتخاب نشده", "سؤال پیگیری و شاهد وعده", values.evpProofEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "9.3" && (values.taskCertaintyPay || values.taskCertaintyEvidence) ? ["قطعیت کار و انتخاب پاداش", values.taskCertaintyPay || "انتخاب نشده", "دلیل، شاهد، مسئول و موعد", values.taskCertaintyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
           ...(record.ref === "13.2" && values.transformationEntry ? ["نقطهٔ شروع تغییر", values.transformationEntry, ""] : []),
