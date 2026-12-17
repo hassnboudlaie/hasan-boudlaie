@@ -138,8 +138,11 @@ function addMetric(metric) {
 }
 
 function renderArchive(latest, today) {
-  by('latest-link').hidden = latest === active;
-  by('return-link').hidden = latest === active;
+  for (const id of ['latest-link', 'return-link']) {
+    const link = by(id);
+    link.href = '?day=' + encodeURIComponent(latest.id);
+    link.hidden = latest === active;
+  }
   for (const day of [...released].reverse()) {
     const link = document.createElement('a');
     link.href = '?day=' + day.id;

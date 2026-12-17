@@ -36,7 +36,7 @@
 <section id="catalog-results" class="catalog-results" aria-labelledby="results-title">
 <div class="catalog-bar"><h2 id="results-title" tabindex="-1">همهٔ مقالات</h2><button id="all-articles" type="button" class="catalog-all">تازه‌ترین‌ها ←</button></div>
 <details id="catalog-options" class="catalog-options"><summary>جست‌وجو و فیلتر</summary><div class="filters"><label>جست‌وجو<input id="q" type="search" placeholder="عنوان، نویسنده یا ناشر"></label><label>شیوهٔ نمایش<select id="view"><option value="topic">بر اساس موضوع</option><option value="publisher">بر اساس ناشر</option><option value="all">همه، تازه‌ترین اول</option></select></label><label>موضوع<select id="topic"><option value="">همهٔ موضوع‌ها</option></select></label><label>ناشر<select id="publisher"><option value="">همهٔ ناشران</option></select></label></div></details>
-<p class="result" id="status" role="status">در حال بارگیری مطالب…</p><div id="entries"></div><button id="more" type="button" hidden>مطالب بیشتر</button><noscript>برای فعال شدن فهرست، جاوااسکریپت مرورگر را روشن کنید.</noscript>
+<p class="result" id="missing-article" hidden role="status">این پیوند به مطلبی در کتابخانه نمی‌رسد. تازه‌ترین مطالب در همین صفحه در دسترس‌اند.</p><p class="result" id="status" role="status">در حال بارگیری مطالب…</p><div id="entries"></div><button id="more" type="button" hidden>مطالب بیشتر</button><noscript>برای فعال شدن فهرست، جاوااسکریپت مرورگر را روشن کنید.</noscript>
 </section>
 </div></main>
 <script>
@@ -180,6 +180,6 @@ controls.forEach(id=>$(id).addEventListener(id==="q"?"input":"change",()=>{limit
 $("more").addEventListener("click",()=>{const before=$("entries").querySelectorAll(".card").length;limit+=24;render();const next=$("entries").querySelectorAll(".card")[before];if(next){next.tabIndex=-1;next.focus()}});
 fetch("./entries.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(rows=>{
  docs=rows.filter(d=>Object.hasOwn(T,d.topic)&&/^[a-z0-9-]+$/.test(d.id)&&/^https:\/\//.test(d.url)).sort((a,b)=>b.published.localeCompare(a.published));
- [...new Set(docs.map(d=>d.publisher))].sort().forEach(p=>$("publisher").add(new Option(p,p)));const id=new URLSearchParams(location.search).get("read"), selected=docs.find(d=>d.id===id&&d.story);if(selected){readStory(selected);return}render();if(location.hash)reveal(location.hash.slice(1));
+ [...new Set(docs.map(d=>d.publisher))].sort().forEach(p=>$("publisher").add(new Option(p,p)));const id=new URLSearchParams(location.search).get("read"), selected=docs.find(d=>d.id===id&&d.story);if(selected){readStory(selected);return}if(id){$("view").value="all";$("missing-article").hidden=false;}render();if(location.hash)reveal(location.hash.slice(1));
 }).catch(()=>$("status").textContent="فهرست مطالب بارگیری نشد. صفحه را دوباره باز کنید.");
 </script></html>
