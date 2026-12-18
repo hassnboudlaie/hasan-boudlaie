@@ -200,9 +200,15 @@ const performanceRoutes={
   "metric": "در بازبینی بررسی کنید برای چند نمونه، انتظار و شرایط و نتیجه هر سه ثبت شده‌اند و آیا مانع مشترکی دیده می‌شود؛ این سنجهٔ کیفیت شواهد است، نه بهبود عملکرد."
  }
 };
+const conflictRoutes={
+ work:{label:"اختلاف دربارهٔ روش یا مسئولیت",lens:"اختلاف دربارهٔ کار را با قضاوت دربارهٔ افراد یکی نگیرید.",action:"سرپرست تا دو روز با هر طرف جداگانه نمونهٔ آخر را مرور کند. اگر گفت‌وگوی مشترک مناسب و داوطلبانه است، برای همان کار یک معیار تصمیم و یک مسئول مشخص کنید.",metric:"تا پایان هفته بررسی کنید تصمیم در دو کار مشابه اجرا شده و اختلاف دوباره کار را متوقف کرده است یا نه."},
+ risk:{label:"نشانهٔ تهدید، آزار یا تلافی",lens:"رسیدگی محرمانه و حفاظت را با میانجی‌گری عادی جایگزین نکنید.",action:"امروز موضوع را از مسیر محرمانهٔ رسیدگی سازمان به مسئول مجاز ارجاع دهید. جلسهٔ مشترک نگذارید؛ اگر خطر فوری است، رویهٔ ایمنی سازمان را فعال کنید.",metric:"فقط در مسیر رسمی بررسی کنید چه کسی مسئول رسیدگی است و چه زمانی وضعیت اقدامات حفاظتی بازبینی می‌شود. هیچ جزئیات هویتی را اینجا وارد نکنید.",href:"https://www.acas.org.uk/mediation",kit:"محدودیت‌های میانجی‌گری در محیط کار"},
+ unknown:{label:"نوع اختلاف هنوز روشن نیست",lens:"از روی یک روایت، نوع اختلاف یا مسئولیت افراد را نتیجه نگیرید.",action:"سرپرست تا دو روز جداگانه و محرمانه بپرسد چه رفتار مشخصی رخ داده و کدام کار متوقف شده است. پیش از هر جلسهٔ مشترک، روشن کند آیا نگرانی ایمنی یا تلافی وجود دارد.",metric:"تا دو روز بررسی کنید آیا یک نمونهٔ مشخص و مسیر مناسب رسیدگی روشن شده است؛ این سنجهٔ رفع اختلاف نیست."}
+};
+const conflictFor=id=>Object.hasOwn(conflictRoutes,id)?conflictRoutes[id]:conflictRoutes.unknown;
 const performanceFor=id=>Object.hasOwn(performanceRoutes,id)?performanceRoutes[id]:performanceRoutes.unknown;
 const cashFor=id=>Object.hasOwn(cashRoutes,id)?cashRoutes[id]:cashRoutes.unknown;
 const get=id=>Object.hasOwn(tasks,id)?tasks[id]:null;
 const delayFor=id=>Object.hasOwn(delayRoutes,id)?delayRoutes[id]:delayRoutes.unknown;
 const wasteFor=id=>Object.hasOwn(wasteRoutes,id)?wasteRoutes[id]:wasteRoutes.unknown;
-const api={tasks,get,delayFor,wasteFor,cashFor,performanceFor};if(typeof module==='object'&&module.exports)module.exports=api;else root.HB_QUICK_TASKS=api;})(typeof window==='object'?window:globalThis);
+const api={tasks,get,delayFor,wasteFor,cashFor,performanceFor,conflictFor};if(typeof module==='object'&&module.exports)module.exports=api;else root.HB_QUICK_TASKS=api;})(typeof window==='object'?window:globalThis);
