@@ -37,8 +37,8 @@
     "lens": "مسئولیت بدون اختیار، تفویض واقعی نیست.",
     "action": "سه تصمیم تکراری را فهرست کنید؛ برای یکی سقف اختیار، مسئول و شرط ارجاع را تعیین کنید.",
     "metric": "زمان انتظار تصمیم و دفعات ارجاع خارج از قاعده را دو هفته ثبت کنید.",
-    "href": "../your-case/?from=hub",
-    "kit": "بازگشت به کلینیک"
+    "href": "../management-tools/leadership/?book=trost&chapter=4&section=4.4&track=organization#trost-self-regulation",
+    "kit": "تمرین تعیین حدود اختیار تیم"
   },
   "delay": {
     "label": "تحویل کار یا سفارش دیر می‌شود",
