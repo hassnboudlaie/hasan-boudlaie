@@ -203,8 +203,40 @@ $("caseform").addEventListener("submit",e=>{
  if(whole)sections.push(["کیس تصمیم‌گیری برای تمرین",
   "موقعیت: "+(problem||proof)+"\nتصمیم: "+(decision||"چه آزمون محدودی می‌تواند تصمیم بعدی را روشن کند؟")+"\nخروجی تمرین: دو گزینه، شاهد لازم برای هر گزینه و معیار انتخاب را یادداشت کنید."+(goal?"\nمعیار انتخاب را به این نتیجه وصل کنید: "+goal:"")]);
  if(whole)sections.push(["طرح اولیهٔ مداخله","۱. مشاهده و خط مبنا: شاخص فعلی، دوره، نمونه و واحد سنجش را ثبت کنید.\n۲. اجرای محدود: مسئول، موعد، حدود اختیار و محدودهٔ آزمون را روشن کنید.\n۳. بازبینی: نتیجهٔ قبل و بعد، پیامد ناخواسته و یک توضیح رقیب را بنویسید. سپس دربارهٔ توقف، اصلاح یا گسترش تصمیم بگیرید."],["چه چیزی هنوز معلوم نیست؟",proof?"شاهد فعلی را با داده یا مشاهده‌ای مستقل بررسی کنید؛ یک مورد به‌تنهایی علت را ثابت نمی‌کند.":"تا شاهدی از وضع موجود ثبت نشود، نمی‌توان گفت کدام علت محتمل‌تر است."]);
- const out=$("output");out.replaceChildren();for(const [head,body] of sections){const sec=document.createElement("section");sec.append(el("h3",head),el("p",body));out.append(sec);}
- const a=el("a",(relevantModule?relevantModule.title:kit)+" ←");a.href=relevantModule?"../management-tools/leadership/?"+new URLSearchParams({book:linkedTool,module:relevantModule.key}):href;out.append(a);$("result").hidden=false;$("outtitle").focus();$("outtitle").scrollIntoView({block:"start"});
+ const out=$("output"), result=$("result"), heading=$("outtitle");
+ const actions=$("result-actions"), followup=$("hb-followup"), prior=result.querySelector(".decision-details");
+ if(prior){result.append(actions,followup);prior.remove();}
+ const focused=quickTask?.value==="delegation"&&selected&&!relevantModule;
+ result.classList.toggle("decision-result",Boolean(focused));
+ heading.textContent=focused?"اول، یک تصمیم را واگذار کنید":"۲. پاسخ اولیهٔ شما";
+ out.replaceChildren();
+ const a=el("a",(relevantModule?relevantModule.title:kit)+" ←");
+ a.href=relevantModule?"../management-tools/leadership/?"+new URLSearchParams({book:linkedTool,module:relevantModule.key}):href;
+ for(const [index,[head,body]] of sections.entries()){
+  const sec=document.createElement("section");
+  sec.append(el("h3",focused&&index===0?"اقدام اول":focused&&index===1?"سنجش در دو هفته":head),el("p",body));
+  if(focused)sec.classList.add(index===0?"decision-first":index===1?"decision-metric":"decision-background");
+  out.append(sec);
+ }
+ if(focused){
+  a.className="decision-continue";
+  a.textContent="تمرین تعیین حدود اختیار";
+  const kicker=el("p","تفویض اختیار · برنامهٔ پیشنهادی");kicker.className="decision-kicker";out.prepend(kicker);
+  out.append(a);
+  const more=el("details");more.className="decision-details";
+  more.append(el("summary","جزئیات، گزارش و پیگیری"));
+  for(const section of out.querySelectorAll(".decision-background"))more.append(section);
+  more.append(actions,followup);result.append(more);
+ }else out.append(a);
+ result.hidden=false;heading.focus();heading.scrollIntoView({block:"start"});
 });
 $("download").onclick=()=>{if(!sections.length)return;const d=document.implementation.createHTMLDocument("پاسخ اولیهٔ مسئلهٔ شما | HB");d.documentElement.lang="fa";d.documentElement.dir="rtl";const meta=d.createElement("meta");meta.charset="utf-8";d.head.prepend(meta);const css=d.createElement("style");css.textContent="body{font:17px/1.9 Tahoma,sans-serif;max-width:780px;margin:32px auto;padding:0 18px}p{white-space:pre-line;overflow-wrap:anywhere}";d.head.append(css);d.body.append(el("h1","پاسخ اولیهٔ مسئلهٔ شما"),el("p","گزارش قاعده‌محور؛ جایگزین تشخیص یا طراحی اختصاصی نیست."));for(const [title,txt] of sections)d.body.append(el("h2",title),el("p",txt));const u=URL.createObjectURL(new Blob(["<!doctype html>\n",d.documentElement.outerHTML],{type:"text/html;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download="HB-case-report-fa.html";a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);};
 $("print").onclick=()=>window.print();
+let openedForPrint=null;
+window.addEventListener("beforeprint",()=>{
+ const details=$("result").querySelector(".decision-details");
+ if(details&&!details.open){details.open=true;openedForPrint=details;}
+});
+window.addEventListener("afterprint",()=>{
+ if(openedForPrint){openedForPrint.open=false;openedForPrint=null;}
+});
