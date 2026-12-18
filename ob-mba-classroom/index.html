@@ -24,6 +24,51 @@
 <link rel="stylesheet" href="./ob-lab.css?v=4">
 <title>مدیریت رفتار سازمانی | MBA دانشگاه علامه طباطبایی</title>
 <link rel="stylesheet" href="../hb-wordmark.css?v=1"><script defer src="../hb-wordmark.js?v=1" data-hbw-tone="learn" data-hbw-mode="existing" data-hbw-target=".brand-copy h1"></script>
+<style id="ob-album-layout">
+/* Only the published student albums for sessions 3–5 use this labelled view. */
+.ob-reading-content section[aria-label^="آلبوم تصاویر جلسه"] > div {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)) !important;
+  gap:12px !important; align-items:start;
+}
+.ob-reading-content section[aria-label^="آلبوم تصاویر جلسه"] figure {
+  margin:0; min-inline-size:0; padding:10px; border:1px solid #8796a744; border-radius:12px;
+}
+.ob-reading-content section[aria-label^="آلبوم تصاویر جلسه"] figcaption {
+  margin-block:0 6px; font-size:1rem; line-height:1.55; font-weight:700; overflow-wrap:anywhere;
+}
+.ob-reading-content section[aria-label^="آلبوم تصاویر جلسه"] figure > a {
+  display:grid; place-items:center; min-block-size:44px; border-radius:8px;
+  background:color-mix(in srgb,currentColor 5%,transparent);
+}
+.ob-reading-content section[aria-label^="آلبوم تصاویر جلسه"] figure > a:focus-visible {
+  outline:3px solid currentColor; outline-offset:3px;
+}
+.ob-reading-content section[aria-label^="آلبوم تصاویر جلسه"] figure > a > img {
+  display:block; inline-size:100%; block-size:auto; max-block-size:220px;
+  object-fit:contain; object-position:center;
+}
+@media (max-width:560px) {
+  .ob-reading-content section[aria-label^="آلبوم تصاویر جلسه"] > div {
+    grid-template-columns:minmax(0,1fr) !important; gap:8px !important;
+  }
+  .ob-reading-content section[aria-label^="آلبوم تصاویر جلسه"] figure {
+    display:grid; grid-template-columns:76px minmax(0,1fr); align-items:center;
+    column-gap:12px; row-gap:6px; padding:8px;
+  }
+  .ob-reading-content section[aria-label^="آلبوم تصاویر جلسه"] figcaption {
+    grid-column:2; grid-row:1; margin:0 !important;
+  }
+  .ob-reading-content section[aria-label^="آلبوم تصاویر جلسه"] figure > a {
+    display:grid !important; grid-column:1; grid-row:1; min-block-size:56px;
+  }
+  .ob-reading-content section[aria-label^="آلبوم تصاویر جلسه"] figure > a > img {
+    max-block-size:104px;
+  }
+  .ob-reading-content section[aria-label^="آلبوم تصاویر جلسه"] figure > p {
+    grid-column:1/-1; margin-block:2px 0 !important;
+  }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">رفتن به محتوا</a>
