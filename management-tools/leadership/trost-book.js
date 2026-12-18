@@ -1348,6 +1348,42 @@ function renderBook(data) {
       exercise.append(scenario, label, feedback, evidence, source);
       form.append(exercise);
     }
+    if (unit.ref === "5.3") {
+      const exercise = details("از رد و قبول اشتباه چطور کم کنیم؟");
+      exercise.id = "trost-selection-risk";
+      const scenario = node("p", "فرضی: برای عیب‌یابی خط تولید، واحد فنی به یک نفر آمادهٔ کار مستقل نیاز دارد. نفر اول در مصاحبه نمرهٔ بالا گرفته، اما در آزمون توقف ایمن یک مرحلهٔ ضروری را جا انداخته است. نفر دوم به‌دلیل یک شرط مدرک رد شده و اصلاً به آزمون نرسیده است.");
+      const label = node("label", "اول چه تغییری در تصمیم انتخاب می‌دهید؟");
+      const select = node("select");
+      select.name = "selectionRisk";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      const paths = [
+        ["", "قبول یک فرد نامتناسب و رد یک فرد متناسب دو خطای متفاوت‌اند. تا شاهد کافی ندارید، احتمال را جای نتیجه ننویسید."],
+        ["نمرهٔ مصاحبه را ملاک نهایی کنیم", "نمرهٔ کلی جای شاهد ایمنی را نمی‌گیرد. سرپرست قبل از اجازهٔ کار مستقل، توقف ایمن را با همان معیار از پیش اعلام‌شده بازبینی کند."],
+        ["معیار ایمنی را نگه داریم و شرط مدرک را بررسی کنیم", "سرپرست و منابع انسانی تا پایان هفته روشن کنند مدرک الزام است یا جانشینِ مهارت. فقط اگر الزام نیست، دسترسی به همان آزمون استاندارد را گسترش دهند."],
+        ["مسیر توسعه با کار تحت نظارت بسازیم", "اگر نقش تحمل دورهٔ یادگیری دارد، سرپرست تا دو هفته شاهد پیشرفت در تمرین مشابه بگیرد. استعداد رشد هنوز مجوز کار مستقل نیست."],
+        ["با شواهد فعلی تصمیم را عقب بیندازیم", "تا پایان هفته یک ارزیاب دوم، نمونه‌ها را با معیار یکسان مرور کند. رد نفر دوم بدون آزمون فقط خطر رد اشتباه است، نه اثبات آن."]
+      ];
+      for (const [value] of paths) select.add(new Option(value || "انتخاب نشده", value));
+      select.value = current.selectionRisk || "";
+      label.append(select);
+      const feedback = node("p", "", "tr-work-status");
+      feedback.setAttribute("role", "status");
+      const refresh = () => { feedback.textContent = paths.find(([value]) => value === select.value)?.[1] || paths[0][1]; };
+      select.addEventListener("change", refresh);
+      refresh();
+      const evidence = node("label", "شاهد، مسئول، زمان بازبینی و سنجه");
+      const note = node("textarea");
+      note.name = "selectionRiskEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.selectionRiskEvidence || "";
+      note.placeholder = "بدون نام واقعی؛ مثلاً سرپرست تا پنج‌شنبه نتیجهٔ توقف ایمن و علت حذف پیش از آزمون را جدا ثبت کند.";
+      evidence.append(note);
+      const source = details("پشتوانهٔ تصمیم");
+      source.append(node("p", "مبنا: بخش ۵٫۳ کتاب تروست، ص. ۱۰۱ تا ۱۰۴ چاپی و اسلایدهای ۷۱ تا ۷۳. سناریو و زمان‌بندی آزمون تألیفی‌اند؛ این تمرین روش گزینش اعتبارسنجی‌شده نیست."));
+      exercise.append(scenario, label, feedback, evidence, source);
+      form.append(exercise);
+    }
     if (unit.ref === "9.3") {
       const exercise = details("برای این کار، پاداش متغیر مناسب است؟");
       exercise.id = "trost-task-certainty";
@@ -1517,6 +1553,7 @@ function renderBook(data) {
           ] : []),
           ...(record.ref === "5.1" && (values.evpProofDecision || values.evpProofEvidence) ? ["تصمیم دربارهٔ وعدهٔ آگهی", values.evpProofDecision || "انتخاب نشده", "سؤال پیگیری و شاهد وعده", values.evpProofEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "5.2" && (values.candidateRelationship || values.candidateRelationshipEvidence) ? ["مسیر رابطهٔ پیش از نیاز", values.candidateRelationship || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.candidateRelationshipEvidence || "ثبت نشده", ""] : []),
+          ...(record.ref === "5.3" && (values.selectionRisk || values.selectionRiskEvidence) ? ["تصمیم برای کاهش خطای انتخاب", values.selectionRisk || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.selectionRiskEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "5.2" && (values.sourcingReadiness || values.sourcingReadinessEvidence) ? ["مسیر جست‌وجو و مسئولیت", values.sourcingReadiness || "انتخاب نشده", "شاهد آمادگی، مسئول، موعد و سنجه", values.sourcingReadinessEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "9.3" && (values.taskCertaintyPay || values.taskCertaintyEvidence) ? ["قطعیت کار و انتخاب پاداش", values.taskCertaintyPay || "انتخاب نشده", "دلیل، شاهد، مسئول و موعد", values.taskCertaintyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
