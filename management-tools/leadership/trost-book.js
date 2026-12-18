@@ -1267,6 +1267,51 @@ function renderBook(data) {
       exercise.append(node("p", "مثال فرضی HB: در پیش‌نویس آگهی کارشناس تعمیرات نوشته‌اند «مسیر رشد سریع». مدیر فنی موافق است، اما اولین همکاری که می‌پرسید می‌گوید فرصت یادگیری به شیفت بستگی دارد. هنوز نمونه‌ای از رشد واقعی کسی ثبت نشده است."), label, feedback, evidence, source);
       form.append(exercise);
     }
+    if (unit.ref === "5.2") {
+      const exercise = details("جست‌وجوی فعال را با چه کسی شروع کنیم؟");
+      exercise.id = "trost-sourcing-readiness";
+      const grid = node("ul", "", "tr-book-diagram");
+      grid.setAttribute("aria-label", "دو تصمیم مستقل در جست‌وجوی داوطلب");
+      for (const [title, body] of [
+        ["شدت جست‌وجو", "منتظر درخواست می‌مانیم یا خودمان سراغ افراد مناسب می‌رویم؟"],
+        ["مسئول جست‌وجو", "منابع انسانی به‌تنهایی پیش می‌برد یا مدیر واحد هم وقت و مسئولیت می‌پذیرد؟"]
+      ]) {
+        const card = node("li");
+        card.append(node("strong", title), node("p", body));
+        grid.append(card);
+      }
+      const label = node("label", "قدم بعدی شما چیست؟");
+      const select = node("select");
+      select.name = "sourcingReadiness";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      const paths = [
+        ["", "پیش از انتخاب کانال، شدت تماس و مسئولیت هر طرف را جدا بسنجید."],
+        ["همان آگهی را تکرار کنیم", "در این نمونه مسیر فعلی داوطلب واجد شرایط نیاورده است. اگر آن را نگه می‌دارید، مسئول جذب در هفتهٔ بعد تعداد واجدان شرایط را با دو هفتهٔ قبل مقایسه کند."],
+        ["منابع انسانی، جست‌وجوی محدود را شروع کند", "منابع انسانی می‌تواند فهرست بی‌نام کانال‌ها را آماده کند؛ پیش از شروع تماس، سرپرست معیار فنی را تأیید و زمان بررسی داوطلبان را رزرو کند."],
+        ["پایلوت مشترک بعد از تعهد واحد فنی", "پس از توافق روی زمان و نقش‌ها، دو هفته آزمایش کنید: منابع انسانی تماس اولیه را پیش ببرد و سرپرست تناسب فنی را بسنجد. تعداد داوطلبان واجد شرایط و زمان صرف‌شده را ثبت کنید."],
+        ["آمادگی معلوم نیست؛ اول بررسی کنیم", "تا پایان هفته از سرپرست زمان واقعیِ قابل‌اختصاص و از منابع انسانی روش مجاز تماس را بگیرید. تا روشن شدن این دو، شروع جست‌وجوی فعال را قطعی نکنید."]
+      ];
+      for (const [value] of paths) select.add(new Option(value || "انتخاب نشده", value));
+      select.value = current.sourcingReadiness || "";
+      label.append(select);
+      const feedback = node("p", "", "tr-work-status");
+      feedback.setAttribute("role", "status");
+      const refresh = () => { feedback.textContent = paths.find(([value]) => value === select.value)?.[1] || paths[0][1]; };
+      select.addEventListener("change", refresh);
+      refresh();
+      const evidence = node("label", "شاهد آمادگی، مسئول، موعد و سنجه");
+      const note = node("textarea");
+      note.name = "sourcingReadinessEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.sourcingReadinessEvidence || "";
+      note.placeholder = "مثلاً سرپرست تا پنج‌شنبه دو نوبت بررسی رزرو کند؛ منابع انسانی پس از دو هفته تعداد داوطلبان واجد شرایط را گزارش کند.";
+      evidence.append(note);
+      const source = node("p", "مبنا: بخش ۵٫۲ کتاب تروست، شکل ۵٫۵، ص. ۹۶ چاپی و اسلایدهای ۵۸ و ۶۰. نمودار ساده‌شده، سناریو و تصمیم‌ها طراحی آموزشی HB هستند. ");
+      source.append(sourceLink("دیدن اسلاید ۵۸ تروست", originalSlides + "#page=58"));
+      exercise.append(node("p", "مثال فرضی HB: کارخانه یک کارشناس عیب‌یابی کمیاب می‌خواهد. آگهی در دو هفته داوطلب واجد شرایط نیاورده؛ سرپرست شبکهٔ تخصصی دارد، اما هنوز وقتی برای بررسی داوطلبان کنار نگذاشته است."), grid, label, feedback, evidence, source);
+      form.append(exercise);
+    }
     if (unit.ref === "9.3") {
       const exercise = details("برای این کار، پاداش متغیر مناسب است؟");
       exercise.id = "trost-task-certainty";
@@ -1435,6 +1480,7 @@ function renderBook(data) {
             "تشخیص وضع موجود", values.contextCurrent || "انتخاب نشده", "وضع مطلوب و اقدام", values.contextFuture || "انتخاب نشده", "شاهد و شرط موفقیت", values.contextEvidence || "ثبت نشده", ""
           ] : []),
           ...(record.ref === "5.1" && (values.evpProofDecision || values.evpProofEvidence) ? ["تصمیم دربارهٔ وعدهٔ آگهی", values.evpProofDecision || "انتخاب نشده", "سؤال پیگیری و شاهد وعده", values.evpProofEvidence || "ثبت نشده", ""] : []),
+          ...(record.ref === "5.2" && (values.sourcingReadiness || values.sourcingReadinessEvidence) ? ["مسیر جست‌وجو و مسئولیت", values.sourcingReadiness || "انتخاب نشده", "شاهد آمادگی، مسئول، موعد و سنجه", values.sourcingReadinessEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "9.3" && (values.taskCertaintyPay || values.taskCertaintyEvidence) ? ["قطعیت کار و انتخاب پاداش", values.taskCertaintyPay || "انتخاب نشده", "دلیل، شاهد، مسئول و موعد", values.taskCertaintyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
           ...(record.ref === "13.2" && values.transformationEntry ? ["نقطهٔ شروع تغییر", values.transformationEntry, ""] : []),
