@@ -1312,6 +1312,42 @@ function renderBook(data) {
       exercise.append(node("p", "مثال فرضی HB: کارخانه یک کارشناس عیب‌یابی کمیاب می‌خواهد. آگهی در دو هفته داوطلب واجد شرایط نیاورده؛ سرپرست شبکهٔ تخصصی دارد، اما هنوز وقتی برای بررسی داوطلبان کنار نگذاشته است."), grid, label, feedback, evidence, source);
       form.append(exercise);
     }
+    if (unit.ref === "5.2") {
+      const exercise = details("برای جذب بعدی از الان رابطه بسازیم؟");
+      exercise.id = "trost-relationship-choice";
+      const scenario = node("p", "فرضی: یک شرکت خدمات صنعتی هر فصل برای تعمیراتِ چند سایت متخصص می‌خواهد. امروز پست خالی ندارد؛ دو متخصص به تبادل تجربه فنی علاقه نشان داده‌اند، اما هنوز کسی مسئول پیگیری نشده است.");
+      const label = node("label", "نوع ارتباط با داوطلبان");
+      const select = node("select");
+      select.name = "candidateRelationship";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      const paths = [
+        ["", "انتخاب کنید تا قدم بعدی و معیار بازبینی را ببینید."],
+        ["صبر تا باز شدن پست", "اگر نیاز در عمل تک‌موردی است، مسئول جذب به‌جای نگه‌داری رابطه، زمان پُرشدن آخرین پست مشابه را بررسی کند. در این مثالِ پرتکرار، هزینهٔ شروع از صفر را هم برآورد کنید."],
+        ["بانک داوطلبان با تماس منابع انسانی", "منابع انسانی در یک پایلوت ۳۰روزه فقط با افراد مایل ارتباط مستقیم بگیرد. نرخ تمایل به ادامه و زمان به‌روز نگه‌داشتن فهرست را بسنجد. بانک فهرست و ارتباطِ مدیریت‌شده است، نه شبکهٔ تعامل مستقل."],
+        ["جامعهٔ حرفه‌ای با مشارکت واحد فنی", "پس از مشخص‌شدن مسئول فنی و رضایت داوطلبان، یک نشست اختیاری تبادل تجربه برگزار کنید. تا پایان ماه مشارکت داوطلبانه و کیفیت تبادل با متخصصان فنی را بسنجید، نه تعداد نام‌ها. تا قبل از تعهد فنی، جامعه را قطعی نکنید."],
+        ["اول تقاضا و آمادگی را بسنجیم", "تا پایان هفته، منابع انسانی تعداد جذب‌های قابل‌پیش‌بینی و سرپرست زمان واقعیِ قابل‌اختصاص را ثبت کنند. به شرط تکرار نیاز، وجود مسئول و منفعت دوطرفه، اندازهٔ پایلوت را تعیین کنید."]
+      ];
+      for (const [value] of paths) select.add(new Option(value || "انتخاب نشده", value));
+      select.value = current.candidateRelationship || "";
+      label.append(select);
+      const feedback = node("p", "", "tr-work-status");
+      feedback.setAttribute("role", "status");
+      const refresh = () => { feedback.textContent = paths.find(([value]) => value === select.value)?.[1] || paths[0][1]; };
+      select.addEventListener("change", refresh);
+      refresh();
+      const evidence = node("label", "شاهد، مسئول، زمان بازبینی و سنجه");
+      const note = node("textarea");
+      note.name = "candidateRelationshipEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.candidateRelationshipEvidence || "";
+      note.placeholder = "بدون نام یا راه تماس واقعی. مثلاً سه جذب مشابه در سال گذشته؛ مسئول فنی تا پنج‌شنبه توان برگزاری نشست را مشخص کند.";
+      evidence.append(note);
+      const source = details("پشتوانهٔ تصمیم");
+      source.append(node("p", "بخش ۵٫۲ کتاب تروست، ص. ۹۷ تا ۱۰۰ چاپی و شکل ۵٫۸؛ اسلایدهای ۶۶ تا ۶۹. سناریو، مرزهای حریم خصوصی و زمان‌بندی پایلوت تألیفی‌اند، نه دستور یا دادهٔ کتاب."));
+      exercise.append(scenario, label, feedback, evidence, source);
+      form.append(exercise);
+    }
     if (unit.ref === "9.3") {
       const exercise = details("برای این کار، پاداش متغیر مناسب است؟");
       exercise.id = "trost-task-certainty";
@@ -1480,6 +1516,7 @@ function renderBook(data) {
             "تشخیص وضع موجود", values.contextCurrent || "انتخاب نشده", "وضع مطلوب و اقدام", values.contextFuture || "انتخاب نشده", "شاهد و شرط موفقیت", values.contextEvidence || "ثبت نشده", ""
           ] : []),
           ...(record.ref === "5.1" && (values.evpProofDecision || values.evpProofEvidence) ? ["تصمیم دربارهٔ وعدهٔ آگهی", values.evpProofDecision || "انتخاب نشده", "سؤال پیگیری و شاهد وعده", values.evpProofEvidence || "ثبت نشده", ""] : []),
+          ...(record.ref === "5.2" && (values.candidateRelationship || values.candidateRelationshipEvidence) ? ["مسیر رابطهٔ پیش از نیاز", values.candidateRelationship || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.candidateRelationshipEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "5.2" && (values.sourcingReadiness || values.sourcingReadinessEvidence) ? ["مسیر جست‌وجو و مسئولیت", values.sourcingReadiness || "انتخاب نشده", "شاهد آمادگی، مسئول، موعد و سنجه", values.sourcingReadinessEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "9.3" && (values.taskCertaintyPay || values.taskCertaintyEvidence) ? ["قطعیت کار و انتخاب پاداش", values.taskCertaintyPay || "انتخاب نشده", "دلیل، شاهد، مسئول و موعد", values.taskCertaintyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
