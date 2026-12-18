@@ -1,0 +1,18 @@
+:root{color-scheme:light;--navy:#10233e;--muted:#41556b;--paper:#f8f3e8;--line:#c8d2d7;--teal:#086760;--gold:#a96e14}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--navy);font:1rem/1.82 Tahoma,Arial,sans-serif}
+.wrap{width:min(calc(100% - 1.5rem),44rem);margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:4rem;font-size:.88rem}
+header a{color:var(--teal);font-weight:bold;padding-block:.5rem}header span,.fine{color:var(--muted)}
+main{padding-bottom:2rem}article{background:#fff;border:1px solid var(--line);border-block-start:5px solid var(--teal);border-radius:1rem;padding:clamp(1rem,4vw,2rem);box-shadow:0 6px 16px #23374b10;min-width:0}
+.eyebrow{font-size:.84rem;color:var(--teal);font-weight:bold;margin:0 0 .45rem}
+h1{font-size:clamp(1.38rem,5vw,2.1rem);line-height:1.55;margin:.1rem 0 .8rem}
+h2{font-size:1.08rem;margin:1.35rem 0 .6rem}p{margin:.5rem 0 .8rem}
+.evidence{padding:.75rem 1rem;margin:1.15rem 0;border-radius:.65rem;background:#edf5f2;border-inline-start:4px solid var(--teal)}
+.evidence strong{display:block}.fine{font-size:.84rem}
+.choices{display:grid;gap:.65rem}button{width:100%;font:inherit;line-height:1.5;text-align:start;padding:.75rem .85rem;min-height:44px;background:white;color:var(--navy);border:1px solid #71869b;border-radius:.65rem;cursor:pointer;overflow-wrap:anywhere}
+button:hover{background:#f4f8fa;border-color:var(--teal)}button strong,button small{display:block}button small{line-height:1.65;color:var(--muted);margin-top:.25rem;font-size:.86rem}
+:focus-visible{outline:3px solid #176a99;outline-offset:3px}
+#controls{margin-top:1rem;display:flex;flex-wrap:wrap;gap:.5rem}#controls button{width:auto;font-size:.88rem}#controls[hidden],[hidden]{display:none}
+#storage{border:1px solid var(--gold);background:#fff5da;border-radius:.65rem;padding:.65rem;font-size:.9rem}
+.primary{background:var(--teal);color:white;border-color:var(--teal);margin-top:.7rem}.primary:hover{color:var(--navy)}
+@media(max-width:350px){header{font-size:.8rem} #controls button{width:100%}}
