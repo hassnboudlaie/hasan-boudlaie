@@ -10,6 +10,14 @@
   <link rel="stylesheet" href="style.css?v=14">
   <script type="module" src="app.js?v=18"></script>
 <script type="module">
+const skip = document.querySelector('.skip');
+const main = document.getElementById('main');
+skip.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  event.preventDefault();
+  main.focus({preventScroll: true});
+  main.scrollIntoView({block: 'start'});
+});
 const local=new URLSearchParams(location.search).get('mode')==='local';
 import(local?'./assessment.js?v=4':'./central.js?v=5').catch(e=>{const n=document.getElementById('assessment-workspace');if(n){const p=document.createElement('p');p.textContent='ارتباط با ماژول ارزیابی برقرار نشد. صفحه را دوباره بارگذاری کنید.';n.append(p)}});
 </script>
@@ -48,7 +56,7 @@ import(local?'./assessment.js?v=4':'./central.js?v=5').catch(e=>{const n=documen
         <a href="../sustainability-intake/">پرسشنامهٔ نیازسنجی <span aria-hidden="true">↗</span></a>
       </div>
     </aside>
-    <main class="shell" id="main">
+    <main class="shell" id="main" tabindex="-1">
       <noscript><p class="notice">برای دیدن بخش‌های تعاملی، جاوااسکریپت مرورگر را فعال کنید.</p></noscript>
       <section id="home" class="view home-view" aria-labelledby="home-title">
 <div class="home-welcome"><h1 id="home-title" tabindex="-1">مدیریت پایداری وزارتخانه</h1><p>ارزیابی توان خدمت‌رسانی وزارتخانه و ماندگاری نتایج آن.</p>
