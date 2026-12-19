@@ -1456,6 +1456,42 @@ function renderBook(data) {
       exercise.append(scenario, label, feedback, evidence, source);
       form.append(exercise);
     }
+    if (unit.ref === "5.4") {
+      const exercise = details("برنامهٔ ورود از چه زمانی شروع شود و چه چیزهایی را پوشش دهد؟", location.hash === "#trost-onboarding-scope");
+      exercise.id = "trost-onboarding-scope";
+      const scenario = node("p", "فرضی: کارشناس پشتیبانی از دوشنبه شروع می‌کند. منابع انسانی ثبت اداری را انجام می‌دهد، اما دسترسی سامانه و معرفی همتای راهنما هنوز هماهنگ نشده‌اند.");
+      const label = node("label", "برای این نقش کدام برنامه را انتخاب می‌کنید؟");
+      const select = node("select");
+      select.name = "onboardingScope";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      const paths = [
+        ["", "هنوز برنامه‌ای انتخاب نشده است. رسیدن مدارک، آماده بودن برای کار و داشتن مسیر کمک را یکی نگیرید."],
+        ["روز اول: ثبت اداری", "منابع انسانی روز اول تکمیل مدارک را ثبت کند. این سنجه به‌تنهایی آمادگی کار یا دسترسی به راهنما را نشان نمی‌دهد."],
+        ["روز اول: ثبت اداری و آماده‌سازی کار", "سرپرست تا پایان روز اول دسترسی لازم و یک تمرین نمونه را بررسی کند. اگر تازه‌وارد نداند از چه کسی کمک بگیرد، تمرین به‌تنهایی کافی نیست."],
+        ["پیش از شروع: هماهنگی اداری، کاری و آشنایی با تیم", "سرپرست پیش از شروع فقط زمان‌بندی و معرفی همتای راهنما را هماهنگ کند؛ کار و تمرین در زمان کاری آغاز شود. تا پایان هفته دسترسی، تمرین و شناخت مسیر کمک را جداگانه بررسی کنید."],
+        ["ابتدا مانع اصلی شروع کار را مشخص کنیم", "اگر معلوم نیست مانع از کجاست، منابع انسانی و سرپرست قبل از روز اول برای هر سه بخش یک مسئول و شاهد تعیین کنند. مورد حل‌نشده در پایان روز اول بازبینی شود."]
+      ];
+      for (const [value] of paths) select.add(new Option(value || "انتخاب نشده", value));
+      select.value = current.onboardingScope || "";
+      label.append(select);
+      const feedback = node("p", "", "tr-work-status");
+      feedback.setAttribute("role", "status");
+      const refresh = () => { feedback.textContent = paths.find(([value]) => value === select.value)?.[1] || paths[0][1]; };
+      select.addEventListener("change", refresh);
+      refresh();
+      const evidence = node("label", "شاهد، مسئول، زمان بازبینی و سنجه");
+      const note = node("textarea");
+      note.name = "onboardingScopeEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.onboardingScopeEvidence || "";
+      note.placeholder = "بدون نام واقعی؛ مثلاً سرپرست روز اول آماده بودن دسترسی و شناخت مسیر کمک را جدا ثبت کند.";
+      evidence.append(note);
+      const source = details("پشتوانهٔ تصمیم");
+      source.append(node("p", "مبنا: بخش ۵٫۴ کتاب تروست، ص. ۱۱۳ تا ۱۱۵ چاپی و اسلایدهای ۸۱ و ۸۲. سناریو، اقدام‌ها و سنجه‌ها تألیفی‌اند؛ اسلاید ۸۰ شاهد عددی اثر بهره‌وری نیست."));
+      exercise.append(scenario, label, feedback, evidence, source);
+      form.append(exercise);
+    }
     if (unit.ref === "9.3") {
       const exercise = details("برای این کار، پاداش متغیر مناسب است؟");
       exercise.id = "trost-task-certainty";
@@ -1629,6 +1665,7 @@ function renderBook(data) {
           ...(record.ref === "5.3" && (values.candidateExperience || values.candidateExperienceEvidence) ? ["تصمیم برای تجربهٔ داوطلب", values.candidateExperience || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.candidateExperienceEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "5.2" && (values.sourcingReadiness || values.sourcingReadinessEvidence) ? ["مسیر جست‌وجو و مسئولیت", values.sourcingReadiness || "انتخاب نشده", "شاهد آمادگی، مسئول، موعد و سنجه", values.sourcingReadinessEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "5.4" && (values.onboardingSupport || values.onboardingSupportEvidence) ? ["روش یادگیری و حد واگذاری در شروع کار", values.onboardingSupport || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.onboardingSupportEvidence || "ثبت نشده", ""] : []),
+          ...(record.ref === "5.4" && (values.onboardingScope || values.onboardingScopeEvidence) ? ["زمان شروع و دامنهٔ برنامهٔ ورود", values.onboardingScope || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.onboardingScopeEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "9.3" && (values.taskCertaintyPay || values.taskCertaintyEvidence) ? ["قطعیت کار و انتخاب پاداش", values.taskCertaintyPay || "انتخاب نشده", "دلیل، شاهد، مسئول و موعد", values.taskCertaintyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
           ...(record.ref === "13.2" && values.transformationEntry ? ["نقطهٔ شروع تغییر", values.transformationEntry, ""] : []),
