@@ -1384,6 +1384,42 @@ function renderBook(data) {
       exercise.append(scenario, label, feedback, evidence, source);
       form.append(exercise);
     }
+    if (unit.ref === "5.3") {
+      const exercise = details("داوطلب کجای فرایند جذب را رها می‌کند؟");
+      exercise.id = "trost-candidate-experience";
+      const scenario = node("p", "فرضی: کارخانه برای تکنسین تعمیرات نیرو می‌گیرد. چند داوطلب پرسیده‌اند پس از آزمون چه می‌شود و بعضی مسیر را نیمه‌کاره رها کرده‌اند. دلیل و مرحلهٔ انصراف‌ها هنوز به‌درستی ثبت نشده است.");
+      const label = node("label", "اول کدام بخش تجربهٔ داوطلب را تغییر می‌دهید؟");
+      const select = node("select");
+      select.name = "candidateExperience";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      const paths = [
+        ["", "علت انصراف‌ها هنوز روشن نیست. داوطلبی که سؤال نکرده لزوماً از فرایند راضی نبوده است."],
+        ["موعد و قدم بعدی را اعلام کنیم", "اگر ابهام عمدتاً پس از آزمون است، موعد و قدم بعد را در همان پیام بنویسید. مسئول جذب تعداد سؤال‌های تکراری طی دو هفته را با خط پایه مقایسه کند."],
+        ["ثبت درخواست را کوتاه کنیم", "اگر ریزش پیش از ارسال است، فقط اطلاعات ضروری را نگه دارید. نرخ تکمیل را بسنجید و کنترل کنید دادهٔ لازم برای ارزیابی حذف نشود."],
+        ["پاسخ روشن و محترمانه بدهیم", "اگر مشکل بی‌پاسخی یا شیوهٔ اطلاع‌رسانی است، پاسخ و مسئول آن را مشخص کنید. این اقدام معیارهای گزینش را تغییر نمی‌دهد."],
+        ["اول مسیر داوطلب را مرور کنیم", "وقتی محل ریزش روشن نیست، یک هفته زمان انتظار و پیام هر مرحله را همراه بازخورد بی‌نام ثبت کنید؛ بعد گلوگاه مشاهده‌شده را هدف بگیرید."]
+      ];
+      for (const [value] of paths) select.add(new Option(value || "انتخاب نشده", value));
+      select.value = current.candidateExperience || "";
+      label.append(select);
+      const feedback = node("p", "", "tr-work-status");
+      feedback.setAttribute("role", "status");
+      const refresh = () => { feedback.textContent = paths.find(([value]) => value === select.value)?.[1] || paths[0][1]; };
+      select.addEventListener("change", refresh);
+      refresh();
+      const evidence = node("label", "شاهد، مسئول، زمان بازبینی و سنجه");
+      const note = node("textarea");
+      note.name = "candidateExperienceEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.candidateExperienceEvidence || "";
+      note.placeholder = "بدون نام واقعی؛ مثلاً مسئول جذب تا پنج‌شنبه، زمان انتظار پس از آزمون و تعداد سؤال‌های تکراری را ثبت کند.";
+      evidence.append(note);
+      const source = details("پشتوانهٔ تصمیم");
+      source.append(node("p", "مبنا: بخش ۵٫۳ کتاب تروست، ص. ۱۰۶ تا ۱۰۸ چاپی و اسلایدهای ۷۶ و ۷۷؛ سناریو، اقدام‌ها و دورهٔ پایش تألیفی‌اند."));
+      exercise.append(scenario, label, feedback, evidence, source);
+      form.append(exercise);
+    }
     if (unit.ref === "9.3") {
       const exercise = details("برای این کار، پاداش متغیر مناسب است؟");
       exercise.id = "trost-task-certainty";
@@ -1554,6 +1590,7 @@ function renderBook(data) {
           ...(record.ref === "5.1" && (values.evpProofDecision || values.evpProofEvidence) ? ["تصمیم دربارهٔ وعدهٔ آگهی", values.evpProofDecision || "انتخاب نشده", "سؤال پیگیری و شاهد وعده", values.evpProofEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "5.2" && (values.candidateRelationship || values.candidateRelationshipEvidence) ? ["مسیر رابطهٔ پیش از نیاز", values.candidateRelationship || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.candidateRelationshipEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "5.3" && (values.selectionRisk || values.selectionRiskEvidence) ? ["تصمیم برای کاهش خطای انتخاب", values.selectionRisk || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.selectionRiskEvidence || "ثبت نشده", ""] : []),
+          ...(record.ref === "5.3" && (values.candidateExperience || values.candidateExperienceEvidence) ? ["تصمیم برای تجربهٔ داوطلب", values.candidateExperience || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.candidateExperienceEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "5.2" && (values.sourcingReadiness || values.sourcingReadinessEvidence) ? ["مسیر جست‌وجو و مسئولیت", values.sourcingReadiness || "انتخاب نشده", "شاهد آمادگی، مسئول، موعد و سنجه", values.sourcingReadinessEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "9.3" && (values.taskCertaintyPay || values.taskCertaintyEvidence) ? ["قطعیت کار و انتخاب پاداش", values.taskCertaintyPay || "انتخاب نشده", "دلیل، شاهد، مسئول و موعد", values.taskCertaintyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
