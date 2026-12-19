@@ -347,8 +347,8 @@ function quickCase() {
           <div class="tasks"></div>
         </div>
         <button class="team back">بازگشت به تصمیم من</button>
-        <button class="again">مقایسهٔ سه تصمیم</button>
-        <div class="compare" hidden></div>
+        <button class="again" aria-expanded="false" aria-controls="quick-comparison">مقایسهٔ سه تصمیم</button>
+        <div class="compare" id="quick-comparison" hidden></div>
         <small class="next-case"></small>
       </div>
     </div>`;
@@ -416,6 +416,7 @@ function quickCase() {
     options.hidden = false;
     more.hidden = true;
     comparison.hidden = true;
+    again.setAttribute("aria-expanded", "false");
   }
   let selected;
   function showResult(choice, report) {
@@ -428,6 +429,7 @@ function quickCase() {
     delegation.hidden = Boolean(report);
     team.hidden = !report;
     comparison.hidden = true;
+    again.setAttribute("aria-expanded", "false");
     again.textContent = 'مقایسهٔ سه تصمیم';
     find('.next-case').hidden = !report;
     updateCash(cash);
@@ -474,12 +476,15 @@ function quickCase() {
   restart.textContent = 'خواندن دوبارهٔ پرونده';
   restart.onclick = () => {
     reset();
-    options.querySelector('h2').focus({preventScroll:true});
+    const question = options.querySelector('h2');
+    question.focus({preventScroll:true});
+    question.scrollIntoView({block:'start', behavior:'instant'});
   };
   comparison.append(restart);
   team.onclick = () => showResult(selected);
   again.onclick = () => {
     comparison.hidden = !comparison.hidden;
+    again.setAttribute('aria-expanded', String(!comparison.hidden));
     delegation.hidden = !comparison.hidden || !team.hidden;
     again.textContent = comparison.hidden ? 'مقایسهٔ سه تصمیم' : 'بستن مقایسه';
     if (!comparison.hidden) comparison.scrollIntoView({block:'nearest'});

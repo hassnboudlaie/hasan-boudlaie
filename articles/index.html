@@ -156,7 +156,12 @@ function readStory(d){
  }box.append(closing)}
  if(d.researchSource&&typeof d.researchSource.label==="string"&&/^https:\/\//.test(d.researchSource.url||"")){const wrapper=E("p"),link=E("a",d.researchSource.label);wrapper.className="source-extra";link.href=d.researchSource.url;wrapper.append(link);box.append(wrapper);}
  const source=E("a","خواندن مقالهٔ اصلی در "+d.publisher+" ←");source.className="readlink";source.href=d.url;box.append(source);
- b.replaceChildren(back,article);$("catalog").hidden=true;b.hidden=false;document.title=d.title+" | HB Hub";if(/^#read-/.test(location.hash))requestAnimationFrame(()=>$(location.hash.slice(1))?.scrollIntoView());
+ b.replaceChildren(back,article);$("catalog").hidden=true;b.hidden=false;document.title=d.title+" | HB Hub";if(/^#read-/.test(location.hash))requestAnimationFrame(()=>{
+  const target=$(location.hash.slice(1));
+  if(!target||!b.contains(target))return;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:"start"});
+ });
 }
 function render(){
  const kw=norm($("q").value), cat=$("topic").value, pub=$("publisher").value, mode=$("view").value;
