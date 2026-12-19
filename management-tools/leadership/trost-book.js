@@ -1420,6 +1420,42 @@ function renderBook(data) {
       exercise.append(scenario, label, feedback, evidence, source);
       form.append(exercise);
     }
+    if (unit.ref === "5.4") {
+      const exercise = details("تازه‌وارد از چه زمانی کار واقعی را شروع کند؟", true);
+      exercise.id = "trost-onboarding-support";
+      const scenario = node("p", "فرضی: هفتهٔ اولِ کار هماهنگ‌کنندهٔ ارسال است. ثبت آزمایشی سفارش برگشت‌پذیر است؛ تأیید نهایی بار نه. همتای راهنما فقط بخشی از هر شیفت در دسترس است.");
+      const label = node("label", "برای هفتهٔ اول چه روشی انتخاب می‌کنید؟");
+      const select = node("select");
+      select.name = "onboardingSupport";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      const paths = [
+        ["", "هنوز تصمیم ثبت نشده است. ریسک هر کار و دسترسی واقعی به کمک را جداگانه بسنجید."],
+        ["تمرین گام‌به‌گام با راهنما", "وقتی تجربهٔ قبلی کم است یا خطا هزینه دارد، راهنما ابتدا کار را نشان دهد و سپس اجرای تازه‌وارد را ببیند. سرپرست پایان هفته با یک نمونهٔ مستقل، آمادگی را بازبینی کند."],
+        ["کار واقعیِ کم‌ریسک با پشتیبان", "ثبت آزمایشی را در ساعتی واگذار کنید که راهنما می‌تواند مداخله کند. راهنما موارد نیاز به کمک و خطاهای اصلاح‌شده را ثبت کند؛ تأیید نهایی فعلاً واگذار نشود."],
+        ["روش ترکیبی بر اساس ریسک کار", "ثبت آزمایشی را به تازه‌وارد بسپارید و تأیید نهایی را با مشاهده و تمرین تحت نظارت آموزش دهید. سرپرست پایان هفته خطاهای تمرین و رعایت مراحل ضروری را جدا بسنجد."],
+        ["اول ظرفیت واقعی پشتیبانی را بسنجیم", "تا پوشش هر شیفت و مسیر جایگزین روشن نشده، کار دارای پیامد بیرونی واگذار نشود. سرپرست و راهنما پیش از شیفت بعد، زمان پاسخ‌گویی و مسئول جایگزین را مشخص کنند."]
+      ];
+      for (const [value] of paths) select.add(new Option(value || "انتخاب نشده", value));
+      select.value = current.onboardingSupport || "";
+      label.append(select);
+      const feedback = node("p", "", "tr-work-status");
+      feedback.setAttribute("role", "status");
+      const refresh = () => { feedback.textContent = paths.find(([value]) => value === select.value)?.[1] || paths[0][1]; };
+      select.addEventListener("change", refresh);
+      refresh();
+      const evidence = node("label", "شاهد، مسئول، زمان بازبینی و سنجه");
+      const note = node("textarea");
+      note.name = "onboardingSupportEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.onboardingSupportEvidence || "";
+      note.placeholder = "بدون نام واقعی؛ مثلاً سرپرست پایان هفته سه تمرین را با چک‌لیست بررسی کند و موارد نیاز به مداخله را ثبت کند.";
+      evidence.append(note);
+      const source = details("پشتوانهٔ تصمیم");
+      source.append(node("p", "مبنا: بخش ۵٫۴ کتاب تروست، ص. ۱۱۵ تا ۱۱۶ چاپی و اسلاید ۸۳، تفاوت آموزش مرحله‌به‌مرحله و تجربهٔ مستقیم با پشتیبانی. سناریو، مرز واگذاری و سنجه‌ها تألیفی‌اند."));
+      exercise.append(scenario, label, feedback, evidence, source);
+      form.append(exercise);
+    }
     if (unit.ref === "9.3") {
       const exercise = details("برای این کار، پاداش متغیر مناسب است؟");
       exercise.id = "trost-task-certainty";
@@ -1592,6 +1628,7 @@ function renderBook(data) {
           ...(record.ref === "5.3" && (values.selectionRisk || values.selectionRiskEvidence) ? ["تصمیم برای کاهش خطای انتخاب", values.selectionRisk || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.selectionRiskEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "5.3" && (values.candidateExperience || values.candidateExperienceEvidence) ? ["تصمیم برای تجربهٔ داوطلب", values.candidateExperience || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.candidateExperienceEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "5.2" && (values.sourcingReadiness || values.sourcingReadinessEvidence) ? ["مسیر جست‌وجو و مسئولیت", values.sourcingReadiness || "انتخاب نشده", "شاهد آمادگی، مسئول، موعد و سنجه", values.sourcingReadinessEvidence || "ثبت نشده", ""] : []),
+          ...(record.ref === "5.4" && (values.onboardingSupport || values.onboardingSupportEvidence) ? ["روش یادگیری و حد واگذاری در شروع کار", values.onboardingSupport || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.onboardingSupportEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "9.3" && (values.taskCertaintyPay || values.taskCertaintyEvidence) ? ["قطعیت کار و انتخاب پاداش", values.taskCertaintyPay || "انتخاب نشده", "دلیل، شاهد، مسئول و موعد", values.taskCertaintyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
           ...(record.ref === "13.2" && values.transformationEntry ? ["نقطهٔ شروع تغییر", values.transformationEntry, ""] : []),
