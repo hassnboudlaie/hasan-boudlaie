@@ -285,3 +285,22 @@ footer[hidden]{display:none}footer a{font-weight:700}#return-copy{margin:0}
 .handover #outcome{padding:10px;background:#dceee4;border-radius:10px}
 .handover .subtle{background:none;color:#31574d;border:none;text-align:center}
 .handover button{margin-bottom:5px}
+
+/* Evidence board: shown only on cases with distinct observed and scenario values. */
+.quick .case-evidence{display:grid;gap:.55rem;margin:.75rem 0 1rem;padding:clamp(.85rem,3vw,1.35rem);background:#f7fbf9;border:1px solid #c8dcd4;border-right:4px solid #166251;border-radius:14px;color:#153a34;min-width:0}
+.quick .case-evidence h2{margin:0;color:#153a34;font-size:clamp(1rem,3.8vw,1.28rem);line-height:1.55}
+.quick .case-evidence-step{font-size:.84rem;font-weight:700;color:#25594e}
+.quick .case-evidence-bar{display:flex;gap:3px;height:.6rem;overflow:hidden;border-radius:6px;direction:rtl}
+.quick .case-evidence-bar span{min-width:0;flex-basis:0}
+.quick .case-evidence-bar .ev-confirmed{background:#237465}.quick .case-evidence-bar .ev-pending{background:#a16a18}.quick .case-evidence-bar .ev-outside{background:#9daaa5}
+.quick .case-evidence-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.6rem),1fr));gap:.35rem;list-style:none;padding:0;margin:0}
+.quick .case-evidence-list li{display:flex;align-items:baseline;gap:.35rem;padding:.3rem .45rem;border-radius:6px;background:#e3f0e9;font-size:.83rem;line-height:1.5}
+.quick .case-evidence-list .ev-pending{background:#fff0d6;color:#60420d}.quick .case-evidence-list .ev-outside{background:#e8edeb;color:#354b45}
+.quick .case-evidence-list b{font-size:1.13rem;white-space:nowrap}
+.quick .case-evidence-source{margin:0;font-size:.88rem;color:#355852}
+.quick .case-evidence-decision{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin:0;padding:.3rem .55rem;border:1px dashed #7ba698;border-radius:8px;color:#163d34;background:#fff;font-size:.88rem}
+.quick .case-evidence-decision b{font-size:1.18rem;white-space:nowrap}
+
+.quick.quick-evidence-case .quick-photo{height:auto;min-height:clamp(7.5rem,19svh,11rem);justify-content:flex-end;background-color:#12352f}
+.quick.quick-evidence-case .quick-photo h1{font-size:clamp(1.25rem,5.45vw,1.8rem);line-height:1.55}
+.quick .case-evidence-list li:last-child:nth-child(odd):nth-child(3){grid-column:1/-1}

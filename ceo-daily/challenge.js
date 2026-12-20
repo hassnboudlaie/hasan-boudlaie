@@ -409,6 +409,7 @@ function quickCase() {
     meter.classList.toggle('shortfall', value < data.target);
   }
   function reset() {
+    drawEvidence(null, null);
     story.hidden = false;
     if (context) context.hidden = false;
     output.replaceChildren();
@@ -417,6 +418,51 @@ function quickCase() {
     more.hidden = true;
     comparison.hidden = true;
     again.setAttribute("aria-expanded", "false");
+  }
+  const evidence = data.evidence;
+  let boardCard;
+  if (evidence) {
+    panel.classList.add('quick-evidence-case');
+    if (evidence.followupQuestion) find('.delegation p').textContent = evidence.followupQuestion;
+    boardCard = document.createElement('section');
+    boardCard.className = 'case-evidence';
+    boardCard.setAttribute('aria-label', 'شواهد تصمیم');
+    find('.cash-line').hidden = true;
+    meter.hidden = true;
+    output.before(boardCard);
+  }
+  function drawEvidence(choice, report) {
+    if (!boardCard) return;
+    const node = (tag, cls, txt) => {
+      const el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (txt) el.textContent = txt;
+      return el;
+    };
+    const rows = choice ? evidence.revised : evidence.opening;
+    const step = !choice ? '۱ از ۳ · تصمیم اولیه' : report ? '۳ از ۳ · نتیجهٔ بازنگری' : '۲ از ۳ · خبر تازه';
+    const bar = node('div', 'case-evidence-bar');
+    bar.setAttribute('aria-hidden', 'true');
+    const list = node('ul', 'case-evidence-list');
+    for (const row of rows) {
+      const tone = ['confirmed','pending','outside'].includes(row.tone) ? row.tone : 'outside';
+      const swatch = node('span', 'ev-' + tone);
+      swatch.style.flexGrow = String(row.count);
+      bar.append(swatch);
+      const li = node('li', 'ev-' + tone);
+      li.append(node('b', '', fa(row.count)), node('span', '', row.label));
+      list.append(li);
+    }
+    boardCard.replaceChildren(node('small','case-evidence-step',step), node('h2','',evidence.subject), bar, list);
+    if (choice) boardCard.append(node('p','case-evidence-source',evidence.reason));
+    if (choice) {
+      const rank = data.choices.indexOf(choice);
+      const task = report ? choice.tasks.indexOf(report) : -1;
+      const label = task < 0 ? evidence.firstLabels[rank] : evidence.outcomeLabels[rank][task];
+      const box = node('p','case-evidence-decision');
+      box.append(node('span','',label),node('b','',fa(report ? report[1] : choice.balance)));
+      boardCard.append(box);
+    }
   }
   let selected;
   function showResult(choice, report) {
@@ -433,6 +479,7 @@ function quickCase() {
     again.textContent = 'مقایسهٔ سه تصمیم';
     find('.next-case').hidden = !report;
     updateCash(cash);
+    drawEvidence(choice, report);
     const decision = document.createElement('small');
     decision.textContent = report ? choice.short + ' ← ' + label : 'تصمیم شما · ' + label;
     const heading = document.createElement('h2');
