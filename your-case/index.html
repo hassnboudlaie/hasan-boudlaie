@@ -135,6 +135,8 @@ document.addEventListener("DOMContentLoaded",()=>{
  });
  by("hb-followup-save").onclick=()=>{
    if(!getTask(resultTask)||out.hidden)return;
+   const previous=read();
+   if(previous&&!savedMatches(previous)&&!window.confirm("پیگیری قبلی روی این مرورگر جایگزین می‌شود. برای حفظ آن، «لغو» را بزنید.")){note.textContent="پیگیری قبلی بدون تغییر باقی ماند.";by("hb-followup-save").focus();return;}
    const date=new Date();date.setDate(date.getDate()+7);date.setHours(12,0,0,0);
    if(!write({task:resultTask,review:date.getTime(),state:"pending",...(resultPlan?{plan:resultPlan}:{})})){note.textContent="مرورگر اجازهٔ ذخیره نداد. از دانلود گزارش استفاده کنید.";return;}
    closePlan();show();note.textContent="ثبت شد. برای بازبینی همین اقدام، دوباره همین صفحه را در همین مرورگر باز کنید.";
