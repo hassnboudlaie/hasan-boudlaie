@@ -1565,6 +1565,42 @@ function renderBook(data) {
       exercise.append(scenario, label, feedback, evidence, source);
       form.append(exercise);
     }
+    if (unit.ref === "6.1") {
+      const exercise = details("استاندارد کار، هدف مشخص یا اولویت تیم؟", location.hash === "#trost-goal-fit");
+      exercise.id = "trost-goal-fit";
+      const scenario = node("p", "فرضی: شرکت خدمات تجهیزات سه نوع کار دارد: سرویس‌های تکراری با دستور روشن، کاهش زمان ثبت گزارش با ابزار آماده، و ساخت روشی تازه برای تشخیص توقف دستگاه. یک کار را انتخاب کنید و شکل انتظار عملکرد را برای همان کار بنویسید.");
+      const label = node("label", "برای کاری که بررسی می‌کنید، کدام شکل مناسب‌تر است؟");
+      const select = node("select");
+      select.name = "goalFit";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      const paths = [
+        ["", "اول روشن کنید نتیجه و روش کار چقدر از پیش معلوم‌اند و چه کسانی در نتیجه سهم دارند."],
+        ["استاندارد مشترک برای کار تکراری", "برای سرویس تکراری، سرپرست با شیفت‌ها یک معیار واحد تأیید کند و دو هفته درصد سرویس‌های مطابق چک‌لیست و موارد برگشتی را ببیند؛ برای هر نفر هدف تازه نسازید."],
+        ["هدف مشخص برای بهبود محدود و قابل‌اندازه‌گیری", "برای زمان ثبت گزارش، مسئول فرایند ابتدا زمان و خطا را ثبت کند؛ هدف زمانی را برای یک دورهٔ دوهفته‌ای فقط در محدودهٔ قابل‌کنترل تعیین و هم‌زمان نقص گزارش را بسنجد."],
+        ["اولویت مشترک و بازبینی کوتاه برای کار اکتشافی", "تیم فنی تا جمعه دو علت محتمل توقف را با دادهٔ آزمایشی بسنجد. پیشرفت را با شواهد رد یا تأیید علت بسنجید، نه با وعدهٔ قطعی رفع توقف."],
+        ["شاهد کافی نیست؛ فعلاً نوع هدف را تعیین نکنیم", "مسئول عملیات تا پایان هفته سه کار اخیر را با تیم مرور کند: خروجی از اول چقدر معلوم بود، روش چند بار عوض شد و نتیجه دست چه کسانی بود؟ سپس تصمیم بگیرید."]
+      ];
+      for (const [value] of paths) select.add(new Option(value || "انتخاب نشده", value));
+      select.value = current.goalFit || "";
+      label.append(select);
+      const feedback = node("p", "", "tr-work-status");
+      feedback.setAttribute("role", "status");
+      const refresh = () => { feedback.textContent = paths.find(([value]) => value === select.value)?.[1] || paths[0][1]; };
+      select.addEventListener("change", refresh);
+      refresh();
+      const evidence = node("label", "شاهد، اقدام، مسئول، زمان بازبینی و سنجه");
+      const note = node("textarea");
+      note.name = "goalFitEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.goalFitEvidence || "";
+      note.placeholder = "بدون نام واقعی؛ مثلاً سه گزارش نمونه، مسئول فرایند، دو هفته، زمان ثبت و تعداد نقص‌های گزارش.";
+      evidence.append(note);
+      const source = details("پشتوانهٔ تصمیم");
+      source.append(node("p", "مبنا: آرمین تروست، بخش ۶٫۱ کتاب، ص. ۱۲۰–۱۲۱ چاپی و اسلاید ۹۸ دربارهٔ قطعیت نتیجه و روش کار؛ دامنهٔ کار نیز در متن کتاب مطرح است. سناریو، گزینه‌ها و سنجه‌ها تألیفی‌اند، نه نسخهٔ واحد برای همهٔ سازمان‌ها."));
+      exercise.append(scenario, label, feedback, evidence, source);
+      form.append(exercise);
+    }
     if (unit.ref === "9.3") {
       const exercise = details("برای این کار، پاداش متغیر مناسب است؟");
       exercise.id = "trost-task-certainty";
@@ -1741,6 +1777,7 @@ function renderBook(data) {
           ...(record.ref === "5.4" && (values.onboardingScope || values.onboardingScopeEvidence) ? ["زمان شروع و دامنهٔ برنامهٔ ورود", values.onboardingScope || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.onboardingScopeEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "5.4" && (values.onboardingProgress || values.onboardingProgressEvidence) ? ["سنجش آمادگی برای کار مستقل", values.onboardingProgress || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.onboardingProgressEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "5.4" && (values.onboardingOwnership || values.onboardingOwnershipEvidence) ? ["مسئول پیگیری ورود تازه‌وارد", values.onboardingOwnership || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.onboardingOwnershipEvidence || "ثبت نشده", ""] : []),
+          ...(record.ref === "6.1" && (values.goalFit || values.goalFitEvidence) ? ["شکل انتظار عملکرد برای این کار", values.goalFit || "انتخاب نشده", "شاهد، اقدام، مسئول، زمان بازبینی و سنجه", values.goalFitEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "9.3" && (values.taskCertaintyPay || values.taskCertaintyEvidence) ? ["قطعیت کار و انتخاب پاداش", values.taskCertaintyPay || "انتخاب نشده", "دلیل، شاهد، مسئول و موعد", values.taskCertaintyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
           ...(record.ref === "13.2" && values.transformationEntry ? ["نقطهٔ شروع تغییر", values.transformationEntry, ""] : []),
