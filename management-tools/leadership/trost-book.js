@@ -1529,6 +1529,42 @@ function renderBook(data) {
       exercise.append(scenario, label, feedback, evidence, source);
       form.append(exercise);
     }
+    if (unit.ref === "5.4") {
+      const exercise = details("اگر ورود تازه‌وارد گیر کرد، چه کسی پیگیری کند؟", location.hash === "#trost-onboarding-ownership");
+      exercise.id = "trost-onboarding-ownership";
+      const scenario = node("p", "فرضی: مدارک تحلیلگر جدید تکمیل شده، اما تیم تصور می‌کند منابع انسانی همتای راهنما را تعیین کرده است. تازه‌وارد هنوز نمی‌داند سؤال دربارهٔ کار یا هماهنگی تیم را از چه کسی بپرسد.");
+      const label = node("label", "برای این هفته، پیگیری بر عهدهٔ چه کسی باشد؟");
+      const select = node("select");
+      select.name = "onboardingOwnership";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      const paths = [
+        ["", "«همه مسئول‌اند» به‌تنهایی مسیر دریافت کمک یا رفع مانع را روشن نمی‌کند."],
+        ["سرپرست پاسخ‌گو باشد؛ منابع انسانی پشتیبانی کند", "اگر دسترسی یا تخصیص وقت تیم اختیار سرپرست را می‌خواهد، او تا پایان هفته یک راهنما و زمان پاسخ تعیین کند. منابع انسانی فقط موارد خارج از اختیار واحد را پیگیری کند."],
+        ["تیم میزبان و تازه‌وارد کار را مشترک پیش ببرند", "اگر تیم می‌تواند راهنما و زمان کمک تعیین کند، تیم مسیر کار را نشان دهد و تازه‌وارد مانع را مطرح کند. روز پنجم بررسی کنید آیا نخستین سؤال کاری واقعاً به پاسخ رسید."],
+        ["کار اداری و جاافتادن در تیم را تفکیک کنیم", "منابع انسانی دسترسی اداری را تا روز دوم بررسی کند؛ سرپرست برای کار و آشنایی با تیم همتا تعیین کند. در بازبینی هفته، پیشرفت هر دو مسیر را جدا ثبت کنید."],
+        ["اختیار روشن نیست؛ ابتدا مسئول و مسیر ارجاع را تعیین کنیم", "سرپرست تا فردا از تیم و منابع انسانی بپرسد چه کسی می‌تواند زمان راهنما را آزاد کند. تا تعیین مسئول، جاافتادن یا مشکل آن را به تازه‌وارد نسبت ندهید."]
+      ];
+      for (const [value] of paths) select.add(new Option(value || "انتخاب نشده", value));
+      select.value = current.onboardingOwnership || "";
+      label.append(select);
+      const feedback = node("p", "", "tr-work-status");
+      feedback.setAttribute("role", "status");
+      const refresh = () => { feedback.textContent = paths.find(([value]) => value === select.value)?.[1] || paths[0][1]; };
+      select.addEventListener("change", refresh);
+      refresh();
+      const evidence = node("label", "شاهد، مسئول، زمان بازبینی و سنجه");
+      const note = node("textarea");
+      note.name = "onboardingOwnershipEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.onboardingOwnershipEvidence || "";
+      note.placeholder = "بدون نام واقعی؛ مثلاً سرپرست روز پنجم رسیدگی به یک سؤال واقعی و زمان پاسخ را بررسی کند.";
+      evidence.append(note);
+      const source = details("پشتوانهٔ تصمیم");
+      source.append(node("p", "مبنا: بخش ۵٫۴ کتاب تروست، ص. ۱۱۵ تا ۱۱۷ چاپی، شکل ۵٫۱۳ و دو جهت‌گیری مسئولیت در ورود. سناریو، زمان‌بندی و سنجه‌ها تألیفی‌اند؛ این تمرین برای همهٔ سازمان‌ها یک متولی ثابت تجویز نمی‌کند."));
+      exercise.append(scenario, label, feedback, evidence, source);
+      form.append(exercise);
+    }
     if (unit.ref === "9.3") {
       const exercise = details("برای این کار، پاداش متغیر مناسب است؟");
       exercise.id = "trost-task-certainty";
@@ -1704,6 +1740,7 @@ function renderBook(data) {
           ...(record.ref === "5.4" && (values.onboardingSupport || values.onboardingSupportEvidence) ? ["روش یادگیری و حد واگذاری در شروع کار", values.onboardingSupport || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.onboardingSupportEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "5.4" && (values.onboardingScope || values.onboardingScopeEvidence) ? ["زمان شروع و دامنهٔ برنامهٔ ورود", values.onboardingScope || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.onboardingScopeEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "5.4" && (values.onboardingProgress || values.onboardingProgressEvidence) ? ["سنجش آمادگی برای کار مستقل", values.onboardingProgress || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.onboardingProgressEvidence || "ثبت نشده", ""] : []),
+          ...(record.ref === "5.4" && (values.onboardingOwnership || values.onboardingOwnershipEvidence) ? ["مسئول پیگیری ورود تازه‌وارد", values.onboardingOwnership || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.onboardingOwnershipEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "9.3" && (values.taskCertaintyPay || values.taskCertaintyEvidence) ? ["قطعیت کار و انتخاب پاداش", values.taskCertaintyPay || "انتخاب نشده", "دلیل، شاهد، مسئول و موعد", values.taskCertaintyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
           ...(record.ref === "13.2" && values.transformationEntry ? ["نقطهٔ شروع تغییر", values.transformationEntry, ""] : []),
