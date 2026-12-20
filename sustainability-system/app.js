@@ -182,6 +182,9 @@ function renderIndicators() {
     reset.addEventListener('click', () => {
       byId('mission').value = byId('dimension').value = 'all';
       byId('indicator-search').value = '';
+      if (missionRoutes.has(location.hash.slice(1))) {
+        history.replaceState(history.state, '', '#indicators');
+      }
       renderIndicators();
       byId('indicator-search').focus();
     });
