@@ -304,3 +304,14 @@ footer[hidden]{display:none}footer a{font-weight:700}#return-copy{margin:0}
 .quick.quick-evidence-case .quick-photo{height:auto;min-height:clamp(7.5rem,19svh,11rem);justify-content:flex-end;background-color:#12352f}
 .quick.quick-evidence-case .quick-photo h1{font-size:clamp(1.25rem,5.45vw,1.8rem);line-height:1.55}
 .quick .case-evidence-list li:last-child:nth-child(odd):nth-child(3){grid-column:1/-1}
+
+/* A threshold is not a forecast: the cash case keeps both visible. */
+.quick .cash-floor{margin:0;color:#355852;font-weight:650;font-size:.86rem}
+.quick .cash-review-options{list-style:none;padding:0;display:grid;gap:.35rem;margin:0}
+.quick .cash-review-options li{display:grid;grid-template-columns:minmax(0,1fr) minmax(4.5rem,.42fr);gap:.5rem;padding:.45rem .55rem;border:1px solid #d5e1dc;background:#fff;border-radius:8px;align-items:start}
+.quick .cash-review-options li.current{border-color:#4f8d7e;background:#e7f2ed}
+.quick .cash-review-options small{display:block;color:#385b53;font-size:.78rem;line-height:1.55}
+.quick .cash-review-amount{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .4rem;line-height:1.4;text-align:center}
+.quick .cash-review-amount small{width:100%}.quick .cash-review-amount .below{color:#8f2833}.quick .cash-review-amount .above{color:#155a4a}.quick .cash-review-amount s{color:#4b5e59;font-size:.86rem}
+.quick .cash-review-result{border-top:1px solid #8eafa5;padding:.4rem 0 0}.quick .cash-review-result p,.quick .cash-review-minutes p,.quick .cash-review-minutes h3{margin:0}
+.quick .cash-review-decision{font-weight:800}.quick .cash-review-minutes{padding:.55rem .65rem;background:#fff;border:1px solid #c8dcd4;border-radius:8px;font-size:.88rem}.quick .cash-review-minutes h3{font-size:.92rem;color:#153a34}

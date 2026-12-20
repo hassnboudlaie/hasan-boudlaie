@@ -421,9 +421,10 @@ function quickCase() {
   }
   const evidence = data.evidence;
   let boardCard;
-  if (evidence) {
+  const cashReview = data.cashReview;
+  if (evidence || cashReview) {
     panel.classList.add('quick-evidence-case');
-    if (evidence.followupQuestion) find('.delegation p').textContent = evidence.followupQuestion;
+    if (evidence?.followupQuestion) find('.delegation p').textContent = evidence.followupQuestion;
     boardCard = document.createElement('section');
     boardCard.className = 'case-evidence';
     boardCard.setAttribute('aria-label', 'شواهد تصمیم');
@@ -431,8 +432,41 @@ function quickCase() {
     meter.hidden = true;
     output.before(boardCard);
   }
+  function drawCashReview(choice, report) {
+    const node = (tag, cls, txt) => {
+      const el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (txt) el.textContent = txt;
+      return el;
+    };
+    const dash = n => n<0 ? fa(-n)+' زیر کف' : n>0 ? fa(n)+' بالای کف' : 'در حد کف';
+    boardCard.replaceChildren(node('small','case-evidence-step',!choice?'۱ از ۳ · پیش از مذاکره':report?'۳ از ۳ · شرط تصمیم':'۲ از ۳ · شرایط تازه'));
+    boardCard.append(node('h2','',choice?cashReview.after:cashReview.first));
+    boardCard.append(node('p','cash-floor','ارقام فرضی، میلیارد تومان · کف مصوب: '+fa(data.target)));
+    const matrix = node('ul','cash-review-options');
+    data.choices.forEach((row,i)=>{
+      const item=node('li',row===choice?'current':'');
+      const detail=node('div','');
+      detail.append(node('b','',row.short),node('small','',cashReview.tradeoffs[i]));
+      const amount=node('div','cash-review-amount');
+      const update=row.balance-(choice && i<2?cashReview.delta:0);
+      if (choice && i<2) amount.append(node('small','cash-before','قبل: '+fa(row.balance)));
+      amount.append(node('b',update<data.target?'below':'above',fa(update)),node('small','',dash(update-data.target)));
+      item.append(detail,amount);
+      matrix.append(item);
+    });
+    boardCard.append(matrix);
+    if (!report) return;
+    const i=data.choices.indexOf(choice),j=choice.tasks.indexOf(report);
+    const result=node('div','cash-review-result');
+    result.append(node('p','cash-review-decision',fa(report[1])+' میلیارد · '+dash(report[1]-data.target)),node('small','',cashReview.outcomes[i][j]));
+    const minutes=node('div','cash-review-minutes');
+    minutes.append(node('h3','','متن پیشنهادی برای صورت‌جلسه'),node('p','',cashReview.minutes[i][j]));
+    boardCard.append(result,minutes);
+  }
   function drawEvidence(choice, report) {
     if (!boardCard) return;
+    if (cashReview) { drawCashReview(choice, report); return; }
     const node = (tag, cls, txt) => {
       const el = document.createElement(tag);
       if (cls) el.className = cls;
