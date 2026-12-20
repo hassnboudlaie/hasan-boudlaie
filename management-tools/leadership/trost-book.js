@@ -1492,6 +1492,43 @@ function renderBook(data) {
       exercise.append(scenario, label, feedback, evidence, source);
       form.append(exercise);
     }
+
+    if (unit.ref === "5.4") {
+      const exercise = details("آیا تازه‌وارد زودتر به کار مستقل رسیده؟", location.hash === "#trost-onboarding-progress");
+      exercise.id = "trost-onboarding-progress";
+      const scenario = node("p", "فرضی: دورهٔ ورود کوتاه‌تر شده، اما کارهای ساده‌تر را به تازه‌واردهای دورهٔ جدید داده‌اند. هنوز معلوم نیست چه زمانی کار هم‌سطح را بدون کمک و بدون دوباره‌کاری تحویل می‌دهند.");
+      const label = node("label", "برای سنجش اثر برنامه چه می‌کنید؟");
+      const select = node("select");
+      select.name = "onboardingProgress";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      const paths = [
+        ["", "کوتاه شدن دورهٔ آموزش نشانهٔ قطعیِ زودتر آماده شدن برای کار نیست."],
+        ["زمان تا اولین کار مستقلِ قابل قبول را بسنجیم", "سرپرست تا پایان ماه، برای یک کار هم‌سطح معیار پذیرش و نقطهٔ شروع یکسان تعیین کند؛ زمان، نیاز به کمک و دوباره‌کاری را کنار هم ثبت کند."],
+        ["پیشرفت هفتگی در کار هم‌سطح را بسنجیم", "اگر آمادگی با یک تحویل معلوم نمی‌شود، سرپرست در چهار مرور هفتگی تعداد تحویل‌های پذیرفته‌شده بدون کمک را کنار تعداد کارهای هم‌سطحِ ارجاع‌شده بگذارد."],
+        ["فعلاً فقط خط پایه بسازیم", "وقتی گروه‌ها قابل مقایسه نیستند، مسئول آموزش تا پایان ماه خط پایهٔ یک نقش را بسازد؛ تغییر را فعلاً به برنامه نسبت ندهید."],
+        ["شاهد کافی نداریم؛ نتیجه‌گیری را عقب بیندازیم", "مسئول داده تا مرور بعدی، تفاوت دشواری کار و موارد بدون مشاهده را روشن کند؛ نبود شاهد نه موفقیت است و نه شکست."]
+      ];
+      for (const [value] of paths) select.add(new Option(value || "انتخاب نشده", value));
+      select.value = current.onboardingProgress || "";
+      label.append(select);
+      const feedback = node("p", "", "tr-work-status");
+      feedback.setAttribute("role", "status");
+      const refresh = () => { feedback.textContent = paths.find(([value]) => value === select.value)?.[1] || paths[0][1]; };
+      select.addEventListener("change", refresh);
+      refresh();
+      const evidence = node("label", "شاهد، مسئول، زمان بازبینی و سنجه");
+      const note = node("textarea");
+      note.name = "onboardingProgressEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.onboardingProgressEvidence || "";
+      note.placeholder = "بدون نام واقعی؛ مثلاً سرپرست تا پایان ماه زمان اولین تحویل پذیرفته‌شدهٔ کار هم‌سطح را ثبت کند.";
+      evidence.append(note);
+      const source = details("پشتوانهٔ تصمیم");
+      source.append(node("p", "مبنا: بخش ۵٫۴ کتاب تروست، ص. ۱۱۱ چاپی و نمودار مفهومی اسلاید ۸۰ دربارهٔ رسیدن به بهره‌وری در شروع کار. نمودار شاهد عددی یا اثبات اثر نیست؛ سناریو، معیار و روش مقایسه تألیفی‌اند."));
+      exercise.append(scenario, label, feedback, evidence, source);
+      form.append(exercise);
+    }
     if (unit.ref === "9.3") {
       const exercise = details("برای این کار، پاداش متغیر مناسب است؟");
       exercise.id = "trost-task-certainty";
@@ -1666,6 +1703,7 @@ function renderBook(data) {
           ...(record.ref === "5.2" && (values.sourcingReadiness || values.sourcingReadinessEvidence) ? ["مسیر جست‌وجو و مسئولیت", values.sourcingReadiness || "انتخاب نشده", "شاهد آمادگی، مسئول، موعد و سنجه", values.sourcingReadinessEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "5.4" && (values.onboardingSupport || values.onboardingSupportEvidence) ? ["روش یادگیری و حد واگذاری در شروع کار", values.onboardingSupport || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.onboardingSupportEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "5.4" && (values.onboardingScope || values.onboardingScopeEvidence) ? ["زمان شروع و دامنهٔ برنامهٔ ورود", values.onboardingScope || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.onboardingScopeEvidence || "ثبت نشده", ""] : []),
+          ...(record.ref === "5.4" && (values.onboardingProgress || values.onboardingProgressEvidence) ? ["سنجش آمادگی برای کار مستقل", values.onboardingProgress || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.onboardingProgressEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "9.3" && (values.taskCertaintyPay || values.taskCertaintyEvidence) ? ["قطعیت کار و انتخاب پاداش", values.taskCertaintyPay || "انتخاب نشده", "دلیل، شاهد، مسئول و موعد", values.taskCertaintyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
           ...(record.ref === "13.2" && values.transformationEntry ? ["نقطهٔ شروع تغییر", values.transformationEntry, ""] : []),
