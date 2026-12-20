@@ -2,7 +2,8 @@
 window.HB_TOOL_CATALOG = [
   {
     "id": "strategy",
-    "fa": "راهبرد و اجرای استراتژی",
+    "fa": "راهبرد و اجرای راهبرد",
+    "searchAlias": "راهبرد و اجرای استراتژی",
     "en": "Strategy & execution",
     "tools": [
       {
@@ -57,13 +58,23 @@ window.HB_TOOL_CATALOG = [
       },
       {
         "id": "strategy-6",
-        "fa": "ماتریس رشد–سهم",
+        "fa": "ماتریس BCG (رشد–سهم)",
         "en": "BCG Matrix",
         "desc": "تحلیل سبد محصولات",
         "href": "./workbench/?tool=strategy-6",
         "note": null,
         "status": "available",
         "version": "1.2"
+      },
+      {
+        "id": "growth-compass",
+        "fa": "قطب‌نمای رشد کسب‌وکار",
+        "en": "HB Growth Compass",
+        "desc": "ابزار تشخیص و اولویت‌بندی فرصت‌های رشد.",
+        "href": null,
+        "note": null,
+        "status": "planned",
+        "version": null
       },
       {
         "id": "strategy-7",
