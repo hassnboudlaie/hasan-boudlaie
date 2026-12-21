@@ -1638,6 +1638,43 @@ function renderBook(data) {
       exercise.append(scenario, label, feedback, evidence, source);
       form.append(exercise);
     }
+    if (unit.ref === "6.1") {
+      const id = "trost-goal-owner-scope";
+      const exercise = details("هدف را برای فرد بگذاریم یا برای تیم؟", location.hash === "#" + id);
+      exercise.id = id;
+      const scenario = node("p", "فرضی: رسیدگی به هر درخواست مشتری از سه واحد فروش، انبار و خدمات می‌گذرد. کارشناس خدمات زمان ثبت و کامل‌بودن پرونده را کنترل می‌کند، اما زمان تأمین قطعه دست او نیست. الان پاداش فرد با زمان بستن کل درخواست سنجیده می‌شود.");
+      const label = node("label", "مالک نتیجه و مالک اقدام را چطور تعیین می‌کنید؟");
+      const select = node("select");
+      select.name = "goalOwnerScope";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      const paths = [
+        ["", "اول مشخص کنید چه کاری در اختیار فرد است و نتیجه به همکاری چه کسانی وابسته است."],
+        ["فردی؛ فقط برای اقدامِ قابل‌کنترل", "برای کامل‌بودن ثبت، مسئول خدمات هر هفته درصد پرونده‌های کامل را به تفکیک کارشناس مرور کند؛ زمان بستن کل درخواست را معیار عملکرد فرد نگیرد."],
+        ["تیمی؛ برای نتیجهٔ مشترک مشتری", "فروش، انبار و خدمات مالک مشترک زمان حل درخواست باشند. مسئول فرایند دو هفته زمان حل و درصد بازگشایی را کنار هم بسنجد تا سرعت جای کیفیت را نگیرد."],
+        ["ترکیبی؛ نتیجهٔ تیمی و تعهد اجرایی فردی", "زمان حل و بازگشایی در سطح تیم بماند؛ هر نفر برای تحویلِ قابل‌اثبات کار خودش مسئول باشد. مدیر خدمات پس از دو هفته موارد تأخیر بین واحدها را بررسی کند، نه اینکه نتیجهٔ مشترک را دوبار امتیاز بدهد."],
+        ["شاهد ناکافی؛ نسبت‌دهی را فعلاً متوقف کنیم", "مالک فرایند تا جمعه مسیر چند پروندهٔ تأخیردار را با زمان ارجاع و دریافت بررسی کند؛ تا روشن‌شدن گلوگاه، نتیجه را به نام فرد یا تیم ثبت نکند."]
+      ];
+      for (const [value] of paths) select.add(new Option(value || "انتخاب نشده", value));
+      select.value = current.goalOwnerScope || "";
+      label.append(select);
+      const feedback = node("p", "", "tr-work-status");
+      feedback.setAttribute("role", "status");
+      const refresh = () => { feedback.textContent = paths.find(([value]) => value === select.value)?.[1] || paths[0][1]; };
+      select.addEventListener("change", refresh);
+      refresh();
+      const evidence = node("label", "شاهدِ اختیار یا وابستگی، مسئول، موعد و سنجه");
+      const note = node("textarea");
+      note.name = "goalOwnerEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.goalOwnerEvidence || "";
+      note.placeholder = "نمونهٔ فرضی: دو تأخیر در تحویل قطعه؛ مالک فرایند؛ جمعه؛ نرخ بازگشایی و زمان حل.";
+      evidence.append(note);
+      const source = details("پشتوانهٔ تصمیم");
+      source.append(node("p", "مبنا: آرمین تروست، بخش ۶٫۱، ص. ۱۲۷ چاپی و اسلاید ۱۰۲، سطح فرد در برابر تیم. تفکیک نتیجهٔ مشترک از تعهد فردی، شاخهٔ ترکیبی، سناریو و سنجه‌ها کاربرد تألیفی‌اند، نه نسخهٔ تجویزی کتاب."));
+      exercise.append(scenario, label, feedback, evidence, source);
+      form.append(exercise);
+    }
     if (unit.ref === "9.3") {
       const exercise = details("برای این کار، پاداش متغیر مناسب است؟");
       exercise.id = "trost-task-certainty";
@@ -1816,6 +1853,7 @@ function renderBook(data) {
           ...(record.ref === "5.4" && (values.onboardingOwnership || values.onboardingOwnershipEvidence) ? ["مسئول پیگیری ورود تازه‌وارد", values.onboardingOwnership || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.onboardingOwnershipEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "6.1" && (values.goalFit || values.goalFitEvidence) ? ["شکل انتظار عملکرد برای این کار", values.goalFit || "انتخاب نشده", "شاهد، اقدام، مسئول، زمان بازبینی و سنجه", values.goalFitEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "6.1" && (values.goalReviewTiming || values.goalReviewEvidence) ? ["زمان بازبینی انتظار عملکرد", values.goalReviewTiming || "انتخاب نشده", "شاهد تغییر، اقدام، مسئول، موعد و سنجه", values.goalReviewEvidence || "ثبت نشده", ""] : []),
+          ...(record.ref === "6.1" && (values.goalOwnerScope || values.goalOwnerEvidence) ? ["مالک نتیجه و تعهد اجرایی", values.goalOwnerScope || "انتخاب نشده", "شاهدِ اختیار یا وابستگی، مسئول، موعد و سنجه", values.goalOwnerEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "9.3" && (values.taskCertaintyPay || values.taskCertaintyEvidence) ? ["قطعیت کار و انتخاب پاداش", values.taskCertaintyPay || "انتخاب نشده", "دلیل، شاهد، مسئول و موعد", values.taskCertaintyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
           ...(record.ref === "13.2" && values.transformationEntry ? ["نقطهٔ شروع تغییر", values.transformationEntry, ""] : []),
