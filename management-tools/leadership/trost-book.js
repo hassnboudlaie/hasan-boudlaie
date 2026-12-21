@@ -1601,6 +1601,43 @@ function renderBook(data) {
       exercise.append(scenario, label, feedback, evidence, source);
       form.append(exercise);
     }
+    if (unit.ref === "6.1") {
+      const id = "trost-goal-review-timing";
+      const exercise = details("هدف را سر موعد باز کنیم یا با تغییر شرایط؟", location.hash === "#" + id);
+      exercise.id = id;
+      const scenario = node("p", "فرضی: تیم خدمات هنوز باید همان کنترل ایمنی را انجام دهد. اما مشتری جدید گزارش سریع‌تری می‌خواهد و یک سامانهٔ تازه ممکن است روند تحویل را عوض کند. جلسهٔ سالانهٔ اهداف سه ماه دیگر است.");
+      const label = node("label", "برای بازبینی انتظار عملکرد چه تصمیمی می‌گیرید؟");
+      const select = node("select");
+      select.name = "goalReviewTiming";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      const paths = [
+        ["", "روشن کنید کدام انتظار ثابت مانده و چه شواهدی برای تغییر انتظار دیگر دارید."],
+        ["استاندارد ثابت؛ مرور در موعد برنامه‌ریزی‌شده", "اگر دامنه و نیاز مشتری تغییر نکرده، تیم سرویس همان معیار ایمنی را نگه دارد؛ سرپرست در مرور دوره‌ای، نقص‌های ثبت‌شده را بررسی کند."],
+        ["بازبینی اکنون؛ نیاز مشتری تغییر کرده", "اگر انتظار تازهٔ مشتری مکتوب و قابل‌اندازه‌گیری است، مسئول قرارداد همین هفته زمان گزارش را با تیم بازتنظیم کند؛ پس از دو هفته زمان تحویل و خطاهای گزارش را کنار هم بسنجد."],
+        ["گام آزمایشی؛ موعد ثابت را هم حفظ کنیم", "اگر آثار سامانه روشن نیست، تیم دو هفته روی یک شیفت آزمایش کند؛ زمان تحویل و بازکاری را ثبت کند. استاندارد ایمنی و مرور رسمی دست‌نخورده بمانند."],
+        ["شاهد ناکافی؛ فعلاً معیار را عوض نکنیم", "مسئول خدمات تا پایان هفته متن درخواست مشتری و سه گزارش واقعی را بررسی کند. پیش از روشن شدن خط مبنا، قول زمان تازه ندهید."]
+      ];
+      for (const [value] of paths) select.add(new Option(value || "انتخاب نشده", value));
+      select.value = current.goalReviewTiming || "";
+      label.append(select);
+      const feedback = node("p", "", "tr-work-status");
+      feedback.setAttribute("role", "status");
+      const refresh = () => { feedback.textContent = paths.find(([value]) => value === select.value)?.[1] || paths[0][1]; };
+      select.addEventListener("change", refresh);
+      refresh();
+      const evidence = node("label", "شاهد تغییر، اقدام، مسئول، موعد و سنجه");
+      const note = node("textarea");
+      note.name = "goalReviewEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.goalReviewEvidence || "";
+      note.placeholder = "نمونهٔ فرضی: درخواست مکتوب مشتری؛ مسئول قرارداد؛ جمعه؛ درصد تحویل به‌موقع و خطای گزارش.";
+      evidence.append(note);
+      const source = details("پشتوانهٔ تصمیم");
+      source.append(node("p", "مبنا: آرمین تروست، بخش ۶٫۱، ص. ۱۲۰–۱۲۱ چاپی؛ اسلایدهای ۹۹ و ۱۰۰ دربارهٔ استاندارد کار تکراری و زمان تعیین انتظار عملکرد. سناریو، گزینه‌ها و شاخص‌ها طراحی تألیفی‌اند."));
+      exercise.append(scenario, label, feedback, evidence, source);
+      form.append(exercise);
+    }
     if (unit.ref === "9.3") {
       const exercise = details("برای این کار، پاداش متغیر مناسب است؟");
       exercise.id = "trost-task-certainty";
@@ -1778,6 +1815,7 @@ function renderBook(data) {
           ...(record.ref === "5.4" && (values.onboardingProgress || values.onboardingProgressEvidence) ? ["سنجش آمادگی برای کار مستقل", values.onboardingProgress || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.onboardingProgressEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "5.4" && (values.onboardingOwnership || values.onboardingOwnershipEvidence) ? ["مسئول پیگیری ورود تازه‌وارد", values.onboardingOwnership || "انتخاب نشده", "شاهد، مسئول، زمان بازبینی و سنجه", values.onboardingOwnershipEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "6.1" && (values.goalFit || values.goalFitEvidence) ? ["شکل انتظار عملکرد برای این کار", values.goalFit || "انتخاب نشده", "شاهد، اقدام، مسئول، زمان بازبینی و سنجه", values.goalFitEvidence || "ثبت نشده", ""] : []),
+          ...(record.ref === "6.1" && (values.goalReviewTiming || values.goalReviewEvidence) ? ["زمان بازبینی انتظار عملکرد", values.goalReviewTiming || "انتخاب نشده", "شاهد تغییر، اقدام، مسئول، موعد و سنجه", values.goalReviewEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "9.3" && (values.taskCertaintyPay || values.taskCertaintyEvidence) ? ["قطعیت کار و انتخاب پاداش", values.taskCertaintyPay || "انتخاب نشده", "دلیل، شاهد، مسئول و موعد", values.taskCertaintyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
           ...(record.ref === "13.2" && values.transformationEntry ? ["نقطهٔ شروع تغییر", values.transformationEntry, ""] : []),
