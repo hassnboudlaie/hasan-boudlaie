@@ -1675,6 +1675,44 @@ function renderBook(data) {
       exercise.append(scenario, label, feedback, evidence, source);
       form.append(exercise);
     }
+    if (unit.ref === "6.1") {
+      const id = "trost-goal-commitment";
+      const exercise = details("تعهد را با چه کسی روشن کنیم؟", location.hash === "#" + id);
+      exercise.id = id;
+      const scenario = node("p", "فرضی: مدیر انبار هدف «ارسال تا پایان روز» گذاشته است. تیم نصب، گیرندهٔ قطعات، می‌گوید ارسال دیرتر از ظهر برای کار همان روز قابل استفاده نیست. کنترل ایمنی و اختیار تخصیص نیرو همچنان با مدیر انبار است.");
+      const label = node("label", "قبل از شروع دوره، انتظار تحویل را با چه کسی روشن می‌کنید؟");
+      const select = node("select");
+      select.name = "goalCommitment";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      const paths = [
+        ["", "مسئول تصمیم داخلی و کسی که خروجی را به کار می‌برد، الزاماً یک نفر نیستند."],
+        ["تعهد فقط به مدیر انبار", "مدیر اختیار منابع را دارد، اما عبارت پایان روز ممکن است برای نصب دیر باشد. پیش از قطعی‌کردن هدف، زمان قابل استفاده را با تیم نصب بررسی کنید."],
+        ["تعهد فقط به تیم نصب", "تیم نصب زمان مورد نیاز را روشن می‌کند، اما دربارهٔ نیروی انبار و کنترل ایمنی اختیار ندارد. پیش از هر قول، ظرفیت را با مدیر انبار بسنجید."],
+        ["معیار با تیم نصب، ظرفیت و اختیار با مدیر", "سرپرست انبار برای هفتهٔ بعد با نصب، زمان دریافت و تعریف قطعهٔ آماده را توافق کند؛ مدیر انبار ظرفیت و ایمنی را تأیید کند. جمعه درصد تحویل قابل استفاده در موعد را با هر دو مرور کنید."],
+        ["شاهد کافی نداریم؛ اول موعد و ظرفیت را بسنجیم", "تا پایان فردا، سرپرست انبار دو تحویل دیر و زمان شروع واقعی نصب را بررسی کند. تا روشن‌شدن نیاز و ظرفیت، موعد قطعی اعلام نشود."]
+      ];
+      for (const [value] of paths) select.add(new Option(value || "انتخاب نشده", value));
+      select.value = current.goalCommitment || "";
+      label.append(select);
+      const feedback = node("p", "", "tr-work-status");
+      feedback.setAttribute("role", "status");
+      const refresh = () => { feedback.textContent = paths.find(([value]) => value === select.value)?.[1] || paths[0][1]; };
+      select.addEventListener("change", refresh);
+      refresh();
+      const evidence = node("label", "گیرنده، شرط تحویل، صاحب اختیار و موعد بازبینی");
+      const note = node("textarea");
+      note.name = "goalCommitmentEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.goalCommitmentEvidence || "";
+      note.placeholder = "مثال: تیم نصب؛ قطعه و مستندات تا ظهر؛ مدیر انبار مسئول ظرفیت؛ بازبینی جمعه.";
+      evidence.append(note);
+      const source = details("پشتوانهٔ تصمیم");
+      source.append(node("p", "مبنا: آرمین تروست، بخش ۶٫۱ و اسلایدهای ۱۰۳–۱۰۴، جهت تعهد به مدیر یا ذی‌نفع دریافت‌کننده. جمع این دو در سناریو، گزینه‌ها و سنجه، طراحی تألیفی HB است."));
+      source.append(sourceLink("اسلایدهای عمومی تروست", originalSlides + "#page=103"));
+      exercise.append(scenario, label, feedback, evidence, source);
+      form.append(exercise);
+    }
     if (unit.ref === "9.3") {
       const exercise = details("برای این کار، پاداش متغیر مناسب است؟");
       exercise.id = "trost-task-certainty";
@@ -1854,6 +1892,7 @@ function renderBook(data) {
           ...(record.ref === "6.1" && (values.goalFit || values.goalFitEvidence) ? ["شکل انتظار عملکرد برای این کار", values.goalFit || "انتخاب نشده", "شاهد، اقدام، مسئول، زمان بازبینی و سنجه", values.goalFitEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "6.1" && (values.goalReviewTiming || values.goalReviewEvidence) ? ["زمان بازبینی انتظار عملکرد", values.goalReviewTiming || "انتخاب نشده", "شاهد تغییر، اقدام، مسئول، موعد و سنجه", values.goalReviewEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "6.1" && (values.goalOwnerScope || values.goalOwnerEvidence) ? ["مالک نتیجه و تعهد اجرایی", values.goalOwnerScope || "انتخاب نشده", "شاهدِ اختیار یا وابستگی، مسئول، موعد و سنجه", values.goalOwnerEvidence || "ثبت نشده", ""] : []),
+          ...(record.ref === "6.1" && (values.goalCommitment || values.goalCommitmentEvidence) ? ["طرف تعهد تحویل", values.goalCommitment || "انتخاب نشده", "گیرنده، شرط تحویل، صاحب اختیار و موعد بازبینی", values.goalCommitmentEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "9.3" && (values.taskCertaintyPay || values.taskCertaintyEvidence) ? ["قطعیت کار و انتخاب پاداش", values.taskCertaintyPay || "انتخاب نشده", "دلیل، شاهد، مسئول و موعد", values.taskCertaintyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
           ...(record.ref === "13.2" && values.transformationEntry ? ["نقطهٔ شروع تغییر", values.transformationEntry, ""] : []),
