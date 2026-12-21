@@ -8,7 +8,7 @@
 <label for="hb-saved-state">نتیجهٔ بازبینی<select id="hb-saved-state" aria-describedby="hb-saved-guide"><option value="pending">هنوز بررسی نکرده‌ام</option><option value="better">بهتر شد</option><option value="same">تغییری نکرد</option><option value="worse">بدتر شد</option><option value="unknown">شاهد کافی ندارم</option></select></label>
 <p id="hb-saved-guide"></p>
 <p id="hb-saved-legacy" class="hint" hidden>در پیگیری قدیمی، نوع توقف ذخیره نشده است. هنگام باز کردن، دوباره شاهد را انتخاب کنید.</p>
-<section id="hb-saved-plan" hidden aria-labelledby="hb-saved-plan-title"><h3 id="hb-saved-plan-title" tabindex="-1">اقدام و معیار بازبینی</h3><p id="hb-saved-action"></p><h4>چه چیزی را مقایسه کنید؟</h4><p id="hb-saved-metric"></p></section>
+<section id="hb-saved-plan" hidden aria-labelledby="hb-saved-plan-title"><h3 id="hb-saved-plan-title" tabindex="-1">اقدام و معیار بازبینی</h3><p id="hb-saved-action"></p><h4>چه چیزی را مقایسه کنید؟</h4><p id="hb-saved-metric"></p><div class="actions"><button type="button" id="hb-saved-download" aria-describedby="hb-saved-download-note">دانلود برگهٔ بازبینی</button></div><p class="hint" id="hb-saved-download-note">فقط اقدام، معیار و وضعیت بازبینی در فایل می‌آید؛ متن مسئله و پیوست‌ها وارد فایل نمی‌شوند.</p></section>
 <div class="actions"><button type="button" id="hb-saved-review" aria-controls="hb-saved-plan">باز کردن دوبارهٔ اقدام</button><button type="button" id="hb-saved-delete">حذف از این دستگاه</button></div><p id="hb-saved-msg" role="status"></p></section>
 <form id="caseform"><h2>۱. از مسئله خود شروع کنید</h2><label for="quick-task">مسئله شما به کدام مورد نزدیک‌تر است؟<select id="quick-task"><option value="">مسئله دیگری دارم / انتخاب اختیاری</option><option value="performance">عملکرد کارکنان پایین است</option><option value="motivation">کارکنان انگیزه ندارند</option><option value="conflict">بین اعضای تیم تعارض وجود دارد</option><option value="delegation">همه تصمیم‌ها به مدیر ارجاع می‌شود</option><option value="delay">تحویل کار یا سفارش دیر می‌شود</option><option value="sales">فروش مغازه یا آنلاین کم شده</option><option value="waste">جنس می‌ماند یا دورریز دارم</option><option value="price">نمی‌دانم قیمت فروش چقدر باشد</option><option value="repeat">مشتری دوباره برنمی‌گردد</option><option value="cash">پول کم می‌آورم با اینکه فروش دارم</option></select></label><div id="performance-branch" hidden><label for="performance-evidence">در آخرین کارِ ناقص یا دیرهنگام چه دیدید؟<select id="performance-evidence"><option value="">هنوز شاهد کافی ندارم یا چند مانع هم‌زمان است</option><option value="skill">با ابزار و دستور روشن، یک گام را درست انجام نداد</option><option value="blocked">کار بلد بود، اما ابزار، دسترسی یا تأیید نداشت</option><option value="priority">دو کار هم‌زمان داشت و معلوم نبود کدام مقدم است</option></select></label></div><div id="delay-branch" hidden><label for="delay-evidence">در سفارش‌های دیررس، کدام توقف را دیده‌اید؟<select id="delay-evidence" aria-describedby="delay-help"><option value="">هنوز دادهٔ کافی ندارم</option><option value="mixed">برای سفارش‌های مختلف، توقف‌های متفاوت ثبت کرده‌ایم</option><option value="approval">سفارش آمادهٔ بررسی بود، اما منتظر تأیید ماند</option><option value="dispatch">سفارش آماده بود، اما به نوبت ارسال نرسید</option></select></label><p class="hint" id="delay-help">اگر برای چند سفارش زمان ثبت کرده‌اید و توقف‌ها فرق دارند، گزینهٔ «توقف‌های متفاوت» را بزنید. اگر هنوز زمان‌ها را ندارید، گزینهٔ اول را نگه دارید.</p></div><div id="waste-branch" hidden><label for="waste-evidence">برای یک قلم کالا، چه چیزی ثبت کرده‌اید؟<select id="waste-evidence" aria-describedby="waste-help" disabled><option value="">هنوز دادهٔ کافی ندارم</option><option value="stockout">وقتی مشتری خواست، کالا موجود نبود؛ حتی اگر دورریز هم داشتیم</option><option value="spoilage">پیش از فروش خراب شد و در زمان فروش کمبود نداشتیم</option><option value="leftover">آخر روز جنسِ قابل‌فروش ماند و کمبود نداشتیم</option></select></label><p class="hint" id="waste-help">اگر کمبود هم ثبت شده، اول همان گزینه را بزنید؛ کم‌کردن خرید ممکن است باعث از دست رفتن فروش شود.</p></div><div id="cash-branch" hidden><label for="cash-evidence">برای روز کسری چه شاهدی دارید؟<select id="cash-evidence" disabled><option value="">هنوز تاریخ‌ها را کنار هم نگذاشته‌ام / چند علت دارم</option><option value="receipts">دریافتِ ثبت‌شده عقب افتاده یا تاریخش قطعی نیست</option><option value="payments">دریافت‌ها سر وقت‌اند، اما چند پرداخت قطعی زودتر می‌رسند</option></select></label></div><div id="conflict-branch" hidden><label for="conflict-evidence">در آخرین اختلاف چه اتفاقی افتاد؟<select id="conflict-evidence" disabled><option value="">هنوز روشن نیست</option><option value="work">اختلاف بر سر روش کار یا مسئولیت بود</option><option value="risk">نشانه‌ای از تهدید، آزار یا تلافی وجود داشت</option></select></label></div><p class="hint" id="quick-task-hint">انتخاب یک مورد، راهنمای اقدام مرتبط را آماده می‌کند. می‌توانید شرح نمونه را ویرایش کنید.</p><p class="privacy">گزارش اولیه با قواعد آموزشی و انتخاب شما ساخته می‌شود؛ تحلیل اختصاصی هوش مصنوعی نیست. متن و گزارش در همین مرورگر پردازش می‌شوند.</p>
 <div class="grid"><label>حوزه<select id="topic"><option value="">هنوز مطمئن نیستم</option><option value="people">رفتار سازمانی و منابع انسانی</option><option value="strategy">راهبرد و اجرا</option><option value="customer">بازاریابی و مشتری</option><option value="model">استارتاپ و مدل کسب‌وکار</option><option value="change">فرایند و تحول سازمانی</option><option value="lead">رهبری و تصمیم مدیرعامل</option><option value="public">رفتار و رهبری در بخش دولتی</option><option value="hr-strategy">استراتژی منابع انسانی</option><option value="finance">مالی و سرمایه‌گذاری</option><option value="other">موضوع دیگر</option></select></label>
@@ -157,6 +157,29 @@ document.addEventListener("DOMContentLoaded",()=>{
    const typed=by("problem").value.trim();
    if(typed&&!Array.from(select.options).some(o=>getTask(o.value)?.example===typed)){by("hb-saved-msg").textContent="متن جاری پاک نمی‌شود. ابتدا متن خود را کپی یا پاک کنید، بعد اقدام قبلی را باز کنید.";return;}
    by("problem").value="";for(const id of Object.keys(branches))by(id+"-evidence").value="";select.value=x.task;select.dispatchEvent(new Event("change",{bubbles:true}));if(Object.hasOwn(branches,x.task)){by(x.task+"-evidence").focus();return;}form.requestSubmit();
+ };
+ by("hb-saved-download").onclick=()=>{
+   const saved=read();
+   if(!saved||by("hb-saved-plan").hidden)return;
+   const route=saved.plan?savedRoute(saved):!Object.hasOwn(branches,saved.task)?getTask(saved.task):null;
+   if(!route||!route.action||!route.metric)return;
+   const status=Array.from(state.options).find(o=>o.value===saved.state)?.textContent;
+   const content=[
+     "برگهٔ بازبینی اقدام | کلینیک مدیریت HB",
+     by("hb-saved-summary").textContent,
+     "وضعیت ثبت‌شده: "+status,
+     "",
+     "اقدام برای بررسی: "+route.action,
+     "معیار مقایسه: "+route.metric,
+     "پیشنهاد برای گام بعد: "+by("hb-saved-guide").textContent,
+     "",
+     "برای جلسه: چه شاهدی داریم؟ مسئول گام بعد کیست؟ چه زمانی دوباره بررسی می‌کنیم؟",
+     "این برگه شامل متن مسئله، پیوست‌ها یا شواهد واقعی نیست."
+   ].join("\n");
+   const url=URL.createObjectURL(new Blob([content],{type:"text/plain;charset=utf-8"}));
+   const link=document.createElement("a");
+   link.href=url;link.download="hb-review.txt";document.body.append(link);link.click();link.remove();
+   window.setTimeout(()=>URL.revokeObjectURL(url),1200);
  };
  by("hb-saved-delete").onclick=()=>{if(!write(null)){by("hb-saved-msg").textContent="حذف انجام نشد.";return;}closePlan();show();select.focus();const b=by("hb-followup-save");b.disabled=false;b.textContent="ذخیرهٔ پیگیری روی همین دستگاه";note.textContent="پیگیری محلی حذف شد.";};
  show();
