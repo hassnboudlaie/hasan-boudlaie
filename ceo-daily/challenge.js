@@ -68,9 +68,27 @@ function recordAnswer(choice, game) {
   return progress[progressId(active)];
 }
 
+function completionDate(day) {
+  const answer = answerFor(day);
+  if (!answer) return null;
+  if (!day.quick || day.id === 2) return answer.on;
+  return typeof answer.completedOn === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(answer.completedOn)
+    ? answer.completedOn : null;
+}
+
+function recordQuickCompletion(choice) {
+  const answer = recordAnswer(choice);
+  if (completionDate(active)) return;
+  progress[progressId(active)] = {...answer, completedOn: tehranTime().date};
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(progress));
+  } catch {
+    ephemeral = true;
+  }
+}
+
 function renderProgress() {
-  const completed = released.filter(answerFor);
-  const completedDates = new Set(completed.map(day => answerFor(day).on));
+  const completedDates = new Set(released.map(completionDate).filter(Boolean));
   let pivot = tehranTime().date;
   let streak = 0;
   if (!completedDates.has(pivot)) pivot = previousDay(pivot);
@@ -78,14 +96,14 @@ function renderProgress() {
     streak++;
     pivot = previousDay(pivot);
   }
-  write('done', fa(completed.length));
+  write('done', fa(released.filter(completionDate).length));
   write('streak', fa(streak) + ' روز');
   const wonBadge = day => {
     const outcome = CeoDecisionRoom.evaluate(day, answerFor(day)?.game);
     return outcome && outcome.total >= day.game.badge.threshold;
   };
   by('xp').parentElement.hidden = Boolean(active.quick);
-  if (!active.quick) write('xp', fa(completed.reduce((total, day) => total + 10 + day.options[answerFor(day).choice].grade + (wonBadge(day) ? 5 : 0), 0)));
+  if (!active.quick) write('xp', fa(released.filter(answerFor).reduce((total, day) => total + 10 + day.options[answerFor(day).choice].grade + (wonBadge(day) ? 5 : 0), 0)));
   const previous = progress[active.id];
   if (active.id === 1 && active.revision === 2 && Number.isInteger(previous?.choice) && active.options[previous.choice] && previous.on) {
     const points = 10 + active.options[previous.choice].grade + (wonBadgeForPrevious(previous) ? 5 : 0);
@@ -539,6 +557,10 @@ function quickCase() {
         control.onclick = () => showResult(choice, task);
         tasks.append(control);
       }
+    }
+    if (report) {
+      recordQuickCompletion(choice.key);
+      renderProgress();
     }
     heading.focus({preventScroll:true});
   }
