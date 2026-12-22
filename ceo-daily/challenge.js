@@ -424,7 +424,11 @@ function quickCase() {
   const cashReview = data.cashReview;
   if (evidence || cashReview) {
     panel.classList.add('quick-evidence-case');
-    if (evidence?.followupQuestion) find('.delegation p').textContent = evidence.followupQuestion;
+    if (evidence?.followupQuestion && !/؟$/.test(data.prompt.trim())) {
+      const question = document.createElement('p');
+      question.textContent = evidence.followupQuestion;
+      delegation.querySelector('.tasks').before(question);
+    }
     boardCard = document.createElement('section');
     boardCard.className = 'case-evidence';
     boardCard.setAttribute('aria-label', 'شواهد تصمیم');
