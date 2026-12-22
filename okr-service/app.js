@@ -113,8 +113,31 @@ function alignmentOptions(exclude=''){
  return [['','بدون هم‌راستایی'],...state.pillars.map(x=>['pillar:'+x.id,'رکن: '+x.name]),...state.objectives.filter(x=>x.id!==exclude).map(x=>['objective:'+x.id,'هدف: '+x.name]),...state.kpis.map(x=>['kpi:'+x.id,'KPI: '+x.name])];
 }
 const form=(name,inside,button='ذخیره',id='')=>'<form data-form="'+name+'" '+(id?'data-id="'+esc(id)+'"':'')+'><div class="modal-content">'+inside+'</div><div class="modal-actions">'+btn('close-dialog','انصراف')+'<button class="btn primary" type="submit">'+button+'</button></div></form>';
-function show(title,body){$('dialogTitle').textContent=title;$('dialogBody').innerHTML=body;$('modalLayer').hidden=false;document.body.style.overflow='hidden';$('dialogBody').querySelector('input,textarea,select,button')?.focus();}
-function close(){if(document.activeElement instanceof HTMLElement)document.activeElement.blur();$('modalLayer').hidden=true;$('dialogBody').innerHTML='';document.body.style.overflow='';}
+// Keep modal keyboard navigation inside the dialog and restore the invoking action.
+let modalOrigin=null,modalOriginAction=null;
+const modalPanel=()=>$('modalLayer').querySelector('[role="dialog"]');
+const modalTabs=()=>Array.from(modalPanel().querySelectorAll('a[href],button,input:not([type="hidden"]),select,textarea,[tabindex]')).filter(el=>!el.disabled&&el.tabIndex>=0&&el.getClientRects().length);
+function show(title,body){
+ if($('modalLayer').hidden){
+  modalOrigin=document.activeElement;
+  modalOriginAction=modalOrigin?.dataset?.action?{action:modalOrigin.dataset.action,id:modalOrigin.dataset.id||''}:null;
+ }
+ $('dialogTitle').textContent=title;$('dialogBody').innerHTML=body;
+ $('modalLayer').hidden=false;document.body.style.overflow='hidden';
+ document.querySelectorAll('.app,.mobile-nav').forEach(el=>{el.inert=true;});
+ const initial=$('dialogBody').querySelector('input:not([type="hidden"]),textarea,select,button')||modalTabs()[0];
+ initial?.focus();
+}
+function close(){
+ if($('modalLayer').hidden)return;
+ $('modalLayer').hidden=true;$('dialogBody').innerHTML='';document.body.style.overflow='';
+ document.querySelectorAll('.app,.mobile-nav').forEach(el=>{el.inert=false;});
+ const visible=el=>el instanceof HTMLElement&&el.isConnected&&el.getClientRects().length>0&&!el.disabled;
+ let target=visible(modalOrigin)?modalOrigin:null;
+ if(!target&&modalOriginAction)target=Array.from(document.querySelectorAll('[data-action]')).find(el=>visible(el)&&el.dataset.action===modalOriginAction.action&&(el.dataset.id||'')===modalOriginAction.id);
+ (target||$('main')).focus();
+ modalOrigin=null;modalOriginAction=null;
+}
 function openForm(action,id=''){
  let o,body='',title='',name=action;
  if(action==='edit-strategy'){title='Ultimate Goal';body=form('strategy',input('ultimateGoal','هدف غایی سازمان',state.ultimateGoal,true,'textarea','هدف بنیادی سازمان را با یک جمله روشن بیان کنید.'));}
@@ -209,7 +232,14 @@ $('importFile').addEventListener('change',async e=>{
 });
 $('view').addEventListener('input',e=>{if(e.target.id==='searchObjectives'){filter.q=e.target.value;let at=e.target.selectionStart;const main=$('view');main.innerHTML=views.explore();let el=$('searchObjectives');el.focus();el.setSelectionRange(at,at);}});
 $('view').addEventListener('change',e=>{if(e.target.id==='statusFilter'){filter.status=e.target.value;render();}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modalLayer').hidden)close();});
+document.addEventListener('keydown',e=>{
+ if($('modalLayer').hidden)return;
+ if(e.key==='Escape'){e.preventDefault();close();return;}
+ if(e.key!=='Tab')return;
+ const items=modalTabs();if(!items.length){e.preventDefault();return;}
+ const first=items[0],last=items[items.length-1],active=document.activeElement;
+ if(!items.includes(active)||(e.shiftKey&&active===first)||(!e.shiftKey&&active===last)){e.preventDefault();(e.shiftKey?last:first).focus();}
+});
 window.addEventListener('hashchange',render);
 render();
 if(stack.blocked)notify(stack.reason);
