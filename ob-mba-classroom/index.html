@@ -69,6 +69,24 @@
   }
 }
 </style>
+<style id="ob-entrance-locale-style">
+.ob-locale-controls{display:grid;gap:6px;min-width:0;margin-bottom:4px;}
+.ob-locale-buttons{display:flex;gap:6px;align-items:center;}
+.ob-locale-buttons button{border:1px solid #bbcec5;border-radius:8px;min-height:44px;padding:8px 13px;background:#fff;color:#173e46;font-family:inherit;font-weight:700;font-size:14px;line-height:1.5;cursor:pointer;}
+.ob-locale-buttons button[aria-pressed=true]{background:#176a5c;color:#fff;border-color:#176a5c;}
+.ob-locale-buttons button:focus-visible,.ob-locale-review:focus-visible{outline:3px solid #b58c46;outline-offset:3px;}
+.ob-locale-note{font-size:13px;line-height:1.55;color:#405d59;margin:0;}
+.ob-locale-review{font-size:14px;font-weight:700;line-height:1.5;min-height:44px;display:flex;align-items:center;color:#105c50;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;}
+#entryGate[lang=en]{text-align:left;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;}
+#entryGate[lang=en] :is(button,input,select,textarea,summary,option){font-family:inherit;}
+#entryGate[lang=en] .ob-entrance-course-route>div{text-align:start;}
+#entryGate[lang=en] .ob-entrance-editorial h1{font-size:clamp(28px,4vw,54px);line-height:1.12;overflow-wrap:anywhere;}
+#entryGate[lang=en] .ob-entrance-school strong{overflow-wrap:anywhere;}
+#entryGate[lang=en] .entrance-card>p{font-size:15px;line-height:1.6;}
+#entryGate[lang=en] .entrance-card button,#entryGate[lang=en] .entrance-form label{overflow-wrap:anywhere;}
+#entryGate[lang=en] .entrance-card button{font-size:15px;}
+@media(max-width:560px){#entryGate[lang=en] .ob-entrance-editorial h1 br{display:none;}}
+</style>
 </head>
 <body>
 <a id="classroomSkip" class="skip" href="#main">رفتن به محتوا</a>
@@ -108,6 +126,152 @@ document.getElementById('classroomSkip').addEventListener('click', event => {
   event.preventDefault();
   gate.focus();
 });
+</script>
+<script>
+/* Entrance-only locale layer. No authentication, form values, storage or API changes. */
+(() => {
+  'use strict';
+  const gate = document.getElementById('entryGate');
+  const skip = document.getElementById('classroomSkip');
+  if (!gate) return;
+  const sourceTitle = document.title;
+  let language = 'fa';
+  const dictionary = new Map(Object.entries({
+    "دانشجو":"Student",
+    "مهمان":"Guest",
+    "مدرس":"Instructor",
+    "در انتظار تأیید مدرس":"Awaiting instructor approval",
+    "درخواست تأیید نشد":"Request not approved",
+    "درخواست شما ثبت شده است. بعد از تأیید مدرس به کلاس دسترسی پیدا می‌کنید.":"Your request has been submitted. Classroom access becomes available after instructor approval.",
+    "برای بررسی وضعیت عضویت با مدرس هماهنگ کنید.":"Contact the instructor to clarify your access status.",
+    "بررسی وضعیت":"Check status",
+    "تغییر دستگاه یا حساب":"Change device or account",
+    "ساخت رمز شخصی":"Create a personal password",
+    "پس از ثبت رمز، با شماره دانشجویی و رمز جدید وارد کلاس شوید.":"After saving your password, enter the classroom using your student number and new password.",
+    "رمز جدید (حداقل ۱۲ نویسه، شامل حرف و عدد)":"New password (at least 12 characters, including letters and numbers)",
+    "تکرار رمز جدید":"Confirm new password",
+    "ذخیره رمز شخصی":"Save personal password",
+    "بازیابی دسترسی به حساب":"Recover account access",
+    "اگر مرورگر تأییدشده قبلی هنوز در دسترس است، در آن مرورگر از بخش «ورود در دستگاه‌های دیگر» رمز شخصی بسازید. در صورت فراموشی رمز یا دسترسی‌نداشتن به مرورگر قبلی، برای دریافت لینک یک‌بارمصرف با مدرس تماس بگیرید.":"If you can still access your approved browser, create a personal password there under “Sign in on other devices.” If you have forgotten your password or no longer have access to the previous browser, contact the instructor for a one-time recovery link.",
+    "بازگشت به ورود با رمز":"Back to password sign-in",
+    "ورود دانشجوی تأییدشده":"Approved student sign-in",
+    "پس از تأیید اولیه، می‌توانید بدون درخواست مجدد مدرس از دستگاه دیگری وارد شوید.":"After initial approval, you can sign in on another device without requesting approval again.",
+    "شماره دانشجویی":"Student number",
+    "رمز شخصی":"Personal password",
+    "رمزی که قبلاً برای خودتان تعیین کردید":"Your existing personal password",
+    "ورود به کلاس بدون تأیید مجدد":"Sign in without requesting approval again",
+    "بازگشت به ورود اولیه":"Back to initial registration",
+    "فراموشی رمز یا دسترسی‌نداشتن به دستگاه قبلی":"Forgot password or cannot access previous device",
+    "ورود دانشجو":"Student entry",
+    "کد دانشجویی":"Student number",
+    "نام و نام خانوادگی":"Full name",
+    "درخواست عضویت جدید":"Request new enrollment",
+    "قبلاً تأیید شده‌ام؛ ورود در دستگاه دیگر":"Already approved? Sign in on another device",
+    "تأیید مدرس فقط یک بار، هنگام عضویت اولیه لازم است؛ ثبت حضور در جلسه مستقل از ورود به اپ است.":"Instructor approval is required only for initial enrollment. Classroom sign-in does not record session attendance.",
+    "ورود مهمان":"Guest entry",
+    "نام و نام خانوادگی خود را وارد کنید. پس از تأیید مدرس می‌توانید از امکانات آموزشی بازدید کنید.":"Enter your first and last names. You can explore learning features after instructor approval.",
+    "نام":"First name",
+    "نام خانوادگی":"Last name",
+    "ارسال درخواست":"Submit request",
+    "بازدید مهمان به نمرات، حضور رسمی یا اطلاعات خصوصی دانشجویان دسترسی نمی‌دهد.":"Guest access does not include grades, official attendance or private student information.",
+    "ورود مدرس":"Instructor sign-in",
+    "کد ملی مدرس":"Instructor national ID",
+    "کد ملی ۱۰ رقمی":"10-digit national ID",
+    "ورود به کلاس":"Classroom entry",
+    "ورود با دستگاه دیگر":"Sign in on another device",
+    "فعال‌سازی دستگاه مدرس":"Activate instructor device",
+    "رمز مدیریت فعلی (فقط بار اول روی این دستگاه)":"Current administrator password (first use on this device only)",
+    "تأیید دستگاه و ورود":"Verify device and sign in",
+    "پس از فعال‌سازی، روی همین دستگاه تنها کد ملی را وارد می‌کنید.":"After activation, you only need to enter your national ID on this device.",
+    "معرفی دوره":"Course overview",
+    "دانشگاه علامه طباطبایی":"Allameh Tabataba’i University",
+    "دوره MBA":"MBA program",
+    "مدیریت":"Organizational ",
+    "رفتار سازمانی":"Behavior",
+    "مسیر یادگیری تعاملی برای شناخت رفتار فرد، گروه و سازمان؛ از مفاهیم پایه تا تحلیل موقعیت‌های مدیریتی.":"An interactive learning journey exploring individual, group and organizational behavior, from foundational concepts to managerial case analysis.",
+    "مشخصات دوره":"Course structure",
+    "۱۶":"16",
+    "۴۸":"48",
+    "۳":"3",
+    "جلسه آموزشی":"Planned sessions",
+    "ساعت یادگیری":"Planned learning hours",
+    "سطح تحلیل":"Levels of analysis",
+    "دسترسی به محتوای کلاس برای دانشجویان با تأیید اولیه مدرس فعال می‌شود.":"Instructor approval activates student access to classroom content.",
+    "فضای آموزشی دانشگاه":"University learning environment",
+    "مدیریت رفتار سازمانی · MBA":"Organizational Behavior · MBA",
+    "نصب اپ روی گوشی":"Install on your phone",
+    "نصب اپ مدیریت رفتار سازمانی روی گوشی":"Install the Organizational Behavior classroom app on your phone",
+    "این لینک منقضی شده یا قبلاً استفاده شده است. از مدرس لینک تازه بگیرید.":"This link has expired or has already been used. Ask the instructor for a new link.",
+    "رمز باید دست‌کم ۱۲ نویسه و شامل حرف و عدد باشد. برای رمزهای بلند از حروف لاتین استفاده کنید.":"Use at least 12 characters, including letters and numbers. For longer passwords, use Latin letters.",
+    "دو رمز واردشده یکسان نیستند.":"The passwords do not match.",
+    "نام و کد دانشجویی را بررسی کنید.":"Check the name and student number.",
+    "این شماره دانشجویی قبلاً ثبت شده است. تأیید مجدد لازم نیست؛ با رمز شخصی خود وارد شوید. اگر رمز ندارید، ابتدا آن را از دستگاه قبلی فعال کنید.":"This student number is already registered. No new approval is needed; sign in using your personal password. If you have not created one, activate it using your previous device.",
+    "اطلاعات ورود صحیح نیست؛ شماره دانشجویی و رمز شخصی، یا اطلاعات ورود مدرس را بررسی کنید.":"The sign-in details are incorrect. Check your student number and personal password, or your instructor credentials.",
+    "نام و نام خانوادگی را کامل وارد کنید.":"Enter your complete first and last names.",
+    "تعداد درخواست‌ها موقتاً زیاد است؛ با مدرس هماهنگ کنید.":"There are temporarily too many requests. Contact the instructor.",
+    "کد ملی معتبر نیست.":"The national ID is invalid.",
+    "دسترسی این دستگاه منقضی شده است.":"Access on this device has expired.",
+    "اتصال اینترنت برای بررسی عضویت لازم است.":"An internet connection is required to verify enrollment.",
+    "اتصال به سامانه کلاس برقرار نشد.":"Unable to connect to the classroom service.",
+    "درخواست انجام نشد؛ دوباره بررسی کنید.":"The request could not be completed. Please check and try again."
+  }));
+  const originalText = new WeakMap(), originalAttrs = new WeakMap();
+  const copy = {
+    fa:{switch:"زبان صفحه ورود",note:"صفحه ورود و پیش‌نمایش دوزبانه‌اند؛ محتوای اصلی کلاس در حال حاضر فارسی است.",review:"مشاهدهٔ نمونه آموزشی بدون ورود",skip:"رفتن به محتوا"},
+    en:{switch:"Entrance language",note:"The entrance and reviewer preview are bilingual. The classroom itself is currently in Persian.",review:"Explore the learning preview without signing in",skip:"Skip to content"}
+  };
+  function localize() {
+    if(gate.hidden){
+      gate.lang='fa';gate.dir='rtl';document.title=sourceTitle;
+      if(skip){skip.textContent=copy.fa.skip;skip.lang='fa';}
+      return;
+    }
+    const side=gate.querySelector('.ob-entrance-form-side');
+    if(!side) return;
+    gate.lang=language;gate.dir=language==='en'?'ltr':'rtl';
+    document.title=language==='en'?'Organizational Behavior | MBA, Allameh Tabataba’i University':sourceTitle;
+    const walker=document.createTreeWalker(gate,NodeFilter.SHOW_TEXT,{acceptNode(node){
+      return node.parentElement.closest('.entrance-student,.ob-locale-controls,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;
+    }});
+    while(walker.nextNode()){
+      const node=walker.currentNode;
+      if(!originalText.has(node))originalText.set(node,node.nodeValue);
+      const original=originalText.get(node);
+      const translated=dictionary.get(original.trim());
+      const target=language==='en'&&translated?translated:original;
+      if(node.nodeValue!==target)node.nodeValue=target;
+    }
+    for(const node of gate.querySelectorAll('[aria-label],[placeholder]')){
+      if(node.closest('.ob-locale-controls'))continue;
+      if(!originalAttrs.has(node))originalAttrs.set(node,Object.fromEntries(['aria-label','placeholder'].filter(attr=>node.hasAttribute(attr)).map(attr=>[attr,node.getAttribute(attr)])));
+      for(const [attr,value] of Object.entries(originalAttrs.get(node))){
+        const target=language==='en'?(dictionary.get(value)||value):value;
+        if(node.getAttribute(attr)!==target)node.setAttribute(attr,target);
+      }
+    }
+    let controls=side.querySelector('.ob-locale-controls');
+    if(!controls){
+      controls=document.createElement('div');controls.className='ob-locale-controls';
+      controls.innerHTML='<div class="ob-locale-buttons" role="group"><button type="button" lang="fa" data-ob-locale="fa">فارسی</button><button type="button" lang="en" data-ob-locale="en">English</button></div><p class="ob-locale-note"></p><a class="ob-locale-review" href="./review/"></a>';
+      side.prepend(controls);
+      controls.addEventListener('click',event=>{
+        const target=event.target.closest('button[data-ob-locale]');
+        if(!target)return;
+        language=target.dataset.obLocale==='en'?'en':'fa';
+        localize();
+      });
+    }
+    controls.querySelector('[role=group]').setAttribute('aria-label',copy[language].switch);
+    controls.querySelectorAll('[data-ob-locale]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.obLocale===language)));
+    controls.querySelector('.ob-locale-note').textContent=copy[language].note;
+    controls.querySelector('.ob-locale-review').textContent=copy[language].review;
+    if(skip){skip.textContent=copy[language].skip;skip.lang=language;}
+  }
+  /* Existing gate renders its own views. Observe only its own root replacement/hide. */
+  new MutationObserver(localize).observe(gate,{childList:true,attributes:true,attributeFilter:['hidden']});
+  localize();
+})();
+
 </script>
 <script defer src="./access-gate.js?v=89"></script>
 <script defer src="./acknowledgements.js?v=3"></script>
