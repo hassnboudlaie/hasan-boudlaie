@@ -161,7 +161,7 @@ function unlock(role){
   await loadScript("./motivation-content.js?v=8");
   await loadScript("./session-terminology.js?v=1");
   await Promise.allSettled([loadScript("./lab-bank.js?v=1"),loadScript("./ob-lab.js?v=5")]);
-  await loadScript("./app.js?v=82");
+  await loadScript("./app.js?v=83");
  })().catch(()=>{loaded=false;error="server_error";present()});
 }
 async function check(){

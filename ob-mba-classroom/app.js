@@ -471,6 +471,32 @@ function goBackInsideApp(){
 window.addEventListener("popstate",event=>{
  if(event.state?.obMbaApp===true)restoreView(Number(event.state.obMbaIndex));
 });
+// Presentation-only bilingual classroom chrome; lesson content and state remain unchanged.
+let chromeLanguage=document.documentElement.dataset.obDisplayLocale==="en"?"en":"fa";
+const chromeLabels={home:["خانه","Home"],sessions:["جلسات","Sessions"],lab:["آزمایشگاه","Lab"],live:["حضور","Attendance"],results:["پرونده","Record"],attendance:["حضور و عضویت","Attendance"],grades:["ارزیابی","Assessment"]};
+const chromeRole={student:["دانشجو","Student"],teacher:["مدرس","Instructor"],projector:["پروژکتور","Projector"]};
+const chromeIndex=()=>chromeLanguage==="en"?1:0;
+const chromeLabel=(fa,en)=>chromeIndex()?en:fa;
+function chromeText(el,fa,en){if(!el)return;const value=chromeLabel(fa,en);const text=[...el.childNodes].find(n=>n.nodeType===3&&n.nodeValue.trim());if(text)text.nodeValue=value;else el.append(document.createTextNode(value));}
+function refreshChrome(){
+ if(!window.OB_ACCESS?.approved)return;
+ const lang=chromeLanguage,dir=lang==="en"?"ltr":"rtl";
+ for(const el of document.querySelectorAll("#site .mast,#contextNav,#labDesktopNav,#bottomNav,#classroomLanguage,#site .footer,#site .hb-case-entry")){el.lang=lang;el.dir=dir}
+ chromeText(document.querySelector("#site .brand-copy .eyebrow"),"MBA · دانشگاه علامه طباطبایی","MBA · Allameh Tabataba’i University");
+ chromeText(document.querySelector("#site .brand-copy h1"),"مدیریت رفتار سازمانی","Organizational Behavior");
+ chromeText(document.querySelector("#site .footer"),"مدیریت رفتار سازمانی · MBA · نسخه ۹۴","Organizational Behavior · MBA · Version 94");
+ chromeText(document.querySelector("#site .hb-case-entry a"),"مسئلهٔ شما ←","Your management issue →");
+ chromeText(contextBack,"بازگشت","Back");chromeText(contextHome,"خانه","Home");
+ chromeText(document.querySelector("#labDesktopNav [data-page=sessions]"),"جلسات درس","Course sessions");
+ chromeText(document.querySelector("#labDesktopNav [data-page=lab]"),"آزمایشگاه رفتار سازمانی","OB lab");
+ chromeText(document.querySelector("#roleSummary"),...chromeRole[ui.role]);
+ const controls=document.querySelector("#classroomLanguage");if(controls){controls.hidden=false;controls.querySelector("[role=group]").setAttribute("aria-label",chromeLabel("زبان راهبری","Navigation language"));controls.querySelectorAll("[data-classroom-locale]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.classroomLocale===lang)));chromeText(document.querySelector("#classroomLanguageNote"),"زبان راهبری؛ محتوای درس فعلاً فارسی است.","Navigation language; lesson content is still in Persian.");}
+ rolebar.querySelectorAll("[data-role]").forEach(b=>{if(chromeRole[b.dataset.role])chromeText(b,...chromeRole[b.dataset.role]);});
+ for(const [selector,fa,en] of [["#roleSummary","انتخاب نمای اپ","Choose classroom view"],["#rolebar","انتخاب نمای کلاس","Choose classroom view"],["#themeToggle","تغییر حالت روشن و تاریک","Toggle light or dark theme"],["#contextNav","راهبری صفحات داخل اپ","Classroom navigation"],["#contextBack","بازگشت به صفحه قبل","Back to previous page"],["#contextHome","بازگشت به خانه","Back to home"],["#labDesktopNav","جلسات و آزمایشگاه","Sessions and lab"],["#bottomNav","منوی اصلی","Main navigation"]])document.querySelector(selector)?.setAttribute("aria-label",chromeLabel(fa,en));
+ document.querySelector("#classroomSkip").textContent=chromeLabel("رفتن به محتوا","Skip to content");
+ document.querySelector("#classroomSkip").lang=lang;
+}
+document.querySelector("#classroomLanguage")?.addEventListener("click",event=>{const b=event.target.closest("[data-classroom-locale]");if(!b||!window.OB_ACCESS?.approved)return;chromeLanguage=b.dataset.classroomLocale==="en"?"en":"fa";document.documentElement.dataset.obDisplayLocale=chromeLanguage;navRender()});
 function updateContextNav(){
  if(!contextNav)return;
  const label=ui.page==="edit"?"ویرایش جلسه "+pf(ui.session):
@@ -478,25 +504,28 @@ function updateContextNav(){
  ui.page==="session"?"جلسه "+pf(ui.session):
  ui.page==="presentation"||ui.page==="original"?"نمایش اسلایدها":
  ({home:"خانه",sessions:"جلسات درس",lab:"آزمایشگاه رفتار سازمانی",syllabus:"طرح درس",attendance:"حضور و غیاب",students:"دانشجویان",live:"حضور",grades:"نمرات",results:"عملکرد",groups:"گروه‌ها",feedback:"بازخوردها",caseReviews:"تحلیل کیس",quizAdmin:"آزمون‌های پایان جلسه"}[ui.page]||"فضای کلاس");
- contextNav.hidden=ui.page==="home"&&ui.role!=="teacher";contextLocation.textContent=label;
+ const en=ui.page==="edit"?"Edit session "+pf(ui.session):ui.page==="resources"?"Session resources "+pf(ui.session):ui.page==="session"?"Session "+pf(ui.session):["presentation","original"].includes(ui.page)?"Slides":({home:"Home",sessions:"Course sessions",lab:"OB lab",syllabus:"Syllabus",attendance:"Attendance",students:"Students",live:"Attendance",grades:"Grades",results:"Record",groups:"Groups",feedback:"Feedback",caseReviews:"Case analysis",quizAdmin:"Session quizzes"}[ui.page]||"Classroom");
+ contextNav.hidden=ui.page==="home"&&ui.role!=="teacher";contextLocation.textContent=chromeLabel(label,en);
  contextHome.disabled=ui.page==="home";
  contextBack.disabled=ui.page==="home"&&viewHistoryIndex===0;
 }
 
 function navRender(){
- updateContextNav();
+ refreshChrome();updateContextNav();
  const desktopLabNav=document.getElementById("labDesktopNav");
  if(desktopLabNav){desktopLabNav.hidden=ui.role==="projector"||["presentation","original"].includes(ui.page);
  desktopLabNav.querySelectorAll("button").forEach(control=>{const current=control.dataset.page===ui.page||(control.dataset.page==="sessions"&&["session","edit","resources"].includes(ui.page));if(current)control.setAttribute("aria-current","page");else control.removeAttribute("aria-current");});}
  if(ui.role==="projector"||ui.page==="presentation"||ui.page==="original"){nav.innerHTML="";nav.style.display="none";return}
  nav.style.display="";
  const items=ui.role==="student"?(isGuest()?[["home","خانه"],["sessions","جلسات"],["lab","آزمایشگاه"]]:[["home","خانه"],["sessions","جلسات"],["lab","آزمایشگاه"],["live","حضور","./attendance.html"],["results","پرونده","./participation.html?v=4"]]):[["home","خانه"],["sessions","جلسات"],["lab","آزمایشگاه"],["attendance","حضور و عضویت","./attendance.html"],["grades","ارزیابی"]];
+ nav.style.setProperty("--chrome-nav-count",String(items.length));
  nav.innerHTML=items.map(([id,label,href])=>{
+  label=chromeLabels[id]?.[chromeIndex()]||label;
   const active=ui.page===id||(id==="sessions"&&["session","edit","resources"].includes(ui.page))
     ||(id==="grades"&&assessmentPages.includes(ui.page));
   const link=href?' href="'+href+'"':' type="button" data-action="navigate"';
   const tag=href?"a":"button";
-  return '<'+tag+link+' data-page="'+id+'" class="'+(active?"active":"")+'" aria-label="'+(id==="lab"?"آزمایشگاه رفتار سازمانی":label)+'"'+(active?' aria-current="page"':'')+'><span class="nav-icon" aria-hidden="true">'+navIcon(id)+'</span>'+label+'</'+tag+'>';
+  return '<'+tag+link+' data-page="'+id+'" class="'+(active?"active":"")+'" aria-label="'+(id==="lab"?chromeLabel("آزمایشگاه رفتار سازمانی","Organizational Behavior lab"):label)+'"'+(active?' aria-current="page"':'')+'><span class="nav-icon" aria-hidden="true">'+navIcon(id)+'</span>'+label+'</'+tag+'>';
  }).join("");
 }
 function render(){if(isGuest()&&["live","results"].includes(ui.page))ui.page="home";if(!window.OB_ACCESS?.approved){app.innerHTML="";nav.innerHTML="";return}const summary=document.querySelector("#roleSummary");if(summary)summary.textContent=(ui.role==="student"?"دانشجو":ui.role==="teacher"?"مدرس":"پروژکتور");rolebar.querySelectorAll("[data-role]").forEach(b=>{const active=b.dataset.role===ui.role;b.classList.toggle("active",active);b.setAttribute("aria-pressed",String(active))});app.innerHTML=ui.page==="lab"?'<section id="atuObLab" class="page"></section>':ui.role==="student"?(ui.page==="syllabus"?syllabusRender():ui.page==="sessions"?sessionsStudent():ui.page==="session"?sessionStudent():ui.page==="presentation"?presentationPage():ui.page==="original"?originalEnglishPage():ui.page==="feedback"?feedbackStudent():homeStudent()):ui.role==="teacher"?teacherRender():ui.page==="presentation"?presentationPage():ui.page==="original"?originalEnglishPage():projectRender();navRender();if(ui.page==="lab"){const slot=document.getElementById("atuObLab");if(window.ATU_OB_LAB&&window.ATU_OB_LAB_BANK)window.ATU_OB_LAB.mount(slot);else slot.textContent="آزمایشگاه بارگیری نشد. صفحه را دوباره بارگیری کنید.";}if(ui.role==="student"&&!isGuest()&&ui.page==="session"&&ui.tab==="case"&&!isSessionFourDraft(current()))window.OB_CASE?.refreshStudent(activeCaseKey(current()));if(ui.role==="student"&&!isGuest()&&ui.page==="session"&&ui.tab==="finalQuiz"&&!isSessionFourDraft(current()))window.OB_QUIZ?.refreshStudent(ui.session);if(ui.role==="teacher"&&ui.page==="quizAdmin")window.OB_QUIZ?.refreshTeacher();if(ui.role==="teacher"&&ui.page==="edit"&&!isSessionFourDraft(current()))window.OB_QUIZ?.refreshTeacherPreview(ui.session);if(ui.role==="student"&&!isGuest()&&ui.page==="session"&&ui.tab==="case"&&Number(ui.session)!==3&&!isSessionFourDraft(current()))window.OB_ASSIGNMENTS?.refreshStudent(ui.session);if(ui.role==="teacher"&&["grades","caseReviews"].includes(ui.page)){window.OB_CASE?.refreshTeacher();window.OB_ASSIGNMENTS?.refreshTeacher()}window.OB_ANALYTICS?.onRender({page:ui.page,tab:ui.tab,session:ui.session});editorBaseline=editorSignature()}

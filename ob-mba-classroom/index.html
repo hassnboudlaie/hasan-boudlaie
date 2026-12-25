@@ -87,6 +87,20 @@
 #entryGate[lang=en] .entrance-card button{font-size:15px;}
 @media(max-width:560px){#entryGate[lang=en] .ob-entrance-editorial h1 br{display:none;}}
 </style>
+<style>
+.classroom-language{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;padding:8px 12px;border-radius:12px;background:var(--panel,#fff);color:var(--text,#18263a)}
+.classroom-language[hidden]{display:none}
+.classroom-language [role=group]{display:flex;gap:6px;flex-wrap:wrap}
+.classroom-language button{border:1px solid #71829a;border-radius:8px;padding:8px 12px;min-height:44px;background:var(--panel,#fff);color:var(--text,#18263a);font:inherit;font-weight:700}
+.classroom-language button[aria-pressed=true]{background:#244D82;color:white}
+.classroom-language button:focus-visible{outline:3px solid #0B777D;outline-offset:3px}
+.classroom-language p{margin:0;font-size:14px;line-height:1.55}
+#site .mast[lang=en] .brand-copy h1{overflow-wrap:anywhere;line-height:1.25;color:#fff}
+@media(max-width:600px){#site #bottomNav[lang=en]{grid-template-columns:repeat(var(--chrome-nav-count,4),minmax(0,1fr))}}
+#site .mast[lang=en] .brand-copy .eyebrow{overflow-wrap:anywhere}
+#site #bottomNav[lang=en] :is(button,a){overflow-wrap:anywhere;white-space:normal;font-size:12px;line-height:1.25}
+#site #contextNav[lang=en] #contextLocation{overflow-wrap:anywhere;min-width:0}
+</style>
 </head>
 <body>
 <a id="classroomSkip" class="skip" href="#main">رفتن به محتوا</a>
@@ -103,6 +117,10 @@
       <button id="themeToggle" type="button" class="icon-btn" aria-label="تغییر حالت روشن و تاریک">◐</button>
     </div>
   </header>
+  <div id="classroomLanguage" class="classroom-language" hidden>
+    <div role="group" aria-label="زبان راهبری"><button type="button" lang="fa" data-classroom-locale="fa" aria-pressed="true">فارسی</button><button type="button" lang="en" data-classroom-locale="en" aria-pressed="false">English</button></div>
+    <p id="classroomLanguageNote">زبان راهبری؛ محتوای درس فعلاً فارسی است.</p>
+  </div>
   <nav id="contextNav" class="context-nav" aria-label="راهبری صفحات داخل اپ" hidden>
     <div class="context-nav-actions">
       <button type="button" id="contextBack" data-action="navBack" aria-label="بازگشت به صفحه قبل"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>بازگشت</button>
@@ -136,6 +154,7 @@ document.getElementById('classroomSkip').addEventListener('click', event => {
   if (!gate) return;
   const sourceTitle = document.title;
   let language = 'fa';
+  document.documentElement.dataset.obDisplayLocale=language;
   const dictionary = new Map(Object.entries({
     "دانشجو":"Student",
     "مهمان":"Guest",
@@ -258,6 +277,7 @@ document.getElementById('classroomSkip').addEventListener('click', event => {
         const target=event.target.closest('button[data-ob-locale]');
         if(!target)return;
         language=target.dataset.obLocale==='en'?'en':'fa';
+        document.documentElement.dataset.obDisplayLocale=language;
         localize();
       });
     }
@@ -273,7 +293,7 @@ document.getElementById('classroomSkip').addEventListener('click', event => {
 })();
 
 </script>
-<script defer src="./access-gate.js?v=89"></script>
+<script defer src="./access-gate.js?v=90"></script>
 <script defer src="./acknowledgements.js?v=3"></script>
-<script>if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=106',{scope:'./',updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=107',{scope:'./',updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));</script>
 </body></html>
