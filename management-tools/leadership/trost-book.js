@@ -1713,6 +1713,44 @@ function renderBook(data) {
       exercise.append(scenario, label, feedback, evidence, source);
       form.append(exercise);
     }
+    if (unit.ref === "6.2") {
+      const id = "trost-feedback-credibility";
+      const exercise = details("آیا کارکنان به مرز بازخورد و ارزیابی اعتماد دارند؟", location.hash === "#" + id);
+      exercise.id = id;
+      const scenario = node("p", "فرضی: در آزمون محصول، کاربر به طراح می‌گوید محل هشدار قابل تشخیص نیست. در فرایند الف، گفت‌وگو اجباری است و کمیتهٔ پرداخت یادداشت‌ها را می‌بیند، هرچند برچسب «یادگیری» دارند. در فرایند ب، طراح از کاربری که آزمون را دیده بازخورد می‌خواهد و از ابتدا می‌داند چه کسی یادداشت را می‌بیند؛ ثبت رسمی رخداد ایمنی مسیر جداگانه‌ای دارد.");
+      const label = node("label", "پیش از اجرای آزمایشی، کدام اقدام را انجام می‌دهید؟");
+      const select = node("select");
+      select.name = "feedbackCredibilityDecision";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      const paths = [
+        ["", "فرق دو فرایند فقط لحن بازخورد نیست: پیامد مورد انتظار، هدف گوینده و شناخت او از کار را از دید دریافت‌کننده بسنجید."],
+        ["فقط برچسب یادگیری را عوض کنیم", "برچسب به‌تنهایی مسیر دسترسی کمیته را عوض نمی‌کند. از طراح بپرسید این یادداشت به نظرش چه اثری بر ارزیابی یا پرداخت دارد."],
+        ["همهٔ ثبت‌ها را حذف کنیم", "حذف یکسره مرز یادگیری را روشن نمی‌کند و می‌تواند ثبت مستقلِ رخداد ایمنی را از بین ببرد. هدف، مخاطب و محل ثبت هرکدام را جدا کنید."],
+        ["مرز دسترسی و مشاهدهٔ مستقیم را بسنجیم", "مسئول پایلوت با طراح محرمانگی و استثناها را مرور کند. بازخورد را از کاربرِ حاضر در آزمون بگیرد و در آزمون بعد بسنجد آیا محل هشدار سریع‌تر پیدا می‌شود."],
+        ["اول روشن کنیم چه کسی می‌بیند و چه کسی دیده", "اگر دسترسی یا مشاهدهٔ مستقیم معلوم نیست، قبل از وعدهٔ محرمانگی، مسیر دسترسی را عملاً کنترل کنید و از گوینده بپرسید دقیقاً چه چیزی را دیده است."]
+      ];
+      for (const [value] of paths) select.add(new Option(value || "انتخاب نشده", value));
+      select.value = current.feedbackCredibilityDecision || "";
+      label.append(select);
+      const feedback = node("p", "", "tr-work-status");
+      feedback.setAttribute("role", "status");
+      const refresh = () => { feedback.textContent = paths.find(([value]) => value === select.value)?.[1] || paths[0][1]; };
+      select.addEventListener("change", refresh);
+      refresh();
+      const evidence = node("label", "شاهد دسترسی و استثناها، شاهد مستقیم و سنجهٔ بازبینی");
+      const note = node("textarea");
+      note.name = "feedbackCredibilityEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.feedbackCredibilityEvidence || "";
+      note.placeholder = "بدون نام یا دادهٔ شخصی. مثال: بازبینی تنظیمات دسترسی؛ شاهد حاضر در آزمون؛ زمان پیدا کردن هشدار در آزمون بعد.";
+      evidence.append(note);
+      const source = details("پشتوانهٔ تصمیم");
+      source.append(node("p", "مبنا: آرمین تروست، بخش ۶٫۲، صفحات چاپی ۱۲۹–۱۳۰، شکل ۶٫۳؛ اسلایدهای ۱۰۹ و ۱۱۳. موقعیت، گزینه‌ها و سنجه تألیفی‌اند، نه تضمین اثر."));
+      source.append(sourceLink("اسلایدهای عمومی تروست", originalSlides + "#page=113"));
+      exercise.append(scenario, label, feedback, evidence, source);
+      form.append(exercise);
+    }
     if (unit.ref === "9.3") {
       const exercise = details("برای این کار، پاداش متغیر مناسب است؟");
       exercise.id = "trost-task-certainty";
@@ -1893,6 +1931,7 @@ function renderBook(data) {
           ...(record.ref === "6.1" && (values.goalReviewTiming || values.goalReviewEvidence) ? ["زمان بازبینی انتظار عملکرد", values.goalReviewTiming || "انتخاب نشده", "شاهد تغییر، اقدام، مسئول، موعد و سنجه", values.goalReviewEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "6.1" && (values.goalOwnerScope || values.goalOwnerEvidence) ? ["مالک نتیجه و تعهد اجرایی", values.goalOwnerScope || "انتخاب نشده", "شاهدِ اختیار یا وابستگی، مسئول، موعد و سنجه", values.goalOwnerEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "6.1" && (values.goalCommitment || values.goalCommitmentEvidence) ? ["طرف تعهد تحویل", values.goalCommitment || "انتخاب نشده", "گیرنده، شرط تحویل، صاحب اختیار و موعد بازبینی", values.goalCommitmentEvidence || "ثبت نشده", ""] : []),
+          ...(record.ref === "6.2" && (values.feedbackCredibilityDecision || values.feedbackCredibilityEvidence) ? ["مرز بازخورد و ارزیابی", values.feedbackCredibilityDecision || "انتخاب نشده", "شاهد دسترسی، مشاهدهٔ مستقیم و سنجهٔ بازبینی", values.feedbackCredibilityEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "9.3" && (values.taskCertaintyPay || values.taskCertaintyEvidence) ? ["قطعیت کار و انتخاب پاداش", values.taskCertaintyPay || "انتخاب نشده", "دلیل، شاهد، مسئول و موعد", values.taskCertaintyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
           ...(record.ref === "13.2" && values.transformationEntry ? ["نقطهٔ شروع تغییر", values.transformationEntry, ""] : []),
