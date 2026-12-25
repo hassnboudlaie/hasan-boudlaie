@@ -347,6 +347,17 @@ fetch('days.json', { cache: 'no-cache' })
   });
 
 
+function executiveDebrief(parent, day) {
+  parent.querySelector('.hb-debrief')?.remove();
+  const section=document.createElement('section');section.className='hb-debrief';
+  const add=(tag,text,root=section)=>{const el=document.createElement(tag);el.textContent=text;root.append(el);return el};
+  add('small','✓ تمرین تصمیم‌گیری تکمیل شد');
+  add('h2','جمع‌بندی مدیرعامل');
+  for(const [label,value] of [['درس مدیریتی',day.insight],['خطای رایج',day.trap],['اقدام در سازمان شما',day.takeaway],['سؤال برای تأمل',day.reflection]]){if(value){add('h3',label);add('p',value)}}
+  const link=add('a','مشاهده مسیر رشد و سوابق');link.href='growth/';
+  const btn=add('button','داشبورد پیشرفت من');btn.type='button';btn.onclick=()=>by('library').showModal();
+  parent.append(section);
+}
 function quickCase() {
   const data = active.quick;
   const panel = document.createElement('section');
@@ -561,6 +572,7 @@ function quickCase() {
     if (report) {
       recordQuickCompletion(choice.key);
       renderProgress();
+      executiveDebrief(output,active);
     }
     heading.focus({preventScroll:true});
   }
@@ -724,6 +736,7 @@ function handover() {
     const takeaway = document.createElement('p');
     takeaway.textContent = 'در تحویل بعدی بپرسید «آخرین بار چه کسی این کار را بدون کمک شما انجام داد؟»';
     body.append(takeaway);
+    executiveDebrief(body,active);
     if (!answerFor(active)) recordAnswer(score === 3 ? 0 : tested ? 1 : 2);
     renderProgress();
     control(body,score===3?'بررسی یک مسیر دیگر':'اصلاح برنامهٔ تحویل','primary',start).id='retry';
