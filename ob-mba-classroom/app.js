@@ -8,6 +8,7 @@ const seedLesson=n=>{
  const motivation=window.OB_MOTIVATION_SESSIONS?.[n];
  const lesson={...ss(n),...supplement,...source,...motivation,id:n};
  if(supplement&&(motivation||source?.resources))lesson.resources=[...(motivation?.resources||source.resources),...supplement.resources];
+ else if(Array.isArray(lesson.resources))lesson.resources=[...lesson.resources];
  return lesson;
 };
 const fresh=()=>({version:11,sessions:Array.from({length:16},(_,i)=>seedLesson(i+1)),active:1,poll:{question:"",options:["",""],open:false,show:false,votes:[]},attendance:{code:"",session:1,requests:[]},weights:[20,30,30,20],grades:{"demo-1":[null,null,null,null]},gradesPublished:false,groups:[],feedback:[],studentWork:{},projector:"poll"});
@@ -286,9 +287,23 @@ const resourcePanel=s=>{
  }).join("")+'</div>':'<div class="resource-empty"><h4>هنوز منبع تکمیلی ثبت نشده است.</h4><p>کتاب‌ها، مقالات و ویدئوهای منتخب مدرس در این بخش قرار می‌گیرند.</p></div>')+'</section>';
 };
 const sessionResources=s=>resourcePanel(s)+(s.id===3?'<section class="card stack"><h4>فایل تکمیلی ارزیابی تیپ شخصیت</h4>'+fileAnchor(session03Paths.assessment,"دانلود فایل XLS",true)+'</section>':"");
-const resourceFields=(r,uid)=>{
+const resourceFields=(r,uid,compactAdd=false)=>{
  const field=(label,key,value,required=false,textarea=false)=>{const id=uid+'-'+key;return '<div class="field"><label for="'+id+'">'+label+(required?' *':'')+'</label>'+(textarea?'<textarea id="'+id+'" name="'+key+'" rows="3" maxlength="1200">'+esc(value||"")+'</textarea>':'<input id="'+id+'" name="'+key+'" class="input" maxlength="800" '+(required?'required ':'')+'value="'+esc(value||"")+'">')+'</div>'};
- return '<div class="resource-edit-grid"><div class="field"><label for="'+uid+'-type">نوع منبع *</label><select id="'+uid+'-type" name="type">'+RESOURCE_TYPES.map(([id,label])=>'<option value="'+id+'" '+(id===(r.type||"link")?'selected':'')+'>'+label+'</option>').join("")+'</select></div>'
+ const typeField='<div class="field"><label for="'+uid+'-type">نوع منبع *</label><select id="'+uid+'-type" name="type">'+RESOURCE_TYPES.map(([id,label])=>'<option value="'+id+'" '+(id===(r.type||"link")?'selected':'')+'>'+label+'</option>').join("")+'</select></div>';
+ if(compactAdd)return '<div class="resource-edit-grid">'+typeField
+ +field("عنوان منبع","title",r.title,true)
+ +field("ارتباط با کدام مبحث این جلسه؟","topic",r.topic,true)
+ +field("لینک منبع (اختیاری برای کتاب)","url",r.url)
+ +'</div><details class="disclosure hb-resource-advanced"><summary data-hb-resource-ui="advanced">'+chromeLabel("اطلاعات تکمیلی (اختیاری)","Additional details (optional)")+'</summary><div class="disclosure-body"><div class="resource-edit-grid">'
+ +field("نویسنده / ارائه‌دهنده","author",r.author)
+ +field("لینک معرفی ترجمه فارسی (در صورت وجود)","urlFa",r.urlFa)
+ +field("لینک دانلود فایل (PDF یا PowerPoint)","downloadUrl",r.downloadUrl)
+ +field("تصویر جلد فارسی (آدرس تصویر)","coverFa",r.coverFa)
+ +field("تصویر جلد انگلیسی (آدرس تصویر)","coverEn",r.coverEn)
+ +field("نکته آموزشی و دلیل معرفی","note",r.note,false,true)
+ +field("پرسش پیشنهادی برای بحث","prompt",r.prompt,false,true)
+ +'</div></div></details>';
+ return '<div class="resource-edit-grid">'+typeField
  +field("عنوان منبع","title",r.title,true)
  +field("نویسنده / ارائه‌دهنده","author",r.author)
  +field("لینک منبع (اختیاری برای کتاب)","url",r.url)
@@ -306,12 +321,12 @@ function teacherResources(){
  if(window.OB_ACCESS?.role!=="teacher")return '<section class="page"><h2>دسترسی مخصوص مدرس</h2></section>';
  const s=current(),list=resourcesOf(s);
  return '<div class="page resource-management"><div class="page-head"><div><span class="resource-caption">Resource Library</span><h2>منابع تکمیلی جلسه '+pf(s.id)+'</h2><p>'+esc(titleOf(s))+'</p></div>'+button("بازگشت به ویرایش جلسه","backToEditor","btn secondary")+'</div>'
- +terminologyPanel(s.id)
- +(s.id===3?'<section class="card stack"><h4>فایل تکمیلی ارزیابی تیپ شخصیت</h4>'+fileAnchor(session03Paths.assessment,"دانلود فایل XLS",true)+'</section>':"")
- +'<section class="card stack"><h3>افزودن کتاب، ویدئو، PowerPoint، مقاله یا لینک</h3><p class="section-note resource-warning">منابع جدیدی که از فرم مدرس اضافه می‌کنید فعلاً فقط روی همین مرورگر ذخیره می‌شوند. منابع رسمی منتشرشده برای همه، مانند ویدئوی Trost و کتاب دنهارت، به صورت مستقل در محتوای عمومی اپ قرار گرفته‌اند.</p><form data-form="resource" data-index="-1" class="stack">'+resourceFields({},"resource-add")+'<button type="submit" class="btn gold">افزودن منبع</button></form></section>'
- +'<section class="card stack"><h3>منابع ثبت‌شده ('+list.length+')</h3>'+(list.length?list.map((r,i)=>{const official=officialResource(s,r);return '<div class="resource-admin-item" data-resource-origin="'+(official?"official":"local")+'"><div class="page-head"><div><strong>'+esc(r.title)+'</strong><p>'+esc(resourceType(r.type))+' · '+esc(r.topic||"بدون مبحث")+'</p></div>'+(official?'<span class="pill">'+chromeLabel("منبع رسمی · فقط مشاهده","Official resource · read-only")+'</span>':button(chromeLabel("حذف","Delete"),"deleteResource","btn danger sm",'data-index="'+i+'"'))+'</div>'
+ +'<section class="card stack"><h3>منابع ثبت‌شده ('+list.length+')</h3><details class="disclosure hb-resource-add"><summary data-hb-resource-ui="add">'+chromeLabel("افزودن منبع","Add resource")+'</summary><div class="disclosure-body"><p class="section-note resource-warning">منابع جدیدی که از فرم مدرس اضافه می‌کنید فعلاً فقط روی همین مرورگر ذخیره می‌شوند. منابع رسمی منتشرشده برای همه، مانند ویدئوی Trost و کتاب دنهارت، به صورت مستقل در محتوای عمومی اپ قرار گرفته‌اند.</p><form data-form="resource" data-index="-1" class="stack">'+resourceFields({},"resource-add",true)+'<button type="submit" class="btn gold" data-hb-resource-ui="add">'+chromeLabel("افزودن منبع","Add resource")+'</button></form></div></details>'+(list.length?list.map((r,i)=>{const official=officialResource(s,r);return '<div class="resource-admin-item" data-resource-origin="'+(official?"official":"local")+'"><div class="page-head"><div><strong>'+esc(r.title)+'</strong><p>'+esc(resourceType(r.type))+' · '+esc(r.topic||"بدون مبحث")+'</p></div>'+(official?'<span class="pill">'+chromeLabel("منبع رسمی · فقط مشاهده","Official resource · read-only")+'</span>':button(chromeLabel("حذف","Delete"),"deleteResource","btn danger sm",'data-index="'+i+'"'))+'</div>'
  +resourceLinks(r)
- +(official?'<p class="section-note">'+chromeLabel("این منبع جزو محتوای منتشرشده کلاس است و از این مرورگر تغییر نمی‌کند.","This resource belongs to the published course and cannot be changed from this browser.")+'</p>':'<details class="disclosure"><summary>'+chromeLabel("ویرایش منبع","Edit resource")+'</summary><div class="disclosure-body"><form data-form="resource" data-index="'+i+'" class="stack">'+resourceFields(r,"resource-edit-"+s.id+"-"+i)+'<button type="submit" class="btn">'+chromeLabel("ذخیره تغییرات","Save changes")+'</button></form></div></details>')+'</div>'}).join(""):'<p>هنوز منبعی ثبت نشده است.</p>')+'</section></div>';
+ +(official?'<p class="section-note">'+chromeLabel("این منبع جزو محتوای منتشرشده کلاس است و از این مرورگر تغییر نمی‌کند.","This resource belongs to the published course and cannot be changed from this browser.")+'</p>':'<details class="disclosure"><summary>'+chromeLabel("ویرایش منبع","Edit resource")+'</summary><div class="disclosure-body"><form data-form="resource" data-index="'+i+'" class="stack">'+resourceFields(r,"resource-edit-"+s.id+"-"+i)+'<button type="submit" class="btn">'+chromeLabel("ذخیره تغییرات","Save changes")+'</button></form></div></details>')+'</div>'}).join(""):'<p>هنوز منبعی ثبت نشده است.</p>')+'</section>'
+ +(s.id===3?'<section class="card stack"><h4>فایل تکمیلی ارزیابی تیپ شخصیت</h4>'+fileAnchor(session03Paths.assessment,"دانلود فایل XLS",true)+'</section>':"")
+ +terminologyPanel(s.id)
+ +'</div>';
 }
 
 const selectedCases=new Map();
@@ -529,6 +544,9 @@ function chromeText(el,fa,en){if(!el)return;const value=chromeLabel(fa,en);const
 function refreshChrome(){
  if(!window.OB_ACCESS?.approved)return;
  const lang=chromeLanguage,dir=lang==="en"?"ltr":"rtl";
+ const resourceLabels={add:["افزودن منبع","Add resource"],advanced:["اطلاعات تکمیلی (اختیاری)","Additional details (optional)"]};
+ document.querySelectorAll("[data-hb-resource-ui]").forEach(el=>{const pair=resourceLabels[el.dataset.hbResourceUi];if(pair){el.lang=lang;el.dir=dir;chromeText(el,...pair)}});
+
  const assessmentLabels={heading:["ارزیابی","Assessment"],quiz:["آزمون‌ها","Quizzes"],cases:["تکالیف و کیس‌ها","Assignments and cases"],caseDetail:["تحلیل شش‌مرحله‌ای کیس","Six-step case analysis"],files:["پاسخ‌های متنی و فایل‌ها","Written responses and files"]};
  document.querySelectorAll("[data-hb-assessment-ui]").forEach(el=>{const pair=assessmentLabels[el.dataset.hbAssessmentUi];if(pair){el.lang=lang;el.dir=dir;chromeText(el,...pair)}});
  const assessmentNav=document.querySelector("[data-hb-assessment-nav]");if(assessmentNav){assessmentNav.setAttribute("aria-label",chromeLabel("بخش‌های ارزیابی","Assessment sections"));assessmentNav.lang=lang;assessmentNav.dir=dir}
