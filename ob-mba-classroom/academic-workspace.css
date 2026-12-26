@@ -704,3 +704,8 @@ html[data-theme=dark] body .entrance-root :is(.entrance-tabs button[aria-pressed
 #site .hb-case-theory{padding:var(--hb-s1)!important;margin:0!important;border-radius:var(--hb-s1)!important;background:var(--soft)}
 #site .hb-case-theory h4{font-size:15px;margin:0 0 var(--hb-s1)}
 #site .hb-case-theory p{font-size:14px;line-height:1.6!important;margin:0}
+
+/* Compact official submission timeline: actual records, no feature-card clutter. */
+#site .hb-acad-history-list{grid-template-columns:minmax(0,1fr);gap:8px}
+#site .hb-acad-history-list article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content);gap:8px;align-items:start;padding:16px;border:0;border-radius:8px;background:var(--hb-paper)}
+#site .hb-acad-history-list article strong{font-size:16px;line-height:1.55;overflow-wrap:anywhere}#site .hb-acad-history-list article p{margin:0;font-size:14px;line-height:1.55;overflow-wrap:anywhere}#site .hb-acad-history-list article p:last-child{grid-column:1/-1}#site .hb-acad-history [data-history-refresh]{font-size:16px;min-height:44px;padding:8px 16px}#site .hb-acad-history .hb-acad-metrics{margin:8px 0 16px}

@@ -3,8 +3,8 @@
 "use strict";
 const KEY="mba-ob-classroom-attendance-identity-v1";
 const API="https://hxcjkewlaniahvuqwwbb.supabase.co/functions/v1/";
-const routes={attendance:"mba-ob-attendance",quiz:"mba-ob-quizzes",analytics:"mba-ob-learning-analytics",assignments:"mba-ob-assignments"};
-const allowed={student:{attendance:["studentState","caseMy"],quiz:["my","get"],analytics:["mine"],assignments:["mine"]},teacher:{attendance:["teacherState","caseList"],quiz:["teacherStatus"],analytics:["classOverview"],assignments:["list"]}};
+const routes={attendance:"mba-ob-attendance",quiz:"mba-ob-quizzes",analytics:"mba-ob-learning-analytics",assignments:"mba-ob-assignments",participation:"mba-ob-participation"};
+const allowed={student:{attendance:["studentState","caseMy"],quiz:["my","get"],analytics:["mine"],assignments:["mine"],participation:["portfolio"]},teacher:{attendance:["teacherState","caseList"],quiz:["teacherStatus"],analytics:["classOverview"],assignments:["list"]}};
 const root=()=>document.getElementById("hbAcademicDashboard");
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const english=()=>document.documentElement.dataset.obDisplayLocale==="en";
@@ -14,6 +14,7 @@ const fmt=x=>typeof x==="number"&&Number.isFinite(x)?fa(x):"—";
 const rows=(x,k)=>Array.isArray(x?.[k])?x[k]:null;
 const date=x=>{try{return new Intl.DateTimeFormat(english()?"en-US":"fa-IR",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Tehran"}).format(new Date(x))}catch{return "—"}};
 let snapshot=null,loading=null,context=null,lastToken=null,restoreRetry=false,agenda=null,agendaLoading=false,revision=0,bookmarkPermissionLost=false;
+let taskHistory=null,historyLoading=false,historyError=false,historyEpoch=0,historyPermissionLost=false;
 function credential(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch{return null}}
 async function read(role,service,action,extra={}){
  const c=credential();if(window.OB_ACCESS?.role!==role||!window.OB_ACCESS?.approved||c?.role!==role||!c?.token||!allowed[role]?.[service]?.includes(action))throw Error("forbidden");
@@ -74,7 +75,7 @@ function studentHTML(d){
  const path='<details class="hb-acad-path"><summary>'+tr("مسیر رشد فردی · سوابق ثبت‌شده","Personal growth path · recorded activity")+'</summary><p class="hb-acad-small">'+tr("ثبت آزمون یا حضور به‌تنهایی به معنای تکمیل یادگیری نیست.","Quiz submission or attendance alone does not mean learning is complete.")+'</p><div class="hb-acad-path-list">'+d.path.map(s=>'<div><strong>'+tr("جلسه ","Session ")+fa(s.id)+' · <span lang="fa" dir="rtl">'+esc(s.title)+'</span></strong><span>'+tr("آزمون: ","Quiz: ")+stateLabel(s.quiz)+'</span><span>'+tr("حضور: ","Attendance: ")+stateLabel(s.attendance)+'</span>'+btn(tr("مطالعه","Study"),"openSession",'data-id="'+s.id+'"')+'</div>').join("")+'</div></details>';
  return primary+(resumeArea?'<p class="hb-acad-resume">'+(d.next.bookmark?tr("آخرین جای مطالعه در همین دستگاه: ","Last study position on this device: "):tr("مسیر پیشنهادی: ","Suggested section: "))+resumeArea+(d.next.bookmark&&Number.isInteger(d.next.resumeStep)?' · '+tr("بخش ","Step ")+fa(d.next.resumeStep+1):'')+'</p>':"")+'<p class="hb-acad-small">'+tr("جلسه‌های منتشرشده در برنامه ۱۶ جلسه‌ای: ","Published in the 16-session plan: ")+fa(d.published)+tr(" از ۱۶ · انتشار جلسه به‌معنی تکمیل یادگیری نیست."," of 16 · Published is not the same as completed.")+'</p>'+
  metrics([[tr("جلسه دارای آزمون ثبت‌شده","Sessions with a submitted quiz"),fmt(d.quizCount)],[tr("حضور تأییدشده","Approved attendance"),fmt(d.present)],[tr("مراجعه در ۳۶۵ روز","Visits in 365 days"),fmt(d.visits)],[tr("امتیاز تجربه (XP)","Experience points (XP)"),fmt(d.xp)]])+
- '<div class="hb-acad-progress" aria-label="'+tr("سوابق رسمی در برنامه ۱۶ جلسه‌ای","Official records in 16-session plan")+'">'+[[tr("آزمون ثبت‌شده","Submitted quiz"),d.quizCount],[tr("حضور تأییدشده","Approved attendance"),d.present]].map(([label,n])=>n===null?'<p>'+label+' · —</p>':'<label>'+label+' · '+fa(n)+tr(" از ۱۶"," of 16")+'<progress max="16" value="'+Math.max(0,Math.min(16,n))+'"></progress></label>').join("")+'</div>'+badge+mission+path+'<details class="hb-acad-agenda"><summary>'+tr("مهلت‌های رسمی آزمون‌ها","Official quiz deadlines")+'</summary><div data-academic-agenda role="status">'+agendaHTML()+'</div></details><div class="hb-acad-links">'+btn(tr("سوابق تمرین آزمایشگاه","Lab practice records"),"navigate",'data-page="lab"')+'<a class="hb-acad-secondary-link" href="./participation.html?v=4">'+tr("پرونده رسمی یادگیری ←","Official learning record →")+'</a></div>'+
+ '<div class="hb-acad-progress" aria-label="'+tr("سوابق رسمی در برنامه ۱۶ جلسه‌ای","Official records in 16-session plan")+'">'+[[tr("آزمون ثبت‌شده","Submitted quiz"),d.quizCount],[tr("حضور تأییدشده","Approved attendance"),d.present]].map(([label,n])=>n===null?'<p>'+label+' · —</p>':'<label>'+label+' · '+fa(n)+tr(" از ۱۶"," of 16")+'<progress max="16" value="'+Math.max(0,Math.min(16,n))+'"></progress></label>').join("")+'</div>'+badge+mission+path+'<details class="hb-acad-agenda"><summary>'+tr("مهلت‌های رسمی آزمون‌ها","Official quiz deadlines")+'</summary><div data-academic-agenda role="status">'+agendaHTML()+'</div></details><details class="hb-acad-record hb-acad-history"><summary>'+tr("سوابق رسمی کیس و تکلیف","Official case and assignment records")+'</summary><div data-academic-history role="status">'+historyHTML()+'</div></details><div class="hb-acad-links">'+btn(tr("سوابق تمرین آزمایشگاه","Lab practice records"),"navigate",'data-page="lab"')+'<a class="hb-acad-secondary-link" href="./participation.html?v=4">'+tr("پرونده رسمی یادگیری ←","Official learning record →")+'</a></div>'+
  '<p class="hb-acad-small">'+tr("XP: ۲۰ امتیاز برای هر جلسه دارای آزمون رسمی ثبت‌شده (یک بار)، مستقل از نمرات. ","XP: 20 points per session with an officially submitted quiz, once; independent of grades. ")+(d.activityCount===null?"":tr("تعداد رویداد یادگیری ثبت‌شده: ","Recorded learning events: ")+fa(d.activityCount)+".")+'</p>'+
  '<details class="hb-acad-record"><summary>'+tr("آخرین وضعیت آزمون، تکلیف و حضور","Latest quiz, assignment and attendance status")+'</summary>'+exam+assessment+feedback+active+'<p>'+tr("زمان و بازخورد رسمی از مسیر هر جلسه نمایش داده می‌شود.","Official timing and feedback are available in the relevant session.")+'</p></details>';
 }
@@ -95,6 +96,50 @@ async function loadAgenda(force=false){
  }));
  if(credential()?.token===token&&window.OB_ACCESS?.role==="student"&&context?.role==="student"){agenda={checkedAt:new Date().toISOString(),rows:results};agendaLoading=false;drawAgenda()}
 }
+// Only the approved student's official submission metadata. Never retain raw portfolio, names, scores, answers, feedback, or community data.
+function projectTaskHistory(classroom){
+ const result={records:[],casesKnown:true,assignmentsKnown:true};const unique=new Set();
+ const statuses=new Set(["submitted","reviewed","revision_requested"]);
+ for(const field of ["cases","assignments"]){
+  const known=field==="cases"?"casesKnown":"assignmentsKnown",items=classroom?.[field];
+  if(!Array.isArray(items)){result[known]=false;continue}if(items.length>=1000)result[known]=false;
+  for(const row of items){
+   if(!row||!Number.isInteger(row.session_no)||row.session_no<1||row.session_no>16){result[known]=false;continue}
+   const kind=field==="cases"?"case":row.kind==="case"?"caseFile":row.kind==="homework"?"homework":null;
+   if(!kind){result[known]=false;continue}
+   const caseNo=kind==="case"&&Number.isInteger(row.case_no)&&row.case_no>=1&&row.case_no<=99?row.case_no:null;
+   const status=statuses.has(row.status)?row.status:null;
+   const submittedAt=typeof row.submitted_at==="string"&&Number.isFinite(Date.parse(row.submitted_at))?new Date(row.submitted_at).toISOString():null;
+   if(!status||!submittedAt||(kind==="case"&&caseNo===null))result[known]=false;
+   const record={session:row.session_no,kind,caseNo,status,submittedAt};
+   const fingerprint=JSON.stringify(record);if(unique.has(fingerprint))continue;unique.add(fingerprint);result.records.push(record);
+  }
+ }
+ result.records.sort((a,b)=>(b.submittedAt||"").localeCompare(a.submittedAt||"")||a.session-b.session);return result;
+}
+function historyHTML(){
+ if(historyPermissionLost||!context||context.role!=="student"||window.OB_ACCESS?.role!=="student"||!window.OB_ACCESS?.approved||credential()?.token!==lastToken)return '<p role="alert">'+tr("نشست دستگاه تغییر کرده یا معتبر نیست. صفحه را دوباره باز کنید.","The account on this device has changed or is unavailable. Reopen this page.")+'</p>';
+ const button=label=>'<button type="button" class="btn secondary" data-history-refresh>'+esc(label)+'</button>';
+ if(historyLoading)return '<p role="status">'+tr("در حال دریافت سوابق رسمی…","Loading official records…")+'</p>';
+ if(historyError)return '<p role="alert" tabindex="-1" data-history-focus>'+tr("دریافت سوابق ممکن نشد. وضعیت ثبت نامعلوم است.","Official records are unavailable. Submission status is unknown.")+'</p>'+button(tr("تلاش مجدد","Retry"));
+ if(!taskHistory)return '<p>'+tr("با درخواست شما، فقط وضعیت و تاریخ ثبت رسمی کیس‌ها و تکالیف این حساب خوانده می‌شود؛ پاسخ، نمره و بازخورد در پرونده رسمی باقی می‌ماند.","On request, read only the official submission status and date for this account; responses, grades and feedback remain in the official record.")+'</p>'+button(tr("دریافت سوابق رسمی","Get official records"));
+ const d=taskHistory,caseCount=d.casesKnown?d.records.filter(x=>x.kind==="case").length:null,assignmentCount=d.assignmentsKnown?d.records.filter(x=>x.kind!=="case").length:null;
+ const row=r=>'<article><strong>'+tr("جلسه ","Session ")+fa(r.session)+' · '+(r.kind==="case"?tr("کیس ","Case ")+(r.caseNo===null?"—":fa(r.caseNo)):r.kind==="caseFile"?tr("تکلیف متنی یا فایل کیس","Written/file case assignment"):tr("تکلیف کلاسی","Class assignment"))+'</strong><p>'+esc(({submitted:tr("ثبت‌شده","Submitted"),reviewed:tr("ارزیابی‌شده","Reviewed"),revision_requested:tr("درخواست اصلاح","Revision requested")})[r.status]||tr("وضعیت نامعلوم","Status unknown"))+'</p><p>'+tr("زمان ثبت: ","Submitted: ")+(r.submittedAt?date(r.submittedAt):"—")+'</p></article>';
+ const group=items=>'<div class="hb-acad-agenda-list hb-acad-history-list">'+items.map(row).join("")+'</div>';
+ const empty=!d.records.length?(d.casesKnown&&d.assignmentsKnown?tr("هنوز هیچ ثبت رسمی برای کیس یا تکلیف در پرونده شما دیده نشد.","No official case or assignment submission has been recorded for your account."):tr("سوابق کامل در دسترس نیست؛ تعداد نامعلوم است.","Complete records are unavailable; the count is unknown.")):"";
+ return '<p tabindex="-1" data-history-focus class="hb-acad-small">'+tr("آخرین دریافت از پرونده رسمی: ","Latest read from the official record: ")+date(d.checkedAt)+'</p>'+metrics([[tr("کیس‌های ثبت رسمی","Official case records"),fmt(caseCount)],[tr("تکالیف متنی و کلاسی ثبت رسمی","Official written/class assignments"),fmt(assignmentCount)]])+
+ ((!d.casesKnown||!d.assignmentsKnown)?'<p role="status">'+tr("بخشی از داده‌ها نامعلوم یا ناقص است؛ — به معنی صفر نیست.","Some data is unknown or incomplete; — does not mean zero.")+'</p>':"")+(empty?'<p>'+empty+'</p>':group(d.records.slice(0,5)))+(d.records.length>5?'<details><summary>'+tr("سوابق قدیمی‌تر","Older records")+' · '+fa(d.records.length-5)+'</summary>'+group(d.records.slice(5))+'</details>':"")+
+ '<p class="hb-acad-small">'+tr("تاریخ ثبت، مهلت تحویل نیست. مهلت کیس یا تکلیف در این پاسخ رسمی وجود ندارد؛ مهلت آزمون‌ها در بخش جداگانه است. این فهرست نسخه‌های بازخورد یا پاسخ دانشجو را نشان نمی‌دهد.","Submission dates are not deadlines. This official response does not provide case or assignment deadlines; quiz deadlines are in a separate section. This list does not show feedback versions or student answers.")+'</p><a class="hb-acad-secondary-link" href="./participation.html#classroomHistory">'+tr("مشاهده پرونده رسمی کامل ←","View complete official record →")+'</a>'+button(tr("به‌روزرسانی سوابق","Refresh records"));
+}
+function drawHistory(focus=false){const node=root()?.querySelector("[data-academic-history]");if(!node)return;const restore=focus&&node.closest("details")?.open&&(node.contains(document.activeElement)||document.activeElement===document.body);node.innerHTML=historyHTML();if(restore)node.querySelector("[data-history-focus]")?.focus({preventScroll:true})}
+async function loadHistory(){
+ const c=credential();if(historyPermissionLost||historyLoading||!context||context.role!=="student"||window.OB_ACCESS?.role!=="student"||!window.OB_ACCESS?.approved||c?.role!=="student"||!c.token||c.token!==lastToken)return;
+ historyLoading=true;historyError=false;taskHistory=null;drawHistory();const token=c.token,epoch=historyEpoch;
+ const response=await settled(()=>read("student","participation","portfolio"));
+ if(epoch!==historyEpoch||credential()?.token!==token||lastToken!==token||window.OB_ACCESS?.role!=="student"||!window.OB_ACCESS?.approved||context?.role!=="student")return;
+ historyLoading=false;if(response)taskHistory={...projectTaskHistory(response.classroom),checkedAt:new Date().toISOString()};else historyError=true;drawHistory(true);
+}
+function clearHistory(){historyEpoch++;taskHistory=null;historyLoading=false;historyError=false}
 function teacherHTML(d){
  const pending=d.pendingCases!==null&&d.pendingAssignments!==null?d.pendingCases+d.pendingAssignments:null;
  const access=d.studentRequests!==null&&d.guestRequests!==null?d.studentRequests+d.guestRequests:null;
@@ -128,15 +173,16 @@ function mount(role,sessions,force=false){
  const node=root(),c=credential();
  if(node&&bookmarkPermissionLost){node.innerHTML='<p role="alert">'+tr("نشست این دستگاه تغییر کرده است. برای ادامه، صفحه را دوباره باز کنید.","The account on this device has changed. Reopen this page to continue.")+'</p>';return}
  if(!node||!["student","teacher"].includes(role)||window.OB_ACCESS?.role!==role||!window.OB_ACCESS?.approved||c?.role!==role||!c.token)return;
- if(lastToken!==c.token||context?.role!==role){revision++;snapshot=null;loading=null;agenda=null;agendaLoading=false;lastToken=c.token;restoreRetry=false}
+ if(lastToken!==c.token||context?.role!==role){revision++;clearHistory();snapshot=null;loading=null;agenda=null;agendaLoading=false;lastToken=c.token;restoreRetry=false}
  context={role,sessions};draw();if(loading||snapshot&&!force)return;
  if(force){snapshot=null;agenda=null;restoreRetry=true;draw()}
  const token=c.token,rev=revision;
  loading=(role==="student"?studentOverview(sessions):teacherOverview(sessions)).then(d=>{if(rev===revision&&lastToken===token&&credential()?.token===token&&window.OB_ACCESS?.role===role){snapshot={...d,checkedAt:d.checkedAt||new Date().toISOString()};draw()}}).finally(()=>{if(rev===revision&&lastToken===token)loading=null});
 }
 window.addEventListener("hb-nav-bookmark-changed",()=>{if(context?.role!=="student"||bookmarkPermissionLost)return;const sessions=context.sessions;revision++;snapshot=null;loading=null;if(root())mount("student",sessions)});
-window.addEventListener("hb-nav-bookmark-invalidated",()=>{revision++;bookmarkPermissionLost=true;snapshot=null;loading=null;agenda=null;context=null;lastToken=null;const node=root();if(node)node.innerHTML='<p role="alert">'+tr("نشست این دستگاه تغییر کرده است. برای ادامه، صفحه را دوباره باز کنید.","The account on this device has changed. Reopen this page to continue.")+'</p>'});
+window.addEventListener("hb-nav-bookmark-invalidated",()=>{revision++;bookmarkPermissionLost=true;historyPermissionLost=true;clearHistory();snapshot=null;loading=null;agenda=null;context=null;lastToken=null;const node=root();if(node)node.innerHTML='<p role="alert">'+tr("نشست این دستگاه تغییر کرده است. برای ادامه، صفحه را دوباره باز کنید.","The account on this device has changed. Reopen this page to continue.")+'</p>'});
+window.addEventListener("storage",e=>{if((e.key===KEY||e.key===null)&&lastToken&&credential()?.token!==lastToken){historyPermissionLost=true;clearHistory();drawHistory()}});
 document.addEventListener("toggle",e=>{if(e.target?.matches?.(".hb-acad-agenda")&&e.target.open)loadAgenda()},true);
-document.addEventListener("click",e=>{if(e.target.closest?.("[data-agenda-refresh]"))loadAgenda(true);if(e.target.closest?.("[data-classroom-locale]")&&context)draw();if(e.target.closest?.("[data-hb-academic-retry]")&&context)mount(context.role,context.sessions,true)});
+document.addEventListener("click",e=>{if(e.target.closest?.("[data-history-refresh]"))loadHistory();if(e.target.closest?.("[data-agenda-refresh]"))loadAgenda(true);if(e.target.closest?.("[data-classroom-locale]")&&context)draw();if(e.target.closest?.("[data-hb-academic-retry]")&&context)mount(context.role,context.sessions,true)});
 window.HB_ACADEMIC_DASH={mount};
 })();

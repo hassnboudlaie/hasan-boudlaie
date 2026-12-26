@@ -169,7 +169,7 @@ function unlock(role,verifiedStudentId=null){
   await loadScript("./motivation-content.js?v=8");
   await loadScript("./session-terminology.js?v=2");
   await Promise.allSettled([loadScript("./lab-bank.js?v=1"),loadScript("./ob-lab.js?v=7")]);
-  await Promise.allSettled([loadScript("./academic-dashboard.js?v=6"),loadScript("./academic-learning-addon.js?v=1")]);
+  await Promise.allSettled([loadScript("./academic-dashboard.js?v=7"),loadScript("./academic-learning-addon.js?v=1")]);
   if(role==="student"&&verifiedStudentId){
    try{await Promise.race([loadScript("./academic-bookmark.js?v=1"),new Promise((_,reject)=>setTimeout(()=>reject(Error("optional_bookmark_timeout")),2000))]);window.HB_ACADEMIC_BOOKMARK=await window.HB_CREATE_NAV_MARKER?.(verifiedStudentId,credential?.token)||null}catch{window.HB_ACADEMIC_BOOKMARK=null}
    finally{delete window.HB_CREATE_NAV_MARKER}
