@@ -31,7 +31,7 @@ function clearTeacher(){listEpoch++;teacherToken=null;loadedSession=null;items=[
 if(typeof window!=="undefined"&&window.addEventListener){window.addEventListener("storage",e=>{if((e.key===STORE||e.key===null)&&teacherToken&&teacherScope()!==teacherToken)clearTeacher()});window.addEventListener("pageshow",()=>{if(teacherToken&&teacherScope()!==teacherToken)clearTeacher()})}
 const currentList=()=>listState==="ready"&&loadedSession===filterSession&&teacherToken&&teacherScope()===teacherToken;
 function dirtyAssignment(){return [...document.querySelectorAll("form[data-as-review] input,form[data-as-review] textarea,form[data-as-review] select")].some(el=>el.tagName==="SELECT"?el.selectedIndex!==Math.max(0,[...el.options].findIndex(o=>o.defaultSelected)):el.value!==el.defaultValue)}
-const confirmAssignmentReload=()=>!dirtyAssignment()||confirm("تغییر جلسه یا تازه‌سازی، ارزیابی ثبت‌نشده این نما را کنار می‌گذارد. ادامه می‌دهید؟");
+const confirmAssignmentReload=()=>!dirtyAssignment()||confirm(uiWord("تغییر جلسه یا تازه‌سازی، ارزیابی ثبت‌نشده این نما را کنار می‌گذارد. ادامه می‌دهید؟","Changing the session or refreshing discards unsaved assessment in this view. Continue?"));
 
 function myKey(session,kind){return session+"-"+kind}
 async function request(action,data={}){
@@ -78,8 +78,8 @@ function studentHTML(session,kind,{existingOnly=false}={}){
  (rec?'<div class="as-email"><strong>ارسال نسخه تکلیف به Gmail استاد</strong><p>این گزینه یک پیش‌نویس ایمیل در Gmail شما باز می‌کند. برای ارسال واقعی باید Send را بزنید و اگر فایل دارید، آن را در Gmail نیز ضمیمه کنید.</p><a class="btn secondary" href="'+safe(emailHref(session,kind,rec.id))+'" target="_blank" rel="noopener noreferrer">باز کردن Gmail و تهیه ایمیل</a></div>':""))+'</section>';
 }
 function statusHTML(rec,session,kind){
- return '<div class="as-status"><span class="as-pill '+safe(rec.status)+'">'+safe(stateLabel(rec.status))+'</span><p>ثبت سروری: '+stamp(rec.submitted_at)+' · نسخه '+rec.revision_no+'</p>'+
- (rec.feedback?'<div class="as-feedback"><strong>بازخورد مدرس</strong><p>'+safe(rec.feedback)+'</p>'+(rec.score!=null?'<strong>نمره: '+number(rec.score)+' از ۲۰</strong>':"")+'</div>':"")+
+ return '<div class="as-status"><span class="as-pill '+safe(rec.status)+'">'+safe(stateLabel(rec.status))+'</span><p><span data-as-label>ثبت سروری:</span> '+stamp(rec.submitted_at)+' · <span data-as-label>نسخه</span> '+rec.revision_no+'</p>'+
+ (rec.feedback?'<div class="as-feedback"><strong>بازخورد مدرس</strong><p dir="auto">'+safe(rec.feedback)+'</p>'+(rec.score!=null?'<strong>نمره: '+number(rec.score)+' از ۲۰</strong>':"")+'</div>':"")+
  attachmentRows(rec,true)+
  (rec.status==="revision_requested"?'<p>می‌توانید متن و فایل اصلاح‌شده را مجدداً ارسال کنید.</p>':'<p>تا زمان ارزیابی یا درخواست اصلاح، این ارسال نهایی است.</p>')+'</div>';
 }
@@ -129,8 +129,8 @@ function drawTeacher(){
  if(!items.length){target.innerHTML='<div class="card"><p>هنوز تکلیفی ارسال نشده است.</p></div>';return}
  const pending=items.filter(x=>x.status==="submitted").length;
  target.innerHTML='<div class="as-metrics"><span>کل تکالیف: '+items.length+'</span><span>در انتظار بررسی: '+pending+'</span><span>ارزیابی‌شده: '+items.filter(x=>x.status==="reviewed").length+'</span></div>'+
- items.map(x=>'<details class="as-record"><summary><span><strong>'+safe(x.student_name)+'</strong><small>جلسه '+x.session_no+' · '+label(x.kind)+' · شماره دانشجویی '+safe(x.student_number||"—")+'</small></span><span class="as-pill '+safe(x.status)+'">'+safe(stateLabel(x.status))+(x.score!=null?' · '+number(x.score)+'/۲۰':"")+'</span></summary>'+
- '<div class="as-record-body"><p class="as-date">تاریخ ارسال: '+stamp(x.submitted_at)+' · نسخه '+x.revision_no+'</p><div class="as-text-answer"><strong>پاسخ دانشجو</strong><p>'+safe(x.answer_text||"—")+'</p></div>'+
+ items.map(x=>'<details class="as-record"><summary><span><strong>'+safe(x.student_name)+'</strong><small><span data-as-label>جلسه '+x.session_no+'</span> · <span data-as-label>'+label(x.kind)+'</span> · <span data-as-label>شماره دانشجویی</span> '+safe(x.student_number||"—")+'</small></span><span class="as-pill '+safe(x.status)+'">'+safe(stateLabel(x.status))+(x.score!=null?' · '+number(x.score)+'/۲۰':"")+'</span></summary>'+
+ '<div class="as-record-body"><p class="as-date"><span data-as-label>تاریخ ارسال:</span> '+stamp(x.submitted_at)+' · <span data-as-label>نسخه</span> '+x.revision_no+'</p><div class="as-text-answer"><strong>پاسخ دانشجو</strong><p dir="auto">'+safe(x.answer_text||"—")+'</p></div>'+
  attachmentRows(x)+'<form data-as-review="'+safe(x.id)+'" class="as-review-form"><h4>ارزیابی مدرس</h4><label>نوع ارزیابی<select name="decision"><option value="reviewed">ثبت نمره و بازخورد</option><option value="revision_requested">درخواست اصلاح</option></select></label>'+
  '<label>نمره (از ۲۰)<input name="score" type="number" min="0" max="20" step="0.5" value="'+(x.score??"")+'"></label>'+
  '<label>Feedback تخصصی<textarea name="feedback" rows="4" minlength="8" maxlength="3000" required>'+safe(x.feedback||"")+'</textarea></label><button type="submit" class="btn gold">ثبت ارزیابی در سامانه</button><p class="as-form-notice" role="status"></p></form></div></details>').join("");
@@ -191,8 +191,59 @@ document.addEventListener("click",async e=>{
   b.disabled=true;
   try{const res=await request("fileUrl",{id:b.dataset.id,path:b.dataset.path});
    if(!valid())return;const a=document.createElement("a");a.href=res.url;a.target="_blank";a.rel="noopener noreferrer";a.click();
-  }catch(err){if(valid())alert(errorText(err))}finally{if(valid())b.disabled=false}
+  }catch(err){if(valid())alert(uiEnglish()?(uiExact.get(errorText(err))||errorText(err)):errorText(err))}finally{if(valid())b.disabled=false}
  }
 });
+
+/* HB Academic assessment interface: exact UI labels only; never replace form nodes or learner content. */
+const uiEnglish=()=>document.documentElement.dataset.obDisplayLocale==="en";
+const uiWord=(fa,en)=>uiEnglish()?en:fa;
+const uiDigits=s=>s.replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/٫/g,".");
+const uiOriginal=new WeakMap(),uiElementOriginal=new WeakMap();
+const uiExact=new Map([["پاسخ خود را بنویسید یا حداکثر سه فایل ضمیمه کنید.", "Write your response or attach up to three files."], ["مهمان‌ها فقط امکان مشاهده دارند؛ ارسال تکلیف ویژه دانشجویان تأییدشده است.", "Guests can view only; assignment submissions are for approved students."], ["هنوز تکلیفی برای این بخش در سامانه ثبت نشده است.", "No assignment is recorded for this section yet."], ["در حال بررسی وضعیت ثبت…", "Checking submission status…"], ["پاسخ تشریحی دانشجو", "Written response"], ["بارگذاری فایل تکلیف (اختیاری)", "Upload assignment files (optional)"], ["حداکثر ۳ فایل؛ هر فایل تا ۸ مگابایت. فرمت‌های PDF، Word (DOCX)، TXT و تصویر مجازند.", "Up to 3 files, each up to 8 MB. PDF, Word (DOCX), TXT and images are allowed."], ["پس از ارسال، متن و فایل‌ها در فضای خصوصی سامانه ثبت می‌شوند. تغییر پاسخ فقط پس از درخواست اصلاح مدرس ممکن است.", "Submitted text and files are recorded privately. You can edit your response only after the instructor requests a revision."], ["ثبت نهایی و ارسال برای ارزیابی", "Submit for assessment"], ["ارسال نسخه تکلیف به Gmail استاد", "Send assignment copy to instructor via Gmail"], ["این گزینه یک پیش‌نویس ایمیل در Gmail شما باز می‌کند. برای ارسال واقعی باید Send را بزنید و اگر فایل دارید، آن را در Gmail نیز ضمیمه کنید.", "This opens a draft in Gmail. Select Send to deliver it, and attach your files in Gmail if needed."], ["باز کردن Gmail و تهیه ایمیل", "Open Gmail and draft email"], ["ارزیابی‌شده", "Reviewed"], ["نیازمند اصلاح", "Revision requested"], ["ثبت‌شده · در انتظار ارزیابی", "Submitted · awaiting review"], ["بازخورد مدرس", "Instructor feedback"], ["فایل‌های ضمیمه", "Attachments"], ["دانلود فایل", "Download file"], ["بدون فایل ضمیمه", "No attachments"], ["می‌توانید متن و فایل اصلاح‌شده را مجدداً ارسال کنید.", "You may resubmit revised text and files."], ["تا زمان ارزیابی یا درخواست اصلاح، این ارسال نهایی است.", "This submission is final until assessment or a revision request."], ["در حال آپلود فایل‌ها و ثبت تکلیف…", "Uploading files and submitting assignment…"], ["صندوق تکالیف و فایل‌های دانشجویان", "Student assignments and file inbox"], ["تحلیل کیس‌ها و تکالیف فردی هر ۱۶ جلسه؛ همراه با نمره و Feedback", "Case analyses and individual assignments across 16 sessions, with grades and feedback"], ["جلسه", "Session"], ["همه جلسات", "All sessions"], ["تازه‌سازی", "Refresh"], ["دانلود CSV", "Download CSV"], ["در حال دریافت تکالیف…", "Loading assignments…"], ["داده معتبر برای این جلسه در دسترس نیست.", "Verified data for this session is unavailable."], ["تلاش مجدد", "Retry"], ["هنوز تکلیفی ارسال نشده است.", "No assignments have been submitted yet."], ["پاسخ دانشجو", "Student response"], ["ارزیابی مدرس", "Instructor assessment"], ["نوع ارزیابی", "Review action"], ["ثبت نمره و بازخورد", "Record grade and feedback"], ["درخواست اصلاح", "Request revision"], ["نمره (از ۲۰)", "Grade (out of 20)"], ["Feedback تخصصی", "Specific feedback"], ["ثبت ارزیابی در سامانه", "Save assessment"], ["خروجی پس از دریافت موفق همین جلسه در دسترس است.", "Export is available after this session is loaded successfully."], ["خروجی همه تکالیف دریافت‌شده در این دامنه.", "Export includes all assignments retrieved in this scope."], ["نمره بین ۰ تا ۲۰ وارد کنید.", "Enter a grade between 0 and 20."], ["Feedback حداقل ۸ کاراکتر باشد.", "Feedback must contain at least 8 characters."], ["در حال ثبت ارزیابی…", "Saving assessment…"], ["مهلت ثبت تکلیف جلسه اول به پایان رسیده است.", "The Session 1 assignment deadline has passed."], ["نشست شما منقضی شده؛ دوباره وارد اپ شوید.", "Your session expired; sign in again."], ["این بخش مخصوص دانشجویان تأییدشده است.", "This area is for approved students."], ["این بخش فقط برای مدرس است.", "This area is for the instructor only."], ["شماره جلسه معتبر نیست.", "Invalid session number."], ["عنوان، متن یا فایل تکلیف معتبر نیست.", "Invalid assignment title, response or file."], ["فقط PDF، DOCX، TXT، JPG یا PNG تا سقف ۸ مگابایت پذیرفته می‌شود.", "Only PDF, DOCX, TXT, JPG or PNG up to 8 MB are accepted."], ["محتوای فایل با نوع انتخاب‌شده تطبیق ندارد.", "The file content does not match the selected type."], ["حداکثر ۳ فایل ضمیمه کنید.", "Attach up to 3 files."], ["حداقل ۸ کاراکتر پاسخ بنویسید یا یک فایل ضمیمه کنید.", "Write at least 8 characters or attach a file."], ["حداکثر ۱۲ هزار کاراکتر مجاز است.", "A maximum of 12,000 characters is allowed."], ["آپلود فایل انجام نشد؛ دوباره امتحان کنید.", "File upload failed; retry."], ["این تکلیف قبلاً ثبت شده و هنوز برای اصلاح باز نشده است.", "This assignment is already submitted and has not been reopened for revision."], ["ثبت تکلیف در سرور انجام نشد.", "The assignment could not be saved on the server."], ["دریافت تکالیف انجام نشد.", "Could not load assignments."], ["نمره یا Feedback معتبر نیست.", "Invalid grade or feedback."], ["ثبت ارزیابی انجام نشد.", "Could not save assessment."], ["ارتباط با سرور برقرار نشد.", "Could not connect to server."], ["خطای سرور؛ دوباره امتحان کنید.", "Server error; retry."], ["مشکلی در ارتباط با سامانه رخ داد.", "Could not connect to the service."], ["ارسال تحلیل کیس", "Submit case analysis"], ["ارسال تکلیف فردی", "Submit individual assignment"], ["ثبت سروری:", "Recorded on server:"], ["تاریخ ارسال:", "Submitted at:"], ["نسخه", "Revision"], ["شماره دانشجویی", "Student number"], ["تحلیل کیس", "Case analysis"], ["تکلیف فردی", "Individual assignment"]]);
+const uiRules=[
+ [".as-count,#as-session option,[data-as-label]",/^جلسه ([۰-۹0-9]+)$/,(_,n)=>"Session "+uiDigits(n)],
+ [".as-metrics>span",/^کل تکالیف: ([۰-۹0-9]+)$/,(_,n)=>"Total assignments: "+uiDigits(n)],
+ [".as-metrics>span",/^در انتظار بررسی: ([۰-۹0-9]+)$/,(_,n)=>"Pending review: "+uiDigits(n)],
+ [".as-metrics>span",/^ارزیابی‌شده: ([۰-۹0-9]+)$/,(_,n)=>"Reviewed: "+uiDigits(n)],
+ [".as-feedback>strong",/^نمره: ([۰-۹0-9٫.]+) از ۲۰$/,(_,n)=>"Grade: "+uiDigits(n)+" of 20"],
+ [".as-pill",/^(ارزیابی‌شده|نیازمند اصلاح|ثبت‌شده · در انتظار ارزیابی) · ([۰-۹0-9٫.]+)\/۲۰$/,(_,st,n)=>uiExact.get(st)+" · "+uiDigits(n)+"/20"]
+];
+function translateUiText(node,el){
+ const value=node.nodeValue||"",old=uiOriginal.get(node),raw=old&&value===old.rendered?old.raw:value;
+ const key=raw.trim();if(!key)return;
+ let en=uiExact.get(key);
+ if(en===undefined){for(const [selector,pattern,replace] of uiRules){if(el.matches(selector)&&pattern.test(key)){en=key.replace(pattern,replace);break}}}
+ if(en===undefined){if(old&&raw!==old.raw)uiOriginal.delete(node);return}
+ const target=uiEnglish()?raw.slice(0,raw.indexOf(key))+en+raw.slice(raw.indexOf(key)+key.length):raw;
+ uiOriginal.set(node,{raw,rendered:target});if(value!==target)node.nodeValue=target;return true;
+}
+function syncUiLabels(){
+ const en=uiEnglish(),lang=en?"en":"fa",dir=en?"ltr":"rtl";
+ for(const root of document.querySelectorAll(".as-student,.as-teacher")){
+  if(root.lang!==lang)root.lang=lang;if(root.dir!==dir)root.dir=dir;
+  root.style.textAlign="start";root.style.minWidth="0";
+  for(const el of root.querySelectorAll(".as-head h3,.as-head p,.as-count,.as-alert,.as-live>span,.as-live>p,.as-live[role=alert],.as-form>label,.as-file-control>label,.as-file-control>small,.as-hint,.as-submit,.as-form-notice,.as-email>strong,.as-email>p,.as-email>a,.as-pill,[data-as-label],.as-feedback>strong,.as-attachments>strong,.as-attachments .as-attachment>button,.as-status>p,.as-record-body>p.muted,.as-teacher .page-head h2,.as-teacher .page-head p,.as-toolbar>label,#as-session option,.as-toolbar button,#as-export-status,.as-review-list>p,.as-review-list>div.card>p,.as-review-list>button,.as-metrics>span,.as-text-answer>strong,.as-review-form>h4,.as-review-form>label,.as-review-form select[name=decision] option,.as-review-form button")){
+   if(el.closest("textarea,input,.as-feedback>p,.as-text-answer>p,.as-record summary>span>strong,.as-attachment>span"))continue;
+   let translated=false;for(const node of el.childNodes)if(node.nodeType===3)translated=translateUiText(node,el)||translated;
+   if(translated){if(!uiElementOriginal.has(el))uiElementOriginal.set(el,{lang:el.getAttribute("lang"),font:el.style.fontFamily});const orig=uiElementOriginal.get(el);if(en){el.lang="en";el.style.fontFamily="system-ui,Arial,sans-serif"}else{if(orig.lang===null)el.removeAttribute("lang");else el.lang=orig.lang;el.style.fontFamily=orig.font}}
+  }
+  for(const el of root.querySelectorAll(".as-feedback>p,.as-text-answer>p,.as-record summary>span>strong,.as-attachment>span,textarea")){
+   if(!el.hasAttribute("dir"))el.dir="auto";
+  }
+ }
+}
+let uiPending=false;
+const queueUiLabels=()=>{if(!uiPending){uiPending=true;queueMicrotask(()=>{uiPending=false;syncUiLabels()})}};
+// The observer is restricted to assessment roots and their insertions; no network call or rerender.
+const uiObserver=new MutationObserver(records=>{if(records.some(r=>{
+ const p=r.target.nodeType===1?r.target:r.target.parentElement;
+ return p?.closest(".as-student,.as-teacher")||r.type==="childList"&&[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches(".as-student,.as-teacher")||n.querySelector(".as-student,.as-teacher")))
+ }))queueUiLabels()});
+uiObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
+new MutationObserver(queueUiLabels).observe(document.documentElement,{attributes:true,attributeFilter:["data-ob-display-locale"]});
+document.addEventListener("click",e=>{if(e.target.closest?.("[data-classroom-locale]"))queueUiLabels()});
+queueUiLabels();
+
 window.OB_ASSIGNMENTS={studentHTML,refreshStudent,teacherHTML,refreshTeacher};
 })();

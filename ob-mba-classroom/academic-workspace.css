@@ -766,3 +766,14 @@ html[data-theme=dark] .hb-manual-copy :focus-visible{outline-color:#e8c696}
 .hb-acad-feedback summary{scroll-margin-block:88px 112px}
 #hbAcademicDashboard[lang="en"] :is(.hb-acad-next,.hb-acad-metrics,.hb-acad-feedback-action,.hb-acad-record){font-feature-settings:normal;text-align:start}
 .hb-acad-next [data-case-queue="all"].secondary{min-height:44px;font-size:16px;line-height:1.55;padding-block:8px}
+/* English operational navigation uses unbroken words and Latin digit glyphs. */
+#site .ob-lesson-header[lang="en"] .ob-lesson-session-number,#site .ob-reading-aside[lang="en"] .hb-lesson-shortcuts .btn,#site .ob-reading-aside[lang="en"] .hb-section-more>summary{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-feature-settings:normal}
+@media(max-width:430px){#site .ob-reading-aside[lang="en"] .hb-lesson-shortcuts .btn{font-size:14px;padding-inline:4px;overflow-wrap:normal;word-break:normal;white-space:nowrap;min-height:44px}}
+@media(min-width:381px) and (max-width:430px){#site .ob-reading-aside[lang="en"] .hb-lesson-shortcuts{grid-template-columns:minmax(0,1.05fr) minmax(0,1.30fr) minmax(0,.825fr) minmax(0,.825fr)}}
+@media(max-width:380px){#site .ob-reading-aside[lang="en"] .hb-lesson-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Compact assessment tabs, with real LTR heading in English and RTL in Persian. */
+#site .ob-workspace-head:has([data-hb-assessment-ui="heading"][lang="en"]){direction:ltr;text-align:start}
+#site [data-hb-assessment-ui="heading"][lang="en"]{text-align:start;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-feature-settings:normal}
+#site [data-hb-assessment-nav]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+#site [data-hb-assessment-nav] .btn{min-width:0;min-height:44px;font-size:16px;line-height:1.4;padding:8px;white-space:normal;overflow-wrap:normal;margin:0}
+@media(min-width:761px){#site [data-hb-assessment-nav]{grid-template-columns:minmax(0,180px) minmax(0,240px)}}

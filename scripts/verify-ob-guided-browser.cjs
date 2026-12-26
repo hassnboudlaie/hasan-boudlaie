@@ -51,14 +51,14 @@ async function run(){
    await route.fulfill({status:200,contentType:"application/json",headers:{"Access-Control-Allow-Origin":"*"},body:JSON.stringify(result)});
   });
   // Synthetic protected quiz backend: test 10 required choices, one submission, immediate grading and detailed feedback.
-  let quizAttempt=null,quizEnded=false;
+  let quizAttempt=null,quizEnded=false;const quizActions=[];
   await ctx.route("https://hxcjkewlaniahvuqwwbb.supabase.co/functions/v1/mba-ob-quizzes",async route=>{
-   const params=JSON.parse(route.request().postData()||"{}");
+   const params=JSON.parse(route.request().postData()||"{}");quizActions.push(params.action);
    let result={ok:false,error:"invalid_action"};
    const testQuestions=Array.from({length:10},(_,i)=>({no:i+1,text:"سؤال آزمایشی "+(i+1)+" درباره مفاهیم مقدماتی رفتار سازمانی چیست؟",options:["گزینه اول","گزینه دوم","گزینه سوم","گزینه چهارم"]}));
    if(params.action==="get")result={ok:true,session:1,status:quizEnded?"closed":"open",single_entry:true,opens_at:new Date(Date.now()-10000).toISOString(),closes_at:new Date(Date.now()+(quizEnded?-1000:86400000)).toISOString(),questions:[],attempt:quizAttempt?{...quizAttempt,review_released:quizEnded,review:quizEnded?quizAttempt.review:[]}:null};
    if(params.action==="start")result={ok:true,session:1,status:"open",single_entry:true,entry_key:"synthetic-entry-key",questions:testQuestions};
-   if(params.action==="submit"&&Array.isArray(params.answers)&&params.answers.length===10){
+   if(params.action==="submit"&&Array.isArray(params.answers)&&params.answers.length===10){assert.equal(params.entry_key,"synthetic-entry-key","One-shot quiz entry token retained after locale change");
     quizAttempt={id:"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",submitted_at:new Date().toISOString(),score:20,correct_count:10,
      review:Array.from({length:10},(_,i)=>({no:i+1,text:"سؤال آزمایشی "+(i+1)+" درباره مفاهیم مقدماتی رفتار سازمانی چیست؟",answer:params.answers[i],correct_index:0,options:["گزینه اول","گزینه دوم","گزینه سوم","گزینه چهارم"],explanation:"توضیح تشریحی علمی برای ارزیابی پاسخ به سؤال "+(i+1)}))};
     result={ok:true,receipt:{id:quizAttempt.id,session:1}};
@@ -145,6 +145,19 @@ async function run(){
   await page.locator("#quizFinalForm .quiz-question").first().waitFor();
   assert.equal(await page.locator("#quizFinalForm .quiz-question").count(),10,"All ten approved assessment items available");
   assert.equal(await page.locator(".quiz-submit").isDisabled(),true,"Cannot submit before answering all ten");
+  await page.locator('input[name="q0"][value="0"]').check();
+  const quizRequestSnapshot=quizActions.slice();
+  await page.evaluate(()=>{window.__hbQuizForm=document.getElementById("quizFinalForm");window.__hbQuizSelected=document.querySelector('input[name="q0"]:checked');window.__hbQuizQuestion=[...document.querySelector("#quizFinalForm .quiz-question legend").childNodes].filter(n=>n.nodeType===3).map(n=>n.nodeValue).join("");});
+  await page.locator('[data-classroom-locale="en"]').click();
+  await page.waitForFunction(()=>document.querySelector(".quiz-submit")?.textContent.trim()==="Submit final answers");
+  assert.ok(await page.evaluate(()=>window.__hbQuizForm===document.getElementById("quizFinalForm")&&window.__hbQuizSelected===document.querySelector('input[name="q0"]:checked')&&window.__hbQuizSelected.checked),"Locale change preserves active quiz form and selection");
+  assert.ok(await page.evaluate(()=>window.__hbQuizQuestion===[...document.querySelector("#quizFinalForm .quiz-question legend").childNodes].filter(n=>n.nodeType===3).map(n=>n.nodeValue).join("")),"Scientific quiz question source text remains byte-identical across locale change");
+  await noOverflow(page,config.name+" EN active quiz");
+  await page.locator('[data-classroom-locale="fa"]').click();
+  await page.waitForFunction(()=>document.querySelector(".quiz-submit")?.textContent.trim()==="ثبت نهایی پاسخ‌ها");
+  assert.deepEqual(quizActions,quizRequestSnapshot,"Language switch sends no extra quiz requests");
+  assert.ok(await page.locator('input[name="q0"][value="0"]').isChecked());
+
   for(let i=0;i<10;i++)await page.locator('input[name="q'+i+'"][value="0"]').check();
   assert.equal(await page.locator(".quiz-submit").isEnabled(),true,"Final submission activates after 10 responses");
   page.once("dialog",dialog=>dialog.accept());

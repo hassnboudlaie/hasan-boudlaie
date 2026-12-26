@@ -435,14 +435,14 @@ function teacherGroups(){return '<div class="page"><h2>مدیریت گروه‌�
 const assessmentPages=["grades","quizAdmin","caseReviews"];
 function assessmentPage(){
  const quiz=ui.page==="quizAdmin";
- return '<div class="page"><header class="ob-workspace-head"><div class="ob-workspace-title"><h2>ارزیابی</h2></div></header>'
- +'<nav class="btn-row" aria-label="بخش‌های ارزیابی">'
- +button("آزمون‌ها","navigate",quiz?"btn":"btn secondary",'data-page="quizAdmin"'+(quiz?' aria-current="page"':""))
- +button("تکالیف و کیس‌ها","navigate",quiz?"btn secondary":"btn",'data-page="caseReviews"'+(!quiz?' aria-current="page"':""))
+ return '<div class="page"><header class="ob-workspace-head"><div class="ob-workspace-title"><h2 data-hb-assessment-ui="heading">'+chromeLabel("ارزیابی","Assessment")+'</h2></div></header>'
+ +'<nav class="btn-row" data-hb-assessment-nav aria-label="'+chromeLabel("بخش‌های ارزیابی","Assessment sections")+'">'
+ +button(chromeLabel("آزمون‌ها","Quizzes"),"navigate",quiz?"btn":"btn secondary",'data-page="quizAdmin" data-hb-assessment-ui="quiz"'+(quiz?' aria-current="page"':""))
+ +button(chromeLabel("تکالیف و کیس‌ها","Assignments and cases"),"navigate",quiz?"btn secondary":"btn",'data-page="caseReviews" data-hb-assessment-ui="cases"'+(!quiz?' aria-current="page"':""))
  +'</nav>'
  +(quiz?(window.OB_QUIZ?.teacherHTML()||""):
- '<details class="disclosure" open><summary>تحلیل شش‌مرحله‌ای کیس</summary><div class="disclosure-body">'+(window.OB_CASE?.teacherHTML()||"")+'</div></details>'
- +'<details class="disclosure"><summary>پاسخ‌های متنی و فایل‌ها</summary><div class="disclosure-body">'+(window.OB_ASSIGNMENTS?.teacherHTML()||"")+'</div></details>')+'</div>';
+ '<details class="disclosure" open><summary data-hb-assessment-ui="caseDetail">'+chromeLabel("تحلیل شش‌مرحله‌ای کیس","Six-step case analysis")+'</summary><div class="disclosure-body">'+(window.OB_CASE?.teacherHTML()||"")+'</div></details>'
+ +'<details class="disclosure"><summary data-hb-assessment-ui="files">'+chromeLabel("پاسخ‌های متنی و فایل‌ها","Written responses and files")+'</summary><div class="disclosure-body">'+(window.OB_ASSIGNMENTS?.teacherHTML()||"")+'</div></details>')+'</div>';
 }
 function teacherFeedback(){return '<div class="page"><div class="page-head"><div><h2>بازخورد دانشجویان</h2></div><span class="pill">'+state.feedback.length+' پیشنهاد</span></div><div class="grid two">'+(state.feedback.length?state.feedback.map((f,i)=>'<div class="card stack"><span class="pill">'+esc(types.find(x=>x[0]===f.category)?.[1]||"سایر")+'</span><p>'+multiline(f.text)+'</p><p class="section-note">'+(f.anonymous?"ارسال بدون نام":"دانشجو")+'</p><div class="field"><label for="status-'+i+'">وضعیت بررسی</label><select id="status-'+i+'" data-action="feedbackStatus" data-index="'+i+'">'+["دریافت‌شده","در حال بررسی","در برنامه اصلاح","انجام‌شده","ردشده"].map(x=>'<option '+(f.status===x?"selected":"")+'>'+x+'</option>').join("")+'</select></div></div>').join(""):'<div class="card"><p>هنوز پیشنهادی ثبت نشده است.</p></div>')+'</div></div>'}
 function teacherRender(){if(ui.page==="resources")return teacherResources();if(ui.page==="syllabus")return syllabusRender();if(ui.page==="presentation")return presentationPage();if(ui.page==="original")return originalEnglishPage();if(ui.page==="sessions")return teacherSessions();if(ui.page==="edit")return teacherEditor();if(ui.page==="groups")return teacherGroups();if(assessmentPages.includes(ui.page))return assessmentPage();if(ui.page==="feedback")return teacherFeedback();return teacherHome()}
@@ -516,6 +516,10 @@ function chromeText(el,fa,en){if(!el)return;const value=chromeLabel(fa,en);const
 function refreshChrome(){
  if(!window.OB_ACCESS?.approved)return;
  const lang=chromeLanguage,dir=lang==="en"?"ltr":"rtl";
+ const assessmentLabels={heading:["ارزیابی","Assessment"],quiz:["آزمون‌ها","Quizzes"],cases:["تکالیف و کیس‌ها","Assignments and cases"],caseDetail:["تحلیل شش‌مرحله‌ای کیس","Six-step case analysis"],files:["پاسخ‌های متنی و فایل‌ها","Written responses and files"]};
+ document.querySelectorAll("[data-hb-assessment-ui]").forEach(el=>{const pair=assessmentLabels[el.dataset.hbAssessmentUi];if(pair){el.lang=lang;el.dir=dir;chromeText(el,...pair)}});
+ const assessmentNav=document.querySelector("[data-hb-assessment-nav]");if(assessmentNav){assessmentNav.setAttribute("aria-label",chromeLabel("بخش‌های ارزیابی","Assessment sections"));assessmentNav.lang=lang;assessmentNav.dir=dir}
+
  if(ui.page==="session"&&ui.role==="student"){
   const layout=document.querySelector(".ob-reading-layout"),aside=document.querySelector(".ob-reading-aside"),header=document.querySelector(".ob-lesson-header"),content=document.querySelector(".ob-reading-content");
   for(const el of [layout,aside,header])if(el){el.lang=lang;el.dir=dir}if(content){content.lang="fa";content.dir="rtl"}

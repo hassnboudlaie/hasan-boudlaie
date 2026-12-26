@@ -44,20 +44,20 @@ async function request(action,extra={}){
 }
 const explain=e=>errorNames[e?.message]||"خطا در ارتباط با سامانه. دوباره تلاش کنید.";
 function statusHTML(lesson){
-  if(window.OB_ACCESS?.role==="guest")return '<p class="case-hint">حالت بازدید مهمان: این بخش برای آشنایی با فرایند تحلیل کیس قابل مشاهده است. ارسال رسمی تکلیف، بازخورد خصوصی و نمره‌دهی مخصوص دانشجویان تأییدشده است.</p>';
+  if(window.OB_ACCESS?.role==="guest")return '<p class="case-hint">'+studentSpan("guestHint")+'</p>';
  const state=my.get(lesson);
- if(!state)return '<p class="case-network-status" role="status">در حال بررسی وضعیت تکلیف…</p>';
+ if(!state)return '<p class="case-network-status" role="status">'+studentSpan("loading")+'</p>';
  const rec=state.submission;
- if(!rec)return '<span class="case-status-pill">پیش‌نویس · ارسال‌نشده</span><p class="case-hint">پس از تکمیل شش مرحله و روایت مستقل، تکلیف را برای ارزیابی مدرس ارسال کنید.</p><button type="button" class="case-submit-btn" data-action="submitCase">تأیید روایت و ارسال برای استاد</button>';
+ if(!rec)return '<span class="case-status-pill">'+studentSpan("draft")+'</span><p class="case-hint">'+studentSpan("submitHint")+'</p><button type="button" class="case-submit-btn" data-action="submitCase">'+studentSpan("submit")+'</button>';
  const history=(state.history||[]).map(h=>'<li><strong>'+esc(h.decision==="reviewed"?"ارزیابی شده":"نیازمند اصلاح")+'</strong> · '+date(h.reviewed_at)+(h.score!==null?' · '+digit(h.score)+' از ۲۰':"")+'<p>'+esc(h.feedback)+'</p></li>').join("");
- const common='<span class="case-status-pill '+(rec.status==="reviewed"?"approved":rec.status==="revision_requested"?"revision":"pending")+'">'+esc(rec.status==="reviewed"?"ارزیابی‌شده":rec.status==="revision_requested"?"نیازمند اصلاح":"ارسال‌شده · در انتظار ارزیابی")+'</span><p class="case-hint">ثبت در سرور: '+date(rec.submitted_at)+'</p>';
- const feedback=rec.feedback?'<div class="case-feedback"><strong>بازخورد مدرس</strong><p>'+esc(rec.feedback)+'</p>'+(rec.score!==null?'<strong>نمره: '+digit(rec.score)+' از ۲۰</strong>':"")+'</div>':"";
+ const common='<span class="case-status-pill '+(rec.status==="reviewed"?"approved":rec.status==="revision_requested"?"revision":"pending")+'">'+studentSpan(rec.status==="reviewed"?"reviewed":rec.status==="revision_requested"?"revision_requested":"submitted")+'</span><p class="case-hint">'+studentSpan("logged")+''+date(rec.submitted_at)+'</p>';
+ const feedback=rec.feedback?'<div class="case-feedback"><strong>'+studentSpan("feedback")+'</strong><p>'+esc(rec.feedback)+'</p>'+(rec.score!==null?'<strong>نمره: '+digit(rec.score)+' از ۲۰</strong>':"")+'</div>':"";
  const emailUrl="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent("hasanboudlaie@gmail.com")+"&su="+encodeURIComponent("تحلیل شش‌مرحله‌ای رفتار سازمانی — جلسه "+caseSession(lesson)+" — کیس "+caseNo(lesson))+"&body="+encodeURIComponent("استاد محترم،\\nتحلیل شش‌مرحله‌ای این جلسه در سامانه ثبت شد.\\nشناسه ثبت: "+rec.id+"\\nدر صورت نیاز، فایل Word یا PDF دریافت‌شده را به ایمیل پیوست کرده و سپس Send را بزنید.");
  const email='<div class="case-email-followup"><strong>ارسال رسید به استاد</strong><p>تحلیل شما قبلاً در سامانه خصوصی استاد ثبت شده است. برای ارسال نسخه فایل، ابتدا Word/PDF را دریافت کنید، سپس پیش‌نویس Gmail را باز کنید، فایل را پیوست کنید و خودتان Send را بزنید.</p><a class="case-submit-btn case-email-link" href="'+esc(emailUrl)+'" target="_blank" rel="noopener noreferrer">ارسال رسید در Gmail استاد</a></div>';
  const session=caseSession(lesson),source=window.OB_MOTIVATION_SESSIONS?.[session]||window.OB_COURSE_CONTENT?.sessions?.find(s=>Number(s.id)===Number(session));
  const published=source?.published===true;
  const reflection=window.OB_ACCESS?.approved&&window.OB_ACCESS?.role==="student"?window.HB_ACADEMIC_GUIDE?.caseReview({sessionId:caseSession(lesson),published,role:"student",status:rec.status,feedbackVisible:Boolean(rec.feedback)})||"":"";
- return common+feedback+reflection+(rec.status==="revision_requested"?'<p class="case-hint">شش پاسخ را اصلاح کنید و نسخه جدید را بفرستید.</p><button type="button" class="case-submit-btn" data-action="submitCase">ارسال نسخه اصلاح‌شده</button>':"")+(history?'<details class="case-history"><summary>سوابق ارزیابی</summary><ol>'+history+'</ol></details>':"");
+ return common+feedback+reflection+(rec.status==="revision_requested"?'<p class="case-hint">'+studentSpan("revisionHint")+'</p><button type="button" class="case-submit-btn" data-action="submitCase">'+studentSpan("revisionSubmit")+'</button>':"")+(history?'<details class="case-history"><summary>'+studentSpan("history")+'</summary><ol>'+history+'</ol></details>':"");
 }
 function submittedReport(lesson){const rec=my.get(Number(lesson))?.submission;return rec&&rec.status!=="revision_requested"&&rec.answers?rec:null}
 function syncSubmitButton(lesson){
@@ -74,7 +74,7 @@ function syncSubmitButton(lesson){
 }
 function drawStudent(lesson){
  const target=document.getElementById("caseSubmitStatus");
- if(target&&Number(target.dataset.session)===lesson)target.innerHTML=statusHTML(lesson);
+ if(target&&Number(target.dataset.session)===lesson){target.innerHTML=statusHTML(lesson);syncStudentLocale()}
  const report=document.getElementById("caseIntegratedReport"),rec=submittedReport(lesson);
  if(report&&Number(report.dataset.session)===lesson&&rec&&window.OB_CASE_EXPORT){
   const narrative=document.getElementById("caseNarrative");if(narrative){narrative.value=rec.answers?.narrative||"";narrative.readOnly=true;narrative.placeholder="در نسخه قبلی سامانه روایت مستقل دریافت نشده است."; }
@@ -97,7 +97,7 @@ async function refreshStudent(lesson,force=false){
  if(!window.OB_CASE_CHOICES?.[Number(lesson)])return;
  if(!force&&my.has(lesson)){drawStudent(lesson);return}
  try{const response=await request("caseMy",{session:caseSession(lesson),case_no:caseNo(lesson)});my.set(Number(lesson),response);drawStudent(Number(lesson))}
- catch(e){const elem=document.querySelector("#caseSubmitStatus");if(elem&&Number(elem.dataset.session)===Number(lesson))elem.innerHTML='<p role="alert">'+esc(explain(e))+'</p><button type="button" class="btn secondary" data-case-retry>تلاش مجدد برای دریافت وضعیت</button>'}
+ catch(e){const elem=document.querySelector("#caseSubmitStatus");if(elem&&Number(elem.dataset.session)===Number(lesson))elem.innerHTML='<p role="alert">'+esc(explain(e))+'</p><button type="button" class="btn secondary" data-case-retry>'+studentSpan("retry")+'</button>'}
 }
 async function submitCase(lesson,work){
   if(window.OB_ACCESS?.role!=="student")return false;
@@ -116,19 +116,23 @@ async function submitCase(lesson,work){
  if(narrative.length<80||narrative.length>3500){if(node)node.insertAdjacentHTML("afterbegin",'<p class="case-error">روایت مستقل را در یک پاراگراف، حداقل ۸۰ نویسه بنویسید.</p>');return false}
  values.narrative=narrative;
  if(!confirm("آیا پاسخ‌ها و روایت مستقل خود را برای استاد ارسال می‌کنید؟"))return false;
- if(node){node.innerHTML='<p class="case-network-status" role="status">در حال ارسال پاسخ به سرور…</p>'}
+ if(node){node.innerHTML='<p class="case-network-status" role="status">'+studentSpan("sending")+'</p>'}
  try{
   await request("caseSubmit",{session:caseSession(lesson),case_no:caseNo(lesson),answers:values});
   await refreshStudent(lesson,true);return true;
  }catch(e){
-  if(node){node.innerHTML='<p class="case-error" role="alert">'+esc(explain(e))+'</p><button type="button" class="case-submit-btn" data-action="submitCase">تلاش مجدد</button>';syncSubmitButton(lesson)}
+  if(node){node.innerHTML='<p class="case-error" role="alert">'+esc(explain(e))+'</p><button type="button" class="case-submit-btn" data-action="submitCase">'+studentSpan("tryAgain")+'</button>';syncSubmitButton(lesson)}
   return false;
  }
 }
 const teacherLocale=()=>typeof document!=="undefined"&&document.documentElement?.dataset?.obDisplayLocale==="en"?"en":"fa";
 const tw=(fa,en)=>teacherLocale()==="en"?en:fa;
-const uiLabels={title:["ارزیابی تحلیل کیس‌ها","Case assessment"],subtitle:["ثبت رسمی تکلیف و نمره هر دانشجو","Official submissions and assessment"],lesson:["جلسه","Session"],allLessons:["همه جلسات","All sessions"],refresh:["تازه‌سازی","Refresh"],export:["خروجی CSV همهٔ پاسخ‌های دامنه","Export all loaded responses (CSV)"],status:["وضعیت","Status"],all:["همه وضعیت‌ها","All statuses"],submitted:["در انتظار بررسی","Pending review"],reviewed:["ارزیابی‌شده","Reviewed"],revision_requested:["در انتظار اصلاح","Revision requested"],unknown:["نامشخص","Unknown"],search:["جست‌وجو در پاسخ‌ها","Search responses"],clear:["پاک کردن فیلترها","Clear filters"]};
+const uiLabels={title:["ارزیابی تحلیل کیس‌ها","Case assessment"],subtitle:["ثبت رسمی تکلیف و نمره هر دانشجو","Official submissions and assessment"],lesson:["جلسه","Session"],allLessons:["همه جلسات","All sessions"],refresh:["تازه‌سازی","Refresh"],export:["خروجی CSV همهٔ پاسخ‌های دامنه","Export all loaded responses (CSV)"],status:["وضعیت","Status"],all:["همه وضعیت‌ها","All statuses"],submitted:["در انتظار بررسی","Pending review"],reviewed:["ارزیابی‌شده","Reviewed"],revision_requested:["در انتظار اصلاح","Revision requested"],unknown:["نامشخص","Unknown"],search:["جست‌وجو در پاسخ‌ها","Search responses"],clear:["پاک کردن فیلترها","Clear filters"],reviewHeading:["ارزیابی مدرس","Instructor assessment"],reviewDecision:["نتیجه","Review action"],recordGrade:["ثبت نمره","Record grade"],requestRevision:["درخواست اصلاح","Request revision"],gradeOut20:["نمره از ۲۰","Grade out of 20"],feedbackLabel:["بازخورد استاد","Instructor feedback"],saveReview:["ثبت در سوابق","Save assessment"],reviewHistory:["سوابق قبلی این دانشجو","Previous assessments for this student"]};
 const tLabel=id=>tw(...uiLabels[id]);
+const studentUi={guestHint:["حالت بازدید مهمان: این بخش برای آشنایی با فرایند تحلیل کیس قابل مشاهده است. ارسال رسمی تکلیف، بازخورد خصوصی و نمره‌دهی مخصوص دانشجویان تأییدشده است.","Guest preview: this area illustrates the case analysis workflow. Official submissions, private feedback and grading are limited to approved students."],loading:["در حال بررسی وضعیت تکلیف…","Checking submission status…"],draft:["پیش‌نویس · ارسال‌نشده","Draft · not submitted"],submitHint:["پس از تکمیل شش مرحله و روایت مستقل، تکلیف را برای ارزیابی مدرس ارسال کنید.","Complete the six stages and your independent narrative before submitting for assessment."],submit:["تأیید روایت و ارسال برای استاد","Confirm narrative and submit for assessment"],reviewed:["ارزیابی‌شده","Reviewed"],revision_requested:["نیازمند اصلاح","Revision requested"],submitted:["ارسال‌شده · در انتظار ارزیابی","Submitted · awaiting review"],logged:["ثبت در سرور: ","Recorded on server: "],feedback:["بازخورد مدرس","Instructor feedback"],revisionHint:["شش پاسخ را اصلاح کنید و نسخه جدید را بفرستید.","Revise the six answers and submit the new version."],revisionSubmit:["ارسال نسخه اصلاح‌شده","Submit revised version"],history:["سوابق ارزیابی","Assessment history"],retry:["تلاش مجدد برای دریافت وضعیت","Retry reading status"],sending:["در حال ارسال پاسخ به سرور…","Submitting response to server…"],tryAgain:["تلاش مجدد","Retry"]};
+const su=k=>tw(...studentUi[k]);const studentSpan=k=>'<span data-case-student-ui="'+k+'" lang="'+teacherLocale()+'" dir="'+(teacherLocale()==="en"?"ltr":"rtl")+'">'+su(k)+'</span>';
+function syncStudentLocale(){const root=document.querySelector("#caseSubmitStatus");if(!root)return;root.querySelectorAll("[data-case-student-ui]").forEach(el=>{const k=el.dataset.caseStudentUi;if(!studentUi[k])return;el.lang=teacherLocale();el.dir=teacherLocale()==="en"?"ltr":"rtl";el.textContent=su(k)})}
+
 const teacherHTML=()=>'<section class="page case-review-page"><div class="page-head"><div><h2 data-case-ui="title">'+tLabel("title")+'</h2><p data-case-ui="subtitle">'+tLabel("subtitle")+'</p></div></div><div class="case-teacher-toolbar"><div class="case-work-field"><label for="caseLessonSelect" data-case-ui="lesson">'+tLabel("lesson")+'</label><select id="caseLessonSelect"><option value="0" data-case-ui="allLessons">'+tLabel("allLessons")+'</option>'+[1,2,3,4,5].map(n=>'<option value="'+n+'" data-case-session="'+n+'">'+tLabel("lesson")+' '+new Intl.NumberFormat(teacherLocale()==="en"?"en":"fa-IR").format(n)+'</option>').join("")+'</select></div><button type="button" class="btn secondary" data-case-action="refresh" data-case-ui="refresh">'+tLabel("refresh")+'</button><button type="button" class="btn secondary" data-case-action="download" data-case-ui="export" aria-describedby="caseCsvStatus">'+tLabel("export")+'</button><p class="case-work-notice" id="caseCsvStatus" role="status"></p></div><div class="case-worklist-filters"><div class="case-work-field"><label for="caseWorkStatus" data-case-ui="status">'+tLabel("status")+'</label><select id="caseWorkStatus" aria-controls="caseTeacherRoot">'+["all","submitted","reviewed","revision_requested","unknown"].map(v=>'<option value="'+v+'" data-case-ui="'+v+'">'+tLabel(v)+'</option>').join("")+'</select></div><div class="case-work-field"><label for="caseWorkSearch" data-case-ui="search">'+tLabel("search")+'</label><input id="caseWorkSearch" type="search" autocomplete="off" spellcheck="false" maxlength="120" aria-controls="caseTeacherRoot" placeholder="'+tw("نام، کد یا عنوان","Name, ID or title")+'"></div><button type="button" class="btn secondary" data-case-action="clearFilters" data-case-ui="clear">'+tLabel("clear")+'</button></div><div id="caseWorkStats" class="case-work-stats" aria-label="'+tw("شمار پاسخ‌های دریافت‌شده","Retrieved response counts")+'"></div><p id="caseWorkResult" class="case-work-result" role="status">'+tw("در حال دریافت تکالیف…","Loading submissions…")+'</p><div id="caseTeacherRoot" class="case-review-list" aria-busy="true"><p class="case-network-status" role="status">'+tw("در حال دریافت تکالیف…","Loading submissions…")+'</p></div></section>';
 function syncTeacherLocale(){
  const page=document.querySelector(".case-review-page");if(!page)return;
@@ -136,6 +140,7 @@ function syncTeacherLocale(){
  page.querySelectorAll("[data-case-ui]").forEach(el=>{if(uiLabels[el.dataset.caseUi])el.textContent=tLabel(el.dataset.caseUi)});
  const nf=new Intl.NumberFormat(teacherLocale()==="en"?"en":"fa-IR");
  page.querySelectorAll("[data-case-session]").forEach(el=>el.textContent=tLabel("lesson")+" "+nf.format(Number(el.dataset.caseSession)));
+ page.querySelectorAll(".case-review-form input[name=score]").forEach(el=>{el.placeholder=tw("۰ تا ۲۰","0 to 20")});
  const search=page.querySelector("#caseWorkSearch");if(search)search.placeholder=tw("نام، کد یا عنوان","Name, ID or title");
  const stats=page.querySelector("#caseWorkStats");if(stats)stats.setAttribute("aria-label",tw("شمار پاسخ‌های دریافت‌شده","Retrieved response counts"));
  page.querySelectorAll("[data-case-row-status]").forEach(el=>el.textContent=tLabel(el.dataset.caseRowStatus));
@@ -176,7 +181,7 @@ function drawTeacher(){
  const entries=rows.map(x=>{
   const status=teacherStatus(x),label=tLabel(status);
   return '<details class="case-student-record" data-submission="'+esc(x.id)+'"><summary><span><strong>'+esc(x.student_name)+'</strong><small>کد دانشجویی: '+esc(x.student_number||"—")+' · جلسه '+x.session_no+' · کیس '+digit(x.case_no||1)+' · '+esc(x.case_title||"")+' · نسخه '+x.revision_no+'</small></span><span class="case-grade-chip"><span data-case-row-status="'+status+'">'+esc(label)+'</span>'+(x.score!=null&&Number.isFinite(Number(x.score))?" · "+digit(x.score)+"/۲۰":"")+'</span></summary><div class="case-student-record-inner"><p class="case-submission-date">ارسال: '+date(x.submitted_at)+'</p>'+studentFields(x)+
-  '<form class="case-review-form" data-case-review="'+esc(x.id)+'"><h4>ارزیابی مدرس</h4><label>نتیجه<select name="decision" required><option value="reviewed">ثبت نمره</option><option value="revision_requested">درخواست اصلاح</option></select></label><label>نمره از ۲۰<input type="number" name="score" min="0" max="20" step="0.5" value="'+(x.score??"")+'" placeholder="۰ تا ۲۰" required></label><label>بازخورد استاد<textarea name="feedback" rows="4" minlength="8" maxlength="3000" required>'+esc(x.feedback||"")+'</textarea></label><button type="submit" class="btn gold">ثبت در سوابق</button></form><button class="case-history-btn" data-case-action="history" data-id="'+esc(x.id)+'" type="button">سوابق قبلی این دانشجو</button><div id="caseHistory-'+esc(x.id)+'" class="case-history-content"></div></div></details>';
+  '<form class="case-review-form" data-case-review="'+esc(x.id)+'"><h4 data-case-ui="reviewHeading">'+tLabel("reviewHeading")+'</h4><label><span data-case-ui="reviewDecision">'+tLabel("reviewDecision")+'</span><select name="decision" required><option value="reviewed" data-case-ui="recordGrade">'+tLabel("recordGrade")+'</option><option value="revision_requested" data-case-ui="requestRevision">'+tLabel("requestRevision")+'</option></select></label><label><span data-case-ui="gradeOut20">'+tLabel("gradeOut20")+'</span><input type="number" name="score" min="0" max="20" step="0.5" value="'+(x.score??"")+'" placeholder="۰ تا ۲۰" required></label><label><span data-case-ui="feedbackLabel">'+tLabel("feedbackLabel")+'</span><textarea name="feedback" rows="4" minlength="8" maxlength="3000" required>'+esc(x.feedback||"")+'</textarea></label><button type="submit" class="btn gold" data-case-ui="saveReview">'+tLabel("saveReview")+'</button></form><button class="case-history-btn" data-case-action="history" data-id="'+esc(x.id)+'" type="button" data-case-ui="reviewHistory">'+tLabel("reviewHistory")+'</button><div id="caseHistory-'+esc(x.id)+'" class="case-history-content"></div></div></details>';
  }).join("");
  target.innerHTML=entries+'<p id="caseFilterEmpty" class="card" hidden></p>';applyTeacherFilters();
 }
@@ -217,7 +222,7 @@ document.addEventListener("change",e=>{
  }
 });
 document.addEventListener("input",e=>{if(e.target?.id==="caseWorkSearch"){teacherSearch=String(e.target.value||"").slice(0,120);applyTeacherFilters()}});
-document.addEventListener("click",e=>{if(e.target.closest?.("[data-classroom-locale]"))queueMicrotask(syncTeacherLocale)});
+document.addEventListener("click",e=>{if(e.target.closest?.("[data-classroom-locale]"))queueMicrotask(()=>{syncTeacherLocale();syncStudentLocale()})});
 document.addEventListener("submit",async e=>{
  const form=e.target.closest?.("form[data-case-review]");if(!form)return;
  e.preventDefault();if(!teacherToken||teacherScope()!==teacherToken||teacherState!=="ready"||teacherLoadedSession!==teacherSession)return;const epochToken=teacherToken;
