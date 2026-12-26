@@ -1,20 +1,28 @@
 <!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>دعوت به کلاس رفتار سازمانی | MBA علامه</title>
 <style>body{background:#f4f6f3;color:#133940;font:17px/2 Tahoma,sans-serif;margin:8vh auto;padding:16px;max-width:440px}main{background:white;border-radius:20px;padding:24px}h1{font-size:23px}button{background:#096456;color:white;border:0;border-radius:12px;padding:12px;width:100%;font:inherit;cursor:pointer}</style>
-<main>دانشگاه علامه طباطبایی · MBA<h1>مدیریت رفتار سازمانی</h1><p role="status" id="msg">در حال بررسی دعوت‌نامه…</p><button hidden id="enter">ورود به کلاس به‌عنوان مهمان</button></main>
+<main>دانشگاه علامه طباطبایی · MBA<h1>مدیریت رفتار سازمانی</h1><p role="status" id="msg">در حال بررسی دعوت‌نامه…</p><button hidden id="enter">ورود به کلاس به‌عنوان مهمان</button><form hidden id="manual"><label for="code">کد دعوت یا لینک کامل</label><input id="code" dir="ltr" type="password" autocomplete="off" required style="width:100%;box-sizing:border-box;font-size:16px;padding:12px;margin:8px 0 16px"><button>بررسی دعوت‌نامه</button></form></main>
 <script>
 (async()=>{
- const token=location.hash.slice(1),key='mba-ob-classroom-attendance-identity-v1',msg=document.getElementById('msg'),btn=document.getElementById('enter');
+ const manual=document.getElementById('manual'),code=document.getElementById('code');
+ const parse=s=>s.trim().split('#').pop().replace(/[\s\u200e\u200f\u200b]/g,'').toLowerCase();
+ const initial=parse(location.hash);
+ const key='mba-ob-classroom-attendance-identity-v1',msg=document.getElementById('msg'),btn=document.getElementById('enter');
  history.replaceState(null,'',location.pathname);
  const conflict='این مرورگر حساب دیگری دارد. لینک اصلی دعوت را در پنجره خصوصی باز کنید.';
+ manual.onsubmit=e=>{e.preventDefault();const value=parse(code.value);code.value="";check(value)};
+ async function check(token){
+ manual.hidden=true;btn.hidden=true;msg.textContent="در حال بررسی دعوت‌نامه…";
  try{
- if(!/^[a-f0-9]{64}$/.test(token)){msg.textContent='لطفاً لینک کامل دعوت را از پیام اصلی باز کنید.';return}
+ if(!/^[a-f0-9]{64}$/.test(token)){manual.hidden=false;msg.textContent='کد دعوت را از پیام کپی کنید و در کادر زیر بچسبانید.';return}
  const occupied=()=>{const old=localStorage.getItem(key);return old&&JSON.parse(old)?.token!==token};
  if(occupied()){msg.textContent=conflict;return}
  const r=await fetch('https://hxcjkewlaniahvuqwwbb.supabase.co/functions/v1/mba-ob-attendance',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',credentials:'omit',body:JSON.stringify({action:'guestState',token}),signal:AbortSignal.timeout(15000)});
  const d=await r.json();
- if(!r.ok||!d.ok||d.role!=='guest'||d.approval_status!=='approved'||!d.guest?.name){msg.textContent='دعوت‌نامه معتبر یا فعال نیست.';return}
+ if(!r.ok||!d.ok||d.role!=='guest'||d.approval_status!=='approved'||!d.guest?.name){manual.hidden=false;msg.textContent='دعوت‌نامه معتبر یا فعال نیست.';return}
  msg.textContent=d.guest.name+'، خوش آمدید. دسترسی مهمان شما تأیید شده است.';
  btn.hidden=false;btn.onclick=()=>{try{if(occupied()){msg.textContent=conflict;return}localStorage.setItem(key,JSON.stringify({role:'guest',name:d.guest.name,token}));location.replace('./hb-preview.html?v=20')}catch{msg.textContent='ذخیره‌سازی مرورگر را فعال کنید.'}}
- }catch{msg.textContent='بررسی دعوت ممکن نشد. لینک اصلی را در مرورگر دیگری باز کنید.'}
+ }catch{manual.hidden=false;msg.textContent='بررسی دعوت ممکن نشد. لینک اصلی را در مرورگر دیگری باز کنید.'}
+}
+ await check(initial);
 })();
 </script></html>
