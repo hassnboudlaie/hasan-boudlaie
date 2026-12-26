@@ -54,6 +54,7 @@ async function run(fn){
 }
 function loginPage(){
  if(credential?.role==="guest")return '<section class="card"><h2>حضور رسمی دانشجویان</h2><p>مجوز بازدید مهمان برای مشاهده محتوای منتشرشده معتبر است؛ ثبت حضور و پرونده رسمی مخصوص دانشجویان تأییدشده و مدرس است.</p><a class="main-btn" href="./">بازگشت به فضای بازدید</a></section>';
+ if(credential?.token&&error)return '<section class="card"><h2>ارتباط با سامانه حضور</h2>'+errorHtml()+btn("تلاش مجدد","refresh","main-btn")+links()+'</section>';
  return '<section class="card"><h2>ورود به کلاس</h2><p>دانشجو با کد دانشجویی درخواست عضویت می‌دهد. پس از تأیید مدرس، محیط کلاس باز می‌شود.</p><a class="main-btn" href="./">ورود با کد دانشجویی یا کد ملی مدرس</a>'+errorHtml()+'</section>';
 }
 function studentPage(){

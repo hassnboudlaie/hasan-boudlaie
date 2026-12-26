@@ -6,7 +6,18 @@ const kinds={quiz:"آزمون",assignment:"تکلیف",case:"تحلیل کیس"}
 const fa=n=>String(n).replace(/[0-9]/g,x=>"۰۱۲۳۴۵۶۷۸۹"[Number(x)]);
 const make=(tag,txt)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;return e};
 const date=x=>{try{return new Date(x).toLocaleString("fa-IR",{timeZone:"Asia/Tehran",dateStyle:"short",timeStyle:"short"})}catch{return ""}};
-let role="",token="",button=null,dialog=null,body=null,busy=false;
+let role="",token="",button=null,dialog=null,body=null,busy=false,badgeCount=0,lastLang="";
+const en=()=>document.documentElement.dataset.obDisplayLocale==="en",tr=(faText,enText)=>en()?enText:faText;
+function updateButton(count=badgeCount){
+ if(!button)return;badgeCount=count;lastLang=en()?"en":"fa";
+ const label=role==="teacher"?tr("پیگیری تکالیف","Assignment acknowledgements"):tr("اعلان‌ها","Notifications");
+ const readable=badgeCount?label+" ("+(en()?String(badgeCount):fa(badgeCount))+")":label;
+ button.setAttribute("aria-label",readable);button.title=readable;button.replaceChildren();
+ const icon=document.createElementNS("http://www.w3.org/2000/svg","svg");icon.setAttribute("viewBox","0 0 24 24");icon.setAttribute("aria-hidden","true");icon.setAttribute("fill","none");icon.setAttribute("stroke","currentColor");icon.setAttribute("stroke-width","1.8");
+ const path=document.createElementNS("http://www.w3.org/2000/svg","path");path.setAttribute("stroke-linecap","round");path.setAttribute("stroke-linejoin","round");path.setAttribute("d",role==="teacher"?"M9 4H5v17h14V4h-4M9 3h6v5H9zM8 13h8m-8 4h6":"M18 8a6 6 0 0 0-12 0c0 6-3 7-3 9h18c0-2-3-3-3-9M10 21h4");icon.append(path);button.append(icon);
+ const caption=make("span",label);caption.className="hb-ack-caption";button.append(caption);
+ if(badgeCount){const badge=make("span",en()?String(badgeCount):fa(badgeCount));badge.className="hb-ack-count";badge.setAttribute("aria-hidden","true");button.append(badge)}
+}
 async function request(action,args={}){
  const r=await fetch(api,{method:"POST",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,token,...args})});
  const d=await r.json();if(!r.ok||!d.ok)throw Error("request");return d;
@@ -15,10 +26,10 @@ function mount(){
  const access=document.documentElement.dataset.access;
  let cred;try{cred=JSON.parse(localStorage.getItem(store)||"null")}catch{return}
  if(!["student","teacher"].includes(access)||cred?.role!==access||!cred.token){button?.remove();dialog?.remove();button=dialog=null;role=token="";return}
- if(button?.isConnected&&role===access&&token===cred.token)return;
+ if(button?.isConnected&&role===access&&token===cred.token){if(lastLang!==(en()?"en":"fa"))updateButton();return;}
  button?.remove();dialog?.remove();role=access;token=cred.token;
  const header=document.querySelector(".header-actions");if(!header)return;
- button=make("button",role==="teacher"?"پیگیری تکالیف":"اعلان‌ها");button.type="button";button.className="icon-btn";button.style.cssText="width:auto;padding:0.45rem 0.65rem;white-space:nowrap;font:inherit;font-size:.8rem";header.prepend(button);
+ button=make("button");button.type="button";button.className="icon-btn hb-ack-button";badgeCount=0;updateButton(0);header.prepend(button);
  dialog=make("dialog");dialog.dir="rtl";dialog.setAttribute("aria-label",role==="teacher"?"پیگیری تکالیف":"اعلان‌های من");
  dialog.style.cssText="width:min(92vw,560px);max-height:80vh;overflow:auto;border:1px solid #999;border-radius:16px;padding:1rem;background:Canvas;color:CanvasText;box-shadow:0 12px 45px #0003";
  const h=make("h2",role==="teacher"?"پیگیری تکالیف":"اعلان‌های من");h.style.fontSize="1.15rem";
@@ -37,7 +48,7 @@ async function load(open){
  const items=d.items||[];
  if(role==="student"){
   const unread=items.filter(x=>!x.read_at).length;
-  button.textContent=unread?"اعلان‌ها ("+fa(unread)+")":"اعلان‌ها";
+  updateButton(unread);
   if(!open)return;
   body.replaceChildren();
   if(!items.length)body.append(make("p","هنوز اعلانی برای شما ثبت نشده است."));
@@ -48,7 +59,7 @@ async function load(open){
    if(item.submission_kind==="announcement"){const link=make("a","ورود به باشگاه اندیشه");link.href="./community.html";link.className="btn";card.append(link)}
    body.append(card);
   }
-  if(unread){await request("read");button.textContent="اعلان‌ها";}
+  if(unread){await request("read");updateButton(0);}
  }else if(open){
   body.replaceChildren(make("p","پس از ملاحظه رسید یا تکلیف، دکمه تأیید را بزنید تا دانشجو پیام دریافت کند. این تأیید به معنی نمره‌دهی نیست."));
   if(!items.length)body.append(make("p","هنوز تکلیفی ثبت نشده است."));

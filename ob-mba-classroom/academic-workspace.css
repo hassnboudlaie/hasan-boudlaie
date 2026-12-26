@@ -616,3 +616,27 @@ html #site:not([hidden]) #contextNav:not([hidden]){position:relative!important;t
 #site .hb-acad-definitions li{margin-block:8px;font-size:15px}
 @media(min-width:1000px){#site .hb-acad-path-list>div{grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,.6fr)) auto;align-items:center}#site .hb-acad-path-list strong,#site .hb-acad-path-list .btn{grid-column:auto}}
 @media(max-width:760px){#site .hb-acad-dashboard .hb-acad-next .btn.gold{font-size:16px;min-height:48px}#site .ob-home-session-directory .btn.secondary{font-size:15px}#site .ob-workspace-head{padding-block:4px!important}}
+
+/* V2.7 — case reading controls do not alter facts, answers, or assessment. */
+#site .hb-case-navigation{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
+#site .hb-case-navigation button{min-height:44px;background:var(--panel);color:var(--text);border:1px solid var(--hb-line);border-radius:8px;padding:8px;font-size:15px;font-weight:800;line-height:1.55}
+#site .hb-case-navigation button:hover{background:var(--soft)}
+#site .hb-case-evidence{min-width:0;margin-block:0 8px;padding:0}
+#site .hb-case-evidence summary{cursor:pointer;min-height:44px;padding:8px 0;font-weight:800;font-size:16px}
+#site [data-case-destination]{scroll-margin-block-start:24px;scroll-margin-block-end:120px}
+#site .footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+#site .footer a{color:var(--text);display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+@media(max-width:600px){#site .hb-case-navigation{gap:4px}#site .hb-case-navigation button{font-size:13px;padding:6px;min-height:44px}#site .footer{display:grid;gap:8px}}
+#site .ob-reading-content>.hb-academic-guide:first-child{margin:0 0 16px!important;padding:16px!important;gap:8px!important;border-inline-start:4px solid var(--hb-action)!important}
+#site .hb-academic-guide>.pill{justify-self:start}
+#site .hb-academic-guide p{margin-block:0;line-height:1.75!important}
+#site .hb-case-picker{padding:16px!important;gap:8px!important;margin-block:0 16px}
+#site .hb-case-picker h3{font-size:20px;margin:0}
+#site .hb-case-picker .hb-case-active>strong{display:block;font-size:20px;line-height:1.55}
+#site .hb-case-picker .hb-case-active p{font-size:14px;line-height:1.6!important;margin:4px 0}
+#site .hb-case-picker details summary{min-height:44px;cursor:pointer;font-size:15px;font-weight:800;padding:8px 0}
+#site .hb-case-picker .stack{gap:8px}
+#site .mast .header-actions .hb-ack-button{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-width:44px;width:auto;min-height:44px;padding:8px;font-size:14px;font-weight:750}
+#site .hb-ack-button svg{width:24px;height:24px;flex-shrink:0}
+#site .hb-ack-count{min-width:20px;height:20px;display:grid;place-items:center;border-radius:8px;background:#fff;color:#133940;font-size:12px;line-height:1;font-weight:900}
+@media(max-width:760px){#site .mast .header-actions .hb-ack-button{width:44px;height:44px;padding:8px}#site .hb-ack-caption{display:none}#site .hb-ack-count{position:absolute;inset-block-start:0;inset-inline-end:0;min-width:18px;height:18px}}
