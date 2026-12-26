@@ -1751,6 +1751,44 @@ function renderBook(data) {
       exercise.append(scenario, label, feedback, evidence, source);
       form.append(exercise);
     }
+    if (unit.ref === "6.2") {
+      const id = "trost-feedback-app-evidence";
+      const exercise = details("آیا تعداد ستاره‌ها برای تصمیم ارتقا کافی است؟", location.hash === "#" + id);
+      exercise.id = id;
+      const scenario = node("p", "فرضی: دو کارشناس پشتیبانی در یک ماه به‌ترتیب ۲۴ و ۷ ستاره در اپ تشویق همکاران گرفته‌اند. نفر اول ۴۰ تماس داخلی و نفر دوم ۹ تماس داخلی داشته است. کیفیت حل مشکل، پیچیدگی پرونده‌ها و نظر مشتری هنوز بررسی نشده‌اند. کمیتهٔ منابع انسانی می‌خواهد تعداد ستاره‌ها را مبنای ارتقا کند.");
+      const label = node("label", "قبل از جلسهٔ تصمیم ارتقا، کدام اقدام مناسب‌تر است؟");
+      const select = node("select");
+      select.name = "feedbackAppDecision";
+      Object.assign(select.style, { minWidth: "0", width: "100%", maxWidth: "100%" });
+      const paths = [
+        ["", "تعداد تعامل و ستاره فقط مشاهدهٔ فعالیت اپ است. تفاوت فرصت دیده‌شدن و کیفیت واقعی را از هم جدا کنید."],
+        ["رتبه‌بندی مستقیم با تعداد ستاره", "رتبه‌بندی شمار ستاره تفاوت فرصت تعامل، نوع وظیفه و رفتار تشویقی همکاران را نادیده می‌گیرد. شواهد کار مستقل لازم است."],
+        ["رتبه‌بندی با نسبت ستاره به تماس", "نسبت ستاره به تماس هم کیفیت حل مسئله را نمی‌سنجد؛ همهٔ تماس‌ها فرصت بازخورد برابر ندارند. این نسبت معیار اعتبار ارتقا نیست."],
+        ["تفکیک اپ تشویق از تصمیم و شواهد مستقل", "مسئول کمیته معیار شغل و شواهد مستقل حل مسئله و کیفیت را بررسی کند. اپ برای قدردانی داوطلبانه بماند، نه امتیاز ارتقا؛ در پایلوت بعد، اقدام‌های بهبود واقعی را مرور کنید."],
+        ["شاهد کافی نداریم؛ تصمیم را معلق کنیم", "موعد بررسی را ثبت کنید؛ نمونهٔ پرونده‌های قابل مقایسه، نتیجهٔ مشتری و معیار رسمی شغل پیش از تصمیم بررسی شوند. تعداد ستاره را جایگزین شاهد نکنید."]
+      ];
+      for (const [value] of paths) select.add(new Option(value || "انتخاب نشده", value));
+      select.value = current.feedbackAppDecision || "";
+      label.append(select);
+      const feedback = node("p", "", "tr-work-status");
+      feedback.setAttribute("role", "status");
+      const refresh = () => { feedback.textContent = paths.find(([value]) => value === select.value)?.[1] || paths[0][1]; };
+      select.addEventListener("change", refresh);
+      refresh();
+      const evidence = node("label", "شاهد مستقل کیفیت، مسئول، زمان بازبینی و سنجهٔ پایلوت");
+      const note = node("textarea");
+      note.name = "feedbackAppEvidence";
+      note.rows = 3;
+      note.maxLength = 600;
+      note.value = current.feedbackAppEvidence || "";
+      note.placeholder = "بدون نام یا دادهٔ شخصی؛ مثال: بررسی نمونه پرونده‌های هم‌نوع با نظر مشتری و بازبینی کیفیت در دو هفته.";
+      evidence.append(note);
+      const source = details("پشتوانهٔ تصمیم");
+      source.append(node("p", "مبنا: آرمین تروست، بخش ۶٫۲، صفحات چاپی ۱۳۴–۱۳۶؛ اسلاید ۱۱۱. اعداد، موقعیت، گزینه‌ها و سنجه تألیفی و فرضی‌اند؛ نه دادهٔ حقیقی یا فرمول ارتقا."));
+      source.append(sourceLink("اسلایدهای عمومی تروست", originalSlides + "#page=111"));
+      exercise.append(scenario, label, feedback, evidence, source);
+      form.append(exercise);
+    }
     if (unit.ref === "9.3") {
       const exercise = details("برای این کار، پاداش متغیر مناسب است؟");
       exercise.id = "trost-task-certainty";
@@ -1932,6 +1970,7 @@ function renderBook(data) {
           ...(record.ref === "6.1" && (values.goalOwnerScope || values.goalOwnerEvidence) ? ["مالک نتیجه و تعهد اجرایی", values.goalOwnerScope || "انتخاب نشده", "شاهدِ اختیار یا وابستگی، مسئول، موعد و سنجه", values.goalOwnerEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "6.1" && (values.goalCommitment || values.goalCommitmentEvidence) ? ["طرف تعهد تحویل", values.goalCommitment || "انتخاب نشده", "گیرنده، شرط تحویل، صاحب اختیار و موعد بازبینی", values.goalCommitmentEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "6.2" && (values.feedbackCredibilityDecision || values.feedbackCredibilityEvidence) ? ["مرز بازخورد و ارزیابی", values.feedbackCredibilityDecision || "انتخاب نشده", "شاهد دسترسی، مشاهدهٔ مستقیم و سنجهٔ بازبینی", values.feedbackCredibilityEvidence || "ثبت نشده", ""] : []),
+          ...(record.ref === "6.2" && (values.feedbackAppDecision || values.feedbackAppEvidence) ? ["مرز اپ تشویق و تصمیم ارتقا", values.feedbackAppDecision || "انتخاب نشده", "شاهد مستقل کیفیت، مسئول، موعد و سنجه", values.feedbackAppEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "9.3" && (values.taskCertaintyPay || values.taskCertaintyEvidence) ? ["قطعیت کار و انتخاب پاداش", values.taskCertaintyPay || "انتخاب نشده", "دلیل، شاهد، مسئول و موعد", values.taskCertaintyEvidence || "ثبت نشده", ""] : []),
           ...(record.ref === "10.3" && values.retentionFirstStep ? ["اقدام اول در نگهداشت", values.retentionFirstStep, ""] : []),
           ...(record.ref === "13.2" && values.transformationEntry ? ["نقطهٔ شروع تغییر", values.transformationEntry, ""] : []),
