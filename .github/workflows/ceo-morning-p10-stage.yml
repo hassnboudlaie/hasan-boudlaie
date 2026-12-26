@@ -1,0 +1,35 @@
+name: CEO Morning P10 stage QA
+on:
+  push:
+    branches:
+      - ceo-morning-panel-p10-qa-20261227
+    paths:
+      - 'ceo-daily/growth/index.html'
+      - 'ceo-daily/qa/verify-panel-p10.cjs'
+      - '.github/workflows/ceo-morning-p10-stage.yml'
+permissions:
+  contents: read
+jobs:
+  synthetic-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install existing QA toolchain
+        run: npm install --no-save playwright @axe-core/playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Verify the synthetic panel routes and preserve local data
+        run: node ceo-daily/qa/verify-panel-p10.cjs
+      - name: Upload stage evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ceo-morning-p10-stage-evidence
+          path: qa-artifacts/ceo-panel-p10/
+          if-no-files-found: warn
