@@ -108,3 +108,11 @@ html[dir=ltr] .hb-academic-shell :is(.back,.back-link)>span[aria-hidden=true]{tr
  .hb-academic-shell .attendance-header>.hb-shell-marks{grid-area:marks;justify-self:end}
  .hb-academic-shell .attendance-header>.hb-shell-locale{grid-area:locale}
 }
+.hb-secondary-copy{box-sizing:border-box;width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;padding:24px;border:1px solid #d6e5e1;border-radius:16px;background:#fffdf8;color:#133940;font-family:inherit}
+.hb-secondary-copy::backdrop{background:#102d32aa}
+.hb-secondary-copy h2{margin:0 0 16px;font-size:20px;line-height:1.5}
+.hb-secondary-copy p{margin:0 0 16px;font-size:16px;line-height:1.8}
+.hb-secondary-copy label{display:block;font-weight:700;margin-bottom:8px}
+.hb-secondary-copy textarea{box-sizing:border-box;width:100%;max-width:100%;padding:8px;border:1px solid #aebeb8;border-radius:8px;background:#f6f1e7;color:#133940;font:14px/1.6 system-ui,sans-serif;resize:vertical;overflow-wrap:anywhere}
+.hb-secondary-copy-close{min-height:44px;min-width:88px;margin-block-start:16px;border:1px solid #133940;border-radius:8px;background:#e6eeea;color:#133940;font-family:inherit;font-weight:700;font-size:16px;line-height:1.5;cursor:pointer}
+.hb-secondary-copy :focus-visible{outline:3px solid #096456;outline-offset:3px}

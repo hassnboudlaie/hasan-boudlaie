@@ -16,6 +16,7 @@ const myCred=()=>{try{return JSON.parse(localStorage.getItem(STORE)||"null")}cat
 const localGuest=()=>myCred()?.role==="guest";
 const roleAllowed=r=>["student","teacher"].includes(r);
 function clearMember(){
+ window.HB_ACADEMIC_COPY?.clear();
  topics=[];invited=new Set();grades=[];gradeRows=[];me=null;current=null;classmates=null;parentReply=null;memberToken="";filter="all";categoryFilter="";kindFilter="all";orderFilter="recent";summaryFilter="all";queryFilter="";lastOpened=null;requestEpoch++;mode="feed";toastBox.hidden=true;toastBox.textContent="";
 }
 function acceptMember(r,t){
@@ -25,6 +26,8 @@ function acceptMember(r,t){
 }
 function memberActive(){return !!me&&roleAllowed(me.role)&&memberToken===myToken()&&!localGuest()&&(!myCred()?.role||myCred().role===me.role);}
 window.addEventListener("storage",e=>{if(e.key===STORE||e.key===null){if(!memberActive())loginCard();}});
+window.addEventListener("pageshow",()=>{if(me&&!memberActive())loginCard()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&me&&!memberActive())loginCard()});
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=s=>{try{return new Intl.DateTimeFormat("fa-IR",{year:"numeric",month:"short",day:"numeric"}).format(new Date(s))}catch{return ""}};
 const short=(s,n=200)=>s.length>n?s.slice(0,n)+"…":s;
@@ -169,7 +172,7 @@ function detailHTML(data){
  '<section class="card"><div class="detail-text">'+esc(t.body)+'</div><div class="question"><strong>پرسش برای گفت‌وگو</strong>'+esc(t.question)+'</div><div class="club-theory"><strong>پیوند علمی بحث: '+esc(t.category||"موضوع آزاد")+'</strong><p>در پاسخ مشخص کنید چه مفهوم یا نظریه‌ای را به‌کار می‌گیرید، شواهد موافق و مخالف چیست و پیامد مدیریتی کدام است. عنوان دسته، ادعای تأیید علمی نیست.</p><a class="btn sm" href="'+(location.pathname.includes("/ob-mba-club/")?"../ob-mba-classroom/index.html":"./index.html")+'?view=lab">مرور نظریه‌ها در آزمایشگاه</a></div>'+
  (link?'<p class="note">منبع: <a class="external" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+esc(t.source_label||link)+'</a></p>':"")+
  '<div class="actions">'+(isOwner&&!t.demo&&isStudent()?'<button type="button" class="btn primary sm" data-action="invite">دعوت همکلاسی‌ها</button>':"")+
- '<button type="button" class="btn sm" data-action="share">کپی لینک بحث</button>'+
+ '<button type="button" class="btn sm" data-action="share">کپی لینک بحث</button>'+(navigator.share?'<button type="button" class="btn sm" data-action="shareNative">اشتراک‌گذاری لینک بحث</button>':"")+
  (isTeacher()&&!t.demo?'<button type="button" class="btn danger sm" data-action="hideTopic">پنهان‌کردن موضوع</button>':"")+'</div>'+
  '<div id="inviteArea" class="hidden" style="margin-top:12px"></div></section>'+
  (isOwner?'<div class="owner-note" style="margin:15px 0"><strong>مسئولیت توسعه گفت‌وگو با شماست</strong><p>به دیدگاه‌ها پاسخ دهید و در پایان بحث را جمع‌بندی کنید.'+(isStudent()?' پاسخ‌های شما تاکنون: '+actual.toLocaleString("fa-IR"):"")+'</p></div>':"")+
@@ -215,11 +218,14 @@ async function inviteView(){
   '<option value="">انتخاب همکلاسی</option>'+classmates.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.full_name)+'</option>').join("")+'</select><button type="button" class="btn primary sm" data-action="sendInvite">ارسال دعوت</button></div></div>';
  }catch(e){root.textContent=alertText(e);}
 }
-function share(){
- if(!current)return;const url=location.origin+location.pathname+"#topic/"+current.topic.id;
- if(navigator.share){navigator.share({title:current.topic.title,url}).then(()=>notify("لینک گفت‌وگو آماده اشتراک‌گذاری است.")).catch(()=>{});return}
- if(navigator.clipboard?.writeText){navigator.clipboard.writeText(url).then(()=>notify("لینک گفت‌وگو کپی شد.")).catch(()=>notify("لینک: "+url));return}
- notify("لینک: "+url);
+function share(source){
+ if(!current||!memberActive())return;const id=current.topic.id,url=location.origin+location.pathname+"#topic/"+id,token=memberToken;
+ const valid=()=>memberActive()&&memberToken===token&&current?.topic?.id===id;
+ window.HB_ACADEMIC_COPY?.copy(url,{kind:"link",source,valid,success:()=>notify("لینک گفت‌وگو کپی شد.")});
+}
+function shareNative(){
+ if(!current||!memberActive()||!navigator.share)return;const id=current.topic.id,url=location.origin+location.pathname+"#topic/"+id,token=memberToken;
+ navigator.share({title:current.topic.title,url}).then(()=>{if(memberActive()&&memberToken===token&&current?.topic?.id===id)notify("لینک گفت‌وگو آماده اشتراک‌گذاری است.")}).catch(()=>{});
 }
 document.addEventListener("click",async e=>{
  const b=e.target.closest("[data-action]");if(!b||b.disabled)return;const action=b.dataset.action;
@@ -249,7 +255,8 @@ document.addEventListener("click",async e=>{
   const objectURL=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
   const link=document.createElement("a");link.href=objectURL;link.download="mba-ob-community-grades.csv";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectURL),3000);
  }
- if(action==="share")share();
+ if(action==="share")share(b);
+ if(action==="shareNative")shareNative();
  if(action==="hideTopic"&&current&&confirm("این موضوع از دید دانشجویان پنهان شود؟")){try{await api("hideTopic",{id:current.topic.id});notify("موضوع پنهان شد.");await feed()}catch(err){notify(alertText(err))}}
  if(action==="hideReply"&&current&&confirm("این پاسخ پنهان شود؟")){try{await api("hideReply",{id:b.dataset.id});notify("پاسخ پنهان شد.");await refreshTopic()}catch(err){notify(alertText(err))}}
 });

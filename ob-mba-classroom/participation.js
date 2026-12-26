@@ -29,12 +29,19 @@
   const teacherOnly = '<a class="btn" href="./index.html">بازگشت به کلاس</a>';
   let teacher = false;
   let generation = 0;
+  const readIdentity=()=>{try{return JSON.parse(localStorage.getItem(key)||"null")}catch{return null}};
+  const initial=readIdentity(),initialRole=initial?.role;let bound=initial?.token&&initialRole!=="guest"?{token:initial.token,role:initialRole}:null,invalidated=false;
+  function current(){const id=readIdentity();return Boolean(bound&&id?.token===bound.token&&id?.role===bound.role)}
+  function invalidate(){if(invalidated)return;invalidated=true;bound=null;teacher=false;generation++;controls.replaceChildren();content.replaceChildren();message(new Error("session_expired"),()=>{});}
+  function checkIdentity(){if(bound&&!current())invalidate()}
+  window.addEventListener("storage",e=>{if(e.key===key||e.key===null)checkIdentity()});
+  window.addEventListener("pageshow",checkIdentity);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkIdentity()});
 
   async function call(action, studentId, endpoint = api) {
-    let token,identity;
-    try { identity = JSON.parse(localStorage.getItem(key) || "null"); token=identity?.token; } catch {}
-    if(identity?.role==="guest")throw Error("forbidden");
-    if (!token) throw Error("session_expired");
+    if(!bound){if(initialRole==="guest")throw Error("forbidden");throw Error("session_expired")}
+    if(!current()){invalidate();throw Error("session_expired")}
+    const token=bound.token;
     const response = await fetch(endpoint, {
       method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
       signal: AbortSignal.timeout(16000), body: JSON.stringify({
@@ -42,7 +49,8 @@
       }),
     });
     const payload = await response.json();
-    if (!response.ok || !payload.ok) throw Error(payload.error || "server_error");
+    if(!current()||invalidated){invalidate();throw Error("session_expired")}
+    if (!response.ok || !payload.ok) {const error=payload.error||"server_error";if(["forbidden","session_expired","student_disabled","teacher_auth_required"].includes(error))invalidate();throw Error(error)}
     return payload;
   }
 
@@ -50,6 +58,7 @@
     const code = error?.message;
     status.textContent = "";
     if (code === "session_expired" || code === "forbidden") {
+      controls.replaceChildren();teacher=false;
       content.innerHTML = '<section class="card"><p>' +
         (code === "forbidden" ? "این پرونده برای دانشجوی تأییدشده و مدرس کلاس در دسترس است." : "برای دیدن پرونده با حساب کلاس وارد شوید.") +
         '</p><a class="btn primary" href="./index.html?next=participation">ورود به کلاس</a></section>';
@@ -213,10 +222,13 @@
   }
 
   async function start() {
+    if(invalidated)return;
+    const run=++generation;
     status.textContent = "در حال بررسی دسترسی…";
     content.innerHTML = "";
     try {
       const data = await call("open");
+      if(run!==generation||invalidated)return;
       let localRole;try{localRole=JSON.parse(localStorage.getItem(key)||"null")?.role}catch{}
       if(data.students&&localRole!=="teacher")throw Error("forbidden");
       if (!data.students) { render(data); return; }
@@ -254,7 +266,7 @@
       });
 
     } catch (error) {
-      message(error, start);
+      if(run===generation&&!invalidated)message(error, start);
     }
   }
   start();

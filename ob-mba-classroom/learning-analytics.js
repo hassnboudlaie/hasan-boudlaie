@@ -10,6 +10,7 @@ const API="https://hxcjkewlaniahvuqwwbb.supabase.co/functions/v1/mba-ob-learning
 const KEY="mba-ob-classroom-attendance-identity-v1";
 const token=(()=>{try{return JSON.parse(localStorage.getItem(KEY)||"null")?.token||null}catch{return null}})();
 if(!token)return;
+function activeSession(){try{return window.OB_ACCESS?.approved===true&&window.OB_ACCESS.role==="student"&&JSON.parse(localStorage.getItem(KEY)||"null")?.token===token}catch{return false}}
 const names={home:"خانه",sessions:"جلسات",session:"جلسه آموزشی",concepts:"مفاهیم",case:"تحلیل کیس",resources:"منابع تکمیلی",quiz:"آزمون",performance:"داشبورد عملکرد",reflection:"تأمل فردی",journey:"سفر یادگیری",other:"فعالیت دیگر"};
 let visitId=typeof crypto?.randomUUID==="function"?crypto.randomUUID():null;
 let lastTick=Date.now(),lastVisitKey="",lastLogged=0;
@@ -24,7 +25,7 @@ async function api(action,more={}){
  }finally{clearTimeout(timeout)}
 }
 const send=(activity,area,session_no,kind="event",seconds=0)=>{
- if(role!=="student"||!visitId||!navigator.onLine)return;
+ if(role!=="student"||!visitId||!navigator.onLine||!activeSession())return;
  api("record",{visit_id:visitId,kind,activity,area: names[area]?area:"other",
   session_no:Number.isInteger(session_no)&&session_no>=1&&session_no<=16?session_no:null,seconds})
   .catch(()=>{/* Offline and network errors do not interrupt classroom study. */});

@@ -20,16 +20,26 @@ const persian=n=>Number(n).toLocaleString("fa-IR");
 const dateText=v=>!v?"—":new Intl.DateTimeFormat("fa-IR",{timeZone:"Asia/Tehran",hour:"2-digit",minute:"2-digit",year:"numeric",month:"short",day:"numeric"}).format(new Date(v));
 const t=()=>new Date().toISOString();
 let credential=null;try{credential=JSON.parse(localStorage.getItem(STORAGE)||"null")}catch{}
-let activeTab="student",selectedLesson=2,busy=false,error="",notice="",remote=null,issued=[];
+let activeTab="student",selectedLesson=2,busy=false,error="",notice="",remote=null,issued=[],accessEpoch=0;
 function storeIdentity(id){credential=id;localStorage.setItem(STORAGE,JSON.stringify(id))}
-function clearIdentity(){credential=null;localStorage.removeItem(STORAGE);remote=null;issued=[]}
+function storedIdentity(){try{return JSON.parse(localStorage.getItem(STORAGE)||"null")}catch{return null}}
+function sameIdentity(){const current=storedIdentity();return Boolean(credential?.token&&current?.token===credential.token&&current?.role===credential.role)}
+function clearLocalSession(){accessEpoch++;window.HB_ACADEMIC_COPY?.clear();credential=null;remote=null;issued=[];currentCode=null;error="";notice=""}
+function clearIdentity(){const same=sameIdentity();clearLocalSession();if(same)localStorage.removeItem(STORAGE)}
+function checkRoleExit(force=false){if(credential?.token&&!sameIdentity()||force&&!credential&&busy){clearLocalSession();render()}}
+window.addEventListener("storage",e=>{if(e.key===STORAGE||e.key===null)checkRoleExit(true)});
+window.addEventListener("pageshow",()=>checkRoleExit());
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkRoleExit()});
 async function api(action,extra={},token=credential?.token){
+ const epoch=accessEpoch;
+ if(token&&!sameIdentity())throw Error("role_changed");
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),15000);
  try{
   const r=await fetch(API,{method:"POST",mode:"cors",cache:"no-store",
    headers:{"Content-Type":"application/json"},body:JSON.stringify({action,...extra,token}),signal:controller.signal});
   let data;try{data=await r.json()}catch{throw Error("server_error")}
+  if(epoch!==accessEpoch||token&&!sameIdentity())throw Error("role_changed");
   if(!r.ok||data.ok===false)throw Error(String(data.error||"server_error"));
   return data;
  }catch(e){
@@ -49,8 +59,8 @@ async function refresh(){
  if(credential.role==="student"&&remote.student?.name)credential.name=remote.student.name;
 }
 async function run(fn){
- if(busy)return;busy=true;error="";notice="";root.classList.add("loading");
- try{await fn()}catch(e){error=explain(e)}finally{busy=false;root.classList.remove("loading");render()}
+ if(busy)return;const epoch=accessEpoch;busy=true;error="";notice="";root.classList.add("loading");
+ try{await fn()}catch(e){if(epoch===accessEpoch){if(["session_expired","teacher_auth_required","student_disabled","role_changed"].includes(String(e?.message))){clearLocalSession();error=explain(e)}else error=explain(e)}}finally{busy=false;root.classList.remove("loading");render()}
 }
 function loginPage(){
  if(credential?.role==="guest")return '<section class="card"><h2>حضور رسمی دانشجویان</h2><p>مجوز بازدید مهمان برای مشاهده محتوای منتشرشده معتبر است؛ ثبت حضور و پرونده رسمی مخصوص دانشجویان تأییدشده و مدرس است.</p><a class="main-btn" href="./">بازگشت به فضای بازدید</a></section>';
@@ -103,7 +113,7 @@ function teacherPage(){
  +'<section class="card"><div class="row"><h2>عضویت دانشجویان</h2>'+btn("به‌روزرسانی","refresh","minor-btn")+'</div><div class="list">'+requestCards+'</div><span class="small">دانشجویان تأییدشده: '+persian(approvedMembers)+'</span></section>'
  +guestSection+'</div></details>'+
  '<details class="expand"><summary>دعوت دانشجویان</summary><div class="inner"><form id="issueInvites" class="stack"><div class="field"><label for="rosterNames">نام دانشجویان (هر نفر یک خط)</label><textarea id="rosterNames" name="names" placeholder="نام و نام خانوادگی دانشجوی اول&#10;نام و نام خانوادگی دانشجوی دوم"></textarea></div><div class="field"><label for="inviteCount">یا تعداد کدهای بدون نام</label><input id="inviteCount" name="count" type="number" value="10" min="1" max="50"></div><button type="submit" class="main-btn">ساخت کدهای دعوت</button></form>'+
- (issued.length?'<div class="code-output" id="inviteOutput">'+esc(inviteLines)+'</div>'+btn("کپی کدها","copyInvites","minor-btn"):'')+
+ (issued.length?'<div class="code-output" id="inviteOutput">'+esc(inviteLines)+'</div>'+btn("کپی کدها","copyInvites","minor-btn")+'<p id="inviteCopyStatus" role="status" class="small"></p>':'')+
  '<p class="small">هر کد دعوت فقط یک‌بار قابل استفاده است. کدها را جداگانه برای دانشجویان بفرستید.</p></div></details>'+
  '<details class="expand"><summary>تنظیمات</summary><div class="inner"><form id="changePass" class="stack"><div class="field"><label for="passwordNew">تغییر رمز مدرس</label><input id="passwordNew" type="password" name="password" autocomplete="new-password" minlength="16" maxlength="100" required></div><button type="submit" class="minor-btn">ثبت رمز جدید</button></form>'+btn("خروج از حساب مدرس","signout","minor-btn danger-btn")+'</div></details>';
 }
@@ -111,7 +121,7 @@ let currentCode=null;
 function render(){root.innerHTML=credential?.role==="teacher"&&remote?teacherPage():credential?.role==="student"&&remote?studentPage():loginPage()}
 async function start(){
  if(!credential||credential.role==="guest"){render();return}
- try{await refresh()}catch(e){error=explain(e);if(String(e?.message).includes("expired")){clearIdentity();error="برای ورود دوباره، از مدرس کد دعوت جدید بگیرید."}}
+ const epoch=accessEpoch;try{await refresh()}catch(e){if(epoch!==accessEpoch)return;error=explain(e);if(String(e?.message).includes("expired")){clearIdentity();error="برای ورود دوباره، از مدرس کد دعوت جدید بگیرید."}}
  render();
 }
 async function work(action,extras={}){
@@ -177,7 +187,12 @@ document.addEventListener("click",e=>{
  if(action==="exportCsv"){exportCsv();return}
  if(action==="reviewGuest"){run(async()=>{await work("reviewGuest",{guest_id:b.dataset.guest,status:b.dataset.status});notice=b.dataset.status==="approved"?"ورود مهمان تأیید شد.":"درخواست مهمان رد شد.";});return}
  if(action==="revokeGuest"){if(!confirm("دسترسی این مهمان لغو شود؟"))return;run(async()=>{await work("revokeGuest",{guest_id:b.dataset.guest});notice="دسترسی مهمان لغو شد.";});return}
- if(action==="copyInvites"){run(async()=>{await navigator.clipboard.writeText(issued.map(x=>(x.name?x.name+" | ":"")+x.code).join("\n"));notice="کدها کپی شدند."});return}
+ if(action==="copyInvites"){
+  const epoch=accessEpoch,valid=()=>epoch===accessEpoch&&credential?.role==="teacher"&&sameIdentity()&&Boolean(remote)&&issued.length>0;
+  if(!valid()){checkRoleExit();return}
+  const text=issued.map(x=>(x.name?x.name+" | ":"")+x.code).join("\n");
+  window.HB_ACADEMIC_COPY?.copy(text,{kind:"invites",source:b,valid,success:()=>{const status=document.getElementById("inviteCopyStatus");if(status&&valid())status.textContent="کدها کپی شدند."}});return
+ }
  if(action==="refresh"){run(()=>refresh());return}
  if(action==="closeWindow"){run(async()=>{await work("closeWindow",{session:selectedLesson});currentCode=null;notice="ثبت حضور بسته شد."});return}
  if(action==="reviewStudent"){run(async()=>{await work("reviewStudent",{student_id:b.dataset.student,status:b.dataset.status});notice=b.dataset.status==="approved"?"عضویت دانشجو تأیید شد.":"درخواست رد شد.";});return}

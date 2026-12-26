@@ -21,14 +21,35 @@ try{credential=JSON.parse(localStorage.getItem(STORE)||"null");trusted=localStor
 if(!recovery&&credential?.role==="teacher")selected="teacher";
 if(!recovery&&credential?.role==="guest")selected="guest";
 const fromStore=()=>{try{return JSON.parse(localStorage.getItem(STORE)||"null")}catch{return null}};
-function saveCred(c){credential=c;localStorage.setItem(STORE,JSON.stringify(c))}
-function forgetCred(){credential=null;localStorage.removeItem(STORE)}
+let revokedInTab=false;const pendingScripts=new Set();
+function sameSession(){const id=fromStore();return Boolean(credential?.token&&id?.token===credential.token&&id?.role===credential.role)}
+function showRoleExit(){
+ gate.hidden=false;gate.lang=document.documentElement.dataset.obDisplayLocale==="en"?"en":"fa";gate.dir=gate.lang==="en"?"ltr":"rtl";
+ const en=gate.lang==="en",text=(fa,eng)=>en?eng:fa;
+ gate.innerHTML='<section class="entrance-card hb-entry-loading"><div class="hb-entry-loading-brand"><span class="ob-brand-marks"><img class="ob-atu-mark" src="./assets/brand/atu-university-seal.svg" width="44" height="44" alt="'+text("نشان دانشگاه علامه طباطبایی","Allameh Tabataba’i University seal")+'"><img class="ob-app-mark" src="./assets/brand/hb-ob-mark.svg" width="44" height="44" alt="'+text("نشان مستقل اپ رفتار سازمانی","Independent Organizational Behavior app mark")+'"></span></div><h2 tabindex="-1" id="hbRoleExitTitle">'+text("نشست این برگه تغییر کرده است","This tab’s session has changed")+'</h2><p role="status">'+text("برای حفاظت از اطلاعات حساب قبلی، این برگه قفل شد. سوابق و پیش‌نویس‌های ذخیره‌شده حذف نشده‌اند.","This tab is locked to protect the previous account. Saved records and drafts have not been deleted.")+'</p><button type="button" class="entrance-primary" id="hbRoleExitReload">'+text("باز کردن دوباره کلاس","Reopen classroom")+'</button></section>';
+ gate.querySelector("#hbRoleExitReload").addEventListener("click",()=>location.reload());gate.querySelector("#hbRoleExitTitle").focus({preventScroll:true});
+}
+function invalidateTab(){
+ if(revokedInTab)return;revokedInTab=true;loaded=false;loading=false;credential=null;trusted=null;window.OB_ACCESS=null;document.documentElement.dataset.access="locked";
+ for(const item of pendingScripts){item.tag.remove();item.reject(Error("role_changed"))}pendingScripts.clear();
+ site.hidden=true;site.inert=true;site.remove();
+ for(const dialog of document.querySelectorAll("dialog")){for(const input of dialog.querySelectorAll("input,textarea"))input.value="";try{if(dialog.open)dialog.close()}catch{}dialog.remove()}
+ showRoleExit();
+}
+function checkTabIdentity(){if(!revokedInTab&&credential?.token&&!sameSession())invalidateTab()}
+window.addEventListener("storage",e=>{if(e.key===STORE||e.key===null)checkTabIdentity()});
+window.addEventListener("pageshow",checkTabIdentity);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkTabIdentity()});
+function saveCred(c){if(revokedInTab)throw Error("role_changed");credential=c;localStorage.setItem(STORE,JSON.stringify(c))}
+function forgetCred(){if(revokedInTab)return;credential=null;localStorage.removeItem(STORE)}
 async function request(action,args={},token=credential?.token,timeout=16000){
+ if(revokedInTab)throw Error("role_changed");
  const controller=new AbortController(),kill=setTimeout(()=>controller.abort(),timeout);
  try{
   const r=await fetch(API,{method:"POST",mode:"cors",cache:"no-store",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({action,...args,token}),signal:controller.signal});
   const data=await r.json();
+  if(revokedInTab)throw Error("role_changed");
   if(!r.ok||!data.ok)throw Error(data.error||"server_error");
   return data;
  }catch(e){
@@ -37,17 +58,20 @@ async function request(action,args={},token=credential?.token,timeout=16000){
  }finally{clearTimeout(kill)}
 }
 async function requestDevice(action,args={}){
+ if(revokedInTab)throw Error("role_changed");
  const controller=new AbortController(),kill=setTimeout(()=>controller.abort(),16000);
  try{
   const response=await fetch(DEVICE_API,{method:"POST",mode:"cors",cache:"no-store",signal:controller.signal,
    headers:{"Content-Type":"application/json"},body:JSON.stringify({action,...args})});
   const data=await response.json();
+  if(revokedInTab)throw Error("role_changed");
   if(!response.ok||!data.ok)throw Error(data.error||"server_error");
   return data;
  }catch(e){if(e.name==="AbortError"||e instanceof TypeError)throw Error("network_error");throw e}
  finally{clearTimeout(kill)}
 }
 function present(){
+ if(revokedInTab){return}
  site.hidden=true;document.documentElement.dataset.access="locked";
  const flash=error?'<p class="entrance-error" role="alert">'+enc(message[error]||"درخواست انجام نشد؛ دوباره بررسی کنید.")+'</p>':"";
  const tabs='<div class="entrance-tabs"><button type="button" data-entrance="student" aria-pressed="'+(selected==="student")+'">دانشجو</button><button type="button" data-entrance="guest" aria-pressed="'+(selected==="guest")+'">مهمان</button><button type="button" data-entrance="teacher" aria-pressed="'+(selected==="teacher")+'">مدرس</button></div>';
@@ -126,7 +150,7 @@ function addTeacherRecovery(){
  });
 }
 function unlock(role,verifiedStudentId=null){
- if(loaded)return;
+ if(loaded||revokedInTab)return;
  // The direct community link can send an approved member through the normal login.
  // Only a fixed, validated in-app destination is allowed, never an arbitrary URL.
  const next=new URLSearchParams(location.search);
@@ -155,10 +179,11 @@ function unlock(role,verifiedStudentId=null){
  if(role!=="teacher"&&roleMenu)roleMenu.hidden=true;
  if(role==="teacher")addTeacherRecovery();
  // Education scripts load only after the server authorizes this device.
- const scripts=["./learning-analytics.js?v=2","./learning-journey.js?v=1","./student-devices.js?v=1","./course-content.js?v=10","./syllabus.js?v=1","./lesson-enrichment.js?v=3","./session-03-content.js?v=11","./case-portal.js?v=20","./assignment-portal.js?v=6","./guided-learning.js?v=24","./presenter-player.js?v=4"];
+ const scripts=["./learning-analytics.js?v=3","./learning-journey.js?v=1","./student-devices.js?v=1","./course-content.js?v=10","./syllabus.js?v=1","./lesson-enrichment.js?v=3","./session-03-content.js?v=11","./case-portal.js?v=20","./assignment-portal.js?v=6","./guided-learning.js?v=24","./presenter-player.js?v=4"];
  const optionalScripts=["./session-case-choices.js?v=10","./case-export.js?v=9","./quiz-portal.js?v=15"];
  const loadScript=src=>new Promise((resolve,reject)=>{
-  const tag=document.createElement("script");tag.src=src;tag.onload=resolve;tag.onerror=reject;
+  if(revokedInTab){reject(Error("role_changed"));return}
+  const tag=document.createElement("script"),item={tag,reject};pendingScripts.add(item);tag.src=src;tag.onload=()=>{pendingScripts.delete(item);if(revokedInTab)reject(Error("role_changed"));else resolve()};tag.onerror=e=>{pendingScripts.delete(item);reject(e)};
   document.body.appendChild(tag);
  });
  (async()=>{
@@ -174,10 +199,10 @@ function unlock(role,verifiedStudentId=null){
    try{await Promise.race([loadScript("./academic-bookmark.js?v=1"),new Promise((_,reject)=>setTimeout(()=>reject(Error("optional_bookmark_timeout")),2000))]);window.HB_ACADEMIC_BOOKMARK=await window.HB_CREATE_NAV_MARKER?.(verifiedStudentId,credential?.token)||null}catch{window.HB_ACADEMIC_BOOKMARK=null}
    finally{delete window.HB_CREATE_NAV_MARKER}
   }
-  await loadScript("./app.js?v=93");
+  await loadScript("./app.js?v=94");
   if(!document.querySelector("#app .page"))throw Error("classroom_not_ready");
-  gate.hidden=true;site.hidden=false;
- })().catch(()=>{loaded=false;window.OB_ACCESS=null;view="login";error="server_error";present()});
+  if(revokedInTab)return;gate.hidden=true;site.hidden=false;
+ })().catch(()=>{if(revokedInTab)return;loaded=false;window.OB_ACCESS=null;view="login";error="server_error";present()});
 }
 function showLoading(approved){
  gate.hidden=false;site.hidden=true;
@@ -187,10 +212,12 @@ function showLoading(approved){
  gate.innerHTML='<section class="entrance-card hb-entry-loading"><div class="hb-entry-loading-brand"><span class="ob-brand-marks"><img class="ob-atu-mark" src="./assets/brand/atu-university-seal.svg" width="44" height="44" alt="'+(english?'Allameh Tabataba’i University seal':'نشان دانشگاه علامه طباطبایی')+'"><img class="ob-app-mark" src="./assets/brand/hb-ob-mark.svg" width="44" height="44" alt="'+(english?'Independent classroom mark':'نشان مستقل اپ کلاس')+'"></span><span>'+(english?'Organizational Behavior · MBA':'مدیریت رفتار سازمانی · MBA')+'</span></div><div role="status" aria-live="polite"><h2>'+title+'</h2><p>'+detail+'</p></div><div class="hb-entry-loading-track" aria-hidden="true"><i></i></div></section>';
 }
 async function check(){
+ if(revokedInTab)return;
  if(!credential?.token){view="login";present();return}
  try{
   loading=true;showLoading(false);
   const data=await request("accessState");
+  if(revokedInTab)return;
   if(data.role==="teacher"){unlock("teacher");return}
   if(data.role==="guest"){
    credential.role="guest";credential.name=data.guest?.name||credential.name;
@@ -206,6 +233,7 @@ async function check(){
   if(status==="approved"){unlock("student",data.role==="student"?data.student?.id:null);return}
   view=status==="rejected"?"rejected":"pending";error="";present();
  }catch(e){
+  if(revokedInTab)return;
   if(e.message==="session_expired"||e.message==="student_disabled"||e.message==="teacher_auth_required"){
     forgetCred();view="login";
   }
@@ -213,7 +241,7 @@ async function check(){
  }finally{loading=false}
 }
 gate.addEventListener("click",e=>{
- const b=e.target.closest("[data-entrance]");if(!b||loading)return;
+ const b=e.target.closest("[data-entrance]");if(!b||loading||revokedInTab)return;
  const act=b.dataset.entrance;
  if(act==="student"||act==="teacher"||act==="guest"){selected=act;view="login";error="";present()}
  else if(act==="returning"){selected="student";view="returning";error="";present()}
@@ -227,7 +255,7 @@ gate.addEventListener("click",e=>{
  }
 });
 gate.addEventListener("submit",e=>{
- const form=e.target.closest("form");if(!form||loading)return;
+ const form=e.target.closest("form");if(!form||loading||revokedInTab)return;
  e.preventDefault();loading=true;error="";const btn=form.querySelector('[type="submit"]');if(btn)btn.disabled=true;
  const d=new FormData(form);
  (async()=>{
