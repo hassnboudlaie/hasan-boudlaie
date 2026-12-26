@@ -88,10 +88,11 @@ function drawStudent(lesson){
 }
 async function refreshStudent(lesson,force=false){
   if(window.OB_ACCESS?.role==="guest"){drawStudent(Number(lesson));return;}
+ if(window.OB_ACCESS?.role!=="student"||!window.OB_ACCESS?.approved)return;
  if(!window.OB_CASE_CHOICES?.[Number(lesson)])return;
  if(!force&&my.has(lesson)){drawStudent(lesson);return}
  try{const response=await request("caseMy",{session:caseSession(lesson),case_no:caseNo(lesson)});my.set(Number(lesson),response);drawStudent(Number(lesson))}
- catch(e){const elem=document.querySelector("#caseSubmitStatus");if(elem&&Number(elem.dataset.session)===Number(lesson))elem.textContent=explain(e)}
+ catch(e){const elem=document.querySelector("#caseSubmitStatus");if(elem&&Number(elem.dataset.session)===Number(lesson))elem.innerHTML='<p role="alert">'+esc(explain(e))+'</p><button type="button" class="btn secondary" data-case-retry>تلاش مجدد برای دریافت وضعیت</button>'}
 }
 async function submitCase(lesson,work){
   if(window.OB_ACCESS?.role!=="student")return false;
@@ -197,5 +198,6 @@ document.addEventListener("click",async e=>{
   }catch(err){alert(explain(err))}
  }
 });
+if(typeof document!=="undefined")document.addEventListener("click",event=>{const btn=event.target.closest?.("[data-case-retry]");if(!btn||window.OB_ACCESS?.role!=="student"||!window.OB_ACCESS?.approved)return;const node=btn.closest("#caseSubmitStatus"),lesson=Number(node?.dataset.session);if(!Number.isInteger(lesson))return;btn.disabled=true;refreshStudent(lesson,true);});
 window.OB_CASE={refreshStudent,submitCase,teacherHTML,refreshTeacher,submittedReport,syncSubmitButton,setTeacherSession:n=>{teacherSession=[1,2,3,4,5].includes(Number(n))?Number(n):0},studentStatusMarkup:statusHTML};
 })();
