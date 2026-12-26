@@ -26,12 +26,15 @@ const originalDraft=(label,value)=>value?'<details class="gr-prior"><summary>'+e
 const caseMethod=[["تعریف مسئله","Problem Definition","مشخص کنید فاصله میان وضع موجود و مطلوب چیست.","در یک انبار، درصد سفارش‌های دیررس از ۵٪ به ۱۵٪ رسیده است؛ مسئله افت تحویل به‌موقع است، نه الزاماً کم‌کاری کارکنان."],["شواهد و فرضیه‌ها","Evidence & Assumptions","واقعیت قابل سنجش را از فرضیه جدا کنید.","داده: درصد تأخیر و زمان پردازش؛ فرضیه: افزایش حجم سفارش یا اختلال در تخصیص کار."],["تحلیل با مفاهیم علمی","OB Analysis","مفاهیم مناسب را در سطح فرد، گروه یا سازمان به کار ببرید.","مهارت کارکنان، هماهنگی شیفت‌ها و فرایند تخصیص سفارش را بررسی کنید."],["تبیین و پیش‌بینی","Explanation & Prediction","توضیح‌های رقیب و پیامدهای احتمالی را ارزیابی کنید.","آیا تأخیر از ظرفیت ناکافی است یا تحویل نامنظم بین شیفت‌ها؟ اگر ادامه یابد، احتمال شکایت مشتری بیشتر می‌شود."],["اقدام اصلاحی","Managerial Intervention","یک اقدام متناسب با شواهد و علت محتمل پیشنهاد دهید.","اگر داده‌ها گلوگاه تحویل بین شیفت‌ها را تأیید کنند، یک فرایند تحویل استاندارد را آزمایشی اجرا کنید."],["سنجش و پیگیری","Measurement & Follow-through","شاخص، زمان و معیار موفقیت تعیین کنید.","در چهار هفته، درصد تأخیر و زمان پردازش را نسبت به خط مبنا بررسی کنید؛ هدف آزمایشی کاهش تأخیر به ۸٪ است."]];
 const caseMethodHTML=()=>'<section class="card stack case-method-guide" aria-label="راهنمای شش مرحله تحلیل کیس"><h4>شش مرحله تحلیل کیس با مثال</h4><p>مثال آموزشی مستقل: تأخیر تحویل سفارش در یک انبار (فرضی). همین روش را برای کیس اختصاصی جلسه به کار ببرید.</p><ol class="case-method-steps">'+caseMethod.map(v=>'<li><strong>'+escapeHtml(v[0])+' · '+escapeHtml(v[1])+'</strong><p>'+escapeHtml(v[2])+'</p><p><strong>مثال: </strong>'+escapeHtml(v[3])+'</p></li>').join("")+'</ol></section>';
 function discussionLink(){return window.OB_ACCESS?.role!=="guest"&&!window.OB_PREVIEW_STUDENT?'<p style="margin-top:12px"><a class="btn secondary" href="./community.html">ورود به باشگاه اندیشه</a></p>':"";}
-const stepsOf=(x,mode,work)=>{
+const stepsOf=(x,mode,work,published=false)=>{
  if(!x)return [];
- if(mode==="concepts")return cleanArray(x.concepts).map((c,i)=>({
-  kicker:"مفهوم "+(i+1),title:c.title,sub:c.en||"",
-  body:part("تعریف",c.definition,"gr-definition")+part("توضیح علمی",c.explanation)+part("مثال مدیریتی",c.example,"gr-example")+part("نکته کلیدی",c.takeaway,"gr-takeaway")
- }));
+ if(mode==="concepts")return cleanArray(x.concepts).map((c,i)=>{
+  const clarified=field=>window.HB_APPROVED_SCIENCE?.clarification({sessionId:Number(x.id),published,approved:window.OB_ACCESS?.approved===true,role:window.OB_ACCESS?.role,tab:"theory",concept:c.en,field,original:c[field]})||"";
+  return {
+   kicker:"مفهوم "+(i+1),title:c.title,sub:c.en||"",
+   body:(clarified("definition")||part("تعریف",c.definition,"gr-definition"))+(clarified("explanation")||part("توضیح علمی",c.explanation))+part("مثال مدیریتی",c.example,"gr-example")+part("نکته کلیدی",c.takeaway,"gr-takeaway")
+  };
+ });
  if(mode==="examples")return cleanArray(x.examples).map((e,i)=>({
   kicker:"مثال "+(i+1),title:e.title,sub:e.tag||"",
   body:part("موقعیت",e.situation)+part("واقعیت مشاهده‌شده",e.observation,"gr-definition")+part("تحلیل با مفهوم درس",e.analysis)+part("اقدام پیشنهادی",e.action,"gr-example")+part("پرسش برای بحث",e.question,"gr-takeaway")+discussionLink(x.id,i)
@@ -83,8 +86,8 @@ const stepsOf=(x,mode,work)=>{
  }
  return [];
 };
-function render({enrichment,mode,work,index=0,lessonId=1}){
- const steps=stepsOf(enrichment,mode,work);
+function render({enrichment,mode,work,index=0,lessonId=1,published=false}){
+ const steps=stepsOf(enrichment,mode,work,published);
  if(!steps.length)return '<div class="gr-empty">محتوای این بخش هنوز ثبت نشده است.</div>';
  const n=Math.max(0,Math.min(steps.length-1,Number(index)||0)),stage=steps[n];
  const progress=Math.round((n+1)/steps.length*100);

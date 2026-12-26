@@ -128,6 +128,19 @@ const thirdContent=read('ob-mba-classroom/session-03-content.js');
 new Function('window',thirdContent)(publicCourse);
 const thirdCourse=publicCourse.OB_COURSE_CONTENT.sessions.find(x=>x.id===3);
 const thirdEnrichment=publicCourse.OB_LESSON_ENRICHMENT.sessions.find(x=>x.id===3);
+new Function('window',read('ob-mba-classroom/academic-science-approved.js'))(publicCourse);
+const science=publicCourse.HB_APPROVED_SCIENCE;
+assert.ok(gateJs.includes('./academic-science-approved.js?v=1')&&sw.includes('./academic-science-approved.js?v=1'),'Approved science module loaded and cached');
+assert.ok(html.includes('./academic-science-approved.css?v=1')&&sw.includes('./academic-science-approved.css?v=1'),'Approved science styling cached');
+for(let id=1;id<=5;id++){
+ const ctx={sessionId:id,published:true,approved:true,role:'guest',tab:'examples'};
+ const view=science.examples(ctx);
+ assert.equal((view.match(/data-hb-science-example=/g)||[]).length,2,'Exactly two documented supplemental examples per published lesson');
+ assert.ok(view.includes('hb-science-limit')&&view.includes('https://'),'Evidence limits and direct sources included');
+ for(const override of [{published:false},{approved:false},{role:'unknown'},{tab:'case'}])assert.equal(science.examples({...ctx,...override}),'');
+}
+assert.equal(science.examples({sessionId:6,published:true,approved:true,role:'student',tab:'examples'}),'');
+
 assert.ok(thirdCourse?.published&&thirdCourse.presentation.length===13&&!thirdCourse.quizzes&&!thirdCourse.quizAnswer,'Session 3 slides remain intact; protected assessment has no client-side answer bank');
 assert.ok(thirdEnrichment?.caseFramework.steps.length===6&&thirdEnrichment.caseFramework.steps.reduce((n,x)=>n+x.points,0)===20,'Session 3 six-step case rubric totals 20 points');
 const session3Asset=gateJs.match(/session-03-content[.]js[?]v=[0-9]+/)?.[0];

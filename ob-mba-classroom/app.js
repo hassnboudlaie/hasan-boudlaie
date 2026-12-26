@@ -202,7 +202,7 @@ const guidedPanel=(s,x,mode)=>{
  const w=studentWork(s);
  w.guidedSteps=w.guidedSteps||{};
  const index=Number.isInteger(ui.bookmarkStep)?ui.bookmarkStep:Number.isInteger(w.guidedSteps[mode])?w.guidedSteps[mode]:0;
- return window.OB_GUIDED?.render({enrichment:x,mode,work:w,index,lessonId:s.id})||"";
+ return window.OB_GUIDED?.render({enrichment:x,mode,work:w,index,lessonId:s.id,published:s.published===true})||"";
 };
 const RESOURCE_TYPES=[["video","ویدئو"],["film","فیلم و انیمیشن"],["archive","فایل فشرده ZIP"],["book","کتاب"],["article","مقاله"],["link","لینک مفید"],["podcast","پادکست"],["document","فایل PDF / جزوه"],["presentation","اسلاید PowerPoint"],["other","سایر"]];
 const resourcesOf=s=>Array.isArray(s.resources)?s.resources:[];
@@ -385,7 +385,7 @@ else if(ui.tab==="examples"){
  <p>در ۱۳ پوستر ببینید سارا چگونه استعدادش را در آموزش کارکنان به کار می‌گیرد. در پوستر آخر، تجربهٔ خودتان را مرور کنید.</p>
  <a class="btn secondary" href="../organizational-behavior/talent/sara/" target="_blank" rel="noopener">مشاهدهٔ آلبوم سارا ↗</a>
  </article>` : "";
- c=story+(x?guidedPanel(s,x,"examples"):lessonSection("مثال‌ها",s.model));
+ c=story+(x?guidedPanel(s,x,"examples"):lessonSection("مثال‌ها",s.model));c+=window.HB_APPROVED_SCIENCE?.examples({sessionId:Number(s.id),published:s.published===true,approved:window.OB_ACCESS?.approved===true,role:window.OB_ACCESS?.role,tab:"examples"})||"";
 }
 else if(ui.tab==="case")c=caseWorkspace(s,x);
 else if(ui.tab==="finalQuiz")c=isTeacherStudentPreview()?'<section class="card stack"><h3 data-preview-quiz-title>'+chromeLabel("پیش‌نمایش آزمون","Quiz preview")+'</h3><p data-preview-quiz-note>'+chromeLabel("آزمون رسمی در نمای آزمایشی دانشجو اجرا نمی‌شود. بانک سؤال و زمان‌بندی را در نمای مدرس ببینید.","Official quizzes do not run in student preview. View the question bank and schedule in instructor view.")+'</p>'+button(chromeLabel("مشاهده آزمون در نمای مدرس","Open instructor quiz view"),"previewQuizAdmin","btn secondary")+'</section>':window.OB_QUIZ?.studentHTML(s.id)||'<p role="alert">بخش آزمون بارگذاری نشد. پیش از شروع آزمون، صفحه را دوباره باز کنید.</p>';

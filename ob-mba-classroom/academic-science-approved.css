@@ -1,0 +1,30 @@
+/* Scoped HB Academic approved read-only source material. No global styling. */
+.hb-approved-science{color:var(--hb-ink,#133940);min-width:0;overflow-wrap:anywhere;line-height:1.75;text-align:start}
+.hb-approved-science :is(h3,h4,h5,p,ul){margin:0}
+.hb-approved-science [lang=fa]{direction:rtl;text-align:start}
+.hb-approved-science [data-hb-science-ui]{text-align:start}
+.hb-approved-science [data-hb-science-ui][lang=en]{direction:ltr}
+.hb-science-examples{display:grid;gap:16px;margin-block:24px;padding:0}
+.hb-science-examples>header{display:grid;gap:8px;padding-block:0 8px}
+.hb-science-heading{font-size:clamp(20px,3vw,28px);font-weight:900;line-height:1.35}
+.hb-science-kicker{font-size:16px;color:#096456;font-weight:800;line-height:1.5}
+.hb-science-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hb-science-card,.hb-science-note{background:var(--panel,#fffdf8);border:1px solid var(--hb-line,#d8d8ca);border-radius:16px;padding:16px;display:grid;gap:16px;min-width:0;text-align:start}
+.hb-science-card>h4{font-size:20px;font-weight:900;line-height:1.55}
+.hb-science-card>p,.hb-science-note>p,.hb-science-relationship p,.hb-science-limit p{font-size:16px;line-height:1.8}
+.hb-science-card .hb-science-meta,.hb-science-card .hb-science-access{font-size:14px;color:var(--muted,#52636a)}
+.hb-science-relationship,.hb-science-limit,.hb-science-sources{display:grid;gap:8px;min-width:0}
+.hb-science-relationship>h5,.hb-science-limit>h5,.hb-science-sources>h5{font-size:16px;font-weight:800;line-height:1.5}
+.hb-science-limit{padding-block:8px;padding-inline:16px;background:var(--soft,#e6eeea);border-radius:8px}
+.hb-science-sources ul{display:grid;gap:8px;list-style:none;padding:0}
+.hb-science-sources a{font-size:16px;text-decoration:underline;text-underline-offset:3px;display:block;padding:8px 0;min-height:44px;color:#096456;overflow-wrap:anywhere;word-break:normal;line-height:1.55}
+.hb-science-sources a:focus-visible{outline:3px solid #b65b18;outline-offset:3px}
+.hb-science-note{border-inline-start:4px solid #096456;margin-block:8px;border-radius:8px;gap:8px}
+.hb-science-note-title{font-size:20px;font-weight:900;line-height:1.4;color:#096456}
+html[data-theme=dark] .hb-approved-science{color:#eff5f1}
+html[data-theme=dark] .hb-science-card,html[data-theme=dark] .hb-science-note{background:var(--panel,#183238);border-color:#456563}
+html[data-theme=dark] .hb-science-kicker,html[data-theme=dark] .hb-science-note-title,html[data-theme=dark] .hb-science-sources a{color:#95e0d1}
+html[data-theme=dark] .hb-science-limit{background:#294943}
+html[data-theme=dark] .hb-science-meta,html[data-theme=dark] .hb-science-access{color:#c6d9d3}
+@media(max-width:900px){.hb-science-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:430px){.hb-science-card,.hb-science-note{padding:16px;gap:8px}.hb-science-limit{padding-inline:8px}}

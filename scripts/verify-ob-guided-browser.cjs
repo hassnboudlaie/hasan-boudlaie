@@ -109,6 +109,10 @@ async function run(){
   await selectLessonSection(page,"examples");
   await page.locator('.gr-shell[data-guided-mode="examples"]').waitFor();
   assert.equal(await page.locator(".gr-stage-tab").count(),3,"Three separate examples");
+  assert.equal(await page.locator(".hb-science-card").count(),2,"Two approved documented real examples supplement the original examples");
+  assert.equal(await page.locator(".hb-science-card .hb-science-limit").count(),2,"Both examples display evidence limits");
+  assert.ok(await page.locator(".hb-science-card .hb-science-sources a[href^='https://']").count()>=2,"Both examples have direct sources");
+
   await noOverflow(page,config.name+" examples");
   await selectLessonSection(page,"case");
   await page.locator('.case-linear-workspace').waitFor();
