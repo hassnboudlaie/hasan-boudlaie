@@ -1,0 +1,74 @@
+/* Shared HB Academic identity for the authorized secondary workspaces.
+   No access, storage, assessment or route logic is implemented here. */
+@font-face{font-family:Vazirmatn;src:url('./assets/fonts/Vazirmatn.woff2') format('woff2');font-display:swap}
+:root{--academic-paper:#f6f1e7;--academic-surface:#fffdf8;--academic-ink:#133940;--academic-action:#096456;--academic-line:#d8d8ca;--academic-muted:#52636a;--academic-focus:#995400}
+body.hb-academic-shell{--bg:var(--academic-paper);--paper:var(--academic-surface);--ink:var(--academic-ink);--muted:var(--academic-muted);--brand:var(--academic-action);--line:var(--academic-line);--light:#e6eeea;--shadow:none;background:var(--academic-paper);color:var(--academic-ink);font:16px/1.85 Vazirmatn,Tahoma,Arial,sans-serif}
+.hb-academic-shell .hb-shell-marks{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;flex-shrink:0}
+.hb-academic-shell .hb-shell-marks img{display:block;width:40px;height:40px;object-fit:contain;background:white;padding:3px;border-radius:8px}
+.hb-academic-shell .hb-shell-marks img:last-child{padding:0;background:#133940;border:1px solid #fff9}
+.hb-academic-shell .attendance-header{background:var(--academic-ink);gap:16px;padding:16px 24px;min-height:88px}
+.hb-academic-shell .attendance-header .hb-shell-marks{margin-inline-start:auto}
+.hb-academic-shell .attendance-header h1{font-size:clamp(24px,3vw,40px);font-weight:900;line-height:1.45}
+.hb-academic-shell .attendance-header small{color:white;font-size:13px;font-weight:700}
+.hb-academic-shell .back-link{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:8px}
+.hb-academic-shell .attendance-main{width:min(100%,1080px);padding:16px;margin:auto}
+.hb-academic-shell :is(.card,.status-card,.install-hero,.instructions,.portfolio-details){box-shadow:none!important;border-radius:16px!important;border-color:var(--academic-line)!important}
+.hb-academic-shell :is(.card,.status-card,.instructions,.portfolio-details){background:var(--academic-surface);color:var(--academic-ink)}
+.hb-academic-shell :is(.card,.status-card){padding:16px;gap:16px;margin-block:8px}
+.hb-academic-shell :is(h1,h2,h3){font-weight:900;line-height:1.55;overflow-wrap:anywhere}
+.hb-academic-shell h1{font-size:clamp(28px,4vw,48px)}
+.hb-academic-shell h2{font-size:clamp(20px,3vw,28px)}
+.hb-academic-shell h3{font-size:20px}
+.hb-academic-shell :is(input:not([type=checkbox],[type=radio],[type=range]),select,textarea){font-size:16px;min-height:44px;max-width:100%;border-radius:8px}
+.hb-academic-shell :is(button,.main-btn,.link-btn,.gold-btn,.primary,.secondary,.back,.open-app){min-height:44px;max-width:100%;border-radius:8px;box-shadow:none!important}
+.hb-academic-shell :is(.main-btn,.primary){background:var(--academic-action);border-color:var(--academic-action);color:white;font-size:16px;font-weight:850}
+.hb-academic-shell :is(.muted,.subtitle,.portfolio-meta,#portfolioStatus){color:var(--academic-muted)}
+.hb-academic-shell .topbar{gap:16px;padding:16px;background:var(--academic-surface);border-radius:16px;box-shadow:none;border:1px solid var(--academic-line);margin-block:0 16px}
+.hb-academic-shell .topbar .brand{gap:8px;align-items:center;min-width:0}
+.hb-academic-shell .topbar .brand strong{font-size:20px;line-height:1.45;color:var(--academic-ink)}
+.hb-academic-shell .topbar .brand small{font-size:13px;color:var(--academic-muted)}
+.hb-academic-shell .topbar :is(.back,.top-tag){min-height:44px;display:inline-flex;align-items:center;font-size:14px;color:var(--academic-ink)}
+.hb-academic-shell #portfolio{padding-block:8px 40px}
+.hb-academic-shell .portfolio-picker{gap:16px}
+.hb-academic-shell .portfolio-menu{gap:8px}
+.hb-academic-shell .portfolio-record,.hb-academic-shell .portfolio-session{padding:16px 0}
+.hb-academic-shell .install-shell{gap:16px;padding:16px;max-width:820px}
+.hb-academic-shell .install-hero{background:var(--academic-ink);color:white;padding:24px;gap:16px}
+.hb-academic-shell .install-hero .hero-top{gap:16px;align-items:center}
+.hb-academic-shell .install-hero .hero-top .hb-shell-marks img{width:48px;height:48px;border-width:1px}
+.hb-academic-shell .install-hero .kicker{color:#fff;font-size:14px}
+.hb-academic-shell .install-hero h1{font-size:clamp(20px,3vw,28px)}
+.hb-academic-shell .install-hero h2{font-size:32px;margin:0}
+.hb-academic-shell .install-hero .primary{background:white;color:var(--academic-ink);border-color:white}
+.hb-academic-shell .open-app{font-size:16px}
+.hb-academic-shell .status{font-size:15px;line-height:1.7}
+.hb-academic-shell :focus-visible{outline:3px solid var(--academic-focus)!important;outline-offset:3px!important;box-shadow:0 0 0 3px white!important}
+.hb-academic-shell .table-scroll{max-width:100%;overflow:auto}
+@media(max-width:600px){
+ body.hb-academic-shell{font-size:16px;line-height:1.85}
+ .hb-academic-shell .shell{padding:8px 12px 24px}
+ .hb-academic-shell .attendance-header{min-height:72px;padding:8px 12px;gap:8px}
+ .hb-academic-shell .attendance-header h1{font-size:24px}
+ .hb-academic-shell .attendance-header small{font-size:11px}
+ .hb-academic-shell .hb-shell-marks{gap:4px}
+ .hb-academic-shell .hb-shell-marks img{width:32px;height:32px}
+ .hb-academic-shell .topbar{padding:8px;gap:8px;flex-wrap:wrap}
+ .hb-academic-shell .topbar .brand{flex:1 1 200px;min-width:0}
+ .hb-academic-shell .topbar .brand strong{font-size:18px}
+ .hb-academic-shell .topbar :is(.back,.top-tag){font-size:13px}
+ .hb-academic-shell .card,.hb-academic-shell .status-card{padding:16px;gap:8px}
+ .hb-academic-shell .attendance-main{padding:8px 12px 24px}
+ .hb-academic-shell .install-hero{padding:16px;gap:8px}
+ .hb-academic-shell .install-hero .hero-top{gap:8px}
+ .hb-academic-shell .install-hero .hero-top .hb-shell-marks img{width:36px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){.hb-academic-shell *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(max-width:600px){
+ .hb-academic-shell .topbar .top-tag{display:none!important}
+ .hb-academic-shell .topbar .brand{flex:1 1 0;min-width:0}
+ .hb-academic-shell .portfolio-shell .topbar{display:grid;grid-template-columns:1fr 1fr}
+ .hb-academic-shell .portfolio-shell .topbar .brand{grid-column:1/-1;grid-row:1}
+ .hb-academic-shell .portfolio-shell .topbar .back{grid-row:2}
+}
+/* Attendance legacy headline color must not inherit the ink on the dark mast. */
+.hb-academic-shell .attendance-header h1{color:#fff!important}

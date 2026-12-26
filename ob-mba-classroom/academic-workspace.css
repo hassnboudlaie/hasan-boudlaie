@@ -598,3 +598,21 @@ html #site:not([hidden]) #contextNav:not([hidden]){position:relative!important;t
 #site .hb-guest-session-row{display:flex;align-items:center;text-align:start;gap:8px;min-height:64px;border:0;border-bottom:1px solid var(--hb-line);background:transparent;color:var(--text);padding:8px 0;font:inherit;font-weight:700;font-size:16px;line-height:1.55;border-radius:4px}
 #site .hb-guest-session-row .hb-guest-session-num{width:32px;min-width:32px;height:32px;display:grid;place-items:center;background:var(--soft);border-radius:8px;font-size:14px;color:var(--text)}
 #site .hb-guest-session-row:hover{background:var(--soft)}
+
+/* V2.6: commercial density and genuine, non-graded learning milestones. */
+#site .ob-workspace>.hb-acad-dashboard{margin:0!important}
+#site .hb-acad-dashboard .hb-acad-next .btn.gold{min-height:52px;padding:8px 16px;font-size:18px;line-height:1.55}
+#site .ob-home-session-directory .btn.secondary{min-height:48px;font-size:16px;padding:8px 16px}
+#site .ob-home-session-directory .hb-guest-session-row{min-height:56px;padding:8px 0;gap:8px}
+#site .hb-acad-dashboard :is(.hb-acad-mission,.hb-acad-path,.hb-acad-definitions){min-width:0;grid-column:1/-1;padding:8px 0;margin:0}
+#site .hb-acad-dashboard :is(.hb-acad-mission,.hb-acad-path,.hb-acad-definitions) summary{cursor:pointer;min-height:44px;font-size:16px;font-weight:800;display:list-item;line-height:1.55;padding-block:8px}
+#site .hb-acad-mission progress{width:100%;height:12px;accent-color:var(--hb-action)}
+#site .hb-acad-path-list{display:grid;gap:8px}
+#site .hb-acad-path-list>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px;border-block-end:1px solid var(--hb-line)}
+#site .hb-acad-path-list strong{grid-column:1/-1;font-size:16px}
+#site .hb-acad-path-list span{font-size:14px}
+#site .hb-acad-path-list .btn{grid-column:1/-1;width:fit-content;margin:0;font-size:14px}
+#site .hb-acad-definitions ul{padding-inline-start:24px;line-height:1.8}
+#site .hb-acad-definitions li{margin-block:8px;font-size:15px}
+@media(min-width:1000px){#site .hb-acad-path-list>div{grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,.6fr)) auto;align-items:center}#site .hb-acad-path-list strong,#site .hb-acad-path-list .btn{grid-column:auto}}
+@media(max-width:760px){#site .hb-acad-dashboard .hb-acad-next .btn.gold{font-size:16px;min-height:48px}#site .ob-home-session-directory .btn.secondary{font-size:15px}#site .ob-workspace-head{padding-block:4px!important}}

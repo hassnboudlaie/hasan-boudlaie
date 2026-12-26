@@ -31,8 +31,9 @@
   let generation = 0;
 
   async function call(action, studentId, endpoint = api) {
-    let token;
-    try { token = JSON.parse(localStorage.getItem(key) || "null")?.token; } catch {}
+    let token,identity;
+    try { identity = JSON.parse(localStorage.getItem(key) || "null"); token=identity?.token; } catch {}
+    if(identity?.role==="guest")throw Error("forbidden");
     if (!token) throw Error("session_expired");
     const response = await fetch(endpoint, {
       method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
@@ -216,6 +217,8 @@
     content.innerHTML = "";
     try {
       const data = await call("open");
+      let localRole;try{localRole=JSON.parse(localStorage.getItem(key)||"null")?.role}catch{}
+      if(data.students&&localRole!=="teacher")throw Error("forbidden");
       if (!data.students) { render(data); return; }
       const { students } = data;
       teacher = true;

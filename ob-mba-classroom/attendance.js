@@ -44,7 +44,7 @@ const btn=(text,act,cls="minor-btn",extra="")=>'<button type="button" class="'+c
 const links=()=>'<a class="link-btn" href="./">مشاهده جلسات و درسنامه‌ها ←</a>';
 const indicator=(v,source)=>v==="approved"?(source==="teacher_manual"?'<span class="pill ok">حاضر · تأیید دستی مدرس</span>':'<span class="pill ok">حاضر</span>'):v==="pending"?'<span class="pill warn">در انتظار تأیید مدرس</span>':v==="absent"?'<span class="pill bad">غایب</span>':v==="rejected"?'<span class="pill bad">ردشده</span>':'<span class="pill">حضور ثبت نشده</span>';
 async function refresh(){
- if(!credential?.token){remote=null;return}
+ if(!credential?.token||credential.role==="guest"){remote=null;return}
  remote=await api(credential.role==="teacher"?"teacherState":"studentState");
  if(credential.role==="student"&&remote.student?.name)credential.name=remote.student.name;
 }
@@ -53,6 +53,7 @@ async function run(fn){
  try{await fn()}catch(e){error=explain(e)}finally{busy=false;root.classList.remove("loading");render()}
 }
 function loginPage(){
+ if(credential?.role==="guest")return '<section class="card"><h2>حضور رسمی دانشجویان</h2><p>مجوز بازدید مهمان برای مشاهده محتوای منتشرشده معتبر است؛ ثبت حضور و پرونده رسمی مخصوص دانشجویان تأییدشده و مدرس است.</p><a class="main-btn" href="./">بازگشت به فضای بازدید</a></section>';
  return '<section class="card"><h2>ورود به کلاس</h2><p>دانشجو با کد دانشجویی درخواست عضویت می‌دهد. پس از تأیید مدرس، محیط کلاس باز می‌شود.</p><a class="main-btn" href="./">ورود با کد دانشجویی یا کد ملی مدرس</a>'+errorHtml()+'</section>';
 }
 function studentPage(){
@@ -73,8 +74,9 @@ function teacherPage(){
  const guests=remote?.guests||[];
  const guestPending=guests.filter(x=>x.approval_status==="pending"&&!x.revoked_at);
  const guestApproved=guests.filter(x=>x.approval_status==="approved"&&!x.revoked_at);
+ const clock=Date.parse(remote?.server_time)||Date.now(),guestValid=guestApproved.filter(x=>Date.parse(x.expires_at)>clock);
  const guestRequests=guestPending.length?guestPending.map(x=>'<div class="list-entry"><div><strong>'+esc(x.full_name)+'</strong><small>درخواست بازدید · '+dateText(x.requested_at)+'</small></div><div class="roster-actions">'+btn("تأیید","reviewGuest","minor-btn",'data-guest="'+esc(x.id)+'" data-status="approved"')+btn("رد","reviewGuest","minor-btn danger-btn",'data-guest="'+esc(x.id)+'" data-status="rejected"')+'</div></div>').join(""):'<p class="empty">درخواست مهمان جدیدی وجود ندارد.</p>';
- const guestSection='<section class="card"><div class="row"><h2>درخواست‌های ورود مهمان</h2><span class="pill warn">'+persian(guestPending.length)+' در انتظار</span></div><p class="small">هر مهمان تنها نام و نام خانوادگی خود را ثبت می‌کند. پس از تأیید شما، امکان بازدید از محیط آموزشی برای او فعال می‌شود. مهمان در فهرست حضور رسمی یا نمرات دانشجویان قرار نمی‌گیرد.</p><div class="list">'+guestRequests+'</div><div class="row"><h3>مهمان‌های تأییدشده</h3><span class="pill ok">'+persian(guestApproved.length)+' نفر</span></div><div class="list">'+(guestApproved.length?guestApproved.map(x=>'<div class="list-entry"><div><strong>'+esc(x.full_name)+'</strong><small>دسترسی تا '+dateText(x.expires_at)+'</small></div>'+btn("لغو دسترسی","revokeGuest","minor-btn danger-btn",'data-guest="'+esc(x.id)+'"')+'</div>').join(""):'<p class="empty">مهمان تأییدشده‌ای وجود ندارد.</p>')+'</div></section>';
+ const guestSection='<section class="card"><div class="row"><h2>درخواست‌های ورود مهمان</h2><span class="pill warn">'+persian(guestPending.length)+' در انتظار</span></div><p class="small">هر مهمان تنها نام و نام خانوادگی خود را ثبت می‌کند. پس از تأیید شما، امکان بازدید از محیط آموزشی برای او فعال می‌شود. مهمان در فهرست حضور رسمی یا نمرات دانشجویان قرار نمی‌گیرد.</p><div class="list">'+guestRequests+'</div><div class="row"><h3>مجوزهای مهمان</h3><span class="pill ok">'+persian(guestValid.length)+' معتبر</span></div><div class="list">'+(guestApproved.length?guestApproved.map(x=>'<div class="list-entry"><div><strong>'+esc(x.full_name)+'</strong><small>'+(Date.parse(x.expires_at)>clock?"مجوز معتبر تا ":"منقضی‌شده در ")+dateText(x.expires_at)+'</small></div>'+btn("لغو دسترسی","revokeGuest","minor-btn danger-btn",'data-guest="'+esc(x.id)+'"')+'</div>').join(""):'<p class="empty">مهمان تأییدشده‌ای وجود ندارد.</p>')+'</div></section>';
  const approvedMembers=students.filter(x=>x.approval_status==="approved"&&!x.disabled_at).length;
  const requestCards=requested.length?requested.map(x=>'<div class="list-entry"><div><strong>'+esc(x.full_name)+'</strong><small>کد دانشجویی: '+esc(x.student_number||"—")+'</small></div><div class="roster-actions">'+btn("تأیید","reviewStudent","minor-btn",'data-student="'+esc(x.id)+'" data-status="approved"')+btn("رد","reviewStudent","minor-btn danger-btn",'data-student="'+esc(x.id)+'" data-status="rejected"')+'</div></div>').join(""):'<p class="empty">درخواست جدیدی وجود ندارد.</p>';
 
@@ -107,7 +109,7 @@ function teacherPage(){
 let currentCode=null;
 function render(){root.innerHTML=credential?.role==="teacher"&&remote?teacherPage():credential?.role==="student"&&remote?studentPage():loginPage()}
 async function start(){
- if(!credential){render();return}
+ if(!credential||credential.role==="guest"){render();return}
  try{await refresh()}catch(e){error=explain(e);if(String(e?.message).includes("expired")){clearIdentity();error="برای ورود دوباره، از مدرس کد دعوت جدید بگیرید."}}
  render();
 }

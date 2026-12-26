@@ -35,3 +35,8 @@ html[data-theme="dark"] {
 }
 html[data-theme="dark"] #portfolio .btn.primary { background: #176579; color: #fff; }
 #portfolio details.card > summary { cursor: pointer; }
+/* Retain the student's saved dark theme in the unified portfolio shell. */
+html[data-theme="dark"] body.hb-academic-shell{--academic-paper:#122025;--academic-surface:#1c2e35;--academic-ink:#eff7f8;--academic-muted:#bed0d5;--academic-line:#43606a;--academic-action:#93dcea;--academic-focus:#ffd07b;--light:#243e46;color-scheme:dark;background:var(--academic-paper);color:var(--academic-ink)}
+html[data-theme="dark"] .hb-academic-shell #portfolio .btn.primary{background:#096456;color:white}
+html[data-theme="dark"] .hb-academic-shell #portfolio .btn:not(.primary){background:#243e46;color:#eff7f8;border-color:#75949f}
+html[data-theme="dark"] .hb-academic-shell #portfolio :is(select,input,textarea){background:#243e46;color:#eff7f8;border-color:#75949f;color-scheme:dark}
