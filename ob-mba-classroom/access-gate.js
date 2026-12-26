@@ -23,8 +23,8 @@ if(!recovery&&credential?.role==="guest")selected="guest";
 const fromStore=()=>{try{return JSON.parse(localStorage.getItem(STORE)||"null")}catch{return null}};
 function saveCred(c){credential=c;localStorage.setItem(STORE,JSON.stringify(c))}
 function forgetCred(){credential=null;localStorage.removeItem(STORE)}
-async function request(action,args={},token=credential?.token){
- const controller=new AbortController(),kill=setTimeout(()=>controller.abort(),16000);
+async function request(action,args={},token=credential?.token,timeout=16000){
+ const controller=new AbortController(),kill=setTimeout(()=>controller.abort(),timeout);
  try{
   const r=await fetch(API,{method:"POST",mode:"cors",cache:"no-store",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({action,...args,token}),signal:controller.signal});
@@ -125,7 +125,7 @@ function addTeacherRecovery(){
   }finally{submit.disabled=false}
  });
 }
-function unlock(role){
+function unlock(role,verifiedStudentId=null){
  if(loaded)return;
  // The direct community link can send an approved member through the normal login.
  // Only a fixed, validated in-app destination is allowed, never an arbitrary URL.
@@ -169,8 +169,12 @@ function unlock(role){
   await loadScript("./motivation-content.js?v=8");
   await loadScript("./session-terminology.js?v=2");
   await Promise.allSettled([loadScript("./lab-bank.js?v=1"),loadScript("./ob-lab.js?v=7")]);
-  await Promise.allSettled([loadScript("./academic-dashboard.js?v=5"),loadScript("./academic-learning-addon.js?v=1")]);
-  await loadScript("./app.js?v=90");
+  await Promise.allSettled([loadScript("./academic-dashboard.js?v=6"),loadScript("./academic-learning-addon.js?v=1")]);
+  if(role==="student"&&verifiedStudentId){
+   try{await Promise.race([loadScript("./academic-bookmark.js?v=1"),new Promise((_,reject)=>setTimeout(()=>reject(Error("optional_bookmark_timeout")),2000))]);window.HB_ACADEMIC_BOOKMARK=await window.HB_CREATE_NAV_MARKER?.(verifiedStudentId,credential?.token)||null}catch{window.HB_ACADEMIC_BOOKMARK=null}
+   finally{delete window.HB_CREATE_NAV_MARKER}
+  }
+  await loadScript("./app.js?v=91");
   if(!document.querySelector("#app .page"))throw Error("classroom_not_ready");
   gate.hidden=true;site.hidden=false;
  })().catch(()=>{loaded=false;window.OB_ACCESS=null;view="login";error="server_error";present()});
@@ -199,7 +203,7 @@ async function check(){
   credential.student_number=data.student?.student_number||credential.student_number;
   localStorage.setItem(STORE,JSON.stringify(credential));
   status=data.approval_status;
-  if(status==="approved"){unlock("student");return}
+  if(status==="approved"){unlock("student",data.role==="student"?data.student?.id:null);return}
   view=status==="rejected"?"rejected":"pending";error="";present();
  }catch(e){
   if(e.message==="session_expired"||e.message==="student_disabled"||e.message==="teacher_auth_required"){
@@ -236,7 +240,9 @@ gate.addEventListener("submit",e=>{
   }else if(form.id==="entranceReturning"){
    const studentNumber=digit(d.get("student_number"));
    const data=await requestDevice("studentDeviceLogin",{student_number:studentNumber,password:String(d.get("password")||"")});
-   saveCred({role:"student",token:data.token,name:data.name,student_number:data.student_number});unlock("student");
+   saveCred({role:"student",token:data.token,name:data.name,student_number:data.student_number});
+   showLoading(false);const proof=await request("accessState",{},data.token,3000).catch(()=>null);
+   unlock("student",proof?.role==="student"&&proof?.approval_status==="approved"?proof.student?.id:null);
   }else if(form.id==="entranceStudent"){
    const studentNumber=digit(d.get("student_number"));
    if(!/^\d{6,16}$/.test(studentNumber))throw Error("invalid_registration");
