@@ -348,6 +348,14 @@ fetch('days.json', { cache: 'no-cache' })
   });
 
 
+function sourceSupplements(parent, source) {
+  for (const support of Array.isArray(source?.secondary)?source.secondary:[]) {
+    if (!support||!/^https:\/\//.test(support.url)||!support.title) continue;
+    const block=document.createElement('div');block.className='source-supplement';
+    const a=document.createElement('a');a.textContent=[support.title,support.publisher,support.date].filter(Boolean).join(' · ');a.href=support.url;a.target='_blank';a.rel='noopener noreferrer';
+    const p=document.createElement('p');p.textContent=support.note||'';block.append(a,p);parent.append(block);
+  }
+}
 function executiveDebrief(parent, day, review = {}) {
   parent.querySelector('.hb-debrief')?.remove();
   const section=document.createElement('section');section.className='hb-debrief';section.setAttribute('aria-label','جمع‌بندی پرونده');
@@ -366,7 +374,7 @@ function executiveDebrief(parent, day, review = {}) {
   if(day.source){
     const ref=add('details','');add('summary','پشتوانهٔ علمی و حرفه‌ای',ref);
     if(/^https:\/\//.test(day.source.url)){const link=add('a',[day.source.title,day.source.publisher,day.source.date].filter(Boolean).join(' · '),ref);link.href=day.source.url;link.target='_blank';link.rel='noopener noreferrer';}
-    add('p',day.source.note,ref);
+    add('p',day.source.note,ref);sourceSupplements(ref,day.source);
   }
   const reflect=add('a','تأمل درباره همین تصمیم');reflect.href='think/?day='+day.id;
   const link=add('a','مشاهده مسیر رشد و سوابق');link.href='growth/';
@@ -421,7 +429,7 @@ function quickCase() {
   find('.cash-line small').textContent = data.unit;
   find('.quick-options h2').textContent = data.question;
   if (data.actor) find('.person').textContent = data.actor;
-  let context;
+  let context,stepSource;
   if (active.source) {
     context = document.createElement('details');
     const summary = document.createElement('summary');
@@ -431,7 +439,7 @@ function quickCase() {
     const objective=document.createElement('p');objective.className='learning-objective';objective.textContent='هدف تمرین: '+(active.objective||active.topic);
     context.append(summary, objective, text);
     story.after(context);
-    const source = document.createElement('details');
+    const source = document.createElement('details');stepSource=source;
     const title = document.createElement('summary');
     const link = document.createElement('a');
     const note = document.createElement('p');
@@ -441,7 +449,7 @@ function quickCase() {
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     note.textContent = active.source.note;
-    source.append(title, link, note);
+    source.append(title, link, note);sourceSupplements(source,active.source);
     more.append(source);
   }
   find('.delegation p').textContent = data.prompt;
@@ -555,6 +563,7 @@ function quickCase() {
     if (context) context.hidden = true;
     options.hidden = true;
     more.hidden = false;
+    if(stepSource)stepSource.hidden=Boolean(report);
     delegation.hidden = Boolean(report);
     team.hidden = !report;
     comparison.hidden = true;

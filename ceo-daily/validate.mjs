@@ -92,6 +92,11 @@ for (const [index, day] of days.entries()) {
     check(day.source && typeof day.source === 'object', name + ': missing learning source');
     for (const field of ['title','publisher','url','note']) requiredText(day.source,field,name+' source');
     check(/^https:\/\//.test(day.source.url),name+': source must use HTTPS');
+    if('secondary' in day.source){
+      check(Array.isArray(day.source.secondary)&&day.source.secondary.length>=1&&day.source.secondary.length<=3,name+': invalid supplementary sources');
+      const urls=new Set([day.source.url]);
+      for(const src of day.source.secondary){for(const field of ['title','publisher','url','note'])requiredText(src,field,name+' supplementary source');check(/^https:\/\//.test(src.url)&&!urls.has(src.url),name+': invalid or duplicate supplementary source');urls.add(src.url);}
+    }
   }
 
   check(/^images\/day-\d+\.webp$/.test(day.image), `${name}: use a local WebP image`);
