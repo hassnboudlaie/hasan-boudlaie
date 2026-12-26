@@ -72,3 +72,17 @@ body.hb-academic-shell{--bg:var(--academic-paper);--paper:var(--academic-surface
 }
 /* Attendance legacy headline color must not inherit the ink on the dark mast. */
 .hb-academic-shell .attendance-header h1{color:#fff!important}
+/* Shared spacing primitives, balanced density independent of role. */
+:root{--academic-s1:8px;--academic-s2:16px;--academic-s3:24px;--academic-s4:32px}
+.hb-academic-shell :is(.card,.status-card,.topbar,.install-hero,.instructions,.portfolio-details){border-radius:var(--academic-s2)!important}
+.hb-academic-shell :is(.card,.status-card,.portfolio-menu,.portfolio-picker){gap:var(--academic-s2)}
+.hb-academic-shell :is(.topbar,.attendance-header,.hero-top){gap:var(--academic-s2)}
+@media(max-width:600px){
+ .hb-academic-shell .shell{padding:var(--academic-s1) var(--academic-s1) var(--academic-s3)}
+ .hb-academic-shell .attendance-main{padding:var(--academic-s1) var(--academic-s1) var(--academic-s3)}
+ .hb-academic-shell .attendance-header{padding:var(--academic-s1);gap:var(--academic-s1)}
+ .hb-academic-shell :is(.card,.status-card,.topbar,.hero-top){gap:var(--academic-s1)}
+}
+/* Avoid fractional clamp spacing; responsive steps remain on the 8px grid. */
+@media(min-width:601px){.hb-academic-shell .shell{padding:var(--academic-s2) var(--academic-s3) var(--academic-s3)}}
+@media(min-width:1000px){.hb-academic-shell .shell{padding:var(--academic-s3) var(--academic-s4) var(--academic-s4)}}

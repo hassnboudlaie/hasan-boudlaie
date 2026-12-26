@@ -93,12 +93,12 @@ function render({enrichment,mode,work,index=0,lessonId=1}){
  return '<section class="gr-shell" data-guided-mode="'+escapeHtml(mode)+'" data-guided-session="'+lessonId+'"><div class="gr-header"><div><span class="gr-eyebrow">'+escapeHtml(stage.kicker||"")+'</span><h3 tabindex="-1" id="guidedStageTitle">'+escapeHtml(stage.title||"")+'</h3>'+(stage.sub?'<p class="gr-subtitle">'+escapeHtml(stage.sub)+'</p>':"")+'</div><div class="gr-step-count">'+(n+1)+' از '+steps.length+'</div></div><div class="gr-meter" role="progressbar" aria-valuemin="0" aria-valuemax="'+steps.length+'" aria-valuenow="'+(n+1)+'" aria-label="موقعیت فعلی در مراحل"><span style="width:'+progress+'%"></span></div>'+rail+'<div class="gr-stage" data-stage-index="'+n+'">'+stage.body+'</div><div class="gr-actions">'+nav+'</div><div class="gr-autosave"><span data-save-status>'+(window.OB_ACCESS?.role==="guest"?"تمرین موقت؛ بدون ذخیره روی دستگاه":"پاسخ‌ها در همین دستگاه ذخیره می‌شوند")+'</span>'+(mode==="case"||mode==="group"||mode==="roleplay"?'<button type="button" class="gr-export" data-action="guidedExport">دریافت پاسخ‌ها ↓</button>':"")+'</div></section>';
 }
 
-function casePage(x,work,preview=false){
+function casePage(x,work,preview=false,selectedTheory=null){
  const c=x?.caseStudy,framework=x?.caseFramework,cfg=window.OB_CASE_CHOICES?.[x?.id]?.steps;
  if(!c||!framework||!cfg)return '<p>کیس و پرسش‌های این جلسه هنوز آماده نشده‌اند.</p>';
  const cells=cleanArray(c.dataTable),columns=cells[0]||[],rec=preview?null:window.OB_CASE?.submittedReport?.(x.id);
- const theory=window.OB_MOTIVATION_CASES?.[x.sessionNo]?.find(v=>Number(v[0])===Number(x.id));
- const theoryIntro=theory?'<div class="gr-note"><strong>چارچوب نظری پیشنهادی برای تحلیل</strong>'+part("نظریه اصلی",theory[2])+part("نظریه‌های مکمل",theory[3])+'</div>':"";
+ const theory=selectedTheory||window.OB_MOTIVATION_CASES?.[x.sessionNo]?.find(v=>Number(v[0])===Number(x.id));
+ const theoryIntro=theory?'<div class="hb-case-theory"><h4>چارچوب نظری پیشنهادی برای تحلیل</h4><p><strong>نظریه اصلی:</strong> '+escapeHtml(theory[2])+'</p><p><strong>نظریه‌های مکمل:</strong> '+escapeHtml(theory[3])+'</p></div>':"";
  const narrativeCase=[3,4,5,31,32,41,42,43,44,45,51,52,53,54,55].includes(Number(x.id));
  const facts=cleanArray(c.facts),guidePrefix="راهنمای خواندن داده‌ها:";
  const narrativeHTML=narrativeCase?'<div dir="rtl" style="line-height:2;text-align:start">'+facts.filter(v=>!String(v).startsWith(guidePrefix)).map(v=>'<p style="margin:0 0 .85em">'+escapeHtml(v)+'</p>').join("")+'</div>'+facts.filter(v=>String(v).startsWith(guidePrefix)).map(v=>'<aside class="gr-note" style="line-height:1.9"><strong>راهنمای خواندن داده‌ها</strong><p style="margin:.35em 0 0">'+escapeHtml(String(v).slice(guidePrefix.length).trim())+'</p></aside>').join(""):list(c.facts);

@@ -657,3 +657,50 @@ html #site:not([hidden]) #contextNav:not([hidden]){position:relative!important;t
 #site .hb-acad-links .btn{font-size:14px}
 #site [data-case-retry]{min-height:44px;font-size:16px;margin-block:8px}
 @media(max-width:760px){#site .ob-lesson-header{padding:8px!important;gap:8px}#site .ob-lesson-header .ob-lesson-session-number{font-size:13px}#site .ob-lesson-header h2{font-size:22px;line-height:1.4}#site .ob-reading-layout{gap:8px!important}#site .ob-reading-aside .section-picker{margin-block:0!important}}
+
+/* V2.9 — actual HB grid and one action per priority. Selection is neutral, not promotional. */
+:root{--hb-s1:8px;--hb-s2:16px;--hb-s3:24px;--hb-s4:32px}
+html:not([data-theme=dark]) body .entrance-root :is(.entrance-tabs button[aria-pressed=true],button[data-ob-locale][aria-pressed=true]){background:#e6eeea!important;color:#133940!important;border-color:#78948c!important;box-shadow:none!important}
+html[data-theme=dark] body .entrance-root :is(.entrance-tabs button[aria-pressed=true],button[data-ob-locale][aria-pressed=true]){background:#294943!important;color:#fff!important;border-color:#8cb0a5!important}
+#site .ob-workspace{gap:var(--hb-s2)!important}
+#site :is(.ob-workspace-head,.ob-lesson-header,.ob-session-directory,.ob-console-section,.ob-console-row,.ob-home-session-directory,.hb-acad-dashboard,.session-section,.session-grid,.ob-reading-layout,.ob-reading-content,.hb-case-navigation,.hb-case-picker){box-shadow:none!important}
+#site .ob-lesson-header{border-radius:var(--hb-s2)!important;padding:var(--hb-s2)!important;gap:var(--hb-s2)!important}
+#site .ob-reading-layout{gap:var(--hb-s2)!important}
+#site .ob-reading-aside .section-picker{border-radius:var(--hb-s2)!important;padding:var(--hb-s1)!important;gap:var(--hb-s1)!important}
+#site .hb-section-more summary{cursor:pointer;min-height:44px;padding:var(--hb-s1) 0;color:var(--text);font-size:14px;font-weight:800;line-height:1.55}
+#site .hb-section-more summary span{color:var(--muted);font-weight:600}
+#site .hb-section-more label{display:block;color:var(--muted);font-size:14px;margin:var(--hb-s1) 0 0}
+#site .hb-section-more select{margin-block:var(--hb-s1)!important}
+#site .ob-console-row{padding:var(--hb-s2)!important;gap:var(--hb-s1)!important}
+#site .session-tile{padding:var(--hb-s1) var(--hb-s2)!important;gap:var(--hb-s1)!important}
+#site :is(.card,.hb-acad-dashboard,.session-section,.ob-reading-content,.ob-utilities,.section-picker){border-radius:var(--hb-s2)!important}
+#site .hb-acad-class-metrics{grid-column:1/-1;padding:var(--hb-s1) 0}
+#site .hb-acad-class-metrics summary{min-height:44px;cursor:pointer;font-size:16px;font-weight:800;line-height:1.55;padding-block:var(--hb-s1)}
+#site .hb-acad-class-metrics .hb-acad-metrics{margin-block:var(--hb-s1);gap:var(--hb-s2)}
+@media(min-width:1000px){#site .ob-teacher-console .hb-acad-dashboard>.hb-acad-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--hb-s2)}#site .hb-acad-class-metrics .hb-acad-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ #site{padding-inline:var(--hb-s1)!important}
+ #site .ob-workspace-head{padding-block:var(--hb-s1)!important}
+ #site .ob-lesson-header{padding:var(--hb-s1)!important;gap:var(--hb-s1)!important}
+ #site .ob-reading-layout{gap:var(--hb-s1)!important}
+ #site .ob-reading-aside .section-picker{padding:var(--hb-s1)!important}
+ #site .hb-section-more:not([open]) summary{min-height:44px;border-radius:var(--hb-s1);background:var(--soft);padding:var(--hb-s1);line-height:1.5}
+ #site .hb-case-picker .hb-case-active>strong{font-size:18px}
+}
+@media(min-width:761px){#site .hb-section-more[open] summary{display:none}}
+#site .hb-case-navigation{gap:var(--hb-s1)!important}
+#site .case-linear-workspace :is(.case-source,.case-question-block,.case-result){padding:var(--hb-s3)!important;gap:var(--hb-s2)!important}
+@media(max-width:760px){#site .case-linear-workspace :is(.case-source,.case-question-block,.case-result){padding:var(--hb-s2)!important;gap:var(--hb-s2)!important}}
+#site .hb-case-theory{padding:var(--hb-s1)!important;margin:0!important;border-radius:var(--hb-s1)!important}
+#site .hb-case-theory summary{min-height:44px;cursor:pointer;font-size:14px;font-weight:800;line-height:1.55;padding:var(--hb-s1)}
+#site .case-linear-workspace .case-source{gap:var(--hb-s1)!important}
+#site .case-source h4{font-size:20px;margin:0;line-height:1.5}
+#site .hb-case-picker .hb-case-active p{font-size:14px;line-height:1.55!important}
+#site .hb-case-picker-compact{padding:var(--hb-s1) var(--hb-s2)!important;gap:var(--hb-s1)!important}
+#site .hb-case-picker-compact details summary{display:grid;grid-template-columns:1fr auto;align-items:center;gap:var(--hb-s1);min-height:44px;padding:var(--hb-s1) 0}
+#site .hb-case-picker-compact details summary span{font-size:13px;font-weight:700;color:var(--muted)}
+#site .hb-case-picker-compact details summary strong{grid-column:1/-1;font-size:18px;line-height:1.55}
+#site .hb-case-picker-compact details summary small{grid-column:2;grid-row:1;color:var(--muted);font-size:13px}
+#site .hb-case-theory{padding:var(--hb-s1)!important;margin:0!important;border-radius:var(--hb-s1)!important;background:var(--soft)}
+#site .hb-case-theory h4{font-size:15px;margin:0 0 var(--hb-s1)}
+#site .hb-case-theory p{font-size:14px;line-height:1.6!important;margin:0}

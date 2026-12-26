@@ -21,6 +21,7 @@ const server=http.createServer((req,res)=>{
  }catch(err){res.writeHead(500);res.end(String(err))}
 });
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function selectLessonSection(page,value){const picker=page.locator("#sectionSelect");if(!await picker.isVisible()){const summary=page.locator(".hb-section-more summary");await summary.click();await picker.waitFor({state:"visible"});}await picker.selectOption(value);if(await picker.inputValue()!==value)throw Error("Lesson section selection did not match");}
 async function noOverflow(page,label){
  const {overflow,width,scroll}=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,width:innerWidth,scroll:document.documentElement.scrollWidth}));
  assert.ok(overflow<=2,label+" horizontal overflow "+overflow+"px (scroll="+scroll+", viewport="+width+")");
@@ -85,11 +86,11 @@ async function run(){
   assert.equal(await page.locator(".gr-stage").getAttribute("data-stage-index"),"1","Next concept");
   await page.locator('[data-action="guidedJump"][data-index="0"]').click();
   assert.equal(await page.locator(".gr-stage").getAttribute("data-stage-index"),"0","Direct stage rail works");
-  await page.locator("#sectionSelect").selectOption("examples");
+  await selectLessonSection(page,"examples");
   await page.locator('.gr-shell[data-guided-mode="examples"]').waitFor();
   assert.equal(await page.locator(".gr-stage-tab").count(),3,"Three separate examples");
   await noOverflow(page,config.name+" examples");
-  await page.locator("#sectionSelect").selectOption("case");
+  await selectLessonSection(page,"case");
   await page.locator('.case-linear-workspace').waitFor();
   assert.equal(await page.locator('.case-step').count(),6);
   assert.equal(await page.locator('.case-step input[type="radio"]').count(),4);
@@ -119,7 +120,7 @@ async function run(){
   await page.reload({waitUntil:"domcontentloaded"});
   await page.locator('.ob-home-session-directory button[data-page="sessions"]').click();
   await page.locator('[data-action="openSession"][data-id="1"]').click();
-  await page.locator("#sectionSelect").selectOption("case");
+  await selectLessonSection(page,"case");
   for(let i=0;i<keys.length;i++)assert.deepEqual(await page.locator('input[data-guided-key="case-'+keys[i]+'"]:checked').evaluateAll(nodes=>nodes.map(el=>el.value)),selected[i]);
   assert.equal(await page.locator('[data-guided-key="case-problem-note"]').inputValue(),"توضیح تکمیلی آزمایشی");
   assert.equal(await page.locator('#caseNarrative').inputValue(),narrative,"Independent narrative survives reload");
@@ -137,7 +138,7 @@ async function run(){
   await save(page,config.name+"-04b-submitted");
   assert.equal(await page.locator('#sectionSelect option[value="activity"]').count(),0,"No separate roleplay route");
   assert.ok(draftSent.answers.problem.includes("توضیح تکمیلی آزمایشی"),"Optional rationale reaches the submission");
-   await page.locator("#sectionSelect").selectOption("finalQuiz");
+   await selectLessonSection(page,"finalQuiz");
   await page.locator('[data-quiz-action="start"]').waitFor();
   page.once("dialog",dialog=>dialog.accept());
   await page.locator('[data-quiz-action="start"]').click();
@@ -152,17 +153,17 @@ async function run(){
   assert.ok(await page.getByText("۲۰ از ۲۰").first().isVisible(),"Grade appears immediately after final submit");
   assert.equal(await page.locator(".quiz-answer-review").count(),0,"Answer key remains hidden until the public deadline even after submission");
   quizEnded=true;
-  await page.locator("#sectionSelect").selectOption("case");
-  await page.locator("#sectionSelect").selectOption("finalQuiz");
+  await selectLessonSection(page,"case");
+  await selectLessonSection(page,"finalQuiz");
   await page.locator(".quiz-answer-review").first().waitFor();
   assert.equal(await page.locator(".quiz-answer-review").count(),10,"Explanatory answer key released after deadline");
   assert.equal(await page.locator('#sectionSelect option[value="reflection"]').count(),0,"No separate duplicate assignment tab");
-  await page.locator("#sectionSelect").selectOption("case");
+  await selectLessonSection(page,"case");
   assert.ok(await page.locator('.case-linear-workspace').isVisible(),"Case analysis and submission use the same workspace");
   assert.ok(await page.getByText("ارسال‌شده · در انتظار ارزیابی",{exact:true}).isVisible(),"Previously submitted case remains visible from the same workspace");
   await noOverflow(page,config.name+" assignment");
   await save(page,config.name+"-06-assignment");
-  await page.locator("#sectionSelect").selectOption("slides");
+  await selectLessonSection(page,"slides");
   assert.ok(await page.locator(".persian-version").isVisible(),"Persian presentation kept");
   assert.ok(await page.locator(".english-version").isVisible(),"English source preserved");
   await page.locator('[data-action="openOriginalEnglish"]').click();
@@ -202,11 +203,13 @@ async function run(){
   await noOverflow(page,config.name+" unified fullscreen/slide controls");
   await save(page,config.name+"-08-Persian-presenter");
   await page.locator('[data-action="backFromPresentation"]').click();
-  await page.locator("#sectionSelect").waitFor();
+  await page.locator("#sectionSelect").waitFor({state:"attached"});
+  assert.equal(await page.locator("#sectionSelect").inputValue(),"slides","Return to the slides section, not the home page");
+  assert.ok(await page.locator(".hb-lesson-shortcuts").isVisible(),"Lesson navigation remains visible after presentation");
   // Both chapters must use their own original source image sequence.
   await page.locator('[data-action="backSessions"]').click();
   await page.locator('[data-action="openSession"][data-id="2"]').click();
-  await page.locator("#sectionSelect").selectOption("slides");
+  await selectLessonSection(page,"slides");
   await page.locator('[data-action="openOriginalEnglish"]').click();
   await page.waitForFunction(()=>{const image=document.querySelector(".presenter-original-slide img");return image&&image.complete&&image.naturalWidth>=900},null,{timeout:6500});
   assert.ok(await page.locator('.presenter-original-slide img').isVisible(),"Second chapter original source image renders");
