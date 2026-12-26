@@ -41,7 +41,7 @@ const explain=e=>errorNames[e?.message]||"خطا در ارتباط با ساما
 function statusHTML(lesson){
   if(window.OB_ACCESS?.role==="guest")return '<p class="case-hint">حالت بازدید مهمان: این بخش برای آشنایی با فرایند تحلیل کیس قابل مشاهده است. ارسال رسمی تکلیف، بازخورد خصوصی و نمره‌دهی مخصوص دانشجویان تأییدشده است.</p>';
  const state=my.get(lesson);
- if(!state)return '<p class="case-network-status">در حال بررسی وضعیت تکلیف…</p>';
+ if(!state)return '<p class="case-network-status" role="status">در حال بررسی وضعیت تکلیف…</p>';
  const rec=state.submission;
  if(!rec)return '<span class="case-status-pill">پیش‌نویس · ارسال‌نشده</span><p class="case-hint">پس از تکمیل شش مرحله و روایت مستقل، تکلیف را برای ارزیابی مدرس ارسال کنید.</p><button type="button" class="case-submit-btn" data-action="submitCase">تأیید روایت و ارسال برای استاد</button>';
  const history=(state.history||[]).map(h=>'<li><strong>'+esc(h.decision==="reviewed"?"ارزیابی شده":"نیازمند اصلاح")+'</strong> · '+date(h.reviewed_at)+(h.score!==null?' · '+digit(h.score)+' از ۲۰':"")+'<p>'+esc(h.feedback)+'</p></li>').join("");
@@ -111,16 +111,16 @@ async function submitCase(lesson,work){
  if(narrative.length<80||narrative.length>3500){if(node)node.insertAdjacentHTML("afterbegin",'<p class="case-error">روایت مستقل را در یک پاراگراف، حداقل ۸۰ نویسه بنویسید.</p>');return false}
  values.narrative=narrative;
  if(!confirm("آیا پاسخ‌ها و روایت مستقل خود را برای استاد ارسال می‌کنید؟"))return false;
- if(node){node.innerHTML='<p class="case-network-status">در حال ارسال پاسخ به سرور…</p>'}
+ if(node){node.innerHTML='<p class="case-network-status" role="status">در حال ارسال پاسخ به سرور…</p>'}
  try{
   await request("caseSubmit",{session:caseSession(lesson),case_no:caseNo(lesson),answers:values});
   await refreshStudent(lesson,true);return true;
  }catch(e){
-  if(node){node.innerHTML='<p class="case-error">'+esc(explain(e))+'</p><button type="button" class="case-submit-btn" data-action="submitCase">تلاش مجدد</button>';syncSubmitButton(lesson)}
+  if(node){node.innerHTML='<p class="case-error" role="alert">'+esc(explain(e))+'</p><button type="button" class="case-submit-btn" data-action="submitCase">تلاش مجدد</button>';syncSubmitButton(lesson)}
   return false;
  }
 }
-const teacherHTML=()=>'<section class="page case-review-page"><div class="page-head"><div><h2>ارزیابی تحلیل کیس‌ها</h2><p>ثبت رسمی تکلیف و نمره هر دانشجو</p></div></div><div class="case-teacher-toolbar"><label for="caseLessonSelect">جلسه</label><select id="caseLessonSelect"><option value="0">همه جلسات</option><option value="1">جلسه ۱</option><option value="2">جلسه ۲</option><option value="3">جلسه ۳</option><option value="4">جلسه ۴</option><option value="5">جلسه ۵</option></select><button type="button" class="btn secondary" data-case-action="refresh">تازه‌سازی</button><button type="button" class="btn secondary" data-case-action="download">خروجی CSV</button></div><div id="caseTeacherRoot" class="case-review-list"><p class="case-network-status">در حال دریافت تکالیف…</p></div></section>';
+const teacherHTML=()=>'<section class="page case-review-page"><div class="page-head"><div><h2>ارزیابی تحلیل کیس‌ها</h2><p>ثبت رسمی تکلیف و نمره هر دانشجو</p></div></div><div class="case-teacher-toolbar"><label for="caseLessonSelect">جلسه</label><select id="caseLessonSelect"><option value="0">همه جلسات</option><option value="1">جلسه ۱</option><option value="2">جلسه ۲</option><option value="3">جلسه ۳</option><option value="4">جلسه ۴</option><option value="5">جلسه ۵</option></select><button type="button" class="btn secondary" data-case-action="refresh">تازه‌سازی</button><button type="button" class="btn secondary" data-case-action="download">خروجی CSV</button></div><div id="caseTeacherRoot" class="case-review-list"><p class="case-network-status" role="status">در حال دریافت تکالیف…</p></div></section>';
 const frameworkFor=id=>(window.OB_LESSON_ENRICHMENT?.sessions||[]).find(s=>s.id===id)?.caseFramework?.steps||[];
 const studentFields=item=>{
  const steps=frameworkFor(item.session_no);
@@ -131,7 +131,7 @@ const studentFields=item=>{
 };
 function drawTeacher(){
  const target=document.querySelector("#caseTeacherRoot");if(!target)return;
- if(teacherBusy){target.innerHTML='<p class="case-network-status">در حال دریافت تکالیف…</p>';return}
+ if(teacherBusy){target.innerHTML='<p class="case-network-status" role="status">در حال دریافت تکالیف…</p>';return}
  const rows=teacherItems;
  if(!rows.length){target.innerHTML='<div class="card"><h3>هنوز تکلیفی ارسال نشده است.</h3></div>';return}
  const submitted=rows.filter(x=>x.status==="submitted").length;
@@ -151,7 +151,7 @@ async function refreshTeacher(lesson=teacherSession){
   const data=await request("caseList",{session:lesson});
   teacherItems=data.submissions||[];
  }catch(e){
-  const element=document.querySelector("#caseTeacherRoot");if(element)element.innerHTML='<p class="case-error">'+esc(explain(e))+'</p>';
+  const element=document.querySelector("#caseTeacherRoot");if(element)element.innerHTML='<p class="case-error" role="alert">'+esc(explain(e))+'</p>';
   teacherBusy=false;return;
  }
  teacherBusy=false;drawTeacher();

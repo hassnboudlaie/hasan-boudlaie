@@ -62,13 +62,13 @@ async function api(action,data={}){
  if(!["feed","view"].includes(action)&&!memberActive())throw Error("session_expired");
  if(["review","gradeReport","hideTopic","hideReply"].includes(action)&&!isTeacher())throw Error("teacher_only");
  let res,body;
- try{res=await fetch(API,{method:"POST",mode:"cors",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,token,...data})});body=await res.json();}
+ try{res=await fetch(API,{method:"POST",mode:"cors",cache:"no-store",signal:AbortSignal.timeout(16000),headers:{"Content-Type":"application/json"},body:JSON.stringify({action,token,...data})});body=await res.json();}
  catch{throw Error("network_error");}
  if(token!==myToken()||localGuest()){loginCard();throw Error("session_expired");}
  if(!res.ok||body?.ok===false){if(body?.error==="session_expired")loginCard();throw Error(body?.error||"server_error");}
  return body;
 }
-function loading(){app.innerHTML='<div class="card loading"><p>در حال دریافت اطلاعات…</p></div>';}
+function loading(){app.innerHTML='<div class="card loading" role="status"><p>در حال دریافت اطلاعات…</p></div>';}
 function crumb(){return '<div class="actions"><button type="button" class="btn link" data-action="feed">→ بازگشت به باشگاه</button></div>';}
 function filtersHTML(){
  return '<div class="filters" role="group" aria-label="فیلتر موضوعات">'+
@@ -187,7 +187,7 @@ async function feed(changeUrl=true){
  const epoch=++requestEpoch,t=myToken();loading();try{
  const r=await api("feed");if(epoch!==requestEpoch)return;acceptMember(r,t);topics=Array.isArray(r.topics)?r.topics:[];invited=new Set(isStudent()&&Array.isArray(r.invited)?r.invited:[]);grades=isStudent()&&Array.isArray(r.grades)?r.grades:[];current=null;mode="feed";parentReply=null;
  app.innerHTML=feedHTML();if(changeUrl){history.pushState(null,"",location.pathname);document.getElementById("club-feed-title")?.focus({preventScroll:true});}
- }catch(e){if(epoch!==requestEpoch)return;if(e?.message==="session_expired"){loginCard();return}clearMember();app.innerHTML='<div class="card alert">'+esc(alertText(e))+' <button class="btn" data-action="feed" type="button">تلاش مجدد</button></div>';}
+ }catch(e){if(epoch!==requestEpoch)return;if(e?.message==="session_expired"){loginCard();return}clearMember();app.innerHTML='<div class="card alert" role="alert">'+esc(alertText(e))+' <button class="btn" data-action="feed" type="button">تلاش مجدد</button></div>';}
 }
 async function openTopic(id,changeUrl=true){
  const epoch=++requestEpoch,t=myToken();loading();

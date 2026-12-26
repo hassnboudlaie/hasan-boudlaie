@@ -47,7 +47,9 @@ for(const file of ['ob-mba-classroom/session-case-choices.js','ob-mba-classroom/
 for(const token of ['dir="rtl"','demo-role-menu','viewport-fit=cover'])assert.ok(html.includes(token),'Missing HTML: '+token);
 const gateVersion=html.match(/access-gate\.js\?v=(\d+)/)?.[1];
 const appVersion=gateJs.match(/app\.js\?v=(\d+)/)?.[1];
-assert.ok(gateVersion&&html.includes('access-gate.css?v=2')&&!html.includes('<script defer src="./app.js'),'Course JS must load after authorization');
+const gateStyle=html.match(/access-gate[.]css[?]v=[0-9]+/)?.[0];
+assert.ok(gateVersion&&gateStyle&&sw.includes(gateStyle)&&!html.includes('<script defer src="./app.js')&&gateJs.includes('window.OB_ACCESS={role')&&gateJs.indexOf('window.OB_ACCESS={role')<gateJs.indexOf('await loadScript("./app.js'),'Course JS must load after authorization with a precached versioned gate stylesheet');
+assert.ok(gateJs.indexOf('await loadScript("./app.js')<gateJs.indexOf('gate.hidden=true;site.hidden=false;'),'Classroom remains visually locked until the app has rendered');
 assert.ok(/shell-v\d+/.test(sw)&&appVersion&&sw.includes('app.js?v='+appVersion)&&sw.includes('access-gate.js?v='+gateVersion),'PWA cache references approved assets');
 for(const token of ['max-width:none','font-size:24px','min-height:min(58svh','session-section','disclosure','section-picker',':fullscreen'])assert.ok(css.includes(token),'Missing responsive UX style: '+token);
 assert.ok(js.includes('Array.from({length:16}'),'Keep 16 lesson records');

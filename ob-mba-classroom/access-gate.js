@@ -143,9 +143,7 @@ function unlock(role){
  view="ready";loaded=true;
  window.OB_ACCESS={role,student:role==="student"?(credential?.name||""):"",student_number:role==="student"?(credential?.student_number||""):"",guest:role==="guest"?(credential?.name||""):"",approved:true};
  document.documentElement.dataset.access=role;
- gate.hidden=false;site.hidden=true;
- const english=document.documentElement.dataset.obDisplayLocale==="en";
- gate.innerHTML='<section class="entrance-card" role="status" style="max-width:480px;margin:auto;padding:24px"><h2>'+(english?"Preparing your classroom…":"در حال آماده‌سازی کلاس…")+'</h2><p>'+(english?"Your access was approved. Classroom tools are loading.":"دسترسی شما تأیید شد. ابزارهای کلاس در حال بارگیری هستند.")+'</p></section>';
+ showLoading(true);
  const deferredStyles=Promise.all(Array.from(document.querySelectorAll("link[data-ob-deferred-href]")).map(link=>new Promise((resolve,reject)=>{
   if(link.dataset.obLoaded==="true"){resolve();return}
   const timer=setTimeout(()=>{link.onload=link.onerror=null;link.removeAttribute("href");reject(Error("stylesheet_timeout"))},15000);
@@ -157,28 +155,37 @@ function unlock(role){
  if(role!=="teacher"&&roleMenu)roleMenu.hidden=true;
  if(role==="teacher")addTeacherRecovery();
  // Education scripts load only after the server authorizes this device.
- const scripts=["./learning-analytics.js?v=2","./learning-journey.js?v=1","./student-devices.js?v=1","./course-content.js?v=10","./syllabus.js?v=1","./lesson-enrichment.js?v=3","./session-03-content.js?v=11","./case-portal.js?v=19","./assignment-portal.js?v=4","./guided-learning.js?v=23","./presenter-player.js?v=4"];
- const optionalScripts=["./session-case-choices.js?v=10","./case-export.js?v=8","./quiz-portal.js?v=13"];
+ const scripts=["./learning-analytics.js?v=2","./learning-journey.js?v=1","./student-devices.js?v=1","./course-content.js?v=10","./syllabus.js?v=1","./lesson-enrichment.js?v=3","./session-03-content.js?v=11","./case-portal.js?v=20","./assignment-portal.js?v=5","./guided-learning.js?v=23","./presenter-player.js?v=4"];
+ const optionalScripts=["./session-case-choices.js?v=10","./case-export.js?v=8","./quiz-portal.js?v=14"];
  const loadScript=src=>new Promise((resolve,reject)=>{
   const tag=document.createElement("script");tag.src=src;tag.onload=resolve;tag.onerror=reject;
   document.body.appendChild(tag);
  });
  (async()=>{
-  await deferredStyles;gate.hidden=true;site.hidden=false;
+  await deferredStyles;
   const optionalReady=Promise.allSettled(optionalScripts.map(loadScript));
   for(const src of scripts)await loadScript(src);
   await optionalReady;
   await loadScript("./motivation-content.js?v=8");
   await loadScript("./session-terminology.js?v=2");
-  await Promise.allSettled([loadScript("./lab-bank.js?v=1"),loadScript("./ob-lab.js?v=6")]);
+  await Promise.allSettled([loadScript("./lab-bank.js?v=1"),loadScript("./ob-lab.js?v=7")]);
   await Promise.allSettled([loadScript("./academic-dashboard.js?v=5"),loadScript("./academic-learning-addon.js?v=1")]);
   await loadScript("./app.js?v=90");
+  if(!document.querySelector("#app .page"))throw Error("classroom_not_ready");
+  gate.hidden=true;site.hidden=false;
  })().catch(()=>{loaded=false;window.OB_ACCESS=null;view="login";error="server_error";present()});
+}
+function showLoading(approved){
+ gate.hidden=false;site.hidden=true;
+ const english=document.documentElement.dataset.obDisplayLocale==='en';gate.lang=english?'en':'fa';gate.dir=english?'ltr':'rtl';
+ const title=approved?(english?'Preparing your classroom…':'در حال آماده‌سازی کلاس…'):(english?'Checking your access…':'در حال بررسی دسترسی…');
+ const detail=approved?(english?'Your access was approved. Classroom tools are loading.':'دسترسی شما تأیید شد. ابزارهای کلاس در حال بارگیری هستند.'):(english?'Please wait while we check the classroom service.':'لطفاً تا بررسی دسترسی از سامانه رسمی کلاس صبر کنید.');
+ gate.innerHTML='<section class="entrance-card hb-entry-loading"><div class="hb-entry-loading-brand"><span class="ob-brand-marks"><img class="ob-atu-mark" src="./assets/brand/atu-university-seal.svg" width="44" height="44" alt="'+(english?'Allameh Tabataba’i University seal':'نشان دانشگاه علامه طباطبایی')+'"><img class="ob-app-mark" src="./assets/brand/hb-ob-mark.svg" width="44" height="44" alt="'+(english?'Independent classroom mark':'نشان مستقل اپ کلاس')+'"></span><span>'+(english?'Organizational Behavior · MBA':'مدیریت رفتار سازمانی · MBA')+'</span></div><div role="status" aria-live="polite"><h2>'+title+'</h2><p>'+detail+'</p></div><div class="hb-entry-loading-track" aria-hidden="true"><i></i></div></section>';
 }
 async function check(){
  if(!credential?.token){view="login";present();return}
  try{
-  loading=true;
+  loading=true;showLoading(false);
   const data=await request("accessState");
   if(data.role==="teacher"){unlock("teacher");return}
   if(data.role==="guest"){

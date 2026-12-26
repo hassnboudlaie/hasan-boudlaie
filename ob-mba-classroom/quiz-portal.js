@@ -28,7 +28,7 @@ function emailHref(session,id){
 }
 function studentHTML(session){
  if(window.OB_ACCESS?.role==="guest")return '<section class="quiz-portal"><h3>آزمون پایان جلسه</h3><p class="quiz-locked">مهمان‌ها می‌توانند محتوای آموزشی را ببینند؛ شرکت در آزمون و ثبت نمره فقط برای دانشجویان تأییدشده است.</p></section>';
- return '<section class="quiz-portal" id="quizPortal" data-quiz-session="'+session+'"><div class="quiz-portal-header"><div><h3>آزمون پایانی جلسه '+digits(session)+'</h3><p>'+digits(expectedCount(session))+' سؤال چهارگزینه‌ای · ۲۰ نمره · '+(singleEntry(session)?"یک فرصت برای شروع و تکمیل":"یک بار ثبت نهایی")+'</p></div></div><div id="quizPortalContent" class="quiz-content"><p>در حال بررسی وضعیت آزمون و مهلت پاسخ‌گویی…</p></div></section>';
+ return '<section class="quiz-portal" id="quizPortal" data-quiz-session="'+session+'"><div class="quiz-portal-header"><div><h3>آزمون پایانی جلسه '+digits(session)+'</h3><p>'+digits(expectedCount(session))+' سؤال چهارگزینه‌ای · ۲۰ نمره · '+(singleEntry(session)?"یک فرصت برای شروع و تکمیل":"یک بار ثبت نهایی")+'</p></div></div><div id="quizPortalContent" class="quiz-content"><p role="status">در حال بررسی وضعیت آزمون و مهلت پاسخ‌گویی…</p></div></section>';
 }
 function studentView(s){
  const a=s.attempt,n=expectedCount(s.session);
@@ -53,7 +53,7 @@ function studentView(s){
 async function refreshStudent(session){
  const el=document.getElementById("quizPortalContent");if(!el||Number(el.closest("#quizPortal")?.dataset.quizSession)!==Number(session)||entryKeys.has(el.querySelector("#quizFinalForm")))return;
  try{const data=await request("get",{session});cache.set(session,data);if(el.isConnected&&!entryKeys.has(el.querySelector("#quizFinalForm")))el.innerHTML=studentView(data)}
- catch(e){if(el.isConnected&&!entryKeys.has(el.querySelector("#quizFinalForm")))el.innerHTML='<p class="quiz-error">'+safe(error(e))+'</p>';return e.message}
+ catch(e){if(el.isConnected&&!entryKeys.has(el.querySelector("#quizFinalForm")))el.innerHTML='<p class="quiz-error" role="alert">'+safe(error(e))+'</p><button class="btn secondary" type="button" data-quiz-action="retryRead" data-session="'+Number(session)+'">تلاش مجدد برای دریافت وضعیت آزمون</button>';return e.message}
 }
 async function start(button){
  if(button.disabled||!confirm("با شروع آزمون، تنها فرصت شما فعال می‌شود. بعد از شروع در همین صفحه بمانید و پاسخ‌ها را ثبت نهایی کنید. آماده‌اید؟"))return;
@@ -101,13 +101,13 @@ function previewMarkup(data){
 async function refreshTeacherPreview(session){
  const nodes=[...document.querySelectorAll('[data-quiz-teacher-preview="'+Number(session)+'"]')];
  if(!nodes.length||window.OB_ACCESS?.role!=="teacher")return;
- nodes.forEach(node=>{if(!previewCache.has(session))node.innerHTML='<p class="quiz-preview-loading">در حال دریافت آزمون از سامانه امن مدرس…</p>'});
+ nodes.forEach(node=>{if(!previewCache.has(session))node.innerHTML='<p class="quiz-preview-loading" role="status">در حال دریافت آزمون از سامانه امن مدرس…</p>'});
  try{
   let preview=previewCache.get(session);
   if(!preview){preview=await request("teacherPreview",{session});previewCache.set(session,preview)}
   for(const node of nodes)if(node.isConnected)node.innerHTML=previewMarkup(preview);
  }catch(e){
-  for(const node of nodes)if(node.isConnected)node.innerHTML='<p class="quiz-error">'+safe(error(e))+'</p>';
+  for(const node of nodes)if(node.isConnected)node.innerHTML='<p class="quiz-error" role="alert">'+safe(error(e))+'</p>';
  }
 }
 
@@ -157,7 +157,7 @@ async function schedule(){
  catch(e){if(note)note.textContent=error(e)}
 }
 document.addEventListener("submit",e=>{const form=e.target;if(form?.id!=="quizFinalForm")return;e.preventDefault();submit(form)});
-document.addEventListener("click",e=>{const b=e.target.closest("[data-quiz-action]");if(b?.dataset.quizAction==="schedule")schedule();if(b?.dataset.quizAction==="start")start(b)});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-quiz-action]");if(b?.dataset.quizAction==="schedule")schedule();if(b?.dataset.quizAction==="start")start(b);if(b?.dataset.quizAction==="retryRead"&&window.OB_ACCESS?.role==="student"&&window.OB_ACCESS?.approved){const session=Number(b.dataset.session),target=b.closest("#quizPortalContent");if(target&&Number(target.closest("#quizPortal")?.dataset.quizSession)===session&&!target.querySelector("#quizFinalForm")){target.innerHTML='<p role="status">در حال بررسی وضعیت آزمون و مهلت پاسخ‌گویی…</p>';refreshStudent(session)}}});
 document.addEventListener("change",e=>{if(e.target?.id==="quizTeacherSession"){teacherSession=Number(e.target.value);drawTeacher();const preview=document.getElementById("quizTeacherPreview");if(preview){preview.dataset.quizTeacherPreview=String(teacherSession);preview.innerHTML="در حال دریافت آزمون این جلسه…"}refreshRoster();refreshTeacherPreview(teacherSession)}if(e.target?.matches?.("#quizFinalForm input[type=radio]")){const form=e.target.closest("#quizFinalForm");const n=expectedCount(form.dataset.quizSession);const count=Array.from({length:n},(_,i)=>form.querySelector('input[name="q'+i+'"]:checked')).filter(Boolean).length;const progress=form.querySelector("#quizCompletion"),btn=form.querySelector(".quiz-submit");if(progress)progress.textContent=digits(count)+" از "+digits(n)+" سؤال پاسخ داده شده است."+(count===n?" آماده ثبت نهایی.":"");if(btn)btn.disabled=count!==n}});
 function setTeacherSession(session){const n=Number(session);if(Number.isInteger(n)&&n>=1&&n<=16)teacherSession=n}
 window.addEventListener("beforeunload",event=>{

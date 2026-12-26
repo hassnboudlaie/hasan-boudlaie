@@ -58,7 +58,7 @@ function studentHTML(session,kind,{existingOnly=false}={}){
  if(existingOnly&&!rec)return '<div id="'+formId+'" data-as-existing-only hidden></div>';
  return '<section class="as-student card" id="'+formId+'"'+(existingOnly?' data-as-existing-only':"")+'><div class="as-head"><div><span class="as-caption">Assignment Submission</span><h3>ارسال '+label(kind)+'</h3><p>پاسخ خود را بنویسید یا حداکثر سه فایل ضمیمه کنید.</p></div><span class="as-count">جلسه '+String(session).padStart(2,"0")+'</span></div>'+
  (guest?'<p class="as-alert">مهمان‌ها فقط امکان مشاهده دارند؛ ارسال تکلیف ویژه دانشجویان تأییدشده است.</p>':
- '<div class="as-live" data-as-status="'+id+'">'+(rec?statusHTML(rec,session,kind):'<span>در حال بررسی وضعیت ثبت…</span>')+'</div>'+
+ '<div class="as-live" data-as-status="'+id+'">'+(rec?statusHTML(rec,session,kind):my.has(id)?'<span role="status">هنوز تکلیفی برای این بخش در سامانه ثبت نشده است.</span>':'<span role="status">در حال بررسی وضعیت ثبت…</span>')+'</div>'+
  (locked?'':('<form data-as-submit="1" data-session="'+session+'" data-kind="'+kind+'" class="as-form">'+
  '<label for="as-answer-'+id+'">پاسخ تشریحی دانشجو</label>'+
  '<textarea id="as-answer-'+id+'" name="answer" rows="7" maxlength="12000" placeholder="تحلیل خود را با استدلال، شواهد و مفاهیم درس بنویسید…">'+safe(rec?.status==="revision_requested"?rec.answer_text:"")+'</textarea>'+
@@ -83,7 +83,7 @@ async function refreshStudent(session,force=false){
   for(const kind of ["case","homework"]){
    const root=document.querySelector("#as-"+myKey(session,kind));if(root)root.outerHTML=studentHTML(session,kind,{existingOnly:root.hasAttribute("data-as-existing-only")});
   }
- }catch(err){for(const kind of ["case","homework"]){const root=document.querySelector("#as-"+myKey(session,kind)+" .as-live");if(root)root.textContent=errorText(err)}}
+ }catch(err){for(const kind of ["case","homework"]){const root=document.querySelector("#as-"+myKey(session,kind)+" .as-live");if(root){root.setAttribute("role","alert");root.textContent=errorText(err)}}}
 }
 async function submitForm(form){
  const session=Number(form.dataset.session),kind=form.dataset.kind;
@@ -109,11 +109,11 @@ function teacherHTML(){
  '<div class="as-toolbar"><label for="as-session">جلسه</label><select id="as-session"><option value="0">همه جلسات</option>'+Array.from({length:16},(_,i)=>'<option value="'+(i+1)+'">جلسه '+(i+1)+'</option>').join("")+'</select>'+
  '<button type="button" class="btn secondary" data-as-action="refresh">تازه‌سازی</button>'+
  '<button type="button" class="btn secondary" data-as-action="csv">دانلود CSV</button></div>'+
- '<div class="as-review-list" id="as-teacher-list"><p>در حال دریافت تکالیف…</p></div></section>';
+ '<div class="as-review-list" id="as-teacher-list"><p role="status">در حال دریافت تکالیف…</p></div></section>';
 }
 function drawTeacher(){
  const target=document.querySelector("#as-teacher-list");if(!target)return;
- if(busy){target.innerHTML='<p class="as-loading">در حال دریافت تکالیف…</p>';return}
+ if(busy){target.innerHTML='<p class="as-loading" role="status">در حال دریافت تکالیف…</p>';return}
  if(!items.length){target.innerHTML='<div class="card"><p>هنوز تکلیفی ارسال نشده است.</p></div>';return}
  const pending=items.filter(x=>x.status==="submitted").length;
  target.innerHTML='<div class="as-metrics"><span>کل تکالیف: '+items.length+'</span><span>در انتظار بررسی: '+pending+'</span><span>ارزیابی‌شده: '+items.filter(x=>x.status==="reviewed").length+'</span></div>'+
@@ -128,7 +128,7 @@ async function refreshTeacher(session=filterSession){
  if(window.OB_ACCESS?.role!=="teacher")return;
  filterSession=Number(session)||0;busy=true;drawTeacher();
  try{const result=await request("list",{session:filterSession});items=result.assignments||[];busy=false;drawTeacher()}
- catch(err){busy=false;const root=document.querySelector("#as-teacher-list");if(root)root.innerHTML='<p class="as-error">'+safe(errorText(err))+'</p>'}
+ catch(err){busy=false;const root=document.querySelector("#as-teacher-list");if(root)root.innerHTML='<p class="as-error" role="alert">'+safe(errorText(err))+'</p>'}
 }
 function csv(){
  const cols=[["جلسه","نوع تکلیف","نام","شماره دانشجویی","وضعیت","نسخه","نمره","بازخورد","پاسخ","تاریخ","فایل‌ها"]];

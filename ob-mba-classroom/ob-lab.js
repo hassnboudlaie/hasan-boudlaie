@@ -27,7 +27,7 @@ async function api(action,payload={}){
 function isHere(){return root&&root.isConnected&&root.querySelector(".lab-wrapper");}
 async function refresh(){
  if(syncing||hydrated||!["student","teacher"].includes(role()))return;
- syncing=true;const e=epoch,expected=role();
+ syncing=true;totalStatus="";if(mode==="points"&&isHere())render(false);const e=epoch,expected=role();
  try{const b=await api(expected==="teacher"?"teacherList":"mine");if(epoch!==e||scope()!==identityScope||role()!==expected)return;if(expected==="teacher")teacherRows=Array.isArray(b.rows)?b.rows:[];else seen=new Set((Array.isArray(b.cases)?b.cases:[]).filter(id=>caseBy(id)));hydrated=true;totalStatus="";}
  catch{if(epoch===e){totalStatus="امتیازهای ثبت‌شده فعلاً بارگیری نشد.";}}
  finally{if(epoch===e){syncing=false;if(isHere()&&scope()===identityScope)render(false);}}
@@ -210,11 +210,12 @@ function renderCase(el,c){
  }
  if(state.view===4)rubric(pane,c);el.append(pane);
 }
+function readStatus(text,roleName="status"){const p=make("p",text);p.setAttribute("role",roleName);return p;}
 function teacherPanel(el){
  if(role()!=="teacher")return;
  const view=make("details");view.append(make("summary","امتیازهای مثبت دانشجویان"));
- if(syncing)view.append(make("p","در حال دریافت…"));
- else if(totalStatus)view.append(make("p",totalStatus),button("تلاش دوباره",refresh));
+ if(totalStatus)view.append(readStatus(totalStatus,"alert"),button("تلاش دوباره",refresh));
+ else if(!hydrated)view.append(readStatus("در حال دریافت…"));
  else if(!teacherRows?.length)view.append(make("p","هنوز کیس تکمیل‌شده ثبت نشده است."));
  else {
   const box=make("ul");for(const row of teacherRows){box.append(make("li",row.name+" · "+(caseBy(row.case_id)?.title||F.format(row.case_id))+" · ۱ امتیاز"))}view.append(box);
@@ -282,8 +283,8 @@ function topics(el){
 function points(el){
  const h=make("h1",role()==="teacher"?"امتیازهای دانشجویان":"امتیازهای من");h.id="lab-screen-heading";h.tabIndex=-1;
  el.append(goBack("آزمایشگاه","start"),h);
- if(!hydrated&&syncing){el.append(make("p","در حال دریافت…"));return;}
- if(totalStatus){el.append(make("p",totalStatus),button("تلاش دوباره",refresh));return;}
+ if(totalStatus){el.append(readStatus(totalStatus,"alert"),button("تلاش دوباره",refresh));return;}
+ if(!hydrated){el.append(readStatus("در حال دریافت…"));return;}
  if(role()==="teacher"){teacherPanel(el);el.querySelector("details")?.setAttribute("open","");return;}
  if(canEarn()){el.append(make("p",F.format(seen.size)+" امتیاز مثبت تمرینی. این امتیاز جدا از نمرهٔ رسمی درس است."));const list=make("ul");for(const id of seen)list.append(make("li",caseBy(id)?.title||F.format(id)));el.append(list);}
 }
