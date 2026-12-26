@@ -5,9 +5,9 @@ const credentialKey="mba-ob-classroom-attendance-identity-v1";
 const F=new Intl.NumberFormat("fa-IR");
 const make=(tag,txt,cls)=>{const a=document.createElement(tag);if(txt)a.textContent=txt;if(cls)a.className=cls;return a;};
 const button=(txt,fn,cls="lab-secondary")=>{const b=make("button",txt,cls);b.type="button";b.onclick=fn;return b;};
-const role=()=>window.OB_ACCESS?.approved?window.OB_ACCESS.role:null;
+const role=()=>window.OB_ACCESS?.approved?(window.OB_ACCESS.role==="teacher"&&window.OB_PREVIEW_STUDENT?"preview":window.OB_ACCESS.role):null;
 const token=()=>{try{const credential=JSON.parse(localStorage.getItem(credentialKey)||"null");return credential?.role===role()?credential.token||"":""}catch{return ""}};
-const scope=()=>[role(),token()].join("|");
+const scope=()=>role()==="preview"?["preview",String(window.OB_PREVIEW_GENERATION||0)].join("|"):[role(),token()].join("|");
 const canEarn=()=>role()==="student";
 const data=()=>window.ATU_OB_LAB_BANK;
 const fresh=(id)=>({id,lens:null,decision:null,revision:null,note:"",tradeoff:"",view:0,done:false,status:"",busy:false,level:"guided"});
@@ -17,7 +17,7 @@ function resetScope(){
  const next=scope();if(next===identityScope)return;
  identityScope=next;epoch++;state=fresh(null);mode="start";fromMode="start";seen=new Set();teacherRows=null;totalStatus="";syncing=false;hydrated=false;sessionHistory=[];practiceLevel="guided";
 }
-window.addEventListener("storage",e=>{if(e.key===credentialKey||e.key===null){resetScope();if(root?.isConnected){root.replaceChildren();if(role()==="guest")render(false);}}});
+window.addEventListener("storage",e=>{if(e.key===credentialKey||e.key===null){resetScope();if(root?.isConnected){root.replaceChildren();if(["guest","preview"].includes(role()))render(false);}}});
 async function api(action,payload={}){
  const t=token(),current=scope();
  if(!["student","teacher"].includes(role())||!t)throw Error("session_required");
@@ -137,7 +137,7 @@ function renderHistory(el){
   if(!hydrated)el.append(make("p",totalStatus||"سوابق امتیاز از سرور در انتظار بررسی است."));
   else el.append(keyLine("کیس‌های تمرینی تأییدشدهٔ حساب",F.format(seen.size)+" کیس؛ مستقل از نمره رسمی درس"));
  }
- if(role()==="guest")el.append(make("p","مهمان: فقط گزارش همین نشست؛ هیچ امتیاز یا داده دانشجویان نمایش داده نمی‌شود."));
+ if(["guest","preview"].includes(role()))el.append(make("p",role()==="preview"?"پیش‌نمایش مدرس: فقط گزارش آزمایشی همین نشست؛ هیچ امتیاز یا داده دانشجویی نمایش داده نمی‌شود.":"مهمان: فقط گزارش همین نشست؛ هیچ امتیاز یا داده دانشجویان نمایش داده نمی‌شود."));
  if(!sessionHistory.length){el.append(feedback("هنوز مسیر تمرینی ثبت نشده","یک تمرین را تا پایان انجام دهید تا گزارش همین نشست شکل بگیرد."));return;}
  const ids=new Set(sessionHistory.map(x=>x.caseId));el.append(keyLine("تمرین‌های متفاوت",F.format(ids.size)),keyLine("مسیرهای تصمیم متفاوت",F.format(sessionHistory.length)));
  const list=make("div","","lab-cases");

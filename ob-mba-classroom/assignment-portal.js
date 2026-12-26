@@ -53,6 +53,7 @@ function emailHref(session,kind,id){
  "&su="+encodeURIComponent(title)+"&body="+encodeURIComponent(body);
 }
 function studentHTML(session,kind,{existingOnly=false}={}){
+ if(window.OB_ACCESS?.role==="teacher")return '';
  const id=myKey(session,kind),rec=my.get(id),guest=window.OB_ACCESS?.role==="guest",locked=rec&&rec.status!=="revision_requested";
  const formId="as-"+id;
  if(existingOnly&&!rec)return '<div id="'+formId+'" data-as-existing-only hidden></div>';
@@ -86,6 +87,7 @@ async function refreshStudent(session,force=false){
  }catch(err){for(const kind of ["case","homework"]){const root=document.querySelector("#as-"+myKey(session,kind)+" .as-live");if(root){root.setAttribute("role","alert");root.textContent=errorText(err)}}}
 }
 async function submitForm(form){
+ if(window.OB_ACCESS?.role!=="student"||!window.OB_ACCESS?.approved)return;
  const session=Number(form.dataset.session),kind=form.dataset.kind;
  const files=Array.from(form.querySelector('input[type=file]')?.files||[]);
  const text=String(form.querySelector('textarea[name=answer]')?.value||"").trim();

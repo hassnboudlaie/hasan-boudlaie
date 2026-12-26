@@ -27,6 +27,7 @@ function emailHref(session,id){
  return "https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(MAIL)+"&su="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
 }
 function studentHTML(session){
+ if(window.OB_ACCESS?.role==="teacher")return '<section class="quiz-portal"><h3>پیش‌نمایش آزمون</h3><p class="quiz-locked">آزمون رسمی فقط برای حساب دانشجوی تأییدشده فعال است.</p></section>';
  if(window.OB_ACCESS?.role==="guest")return '<section class="quiz-portal"><h3>آزمون پایان جلسه</h3><p class="quiz-locked">مهمان‌ها می‌توانند محتوای آموزشی را ببینند؛ شرکت در آزمون و ثبت نمره فقط برای دانشجویان تأییدشده است.</p></section>';
  return '<section class="quiz-portal" id="quizPortal" data-quiz-session="'+session+'"><div class="quiz-portal-header"><div><h3>آزمون پایانی جلسه '+digits(session)+'</h3><p>'+digits(expectedCount(session))+' سؤال چهارگزینه‌ای · ۲۰ نمره · '+(singleEntry(session)?"یک فرصت برای شروع و تکمیل":"یک بار ثبت نهایی")+'</p></div></div><div id="quizPortalContent" class="quiz-content"><p role="status">در حال بررسی وضعیت آزمون و مهلت پاسخ‌گویی…</p></div></section>';
 }
@@ -51,11 +52,13 @@ function studentView(s){
  '<p class="quiz-final-warning">بعد از ثبت نهایی، امکان ویرایش پاسخ‌ها وجود ندارد. قبل از ارسال، همه سؤال‌ها را بررسی کنید.</p><p class="quiz-form-status" id="quizCompletion" role="status" aria-live="polite">۰ از '+digits(n)+' سؤال پاسخ داده شده است.</p><button type="submit" class="quiz-submit" disabled>ثبت نهایی پاسخ‌ها</button><p class="quiz-form-status" role="status" aria-live="polite"></p></form>';
 }
 async function refreshStudent(session){
+ if(window.OB_ACCESS?.role!=="student"||!window.OB_ACCESS?.approved)return;
  const el=document.getElementById("quizPortalContent");if(!el||Number(el.closest("#quizPortal")?.dataset.quizSession)!==Number(session)||entryKeys.has(el.querySelector("#quizFinalForm")))return;
  try{const data=await request("get",{session});cache.set(session,data);if(el.isConnected&&!entryKeys.has(el.querySelector("#quizFinalForm")))el.innerHTML=studentView(data)}
  catch(e){if(el.isConnected&&!entryKeys.has(el.querySelector("#quizFinalForm")))el.innerHTML='<p class="quiz-error" role="alert">'+safe(error(e))+'</p><button class="btn secondary" type="button" data-quiz-action="retryRead" data-session="'+Number(session)+'">تلاش مجدد برای دریافت وضعیت آزمون</button>';return e.message}
 }
 async function start(button){
+ if(window.OB_ACCESS?.role!=="student"||!window.OB_ACCESS?.approved)return;
  if(button.disabled||!confirm("با شروع آزمون، تنها فرصت شما فعال می‌شود. بعد از شروع در همین صفحه بمانید و پاسخ‌ها را ثبت نهایی کنید. آماده‌اید؟"))return;
  const target=button.closest("#quizPortalContent"),status=target.querySelector('[role="status"]');
  button.disabled=true;status.textContent="در حال شروع آزمون…";
@@ -74,6 +77,7 @@ async function start(button){
  }
 }
 async function submit(form){
+ if(window.OB_ACCESS?.role!=="student"||!window.OB_ACCESS?.approved)return;
  const session=Number(form.dataset.quizSession);
  const answers=Array.from({length:expectedCount(session)},(_,i)=>{const el=form.querySelector('input[name="q'+i+'"]:checked');return el?Number(el.value):null});
  const status=form.querySelector(".quiz-form-status");

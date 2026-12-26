@@ -709,3 +709,6 @@ html[data-theme=dark] body .entrance-root :is(.entrance-tabs button[aria-pressed
 #site .hb-acad-history-list{grid-template-columns:minmax(0,1fr);gap:8px}
 #site .hb-acad-history-list article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,max-content);gap:8px;align-items:start;padding:16px;border:0;border-radius:8px;background:var(--hb-paper)}
 #site .hb-acad-history-list article strong{font-size:16px;line-height:1.55;overflow-wrap:anywhere}#site .hb-acad-history-list article p{margin:0;font-size:14px;line-height:1.55;overflow-wrap:anywhere}#site .hb-acad-history-list article p:last-child{grid-column:1/-1}#site .hb-acad-history [data-history-refresh]{font-size:16px;min-height:44px;padding:8px 16px}#site .hb-acad-history .hb-acad-metrics{margin:8px 0 16px}
+
+/* Role-bound instructor demonstration; not a student account or formal activity. */
+#site .hb-teacher-preview{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 16px;padding:16px;border:0;border-radius:8px;background:var(--soft);color:var(--hb-ink)}#site .hb-teacher-preview p{flex:1 1 240px;min-width:0;margin:0;font-size:16px;line-height:1.55}#site .hb-teacher-preview .btn{font-size:16px;min-height:44px;padding:8px 16px}html[data-theme=dark] #site .hb-teacher-preview{background:#294943;color:#f8f2e7}
