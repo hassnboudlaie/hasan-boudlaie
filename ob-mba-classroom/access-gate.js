@@ -143,27 +143,37 @@ function unlock(role){
  view="ready";loaded=true;
  window.OB_ACCESS={role,student:role==="student"?(credential?.name||""):"",student_number:role==="student"?(credential?.student_number||""):"",guest:role==="guest"?(credential?.name||""):"",approved:true};
  document.documentElement.dataset.access=role;
- gate.hidden=true;site.hidden=false;
+ gate.hidden=false;site.hidden=true;
+ const english=document.documentElement.dataset.obDisplayLocale==="en";
+ gate.innerHTML='<section class="entrance-card" role="status" style="max-width:480px;margin:auto;padding:24px"><h2>'+(english?"Preparing your classroom…":"در حال آماده‌سازی کلاس…")+'</h2><p>'+(english?"Your access was approved. Classroom tools are loading.":"دسترسی شما تأیید شد. ابزارهای کلاس در حال بارگیری هستند.")+'</p></section>';
+ const deferredStyles=Promise.all(Array.from(document.querySelectorAll("link[data-ob-deferred-href]")).map(link=>new Promise((resolve,reject)=>{
+  if(link.dataset.obLoaded==="true"){resolve();return}
+  const timer=setTimeout(()=>{link.onload=link.onerror=null;link.removeAttribute("href");reject(Error("stylesheet_timeout"))},15000);
+  link.onload=()=>{clearTimeout(timer);link.dataset.obLoaded="true";link.onload=link.onerror=null;resolve()};
+  link.onerror=()=>{clearTimeout(timer);link.onload=link.onerror=null;link.removeAttribute("href");reject(Error("stylesheet_failed"))};
+  link.href=link.dataset.obDeferredHref;
+ })));
  const roleMenu=document.querySelector(".demo-role-menu");
  if(role!=="teacher"&&roleMenu)roleMenu.hidden=true;
  if(role==="teacher")addTeacherRecovery();
  // Education scripts load only after the server authorizes this device.
- const scripts=["./learning-analytics.js?v=2","./learning-journey.js?v=1","./student-devices.js?v=1","./course-content.js?v=10","./syllabus.js?v=1","./lesson-enrichment.js?v=3","./session-03-content.js?v=11","./case-portal.js?v=18","./assignment-portal.js?v=4","./guided-learning.js?v=21","./presenter-player.js?v=4"];
+ const scripts=["./learning-analytics.js?v=2","./learning-journey.js?v=1","./student-devices.js?v=1","./course-content.js?v=10","./syllabus.js?v=1","./lesson-enrichment.js?v=3","./session-03-content.js?v=11","./case-portal.js?v=19","./assignment-portal.js?v=4","./guided-learning.js?v=22","./presenter-player.js?v=4"];
  const optionalScripts=["./session-case-choices.js?v=10","./case-export.js?v=8","./quiz-portal.js?v=13"];
  const loadScript=src=>new Promise((resolve,reject)=>{
   const tag=document.createElement("script");tag.src=src;tag.onload=resolve;tag.onerror=reject;
   document.body.appendChild(tag);
  });
- const optionalReady=Promise.allSettled(optionalScripts.map(loadScript));
  (async()=>{
+  await deferredStyles;gate.hidden=true;site.hidden=false;
+  const optionalReady=Promise.allSettled(optionalScripts.map(loadScript));
   for(const src of scripts)await loadScript(src);
   await optionalReady;
   await loadScript("./motivation-content.js?v=8");
   await loadScript("./session-terminology.js?v=1");
   await Promise.allSettled([loadScript("./lab-bank.js?v=1"),loadScript("./ob-lab.js?v=6")]);
-  await Promise.allSettled([loadScript("./academic-dashboard.js?v=3"),loadScript("./academic-learning-addon.js?v=1")]);
-  await loadScript("./app.js?v=88");
- })().catch(()=>{loaded=false;error="server_error";present()});
+  await Promise.allSettled([loadScript("./academic-dashboard.js?v=4"),loadScript("./academic-learning-addon.js?v=1")]);
+  await loadScript("./app.js?v=89");
+ })().catch(()=>{loaded=false;window.OB_ACCESS=null;view="login";error="server_error";present()});
 }
 async function check(){
  if(!credential?.token){view="login";present();return}

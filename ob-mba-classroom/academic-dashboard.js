@@ -4,7 +4,7 @@
 const KEY="mba-ob-classroom-attendance-identity-v1";
 const API="https://hxcjkewlaniahvuqwwbb.supabase.co/functions/v1/";
 const routes={attendance:"mba-ob-attendance",quiz:"mba-ob-quizzes",analytics:"mba-ob-learning-analytics",assignments:"mba-ob-assignments"};
-const allowed={student:{attendance:["studentState","caseMy"],quiz:["my"],analytics:["mine"],assignments:["mine"]},teacher:{attendance:["teacherState","caseList"],quiz:["teacherStatus"],analytics:["classOverview"],assignments:["list"]}};
+const allowed={student:{attendance:["studentState","caseMy"],quiz:["my","get"],analytics:["mine"],assignments:["mine"]},teacher:{attendance:["teacherState","caseList"],quiz:["teacherStatus"],analytics:["classOverview"],assignments:["list"]}};
 const root=()=>document.getElementById("hbAcademicDashboard");
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const english=()=>document.documentElement.dataset.obDisplayLocale==="en";
@@ -13,7 +13,7 @@ const fa=x=>Number(x).toLocaleString(english()?"en-US":"fa-IR");
 const fmt=x=>typeof x==="number"&&Number.isFinite(x)?fa(x):"—";
 const rows=(x,k)=>Array.isArray(x?.[k])?x[k]:null;
 const date=x=>{try{return new Intl.DateTimeFormat(english()?"en-US":"fa-IR",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Tehran"}).format(new Date(x))}catch{return "—"}};
-let snapshot=null,loading=null,context=null,lastToken=null,restoreRetry=false;
+let snapshot=null,loading=null,context=null,lastToken=null,restoreRetry=false,agenda=null,agendaLoading=false;
 function credential(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch{return null}}
 async function read(role,service,action,extra={}){
  const c=credential();if(window.OB_ACCESS?.role!==role||!window.OB_ACCESS?.approved||c?.role!==role||!c?.token||!allowed[role]?.[service]?.includes(action))throw Error("forbidden");
@@ -73,9 +73,26 @@ function studentHTML(d){
  const path='<details class="hb-acad-path"><summary>'+tr("مسیر رشد فردی · سوابق ثبت‌شده","Personal growth path · recorded activity")+'</summary><p class="hb-acad-small">'+tr("ثبت آزمون یا حضور به‌تنهایی به معنای تکمیل یادگیری نیست.","Quiz submission or attendance alone does not mean learning is complete.")+'</p><div class="hb-acad-path-list">'+d.path.map(s=>'<div><strong>'+tr("جلسه ","Session ")+fa(s.id)+' · <span lang="fa" dir="rtl">'+esc(s.title)+'</span></strong><span>'+tr("آزمون: ","Quiz: ")+stateLabel(s.quiz)+'</span><span>'+tr("حضور: ","Attendance: ")+stateLabel(s.attendance)+'</span>'+btn(tr("مطالعه","Study"),"openSession",'data-id="'+s.id+'"')+'</div>').join("")+'</div></details>';
  return primary+(resumeArea?'<p class="hb-acad-resume">'+tr("مسیر پیشنهادی: ","Suggested section: ")+resumeArea+'</p>':"")+'<p class="hb-acad-small">'+tr("جلسه‌های منتشرشده در برنامه ۱۶ جلسه‌ای: ","Published in the 16-session plan: ")+fa(d.published)+tr(" از ۱۶ · انتشار جلسه به‌معنی تکمیل یادگیری نیست."," of 16 · Published is not the same as completed.")+'</p>'+
  metrics([[tr("جلسه دارای آزمون ثبت‌شده","Sessions with a submitted quiz"),fmt(d.quizCount)],[tr("حضور تأییدشده","Approved attendance"),fmt(d.present)],[tr("مراجعه در ۳۶۵ روز","Visits in 365 days"),fmt(d.visits)],[tr("امتیاز تجربه (XP)","Experience points (XP)"),fmt(d.xp)]])+
- '<div class="hb-acad-progress" aria-label="'+tr("سوابق رسمی در برنامه ۱۶ جلسه‌ای","Official records in 16-session plan")+'">'+[[tr("آزمون ثبت‌شده","Submitted quiz"),d.quizCount],[tr("حضور تأییدشده","Approved attendance"),d.present]].map(([label,n])=>n===null?'<p>'+label+' · —</p>':'<label>'+label+' · '+fa(n)+tr(" از ۱۶"," of 16")+'<progress max="16" value="'+Math.max(0,Math.min(16,n))+'"></progress></label>').join("")+'</div>'+badge+mission+path+
+ '<div class="hb-acad-progress" aria-label="'+tr("سوابق رسمی در برنامه ۱۶ جلسه‌ای","Official records in 16-session plan")+'">'+[[tr("آزمون ثبت‌شده","Submitted quiz"),d.quizCount],[tr("حضور تأییدشده","Approved attendance"),d.present]].map(([label,n])=>n===null?'<p>'+label+' · —</p>':'<label>'+label+' · '+fa(n)+tr(" از ۱۶"," of 16")+'<progress max="16" value="'+Math.max(0,Math.min(16,n))+'"></progress></label>').join("")+'</div>'+badge+mission+path+'<details class="hb-acad-agenda"><summary>'+tr("مهلت‌های رسمی آزمون‌ها","Official quiz deadlines")+'</summary><div data-academic-agenda role="status">'+agendaHTML()+'</div></details><div class="hb-acad-links">'+btn(tr("سوابق تمرین آزمایشگاه","Lab practice records"),"navigate",'data-page="lab"')+'<a class="hb-acad-secondary-link" href="./participation.html?v=4">'+tr("پرونده رسمی یادگیری ←","Official learning record →")+'</a></div>'+
  '<p class="hb-acad-small">'+tr("XP: ۲۰ امتیاز برای هر جلسه دارای آزمون رسمی ثبت‌شده (یک بار)، مستقل از نمرات. ","XP: 20 points per session with an officially submitted quiz, once; independent of grades. ")+(d.activityCount===null?"":tr("تعداد رویداد یادگیری ثبت‌شده: ","Recorded learning events: ")+fa(d.activityCount)+".")+'</p>'+
  '<details class="hb-acad-record"><summary>'+tr("آخرین وضعیت آزمون، تکلیف و حضور","Latest quiz, assignment and attendance status")+'</summary>'+exam+assessment+feedback+active+'<p>'+tr("زمان و بازخورد رسمی از مسیر هر جلسه نمایش داده می‌شود.","Official timing and feedback are available in the relevant session.")+'</p></details>';
+}
+function agendaHTML(){
+ if(agendaLoading)return '<p role="status">'+tr("در حال دریافت مهلت‌های رسمی…","Loading official deadlines…")+'</p>';
+ if(!agenda)return '<p>'+tr("زمان و وضعیت هر آزمون از سامانه رسمی خوانده می‌شود؛ مهلت دیگری حدس زده نمی‌شود.","Dates and status are read from the official service; no other deadlines are inferred.")+'</p><button type="button" class="btn secondary" data-agenda-refresh>'+tr("دریافت زمان‌ها","Get deadlines")+'</button>';
+ const labels={not_ready:tr("آماده نشده","Not ready"),unscheduled:tr("زمان تعیین نشده","Unscheduled"),upcoming:tr("در آینده","Upcoming"),open:tr("باز","Open"),closed:tr("بسته","Closed"),entry_used:tr("ورود استفاده شده","Entry used")};
+ return '<p class="hb-acad-small">'+tr("آخرین دریافت زمان‌ها: ","Deadlines last read: ")+date(agenda.checkedAt)+'</p><div class="hb-acad-agenda-list">'+agenda.rows.map(s=>'<article><strong>'+tr("جلسه ","Session ")+fa(s.id)+' · <span lang="fa" dir="rtl">'+esc(s.title)+'</span></strong><p>'+esc(labels[s.status]||tr("داده در دسترس نیست","Data unavailable"))+'</p><p>'+tr("شروع: ","Opens: ")+(s.opens?date(s.opens):"—")+' · '+tr("پایان: ","Closes: ")+(s.closes?date(s.closes):"—")+'</p>'+btn(tr("مشاهده وضعیت آزمون","View quiz status"),"openSession",'data-id="'+s.id+'" data-resume-tab="finalQuiz"')+'</article>').join("")+'</div><p class="hb-acad-small">'+tr("این زمان‌ها فقط برای آزمون رسمی‌اند؛ مهلت کیس یا تکلیف از آن‌ها استنباط نمی‌شود.","These are official quiz dates only; case or assignment deadlines are not inferred.")+'</p><button type="button" class="btn secondary" data-agenda-refresh>'+tr("به‌روزرسانی زمان‌ها","Refresh deadlines")+'</button>';
+}
+function drawAgenda(){const node=root()?.querySelector("[data-academic-agenda]");if(node)node.innerHTML=agendaHTML()}
+async function loadAgenda(force=false){
+ const c=credential();if(!context||context.role!=="student"||window.OB_ACCESS?.role!=="student"||!window.OB_ACCESS?.approved||c?.role!=="student"||!c.token||agendaLoading||agenda&&!force)return;
+ agendaLoading=true;drawAgenda();const token=c.token,validDate=v=>typeof v==="string"&&Number.isFinite(Date.parse(v))?v:null;
+ const results=await Promise.all(context.sessions.filter(s=>s.published&&safeSession(s.id)).map(async s=>{
+  const data=await settled(()=>read("student","quiz","get",{session:s.id}));
+  const known=data&&Number(data.session)===Number(s.id);
+  return {id:s.id,title:s.title,status:known&&typeof data.status==="string"?data.status:null,opens:known?validDate(data.opens_at):null,closes:known?validDate(data.closes_at):null};
+ }));
+ if(credential()?.token===token&&window.OB_ACCESS?.role==="student"&&context?.role==="student"){agenda={checkedAt:new Date().toISOString(),rows:results};agendaLoading=false;drawAgenda()}
 }
 function teacherHTML(d){
  const pending=d.pendingCases!==null&&d.pendingAssignments!==null?d.pendingCases+d.pendingAssignments:null;
@@ -108,12 +125,13 @@ function draw(){
 function mount(role,sessions,force=false){
  const node=root(),c=credential();
  if(!node||!["student","teacher"].includes(role)||window.OB_ACCESS?.role!==role||!window.OB_ACCESS?.approved||c?.role!==role||!c.token)return;
- if(lastToken!==c.token||context?.role!==role){snapshot=null;loading=null;lastToken=c.token;restoreRetry=false}
+ if(lastToken!==c.token||context?.role!==role){snapshot=null;loading=null;agenda=null;agendaLoading=false;lastToken=c.token;restoreRetry=false}
  context={role,sessions};draw();if(loading||snapshot&&!force)return;
- if(force){snapshot=null;restoreRetry=true;draw()}
+ if(force){snapshot=null;agenda=null;restoreRetry=true;draw()}
  const token=c.token;
  loading=(role==="student"?studentOverview(sessions):teacherOverview(sessions)).then(d=>{if(lastToken===token&&credential()?.token===token&&window.OB_ACCESS?.role===role){snapshot={...d,checkedAt:d.checkedAt||new Date().toISOString()};draw()}}).finally(()=>{if(lastToken===token)loading=null});
 }
-document.addEventListener("click",e=>{if(e.target.closest?.("[data-classroom-locale]")&&context)draw();if(e.target.closest?.("[data-hb-academic-retry]")&&context)mount(context.role,context.sessions,true)});
+document.addEventListener("toggle",e=>{if(e.target?.matches?.(".hb-acad-agenda")&&e.target.open)loadAgenda()},true);
+document.addEventListener("click",e=>{if(e.target.closest?.("[data-agenda-refresh]"))loadAgenda(true);if(e.target.closest?.("[data-classroom-locale]")&&context)draw();if(e.target.closest?.("[data-hb-academic-retry]")&&context)mount(context.role,context.sessions,true)});
 window.HB_ACADEMIC_DASH={mount};
 })();
