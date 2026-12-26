@@ -56,7 +56,7 @@ async function run(){
    const params=JSON.parse(route.request().postData()||"{}");quizActions.push(params.action);
    let result={ok:false,error:"invalid_action"};
    const testQuestions=Array.from({length:10},(_,i)=>({no:i+1,text:"سؤال آزمایشی "+(i+1)+" درباره مفاهیم مقدماتی رفتار سازمانی چیست؟",options:["گزینه اول","گزینه دوم","گزینه سوم","گزینه چهارم"]}));
-   if(params.action==="get")result={ok:true,session:1,status:quizEnded?"closed":"open",single_entry:true,opens_at:new Date(Date.now()-10000).toISOString(),closes_at:new Date(Date.now()+(quizEnded?-1000:86400000)).toISOString(),questions:[],attempt:quizAttempt?{...quizAttempt,review_released:quizEnded,review:quizEnded?quizAttempt.review:[]}:null};
+   if(params.action==="get")result={ok:true,session:Number(params.session),status:quizEnded?"closed":"open",single_entry:true,opens_at:new Date(Date.now()-10000).toISOString(),closes_at:new Date(Date.now()+(quizEnded?-1000:86400000)).toISOString(),questions:[],attempt:quizAttempt?{...quizAttempt,review_released:quizEnded,review:quizEnded?quizAttempt.review:[]}:null};
    if(params.action==="start")result={ok:true,session:1,status:"open",single_entry:true,entry_key:"synthetic-entry-key",questions:testQuestions};
    if(params.action==="submit"&&Array.isArray(params.answers)&&params.answers.length===10){assert.equal(params.entry_key,"synthetic-entry-key","One-shot quiz entry token retained after locale change");
     quizAttempt={id:"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",submitted_at:new Date().toISOString(),score:20,correct_count:10,
@@ -70,6 +70,14 @@ async function run(){
   page.on("pageerror",e=>errors.push(e.message));
   await page.goto(url,{waitUntil:"domcontentloaded"});
   await page.locator(".ob-home-session-directory").waitFor();
+  const officialAgenda=page.locator(".hb-acad-agenda");await officialAgenda.waitFor();
+  const getBefore=quizActions.filter(x=>x==="get").length;
+  await officialAgenda.locator("summary").click();await officialAgenda.locator(".hb-acad-task-deadline").first().waitFor();
+  const taskDates=await officialAgenda.locator(".hb-acad-task-deadline strong").allInnerTexts();
+  assert.equal(taskDates.length,5);assert.ok(taskDates.slice(0,3).every(x=>x!=="—"),"Official linked task deadlines are visible for sessions 1–3");
+  assert.deepEqual(taskDates.slice(3),["—","—"],"No task deadline is inferred from future session quiz windows");
+  assert.equal(quizActions.filter(x=>x==="get").length,getBefore+5,"Agenda uses exactly the existing quiz reads for published sessions");
+  assert.ok((await officialAgenda.innerText()).includes("وقت تهران"));await officialAgenda.locator("summary").click();
   assert.equal(await page.locator('#bottomNav a[href="./participation.html?v=4"]').count(),1,"Single direct student portfolio link");
    assert.equal(await page.locator('a.ob-console-row[href="./community.html"]').count(),1,"Community shortcut is available on the student dashboard");
   await noOverflow(page,config.name+" home");

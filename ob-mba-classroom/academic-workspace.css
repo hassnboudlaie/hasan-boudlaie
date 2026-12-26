@@ -777,3 +777,6 @@ html[data-theme=dark] .hb-manual-copy :focus-visible{outline-color:#e8c696}
 #site [data-hb-assessment-nav]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
 #site [data-hb-assessment-nav] .btn{min-width:0;min-height:44px;font-size:16px;line-height:1.4;padding:8px;white-space:normal;overflow-wrap:normal;margin:0}
 @media(min-width:761px){#site [data-hb-assessment-nav]{grid-template-columns:minmax(0,180px) minmax(0,240px)}}
+/* Deadline display is operational metadata, not a new task or grade. */
+#site .hb-acad-agenda-list article .hb-acad-task-deadline{margin-block:8px;font-size:16px;line-height:1.55;color:inherit}
+#hbAcademicDashboard[lang="en"] .hb-acad-agenda :is(summary,.hb-acad-small,.hb-acad-agenda-list article p,.hb-acad-agenda-list article .btn,[data-agenda-refresh]){font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-feature-settings:normal;text-align:start}
