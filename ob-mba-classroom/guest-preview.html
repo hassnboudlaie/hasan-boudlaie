@@ -1,0 +1,20 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>دعوت به کلاس رفتار سازمانی | MBA علامه</title>
+<style>body{background:#f4f6f3;color:#133940;font:17px/2 Tahoma,sans-serif;margin:8vh auto;padding:16px;max-width:440px}main{background:white;border-radius:20px;padding:24px}h1{font-size:23px}button{background:#096456;color:white;border:0;border-radius:12px;padding:12px;width:100%;font:inherit;cursor:pointer}</style>
+<main>دانشگاه علامه طباطبایی · MBA<h1>مدیریت رفتار سازمانی</h1><p role="status" id="msg">در حال بررسی دعوت‌نامه…</p><button hidden id="enter">ورود به کلاس به‌عنوان مهمان</button></main>
+<script>
+(async()=>{
+ const token=location.hash.slice(1),key='mba-ob-classroom-attendance-identity-v1',msg=document.getElementById('msg'),btn=document.getElementById('enter');
+ history.replaceState(null,'',location.pathname);
+ const conflict='این مرورگر حساب دیگری دارد. لینک اصلی دعوت را در پنجره خصوصی باز کنید.';
+ try{
+ if(!/^[a-f0-9]{64}$/.test(token)){msg.textContent='لطفاً لینک کامل دعوت را از پیام اصلی باز کنید.';return}
+ const occupied=()=>{const old=localStorage.getItem(key);return old&&JSON.parse(old)?.token!==token};
+ if(occupied()){msg.textContent=conflict;return}
+ const r=await fetch('https://hxcjkewlaniahvuqwwbb.supabase.co/functions/v1/mba-ob-attendance',{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',credentials:'omit',body:JSON.stringify({action:'guestState',token}),signal:AbortSignal.timeout(15000)});
+ const d=await r.json();
+ if(!r.ok||!d.ok||d.role!=='guest'||d.approval_status!=='approved'||!d.guest?.name){msg.textContent='دعوت‌نامه معتبر یا فعال نیست.';return}
+ msg.textContent=d.guest.name+'، خوش آمدید. دسترسی مهمان شما تأیید شده است.';
+ btn.hidden=false;btn.onclick=()=>{try{if(occupied()){msg.textContent=conflict;return}localStorage.setItem(key,JSON.stringify({role:'guest',name:d.guest.name,token}));location.replace('./hb-preview.html?v=20')}catch{msg.textContent='ذخیره‌سازی مرورگر را فعال کنید.'}}
+ }catch{msg.textContent='بررسی دعوت ممکن نشد. لینک اصلی را در مرورگر دیگری باز کنید.'}
+})();
+</script></html>
