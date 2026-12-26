@@ -716,3 +716,42 @@ html[data-theme=dark] body .entrance-root :is(.entrance-tabs button[aria-pressed
 /* Copy only after verified success; manual selection and projector exit stay accessible. */
 .hb-manual-copy{width:min(calc(100vw - 32px),480px);max-width:480px;padding:24px;border:0;border-radius:16px;background:var(--panel,#fffdf8);color:var(--hb-ink,#133940);box-sizing:border-box}.hb-manual-copy::backdrop{background:#10242a99}.hb-manual-copy h2{font-size:24px;font-weight:900;margin:0 0 8px}.hb-manual-copy p{font-size:16px;margin:0 0 16px}.hb-manual-copy label{display:block;font-weight:800;margin-bottom:8px}.hb-manual-copy input{width:100%;min-height:44px;padding:8px 16px;box-sizing:border-box;font:16px/1.5 system-ui;color:inherit;background:var(--hb-paper,#f6f1e7);border:1px solid var(--hb-line,#d8d8ca);border-radius:8px}.hb-manual-copy button{margin-top:16px;min-height:44px;font-size:16px;padding:8px 16px}.hb-manual-copy :focus-visible{outline:2px solid #096456;outline-offset:3px}#site .projector-wrap .hb-projector-exit{display:none}#site .projector-wrap:fullscreen .hb-projector-exit{display:block;position:sticky;top:8px;justify-self:end;z-index:2;min-height:44px;padding:8px 16px;font-size:16px;background:#fffdf8;color:#133940;border:0}#site .projector-wrap:fullscreen .hb-projector-exit:focus-visible{outline:3px solid #e8c696;outline-offset:3px}
 html[data-theme=dark] .hb-manual-copy :focus-visible{outline-color:#e8c696}
+/* Teacher assessment worklist: existing server scope, local-only filtering. */
+.case-review-page .case-teacher-toolbar,.case-review-page .case-worklist-filters{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:end;gap:8px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.case-review-page .case-worklist-filters{grid-template-columns:minmax(136px,.65fr) minmax(0,1fr) auto}
+.case-review-page .case-work-field{display:grid;gap:8px;min-width:0}
+.case-review-page .case-work-field label{font-size:16px;font-weight:800;line-height:1.5;color:var(--text)}
+.case-review-page .case-work-field :is(select,input){box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit;font-size:16px}
+.case-review-page :is(.case-teacher-toolbar,.case-worklist-filters) .btn{min-height:44px;padding:8px 12px;font-size:16px;line-height:1.5}
+.case-review-page .case-work-notice{grid-column:1/-1;margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.case-review-page .case-work-notice:empty{display:none}
+.case-review-page .case-work-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.case-review-page .case-work-metric{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0;padding:16px;border-radius:16px;background:var(--soft);color:var(--text)}
+.case-review-page .case-work-metric span{font-size:14px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.case-review-page .case-work-metric strong{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.2}
+.case-review-page .case-work-result{margin:0 0 8px;color:var(--muted);font-size:16px;line-height:1.7}
+.case-review-page .case-review-list{gap:8px}
+.case-review-page .case-student-record{border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:none}
+.case-review-page .case-student-record[hidden],.case-review-page #caseFilterEmpty[hidden]{display:none!important}
+.case-review-page .case-student-record>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;min-height:64px;padding:16px;background:var(--panel)}
+.case-review-page .case-student-record>summary strong{font-size:20px;line-height:1.45;overflow-wrap:anywhere}
+.case-review-page .case-student-record>summary small{font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.case-review-page .case-grade-chip{font-size:14px;font-weight:800;line-height:1.5;text-align:start;white-space:normal}
+.case-review-page :is(button,input,select,summary):focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media(max-width:600px){
+ .case-review-page .case-teacher-toolbar,.case-review-page .case-worklist-filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:8px;gap:8px}
+ .case-review-page .case-teacher-toolbar .case-work-field,.case-review-page .case-worklist-filters>button{grid-column:1/-1}
+ .case-review-page .case-work-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .case-review-page .case-work-metric{padding:8px 16px}
+ .case-review-page .case-student-record>summary{grid-template-columns:minmax(0,1fr);padding:16px;gap:8px}
+ .case-review-page .case-grade-chip{justify-self:start}
+}
+/* Keep the existing assessment routes visible as one compact navigation row. */
+#app .page>nav[aria-label="بخش‌های ارزیابی"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#app .page>nav[aria-label="بخش‌های ارزیابی"]>.btn{min-height:44px;padding:8px 16px;font-size:18px;line-height:1.55}
+#app .disclosure:has(.case-review-page)>.disclosure-body{padding:8px}
+.case-review-page .page-head{margin:0 0 8px;padding:0}
+.case-review-page .page-head h2{font-size:20px;line-height:1.5;margin:0}
+.case-review-page .page-head p{font-size:16px;line-height:1.6;margin:0}
+
+@media(max-width:600px){.case-review-page .case-teacher-toolbar{align-items:stretch}.case-review-page .case-teacher-toolbar>.btn{height:100%}}
