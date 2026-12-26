@@ -258,6 +258,16 @@ async function run(){
   await noOverflow(page,config.name+" dark theme");
   await page.goto(url,{waitUntil:"domcontentloaded"});
   await page.locator(".ob-home-session-directory").waitFor();
+  // Only synthetic local data; the old mixed-ownership key remains byte-identical.
+  const legacyNotes=await page.evaluate(()=>{const key="ob-mba-classroom-demo-v1",raw=JSON.parse(localStorage.getItem(key));if(!raw)throw Error("Expected synthetic local state");raw.feedback=[{text:"SYNTHETIC UNOWNED LEGACY NOTE",category:"problem",status:"received",date:"2026-12-26T00:00:00Z",anonymous:true}];const bytes=JSON.stringify(raw);localStorage.setItem(key,bytes);return bytes});
+  async function openPersonalNotes(){await page.goto(url);const control=page.locator('#app [data-action=navigate][data-page=feedback]');await control.waitFor({state:"attached"});await control.evaluate(e=>{for(let x=e.parentElement;x;x=x.parentElement)if(x.tagName==="DETAILS")x.open=true});await control.click();await page.locator('form[data-form=feedback]').waitFor();}
+  await openPersonalNotes();assert.equal(await page.getByText("SYNTHETIC UNOWNED LEGACY NOTE",{exact:true}).count(),0,"Unowned legacy note must not be shown");
+  await page.locator('form[data-form=feedback] textarea').fill("SYNTHETIC OWNER NOTE");
+  await page.locator('form[data-form=feedback] button[type=submit]').click();
+  await page.getByText("SYNTHETIC OWNER NOTE",{exact:true}).waitFor();
+  assert.equal(await page.evaluate(()=>localStorage.getItem("ob-mba-classroom-demo-v1")),legacyNotes,"New note does not touch legacy bytes");
+  await openPersonalNotes();await page.getByText("SYNTHETIC OWNER NOTE",{exact:true}).waitFor();
+  assert.equal(await page.getByText("SYNTHETIC UNOWNED LEGACY NOTE",{exact:true}).count(),0);
   assert.deepEqual(errors,[],config.name+" uncaught frontend JavaScript errors");
   await ctx.close();
   console.log("PASS "+config.name+": 7 concepts, chapter-aligned case, six-part submitted workbook, role-play, quiz, presentations, dark theme, RTL and overflow");
@@ -363,6 +373,14 @@ async function run(){
   await sourcePage.locator(".ob-session3-files-grid").first().waitFor();
   const caseSection=sourcePage.locator('details.disclosure').filter({has:sourcePage.getByText("کیس، تحلیل و ثبت تکلیف",{exact:true})});
   await caseSection.locator("summary").first().click();
+  const editorForm=sourcePage.locator('form[data-form="session"]'),editorTitle=editorForm.locator('[name=title]'),originalTitle=await editorTitle.inputValue();
+  const casePicker=caseSection.locator(".hb-case-picker");await casePicker.waitFor({state:"attached"});
+  await editorTitle.fill("SYNTHETIC UNSAVED COURSE EDIT");await casePicker.locator("summary").click();
+  sourcePage.once("dialog", dialog=>dialog.dismiss());await casePicker.locator('[data-case-key="31"]').click();
+  assert.equal(await editorTitle.inputValue(),"SYNTHETIC UNSAVED COURSE EDIT","Cancelled case switch preserves dirty title");
+  sourcePage.once("dialog", dialog=>dialog.accept());await casePicker.locator('[data-case-key="31"]').click();
+  assert.equal(await editorTitle.inputValue(),originalTitle,"Confirmed case switch discards only the unsaved title");
+  await casePicker.locator("summary").click();await casePicker.locator('[data-case-key="3"]').click();
   assert.equal(await caseSection.locator('.case-step').count(),6);
   assert.equal(await caseSection.locator('.case-step input[type="checkbox"]').count(),30);
   for(const key of ["problem","evidence","levels","explain","intervention","measurement"]){const input=caseSection.locator('input[data-guided-key="case-'+key+'"]').first();await input.locator('..').locator('span').click();assert.ok(await input.isChecked(),"Teacher preview option selected through visible label: "+key);}
@@ -425,8 +443,18 @@ async function run(){
   await sourcePage.close();
   console.log("PASS instructor Session 03 editor: exact PPT/PPTX/XLS, 13 English + 51 Persian original slide pages, and resource library disclosures");
 
+ // Teacher settings export is local, not an authorized view of unowned personal data.
+ const backupRaw=await instructorPage.evaluate(()=>{const key="ob-mba-classroom-demo-v1",raw=JSON.parse(localStorage.getItem(key));if(!raw)throw Error("Expected synthetic local settings");raw.feedback=[{text:"SYNTHETIC PRIVATE LEGACY NOTE"}];raw.studentWork={"1":{case:"SYNTHETIC PRIVATE LEGACY WORK"}};const bytes=JSON.stringify(raw);localStorage.setItem(key,bytes);return bytes});
+ await instructorPage.goto(url);await instructorPage.locator(".ob-console-settings > summary").waitFor();
  await instructorPage.locator(".ob-console-settings > summary").click();
-  assert.ok(await instructorPage.locator(".join-qr-card img[src='./join-qr.svg']").isVisible(),"Teacher QR is available under clearly labeled class tools");
+ await instructorPage.evaluate(()=>{const old=URL.createObjectURL,click=HTMLAnchorElement.prototype.click;URL.createObjectURL=function(b){window.__qaSettingsExport=b;return old.call(URL,b)};HTMLAnchorElement.prototype.click=function(){if(this.download==="ob-mba-classroom-settings.json")return;return click.call(this)}});
+ await instructorPage.locator('[data-action="export"]').click();
+ const backup=await instructorPage.evaluate(async()=>JSON.parse(await window.__qaSettingsExport.text()));
+ assert.ok(Array.isArray(backup.sessions)&&backup.sessions.length===16,"Settings export keeps classroom sessions");
+ assert.equal(Object.hasOwn(backup,"feedback"),false);assert.equal(Object.hasOwn(backup,"studentWork"),false);
+ assert.equal(JSON.stringify(backup).includes("SYNTHETIC PRIVATE LEGACY"),false,"Settings export excludes private legacy bytes");
+ assert.equal(await instructorPage.evaluate(()=>localStorage.getItem("ob-mba-classroom-demo-v1")),backupRaw,"Settings export leaves original local bytes exact");
+ assert.ok(await instructorPage.locator(".join-qr-card img[src='./join-qr.svg']").isVisible(),"Teacher QR is available under clearly labeled class tools");
  await instructorPage.locator('[data-action="editSession"][data-id="1"]').click();
  await instructorPage.locator('[data-action="openOriginalEnglish"]').click();
  assert.ok(await instructorPage.locator('[data-action="presenterLanguage"][data-language="en"]').isVisible(),"Teacher can choose original English in the classroom player");

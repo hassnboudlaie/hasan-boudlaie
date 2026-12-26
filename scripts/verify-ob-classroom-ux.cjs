@@ -132,6 +132,11 @@ new Function('window',read('ob-mba-classroom/academic-science-approved.js'))(pub
 const science=publicCourse.HB_APPROVED_SCIENCE;
 assert.ok(gateJs.includes('./academic-science-approved.js?v=1')&&sw.includes('./academic-science-approved.js?v=1'),'Approved science module loaded and cached');
 assert.ok(html.includes('./academic-science-approved.css?v=1')&&sw.includes('./academic-science-approved.css?v=1'),'Approved science styling cached');
+const notesSource=read('ob-mba-classroom/academic-personal-notes.js');
+assert.ok(gateJs.includes('./academic-personal-notes.js?v=1')&&sw.includes('./academic-personal-notes.js?v=1'),'Owner-bound local notes asset loaded and cached');
+assert.ok(notesSource.includes('HB/Allameh/personal-note/v1/')&&notesSource.includes('crypto.subtle.digest("SHA-256"'),'Local note storage uses derived verified owner key');
+assert.ok(!notesSource.includes('ob-mba-classroom-demo-v1')&&!notesSource.includes('fetch('),'New personal notes do not read legacy data or send network requests');
+
 for(let id=1;id<=5;id++){
  const ctx={sessionId:id,published:true,approved:true,role:'guest',tab:'examples'};
  const view=science.examples(ctx);

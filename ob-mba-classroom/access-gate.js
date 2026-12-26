@@ -30,7 +30,7 @@ function showRoleExit(){
  gate.querySelector("#hbRoleExitReload").addEventListener("click",()=>location.reload());gate.querySelector("#hbRoleExitTitle").focus({preventScroll:true});
 }
 function invalidateTab(){
- if(revokedInTab)return;revokedInTab=true;loaded=false;loading=false;credential=null;trusted=null;window.OB_ACCESS=null;document.documentElement.dataset.access="locked";
+ if(revokedInTab)return;revokedInTab=true;loaded=false;loading=false;credential=null;trusted=null;window.OB_ACCESS=null;window.HB_PERSONAL_NOTES=null;document.documentElement.dataset.access="locked";
  for(const item of pendingScripts){item.tag.remove();item.reject(Error("role_changed"))}pendingScripts.clear();
  site.hidden=true;site.inert=true;site.remove();
  for(const dialog of document.querySelectorAll("dialog")){for(const input of dialog.querySelectorAll("input,textarea"))input.value="";try{if(dialog.open)dialog.close()}catch{}dialog.remove()}
@@ -199,7 +199,11 @@ function unlock(role,verifiedStudentId=null){
    try{await Promise.race([loadScript("./academic-bookmark.js?v=1"),new Promise((_,reject)=>setTimeout(()=>reject(Error("optional_bookmark_timeout")),2000))]);window.HB_ACADEMIC_BOOKMARK=await window.HB_CREATE_NAV_MARKER?.(verifiedStudentId,credential?.token)||null}catch{window.HB_ACADEMIC_BOOKMARK=null}
    finally{delete window.HB_CREATE_NAV_MARKER}
   }
-  await loadScript("./app.js?v=99");
+  if(role==="student"){
+   try{await Promise.race([loadScript("./academic-personal-notes.js?v=1"),new Promise((_,reject)=>setTimeout(()=>reject(Error("optional_notes_timeout")),2000))]);window.HB_PERSONAL_NOTES=await window.HB_CREATE_PERSONAL_NOTES?.(verifiedStudentId,credential?.token)||null}catch{window.HB_PERSONAL_NOTES=null}
+   finally{delete window.HB_CREATE_PERSONAL_NOTES}
+  }
+  await loadScript("./app.js?v=100");
   if(!document.querySelector("#app .page"))throw Error("classroom_not_ready");
   if(revokedInTab)return;gate.hidden=true;site.hidden=false;
  })().catch(()=>{if(revokedInTab)return;loaded=false;window.OB_ACCESS=null;view="login";error="server_error";present()});
