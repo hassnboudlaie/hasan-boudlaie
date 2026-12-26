@@ -74,8 +74,13 @@ h1{font-size:23px}#story{font-size:16px;margin-bottom:0}
 @media(prefers-reduced-motion:no-preference){.stamp{animation:appear .32s ease-out}@keyframes appear{from{transform:translateY(6px);opacity:0}}}
 #body details p{white-space:pre-line}#body details a{overflow-wrap:anywhere}#body details{font-size:15px}#body .quiet{width:100%}
 @media(max-height:700px){#story{line-height:1.55}#body .prompt{font-size:15px}.marks button{padding-inline:3px}}
-</style><link rel="stylesheet" href="orosi.css?v=14">
-<main><nav aria-label="ناوبری صبح مدیرعامل"><a class="morning-home" href="../" aria-label="خانه صبح مدیرعامل"><img src="../morning.webp" alt="صبح مدیرعامل" style="display:block;width:clamp(128px,40vw,184px);height:auto;background:#fffaf0;border-radius:12px;padding:0 6px"></a><a href="../dashboard/" class="growth-link">مسیر رشد من</a><button id="menu" aria-label="منو و مسیر من" title="منو و مسیر من">☰</button></nav>
+</style><link rel="stylesheet" href="orosi.css?v=14"><style>
+/* Secondary route: direct access without moving the open growth exercise. */
+nav .daily-quick{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;text-align:center;padding:4px 2px;font-size:14px;line-height:1.55;color:var(--ink)}
+nav .daily-quick:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+@media(max-width:420px){main>nav{gap:4px;padding-inline:0}nav .morning-home img{width:clamp(104px,33vw,140px)!important}nav .daily-quick,nav .growth-link{flex:1 1 0;min-width:44px;font-size:13px!important;overflow-wrap:normal;padding-inline:1px}nav #menu{flex:0 0 47px}}
+</style>
+<main><nav aria-label="ناوبری صبح مدیرعامل"><a class="morning-home" href="../" aria-label="خانه صبح مدیرعامل"><img src="../morning.webp" alt="صبح مدیرعامل" style="display:block;width:clamp(128px,40vw,184px);height:auto;background:#fffaf0;border-radius:12px;padding:0 6px"></a><a href="../dashboard/" class="growth-link" aria-label="مسیر رشد من">مسیر رشد</a><a href="../?mode=today" class="daily-quick">پرونده روزانه</a><button id="menu" aria-label="منو و مسیر من" title="منو و مسیر من">☰</button></nav>
 <div id="notice" hidden></div>
 <article><div id="cover" hidden></div><header><small id="topic"></small><h1 tabindex="-1" id="title"></h1><p id="story"></p></header><section id="body"></section></article><section class="morning-tools" aria-labelledby="tools-title"><h2 id="tools-title">تمرین‌های دیگر</h2><a id="daily-surface" class="tool-daily" href="../?archive=1"><span>پرونده‌های روزانه</span><strong id="daily-surface-title">ورود به آرشیو پرونده‌ها</strong><span class="tool-arrow" aria-hidden="true">←</span></a><div class="tool-grid"><a href="../boardroom/">اتاق هیئت‌مدیره</a><a href="../flight/">شبیه‌ساز پرواز</a><a href="../think/">راهنمای تصمیم</a><a href="../two-days/">پروندهٔ دو‌روزه</a></div></section><footer id="returnRead" hidden><button class="quiet" id="returnBtn">بازگشت به مطلب</button></footer>
 <dialog id="panel"><div class="row"><a href="../../hub/">HB Hub</a><button id="close" aria-label="بستن">×</button></div><div class="row"><small id="progress"></small><small>دورهٔ اول · ۸ حوزه</small></div><div id="trail"></div>
