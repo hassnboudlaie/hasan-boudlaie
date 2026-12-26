@@ -309,6 +309,15 @@ async function run(){
  await instructorPage.goto(url,{waitUntil:"domcontentloaded"});
  await instructorPage.locator(".page").waitFor();
  assert.equal(await instructorPage.locator("#roleSummary").textContent(),"مدرس","Verified teacher starts in teacher role");
+ const pendingQueue=instructorPage.locator('[data-case-queue="submitted"]');await pendingQueue.waitFor();
+ assert.ok((await pendingQueue.innerText()).includes("۱"),"Pending shortcut uses the already retrieved count");
+ await pendingQueue.click();await instructorPage.locator('.case-student-record[data-submission="'+sampleSubmission.id+'"]').waitFor();
+ assert.equal(await instructorPage.locator('#caseWorkStatus').inputValue(),"submitted");assert.equal(await instructorPage.locator('#caseLessonSelect').inputValue(),"0");
+ await instructorPage.locator('[data-action="navHome"]').first().click();await instructorPage.locator('[data-case-queue="all"]').click();
+ await instructorPage.locator('.case-student-record[data-submission="'+sampleSubmission.id+'"]').waitFor();assert.equal(await instructorPage.locator('#caseWorkStatus').inputValue(),"all");
+ await instructorPage.locator('[data-action="navHome"]').first().click();await instructorPage.locator('.teacher-home').waitFor();
+ console.log("PASS teacher dashboard pending queue and complete unfiltered review path");
+
 
   // Session 03: test the actual, separately uploaded 13+51 source slides and XLS.
   const sourcePage=await instructorCtx.newPage();

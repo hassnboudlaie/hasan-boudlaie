@@ -760,3 +760,9 @@ html[data-theme=dark] .hb-manual-copy :focus-visible{outline-color:#e8c696}
 .case-review-page[lang="en"] :is(.case-work-field label,.case-work-field select,.case-work-field input,.case-work-metric,.case-work-result,.case-work-notice){text-align:start;font-feature-settings:normal}
 .case-review-page[lang="en"] .case-work-metric strong{font-feature-settings:normal;font-variant-numeric:tabular-nums}
 .case-review-page .case-student-record>summary strong{unicode-bidi:plaintext}
+/* A secondary learning action, shown only for already-reviewed feedback. */
+.hb-acad-feedback-action{display:flex;align-items:center;margin-block:8px;gap:8px}
+.hb-acad-feedback-action .btn{min-height:44px;font-size:16px;line-height:1.55}
+.hb-acad-feedback summary{scroll-margin-block:88px 112px}
+#hbAcademicDashboard[lang="en"] :is(.hb-acad-next,.hb-acad-metrics,.hb-acad-feedback-action,.hb-acad-record){font-feature-settings:normal;text-align:start}
+.hb-acad-next [data-case-queue="all"].secondary{min-height:44px;font-size:16px;line-height:1.55;padding-block:8px}

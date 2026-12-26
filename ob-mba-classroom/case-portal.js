@@ -249,5 +249,5 @@ document.addEventListener("click",async e=>{
  }
 });
 if(typeof document!=="undefined")document.addEventListener("click",event=>{const btn=event.target.closest?.("[data-case-retry]");if(!btn||window.OB_ACCESS?.role!=="student"||!window.OB_ACCESS?.approved)return;const node=btn.closest("#caseSubmitStatus"),lesson=Number(node?.dataset.session);if(!Number.isInteger(lesson))return;btn.disabled=true;refreshStudent(lesson,true);});
-window.OB_CASE={refreshStudent,submitCase,teacherHTML,refreshTeacher,submittedReport,syncSubmitButton,setTeacherSession:n=>{const next=[1,2,3,4,5].includes(Number(n))?Number(n):0;if(next!==teacherSession){teacherFilter="all";teacherSearch=""}teacherSession=next},studentStatusMarkup:statusHTML};
+window.OB_CASE={refreshStudent,submitCase,teacherHTML,refreshTeacher,submittedReport,syncSubmitButton,setTeacherSession:n=>{const next=[1,2,3,4,5].includes(Number(n))?Number(n):0;if(next!==teacherSession){teacherFilter="all";teacherSearch=""}teacherSession=next},setTeacherQueue:mode=>{if(!teacherScope())return;teacherSession=0;teacherFilter=mode==="submitted"?"submitted":"all";teacherSearch=""},studentStatusMarkup:statusHTML};
 })();
