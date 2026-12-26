@@ -99,7 +99,7 @@ function homeStudent(){
  +(guest&&latest?'<section class="hb-acad-dashboard hb-guest-study"><div class="hb-acad-next"><span class="guest-preview-banner hb-guest-label">'+L("بازدید مهمان · مطالعه محتوای منتشرشده","Guest preview · published lessons only")+'</span><span class="hb-acad-kicker">'+L("آخرین جلسه منتشرشده","Latest published session")+'</span><h3 lang="fa" dir="rtl">'+esc(latest.title)+'</h3>'+button(L("مطالعه جلسه","Open lesson"),"openSession","btn gold",'data-id="'+latest.id+'"')+'</div><div class="hb-guest-route"><strong>'+published.length.toLocaleString(chromeLanguage==="en"?"en-US":"fa-IR")+L(' از ',' of ')+(16).toLocaleString(chromeLanguage==="en"?"en-US":"fa-IR")+'</strong><p>'+L("جلسه منتشرشده؛ نه تکمیل‌شده","Sessions published, not completed")+'</p><progress max="16" value="'+published.length+'" aria-label="'+L("تعداد جلسات منتشرشده","Published sessions")+'"></progress></div></section>':"")
  +(window.OB_ACCESS?.role!=='student'?'':'<section class="hb-acad-dashboard" id="hbAcademicDashboard" aria-label="پیشرفت یادگیری"><p role="status">در حال دریافت داده‌های مجاز…</p></section>')
  +'<div class="ob-dashboard-layout"><div class="ob-dashboard-primary">'
- +'<section class="card stack ob-home-session-directory" aria-label="فهرست جلسات"><div class="ob-session-card-title"><h3>'+L("فهرست جلسات","Course sessions")+'</h3></div>'+button(L("مشاهده جلسات","View all sessions"),"navigate","btn secondary", 'data-page="sessions"')+'</section>'
+ +'<section class="card stack ob-home-session-directory" aria-label="فهرست جلسات"><div class="ob-session-card-title"><h3>'+L("فهرست جلسات","Course sessions")+'</h3></div>'+(guest?'<div class="hb-guest-session-list">'+published.filter(s=>s.id!==latest?.id).map(s=>button('<span class="hb-guest-session-num">'+pf(s.id)+'</span><span lang="fa" dir="rtl">'+esc(s.title)+'</span>',"openSession","hb-guest-session-row",'data-id="'+s.id+'"')).join("")+'</div>':"")+button(L("مشاهده جلسات","View all sessions"),"navigate","btn secondary", 'data-page="sessions"')+'</section>'
  +'</div><aside class="ob-dashboard-aside">'
  +(guest?"":'<nav class="ob-console-section" aria-label="باشگاه کلاس"><a class="ob-console-row" href="./community.html"><span><strong>'+L("باشگاه اندیشه","Ideas club")+'</strong><small>'+L("گفت‌وگو، کیس و دانشنامه","Discussion, cases and knowledge")+'</small></span><span aria-hidden="true">←</span></a></nav>')
  +'<details class="disclosure extras ob-utilities"><summary>'+L("سایر امکانات کلاس","More classroom tools")+'</summary><div class="disclosure-body">'
@@ -109,7 +109,7 @@ function homeStudent(){
 }
 
 const syllabusRender=()=>window.OB_SYLLABUS?.render()||'<section class="page"><h2>طرح درس</h2><p>در حال حاضر امکان نمایش طرح درس وجود ندارد.</p></section>';
-function sessionsStudent(){return '<section class="page ob-session-catalog" dir="'+(chromeLanguage==="en"?"ltr":"rtl")+'" lang="'+chromeLanguage+'"><header class="ob-workspace-head"><div class="ob-workspace-title"><h2>'+chromeLabel("جلسات درس","Course sessions")+'</h2><p>'+chromeLabel("چهار بخش پیوسته · ۱۶ جلسه سه‌ساعته","Four sections · 16 three-hour sessions")+'</p></div>'+button("طرح درس ۴۸ ساعته","navigate","btn secondary",'data-page="syllabus"')+'</header><section class="ob-session-directory"><p class="ob-directory-guidance">'+chromeLabel("جلسه‌های منتشرشده آماده مطالعه‌اند؛ سایر جلسات مطابق وضعیت نمایش داده شده‌اند.","Published sessions are ready to study; other sessions show their current status.")+'</p>'+sessionTiles()+'</section></section>'}
+function sessionsStudent(){return '<section class="page ob-session-catalog" dir="'+(chromeLanguage==="en"?"ltr":"rtl")+'" lang="'+chromeLanguage+'"><header class="ob-workspace-head"><div class="ob-workspace-title"><h2>'+chromeLabel("جلسات درس","Course sessions")+'</h2><p>'+chromeLabel("چهار بخش پیوسته · ۱۶ جلسه سه‌ساعته","Four sections · 16 three-hour sessions")+'</p></div>'+button(chromeLabel("طرح درس ۴۸ ساعته","48-hour syllabus"),"navigate","btn secondary ob-syllabus-link",'data-page="syllabus"')+'</header><section class="ob-session-directory"><details class="ob-directory-help"><summary>'+chromeLabel("راهنمای وضعیت جلسات","Session status guide")+'</summary><p class="ob-directory-guidance">'+chromeLabel("جلسه‌های منتشرشده آماده مطالعه‌اند؛ سایر جلسات مطابق وضعیت نمایش داده شده‌اند.","Published sessions are ready to study; other sessions show their current status.")+'</p></details>'+sessionTiles()+'</section></section>'}
 const session3Album=[{"name":"01-concept-map","title":"نقشه مفهومی جلسه سوم"},{"name":"02-mbti","title":"چهار ترجیح اصلی MBTI"},{"name":"03-big-five","title":"پنج عامل بزرگ شخصیت (Big Five)"},{"name":"04-other-traits","title":"سایر ویژگی‌های شخصیت"},{"name":"05-holland","title":"تناسب شخصیت و شغل؛ هالند (RIASEC)"},{"name":"06-affect-emotion-mood","title":"عاطفه، هیجان و خلق"},{"name":"07-emotional-labor","title":"کار هیجانی (Emotional Labor)"},{"name":"08-felt-displayed","title":"هیجان تجربه‌شده و ابرازشده"},{"name":"09-basic-emotions-ei","title":"شش هیجان پایه، فرهنگ، جنسیت و هوش هیجانی"}];
 function sessionAlbum(s){
  const items=window.OB_MOTIVATION_ALBUMS?.[s.id];
@@ -439,7 +439,9 @@ const navIcon=id=>{
 // Navigation state is kept inside the classroom instead of leaving the app.
 // It also supports the Android/browser Back gesture after SPA transitions.
 const contextNav=document.querySelector("#contextNav"),contextBack=document.querySelector("#contextBack"),contextHome=document.querySelector("#contextHome"),contextLocation=document.querySelector("#contextLocation");
-const captureView=()=>({role:ui.role,page:ui.page,session:ui.session,tab:ui.tab,track:ui.track,presentationVariant:ui.presentationVariant,slideIndex:ui.slideIndex,activityMode:ui.activityMode,quizIndex:ui.quizIndex});
+const captureView=()=>({role:ui.role,page:ui.page,session:ui.session,tab:ui.tab,track:ui.track,presentationVariant:ui.presentationVariant,slideIndex:ui.slideIndex,activityMode:ui.activityMode,quizIndex:ui.quizIndex,
+  scroll:Number(window.scrollY)||0,openSections:Array.from(app.querySelectorAll?.(".session-section")||[]).map(el=>Boolean(el.open)),
+  focus:document.activeElement?.dataset?{action:document.activeElement.dataset.action||"",id:document.activeElement.dataset.id||"",page:document.activeElement.dataset.page||"",tab:document.activeElement.dataset.tab||""}:null});
 let viewHistory=[captureView()],viewHistoryIndex=0,appHistoryEnabled=false,editorBaseline=null;
 try{window.history.replaceState({...window.history.state,obMbaApp:true,obMbaIndex:0},"",window.location.href);appHistoryEnabled=true}catch{}
 const editorSignature=()=>{const f=app.querySelector('form[data-form="session"]');return f?JSON.stringify(Array.from(new FormData(f).entries()).filter(([k])=>!k.startsWith("gr-case-"))):null};
@@ -460,8 +462,11 @@ function restoreView(index){
   return;
  }
  viewHistory[viewHistoryIndex]=captureView();
- viewHistoryIndex=index;Object.assign(ui,viewHistory[index]);
- render();window.scrollTo({top:0,behavior:"instant"});focusMainAfterRoute();
+ viewHistoryIndex=index;const view=viewHistory[index];Object.assign(ui,view);
+ render();for(const [i,el] of Array.from(app.querySelectorAll?.(".session-section")||[]).entries())if(view.openSections?.[i]!==undefined)el.open=view.openSections[i];
+ window.scrollTo({top:view.scroll||0,behavior:"instant"});
+ const f=view.focus,target=f?.action?Array.from(app.querySelectorAll?.("[data-action]")||[]).find(el=>el.dataset.action===f.action&&(el.dataset.id||"")===f.id&&(el.dataset.page||"")===f.page&&(el.dataset.tab||"")===f.tab):null;
+ if(target&&target.getClientRects?.().length)target.focus({preventScroll:true});else focusMainAfterRoute();
 }
 function goBackInsideApp(){
  if(viewHistoryIndex>0){
@@ -508,13 +513,13 @@ function updateContextNav(){
  ui.page==="presentation"||ui.page==="original"?"نمایش اسلایدها":
  ({home:"خانه",sessions:"جلسات درس",lab:"آزمایشگاه رفتار سازمانی",syllabus:"طرح درس",attendance:"حضور و غیاب",students:"دانشجویان",live:"حضور",grades:"نمرات",results:"عملکرد",groups:"گروه‌ها",feedback:"بازخوردها",caseReviews:"تحلیل کیس",quizAdmin:"آزمون‌های پایان جلسه"}[ui.page]||"فضای کلاس");
  const en=ui.page==="edit"?"Edit session "+pf(ui.session):ui.page==="resources"?"Session resources "+pf(ui.session):ui.page==="session"?"Session "+pf(ui.session):["presentation","original"].includes(ui.page)?"Slides":({home:"Home",sessions:"Course sessions",lab:"OB lab",syllabus:"Syllabus",attendance:"Attendance",students:"Students",live:"Attendance",grades:"Grades",results:"Record",groups:"Groups",feedback:"Feedback",caseReviews:"Case analysis",quizAdmin:"Session quizzes"}[ui.page]||"Classroom");
- contextNav.hidden=ui.page==="home"&&ui.role!=="teacher";contextLocation.textContent=chromeLabel(label,en);
+ contextNav.hidden=ui.page==="home";contextLocation.textContent=chromeLabel(label,en);
  contextHome.disabled=ui.page==="home";
  contextBack.disabled=ui.page==="home"&&viewHistoryIndex===0;
 }
 
 function navRender(){
- refreshChrome();updateContextNav();
+ const site=document.querySelector("#site");site?.setAttribute("data-view",ui.page);site?.setAttribute("data-view-role",ui.role);refreshChrome();updateContextNav();
  const desktopLabNav=document.getElementById("labDesktopNav");
  if(desktopLabNav){desktopLabNav.hidden=ui.role==="projector"||["presentation","original"].includes(ui.page);
  desktopLabNav.querySelectorAll("button").forEach(control=>{const current=control.dataset.page===ui.page||(control.dataset.page==="sessions"&&["session","edit","resources"].includes(ui.page));if(current)control.setAttribute("aria-current","page");else control.removeAttribute("aria-current");});}
@@ -548,7 +553,7 @@ function switchRole(role){if(!["student","teacher","projector"].includes(role))r
  if(role!=="student"&&window.OB_ACCESS?.role!=="teacher")return;if(!confirmEditorExit())return;ui.role=role;ui.page="home";viewHistory=[captureView()];viewHistoryIndex=0;try{window.history.replaceState({...window.history.state,obMbaApp:true,obMbaIndex:0},"",window.location.href)}catch{}render();focusMainAfterRoute();const menu=document.querySelector(".demo-role-menu");if(menu)menu.open=false;window.scrollTo({top:0,behavior:"instant"})}
 rolebar.addEventListener("click",e=>{const b=e.target.closest("[data-role]");if(b)switchRole(b.dataset.role)});
 document.querySelector("#themeToggle").addEventListener("click",()=>{ui.theme=ui.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=ui.theme;localStorage.setItem("ob-mba-theme",ui.theme)});
-document.addEventListener("click",e=>{if(e.target.closest?.("#bottomNav a")?.tagName==="A"&&!confirmEditorExit()){e.preventDefault();return}const b=e.target.closest("button[data-action]");if(!b)return;const a=b.dataset.action,n=Number(b.dataset.id||0),idx=Number(b.dataset.index||0);if(a==="navBack")goBackInsideApp();else if(a==="navHome")navigate("home");else if(a==="navigate")navigate(b.dataset.page);else if(a==="liveAttendance"){window.location.href="./attendance.html"}else if(a==="openActive"){if(ui.page!=="session")ui.session=state.active;ui.track="concepts";ui.tab="theory";navigate("session")}else if(a==="openTrack"){if(ui.page!=="session")ui.session=state.active;ui.track=b.dataset.track==="practice"?"practice":"concepts";ui.tab=ui.track==="practice"?"case":"theory";navigate("session")}else if(a==="openResources"){ui.track="concepts";ui.tab="resources";if(ui.page==="session")render();else{ui.session=state.active;navigate("session")}}else if(a==="setTrack"){ui.track=b.dataset.track==="practice"?"practice":"concepts";ui.tab=ui.track==="practice"?"case":"theory";render()}else if(a==="openSession"){ui.session=n;ui.track="concepts";ui.tab="theory";if(ui.page==="session"){render();window.scrollTo({top:0,behavior:"instant"})}else navigate("session")}else if(a==="copyResourceUrl"){
+document.addEventListener("click",e=>{if(e.target.closest?.("#bottomNav a")?.tagName==="A"&&!confirmEditorExit()){e.preventDefault();return}const b=e.target.closest("button[data-action]");if(!b)return;const a=b.dataset.action,n=Number(b.dataset.id||0),idx=Number(b.dataset.index||0);if(a==="navBack")goBackInsideApp();else if(a==="navHome")navigate("home");else if(a==="navigate")navigate(b.dataset.page);else if(a==="liveAttendance"){window.location.href="./attendance.html"}else if(a==="openActive"){if(ui.page!=="session")ui.session=state.active;ui.track="concepts";ui.tab="theory";navigate("session")}else if(a==="openTrack"){if(ui.page!=="session")ui.session=state.active;ui.track=b.dataset.track==="practice"?"practice":"concepts";ui.tab=ui.track==="practice"?"case":"theory";navigate("session")}else if(a==="openResources"){ui.track="concepts";ui.tab="resources";if(ui.page==="session")render();else{ui.session=state.active;navigate("session")}}else if(a==="setTrack"){ui.track=b.dataset.track==="practice"?"practice":"concepts";ui.tab=ui.track==="practice"?"case":"theory";render()}else if(a==="openSession"){ui.session=n;ui.track="concepts";ui.tab=(!isGuest()&&["theory","case","resources","finalQuiz"].includes(b.dataset.resumeTab))?b.dataset.resumeTab:"theory";if(ui.page==="session"){render();window.scrollTo({top:0,behavior:"instant"})}else navigate("session")}else if(a==="copyResourceUrl"){
  const url=safeResourceURL(b.dataset.url);
  if(!url){toast("آدرس معتبر برای کپی پیدا نشد.");return}
  const fallback=()=>{

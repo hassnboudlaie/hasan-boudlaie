@@ -529,3 +529,72 @@ body .ob-entrance-form-side .entrance-install-link{min-height:48px!important}
 #site .mast .brand-copy h1[data-hbw-ink]::before{display:none!important}
 #site .hb-teacher-published{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px}
 #site .hb-teacher-published .btn{font-size:15px;margin:0;padding:8px;min-height:44px}
+
+/* V2.5 — warm academic paper, disciplined tokens and one role navigation. */
+html:not([data-theme=dark]){--hb-paper:#f6f1e7;--panel:#fffdf8;--hb-line:#d8d8ca;--line:#d8d8ca;--text:#133940;--muted:#52636a;--soft:#e6eeea}
+#site .mast .header-actions .icon-btn{background:transparent!important;color:#fff!important}
+#site :is(.card,.hb-acad-dashboard,.session-section,.ob-utilities){border-radius:16px!important;box-shadow:none!important}
+#site .btn:not(.gold){min-height:44px;border-radius:8px!important;box-shadow:none!important}
+#site .btn.gold{border-radius:8px!important}
+#site .ob-session-catalog .ob-syllabus-link{font-size:14px;padding:8px 12px;min-height:44px}
+#site .ob-directory-help{margin:0 0 8px;padding:0 8px;min-height:0}
+#site .ob-directory-help summary{display:flex;align-items:center;font-size:14px;cursor:pointer;min-height:44px;color:var(--muted)}
+#site .ob-session-directory{padding:0!important;margin:0!important}
+#site .ob-session-catalog .ob-workspace-head{align-items:center;gap:8px}
+#site .ob-session-catalog .ob-workspace-title p{margin:0;font-size:14px}
+#site .ob-session-catalog .session-section{margin-block:0 8px}
+#site .hb-acad-next .btn.secondary{margin-block:8px 0;width:100%}
+#site .hb-acad-resume{font-size:14px;color:var(--muted);margin:0}
+#site .hb-acad-progress{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0}
+#site .hb-acad-progress label{display:grid;gap:8px;font-size:14px;line-height:1.55}
+#site .hb-acad-progress progress{width:100%;height:12px;accent-color:var(--hb-action)}
+#site #contextNav:not([hidden]){position:relative!important;top:auto!important;padding:0!important;margin:0!important;box-shadow:none!important;border:0!important;background:transparent!important;color:var(--text)!important;gap:8px}
+#site #contextNav .context-nav-actions{display:flex;width:auto;gap:8px}
+#site #contextNav button{min-height:44px;padding:8px;font-size:14px;background:var(--panel)!important;color:var(--text)!important;border-color:var(--hb-line)!important;box-shadow:none!important}
+#site #contextNav .context-location{font-size:14px;min-width:0;white-space:normal;line-height:1.5;color:var(--muted)}
+#site .session-tile{min-height:64px!important}
+#site .hb-acad-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+#site #labDesktopNav{display:none!important}
+@media(min-width:601px){
+ #site #bottomNav:not(:empty){display:flex;position:relative;inset:auto;flex-wrap:wrap;justify-content:flex-start;align-items:stretch;gap:8px;padding:8px 0;margin:0;width:100%;min-height:0;background:transparent;border:none}
+ #site #bottomNav:not(:empty) :is(a,button){min-height:44px;min-width:0;display:flex;flex-direction:row;align-items:center;gap:8px;padding:8px 12px;background:var(--panel);border-radius:8px;font-size:16px;color:var(--text);text-align:start}
+ #site #bottomNav .nav-icon{width:24px;min-width:24px;height:24px;display:grid;place-items:center}
+ #site #bottomNav .nav-icon svg{width:24px;height:24px}
+ #site #bottomNav :is(a,button)[aria-current="page"]{background:var(--soft)!important;color:var(--text)!important;box-shadow:inset 4px 0 0 var(--hb-action)!important;font-weight:900}
+}
+@media(min-width:1000px){
+ #site:not([hidden]):not([data-view="presentation"]):not([data-view="original"]):not([data-view-role="projector"]){display:grid;grid-template-columns:208px minmax(0,1fr);grid-template-areas:"mast mast" "tools tools" "nav context" "nav main" "nav footer";gap:8px 24px;align-items:start;padding:24px;max-width:1392px}
+ #site:not([data-view="presentation"]):not([data-view="original"]):not([data-view-role="projector"]):has(.mast[lang=en]){grid-template-columns:minmax(0,1fr) 208px;grid-template-areas:"mast mast" "tools tools" "context nav" "main nav" "footer nav"}
+ #site>.mast{grid-area:mast}
+ #site>#classroomLanguage{grid-area:tools}
+ #site>#contextNav{grid-area:context}
+ #site>#main{grid-area:main;width:auto;max-width:none;min-width:0;margin:0!important;padding:0!important}
+ #site>#bottomNav{grid-area:nav}
+ #site>.footer{grid-area:footer;margin:8px 0 0;text-align:start}
+ #site #bottomNav:not(:empty){display:flex;position:sticky;top:24px;align-self:start;flex-direction:column;flex-wrap:nowrap;align-items:stretch;background:var(--panel);border-radius:16px;padding:16px;border:1px solid var(--hb-line)!important}
+ #site #bottomNav :is(a,button){justify-content:flex-start;text-align:start;min-height:48px}
+ #site .ob-workspace-head{padding:8px 0!important}
+ #site .ob-workspace-title h2{font-size:40px}
+ #site .hb-acad-dashboard{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding:24px;gap:16px}
+ #site .hb-acad-dashboard>.hb-acad-metrics{grid-row:1/3;align-content:start}
+ #site .hb-acad-dashboard>.hb-acad-resume{grid-column:1;grid-row:2}
+ #site .hb-acad-dashboard .hb-acad-progress{grid-column:1/-1}
+ #site .hb-acad-dashboard .hb-acad-next h3{line-height:1.5}
+ #site .hb-acad-dashboard .hb-acad-metrics dd{font-size:28px}
+ #site .hb-acad-dashboard .hb-acad-metrics dt{font-size:14px}
+ #site .ob-reading-layout{grid-template-columns:minmax(160px,.55fr) minmax(0,1.75fr);gap:16px}
+ #site .ob-reading-aside{top:24px}
+}
+@media(max-width:760px){
+ #site .ob-session-catalog .ob-workspace-title h2{font-size:24px}
+ #site .ob-session-catalog .ob-workspace-head{padding:4px 0!important}
+ #site .ob-session-catalog .ob-workspace-title p{font-size:13px;font-weight:600}
+ #site .ob-directory-help summary{font-size:13px;min-height:44px}
+ #site .session-section summary{min-height:44px;padding:8px}
+ #site #contextNav .context-location{display:none}
+}
+html #site:not([hidden]) #contextNav:not([hidden]){position:relative!important;top:auto!important;padding:0!important;margin:0!important;background:transparent!important;color:var(--text)!important}
+#site .hb-guest-session-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+#site .hb-guest-session-row{display:flex;align-items:center;text-align:start;gap:8px;min-height:64px;border:0;border-bottom:1px solid var(--hb-line);background:transparent;color:var(--text);padding:8px 0;font:inherit;font-weight:700;font-size:16px;line-height:1.55;border-radius:4px}
+#site .hb-guest-session-row .hb-guest-session-num{width:32px;min-width:32px;height:32px;display:grid;place-items:center;background:var(--soft);border-radius:8px;font-size:14px;color:var(--text)}
+#site .hb-guest-session-row:hover{background:var(--soft)}

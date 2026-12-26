@@ -6,7 +6,7 @@ on:
       - 'scripts/verify-ob-impeccable-browser.cjs'
       - '.github/workflows/ob-impeccable-release.yml'
   push:
-    branches: [main]
+    branches: [main, 'staging/allameh-academic-v2-dot']
     paths:
       - 'ob-mba-classroom/**'
       - 'scripts/verify-ob-impeccable-browser.cjs'

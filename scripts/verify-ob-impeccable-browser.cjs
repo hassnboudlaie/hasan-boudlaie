@@ -237,7 +237,14 @@ async function verifyTeachingConsole(browser,name,width,height){
   await page.goto(base,{waitUntil:"domcontentloaded"});
   await page.locator(".ob-teacher-console").waitFor({timeout:18000});
   assert.equal(await page.locator(".ob-console-row").count(),2,"Teacher home keeps the portfolio and discussion shortcuts");
-  assert.equal(await page.locator('.ob-teacher-console [data-action="editSession"]').count(),16,"All sixteen sessions are directly accessible");
+  assert.equal(await page.locator('.ob-teacher-console .hb-teacher-published [data-action="editSession"]').count(),5,"Five genuinely published sessions have direct shortcuts");
+  await page.locator('.ob-teacher-console [data-page="sessions"]').click();
+  assert.equal(await page.locator('.session-section').count(),4,"All four session groups remain available");
+  assert.equal(await page.locator('.session-tile[data-action="editSession"]').count(),16,"All sixteen sessions remain available in management");
+  for(const group of await page.locator('.session-section').all())if(!await group.evaluate(e=>e.open))await group.locator('summary').click();
+  assert.equal(await page.locator('.session-tile[data-action="editSession"]:visible').count(),16,"Every management shortcut can actually be reached");
+  await page.locator('#contextBack').click();
+  await page.locator('.ob-teacher-console').waitFor();
   assert.equal(await page.locator(".ob-teacher-hero").count(),0,"No obsolete pinned session card");
   const geometry=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,offenders:[...document.querySelectorAll("body *")].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+2||r.left< -2)}).slice(0,12).map(e=>({tag:e.tagName,cls:String(e.className),width:e.getBoundingClientRect().width}))}));
   assert.ok(geometry.overflow<=2,name+" teacher "+width+" horizontal overflow: "+JSON.stringify(geometry));
