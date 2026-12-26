@@ -73,9 +73,14 @@ if(current.id!=='behavior'&&dueFactory()){
 }
 
 fetch('../days.json',{cache:'no-store'}).then(res=>res.json()).then(list=>{
- const last=list.filter(c=>c.date<=today()).sort((a,b)=>b.id-a.id)[0];
+ const hour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tehran',hour:'2-digit',hourCycle:'h23'}).format(new Date()));
+ const last=list.filter(c=>c.date<today()||(c.date===today()&&(c.id===1||hour>=7))).sort((a,b)=>b.id-a.id)[0];
  if(!last)return;
  $('issueLink').href='../?day='+last.id;
  $('issueLink').textContent=(last.date===today()?'چالش امروز':'آخرین چالش')+' · '+last.title+' ←';
  $('issue').hidden=false;
+ const surface=$('daily-surface');
+ surface.href='../?day='+last.id;
+ surface.querySelector('span').textContent=last.date===today()?'پروندهٔ امروز':'آخرین پروندهٔ منتشرشده';
+ $('daily-surface-title').textContent=last.title;
 }).catch(()=>{});

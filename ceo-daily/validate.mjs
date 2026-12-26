@@ -87,6 +87,8 @@ for (const [index, day] of days.entries()) {
     requiredText(day,'narrative',name);
     check(day.narrative.trim().split(/\s+/).length <= 100, name + ': narrative exceeds 100 words');
     requiredText(day,'conclusion',name);
+    requiredText(day,'objective',name);
+    check(day.objective.trim().split(/\s+/).length<=18,name+': learning objective exceeds 18 words');
     check(day.source && typeof day.source === 'object', name + ': missing learning source');
     for (const field of ['title','publisher','url','note']) requiredText(day.source,field,name+' source');
     check(/^https:\/\//.test(day.source.url),name+': source must use HTTPS');

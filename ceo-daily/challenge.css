@@ -362,3 +362,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
 
 /* Legible editorial title independently of the image: dark translucent caption only. */
 .quick-photo h1{background:#10233eeb;padding:.25rem .55rem;border-radius:6px;max-width:100%;margin-inline:0;color:#fff}
+
+.learning-objective{font-weight:650;color:#10233e}.handover-comparison{margin-block:16px;padding:12px 16px;border:1px solid #d5c9b0;border-radius:8px;background:#fffaf0;color:#14232e}.handover-comparison summary{cursor:pointer;min-height:44px;align-content:center;font-weight:700}.handover-comparison p{margin-block:12px}.handover-comparison p strong{color:#065f59}
+
+.ceo-home{min-width:44px;text-decoration:none}.ceo-route-links{display:flex;align-items:center;justify-content:center;gap:4px 16px;flex-wrap:wrap;margin:0 auto 8px;max-width:680px}.ceo-route-links a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;font-size:14px;line-height:1.55;padding:4px 8px;text-underline-offset:4px}.hb-debrief .handover-comparison{margin-block:16px;padding:12px;color:#14232e}.hb-debrief .handover-comparison p{margin-block:12px}.hb-debrief .handover-comparison p strong{color:#065f59}

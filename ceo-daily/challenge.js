@@ -368,7 +368,7 @@ function executiveDebrief(parent, day, review = {}) {
     if(/^https:\/\//.test(day.source.url)){const link=add('a',[day.source.title,day.source.publisher,day.source.date].filter(Boolean).join(' · '),ref);link.href=day.source.url;link.target='_blank';link.rel='noopener noreferrer';}
     add('p',day.source.note,ref);
   }
-  const reflect=add('a','تأمل هدایت‌شده درباره همین تصمیم (بدون AI)');reflect.href='think/?day='+day.id;
+  const reflect=add('a','تأمل درباره همین تصمیم');reflect.href='think/?day='+day.id;
   const link=add('a','مشاهده مسیر رشد و سوابق');link.href='growth/';
   const btn=add('button','داشبورد پیشرفت من');btn.type='button';btn.onclick=()=>location.assign('dashboard/');
   parent.append(section);
@@ -428,7 +428,8 @@ function quickCase() {
     const text = document.createElement('p');
     summary.textContent = 'جزئیات دوراهی';
     text.textContent = active.story;
-    context.append(summary, text);
+    const objective=document.createElement('p');objective.className='learning-objective';objective.textContent='هدف تمرین: '+(active.objective||active.topic);
+    context.append(summary, objective, text);
     story.after(context);
     const source = document.createElement('details');
     const title = document.createElement('summary');
@@ -693,7 +694,8 @@ function handover() {
     const caption=document.createElement('summary');caption.textContent='روایت و محدودیت‌های پرونده';
     const narrative=document.createElement('p');narrative.textContent=active.narrative||active.hook;
     const constraints=document.createElement('p');constraints.textContent=active.story;
-    context.append(caption,narrative,constraints);
+    const objective=document.createElement('p');objective.className='learning-objective';objective.textContent='هدف تمرین: '+(active.objective||active.topic);
+    context.append(caption,objective,narrative,constraints);
     const illustration=document.createElement('img');illustration.src=active.image;illustration.alt=active.imageAlt;illustration.className='handover-illustration';illustration.width=760;illustration.height=520;
     body.append(illustration,context);
     const status = document.createElement('p');
@@ -755,6 +757,11 @@ function handover() {
     body.append(takeaway);
     if (!answerFor(active)) recordAnswer(score === 3 ? 0 : tested ? 1 : 2);
     executiveDebrief(body,active,{decision:[...selected].map(i=>jobs[i][0]).join(' و '),analysis:'از دو کار حیاتی فردا، '+fa(tested)+' کار مستقل آزموده شده است. '+(correct?'در تمرین شعبه، شاهد اجرای مستقل را انتخاب کردید.':'در تمرین شعبه، توضیح مراحل را انتخاب کردید که شاهد کافی برای اجرا نیست.')});
+    const alternative=document.createElement('details');alternative.className='handover-comparison';
+    const caption=document.createElement('summary');caption.textContent='مقایسهٔ سه برنامه تحویل';alternative.append(caption);
+    const combinations=[[0,1],[0,2],[1,2]];
+    for(const pair of combinations){const p=document.createElement('p'),strong=document.createElement('strong');strong.textContent=pair.map(i=>jobs[i][0]).join(' + ');p.append(strong,document.createElement('br'));const absent=[0,1].filter(i=>!pair.includes(i));p.append(document.createTextNode(absent.length?'یک کار فردا، '+jobs[absent[0]][0]+'، در برنامه تحویل نیست.':'هر دو کار فردا در برنامه‌اند؛ گزارش سه روز فرصت دارد.'));alternative.append(p)}
+    const limit=document.createElement('p');limit.textContent='در هر برنامه، اگر اجرای مستقل را نبینید، تعداد کارهای حیاتی آزموده‌شده صفر است.';alternative.append(limit);const resultTitle=[...body.querySelectorAll('.hb-debrief h3')].find(h=>h.textContent==='نتیجهٔ این پرونده');if(resultTitle)resultTitle.before(alternative);else body.append(alternative);
     renderProgress();
     control(body,score===3?'بررسی یک مسیر دیگر':'اصلاح برنامهٔ تحویل','primary',start).id='retry';
     const next = document.createElement('small');

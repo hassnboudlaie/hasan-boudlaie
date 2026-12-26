@@ -18,3 +18,5 @@ button:hover{background:#f4f8fa;border-color:var(--teal)}button strong,button sm
 @media(max-width:350px){header{font-size:.8rem} #controls button{width:100%}}
 
 @font-face{font-family:V;src:url(../../assets/fonts/Vazirmatn.woff2)}body{font-family:V,Tahoma,Arial,sans-serif}article details{padding:.75rem;border:1px solid var(--line);border-radius:.65rem;margin-block:1rem}article details summary{cursor:pointer;min-height:44px;font-weight:700;align-content:center}article details a{color:var(--teal);overflow-wrap:anywhere;display:block;padding-block:.5rem}.dashboard-link{display:block;color:white;background:var(--navy);padding:.75rem;border-radius:.65rem;text-align:center;min-height:44px;text-underline-offset:4px}
+
+header a,#opening-source a,article details a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;max-width:100%;overflow-wrap:anywhere}
