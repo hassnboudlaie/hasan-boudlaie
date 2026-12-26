@@ -174,7 +174,7 @@ function unlock(role,verifiedStudentId=null){
    try{await Promise.race([loadScript("./academic-bookmark.js?v=1"),new Promise((_,reject)=>setTimeout(()=>reject(Error("optional_bookmark_timeout")),2000))]);window.HB_ACADEMIC_BOOKMARK=await window.HB_CREATE_NAV_MARKER?.(verifiedStudentId,credential?.token)||null}catch{window.HB_ACADEMIC_BOOKMARK=null}
    finally{delete window.HB_CREATE_NAV_MARKER}
   }
-  await loadScript("./app.js?v=92");
+  await loadScript("./app.js?v=93");
   if(!document.querySelector("#app .page"))throw Error("classroom_not_ready");
   gate.hidden=true;site.hidden=false;
  })().catch(()=>{loaded=false;window.OB_ACCESS=null;view="login";error="server_error";present()});

@@ -20,7 +20,7 @@
 <link rel="stylesheet" data-ob-deferred-href="./learning-journey.css?v=1">
 <link rel="stylesheet" data-ob-deferred-href="./learning-analytics.css?v=1">
 <link rel="stylesheet" data-ob-deferred-href="./student-devices.css?v=1">
-<link rel="stylesheet" href="./academic-workspace.css?v=20">
+<link rel="stylesheet" href="./academic-workspace.css?v=21">
 <link rel="stylesheet" data-ob-deferred-href="./ob-lab.css?v=5">
 <title>مدیریت رفتار سازمانی | MBA دانشگاه علامه طباطبایی</title>
 <link rel="stylesheet" href="../hb-wordmark.css?v=1"><script defer src="../hb-wordmark.js?v=1" data-hbw-tone="learn" data-hbw-mode="existing" data-hbw-target=".brand-copy h1"></script>
@@ -214,7 +214,7 @@ document.getElementById('classroomSkip').addEventListener('click', event => {
   const skip = document.getElementById('classroomSkip');
   if (!gate) return;
   const sourceTitle = document.title;
-  let language = 'fa';
+  let language = 'fa';try{if(localStorage.getItem('hb-ob-ui-locale-v1')==='en')language='en'}catch{}
   document.documentElement.dataset.obDisplayLocale=language;
   const dictionary = new Map(Object.entries({
     "دانشجو":"Student",
@@ -339,6 +339,7 @@ document.getElementById('classroomSkip').addEventListener('click', event => {
         const target=event.target.closest('button[data-ob-locale]');
         if(!target)return;
         language=target.dataset.obLocale==='en'?'en':'fa';
+        try{localStorage.setItem('hb-ob-ui-locale-v1',language)}catch{}
         document.documentElement.dataset.obDisplayLocale=language;
         localize();
       });
@@ -354,7 +355,7 @@ document.getElementById('classroomSkip').addEventListener('click', event => {
 })();
 
 </script>
-<script defer src="./access-gate.js?v=103"></script>
+<script defer src="./access-gate.js?v=104"></script>
 <script defer src="./acknowledgements.js?v=4"></script>
-<script>if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=122',{scope:'./',updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=123',{scope:'./',updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));</script>
 </body></html>

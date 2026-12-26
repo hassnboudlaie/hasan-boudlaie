@@ -86,3 +86,25 @@ body.hb-academic-shell{--bg:var(--academic-paper);--paper:var(--academic-surface
 /* Avoid fractional clamp spacing; responsive steps remain on the 8px grid. */
 @media(min-width:601px){.hb-academic-shell .shell{padding:var(--academic-s2) var(--academic-s3) var(--academic-s3)}}
 @media(min-width:1000px){.hb-academic-shell .shell{padding:var(--academic-s3) var(--academic-s4) var(--academic-s4)}}
+/* Locale is interface-only, distinct from source-language learning content. */
+.hb-academic-shell .hb-shell-locale{min-width:44px;min-height:44px;width:44px;height:44px;flex:0 0 44px;border:1px solid #d6e5e1;border-radius:8px;background:#fffdf8;color:#133940;font:700 14px/1 system-ui,sans-serif;cursor:pointer;display:inline-grid;place-items:center}
+.hb-academic-shell .hb-shell-locale:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.hb-academic-shell .hb-shell-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-block-end:8px}
+.hb-academic-shell .hb-shell-tools .back{margin:0}
+.hb-academic-shell .topbar .brand{min-width:0}
+.hb-academic-shell .attendance-header{flex-wrap:wrap}
+html[dir=ltr] .hb-academic-shell :is(.back,.back-link)>span[aria-hidden=true]{transform:scaleX(-1)}
+@media(max-width:600px){
+ .hb-academic-shell .portfolio-shell .topbar{grid-template-columns:1fr 1fr 44px;gap:8px}
+ .hb-academic-shell .portfolio-shell .topbar .brand{grid-column:1/-1}
+ .hb-academic-shell .portfolio-shell .topbar .hb-shell-locale{grid-column:3}
+ .hb-academic-shell .topbar .top-tag{display:none}
+ .hb-academic-shell .topbar>.back:first-child span{display:none}
+}
+@media(max-width:480px){
+ .hb-academic-shell .attendance-header{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;grid-template-areas:"back heading heading" ". marks locale";align-items:center}
+ .hb-academic-shell .attendance-header>.back-link{grid-area:back}
+ .hb-academic-shell .attendance-header>div{grid-area:heading;min-width:0}
+ .hb-academic-shell .attendance-header>.hb-shell-marks{grid-area:marks;justify-self:end}
+ .hb-academic-shell .attendance-header>.hb-shell-locale{grid-area:locale}
+}
