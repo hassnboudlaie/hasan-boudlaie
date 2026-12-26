@@ -755,3 +755,8 @@ html[data-theme=dark] .hb-manual-copy :focus-visible{outline-color:#e8c696}
 .case-review-page .page-head p{font-size:16px;line-height:1.6;margin:0}
 
 @media(max-width:600px){.case-review-page .case-teacher-toolbar{align-items:stretch}.case-review-page .case-teacher-toolbar>.btn{height:100%}}
+/* Latin interface numbers and alignment must not inherit Persian-only glyph styling. */
+.case-review-page[lang="en"]{text-align:start;font-feature-settings:normal}
+.case-review-page[lang="en"] :is(.case-work-field label,.case-work-field select,.case-work-field input,.case-work-metric,.case-work-result,.case-work-notice){text-align:start;font-feature-settings:normal}
+.case-review-page[lang="en"] .case-work-metric strong{font-feature-settings:normal;font-variant-numeric:tabular-nums}
+.case-review-page .case-student-record>summary strong{unicode-bidi:plaintext}
