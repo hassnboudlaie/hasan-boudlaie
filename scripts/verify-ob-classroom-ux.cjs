@@ -104,6 +104,7 @@ assert.ok(caseJs.includes('caseSubmit')&&caseJs.includes('caseReview')&&caseJs.i
 assert.ok(caseJs.includes('!rawScore')&&attendanceApi.includes('rawScore===null'),'Teacher and server both reject accidentally blank grade');
 assert.ok(/case-portal\.js\?v=\d+/.test(gateJs)&&gateJs.match(/case-portal\.js\?v=\d+/)?.[0]===sw.match(/case-portal\.js\?v=\d+/)?.[0],'Current case-portal version is loaded and cached');
 assert.ok(html.includes('case-portal.css?v=1')&&sw.includes('./join-qr.svg'),'Case styles and QR are installed');
+assert.ok(caseJs.includes('caseWorkStatus')&&caseJs.includes('caseWorkSearch')&&caseJs.includes('epoch!==teacherEpoch')&&caseJs.includes('teacherLoadedSession!==teacherSession'),'Case worklist retains local filters and rejects stale session reads, saves and exports');
 assert.ok(qrSvg.includes('viewBox="0 0 49 49"')&&qrSvg.includes('ob-mba-classroom'),'Projector QR links only to Allameh classroom');
 
 // Keep source-attached teaching resources aligned with the published app and uploaded file.

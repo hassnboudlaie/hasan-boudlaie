@@ -218,7 +218,13 @@ async function verifyTeachingConsole(browser,name,width,height){
     const uri=typeof input==="string"?input:input?.url||"";
     if(!/\/functions\/v1\/mba-ob-attendance$/.test(uri))return nativeFetch(input,init);
     let args={};try{args=JSON.parse(init.body||"{}")}catch{}
-    const allowed=args.token==="ob-a11y-synthetic-teacher"&&args.action==="accessState";
+    const permittedToken=args.token==="ob-a11y-synthetic-teacher";
+    if(permittedToken&&args.action==="caseList"){
+     window.__obCaseRequests=(window.__obCaseRequests||0)+1;
+     const fixture={id:"ob-a11y-synthetic-case",student_name:"دانشجوی آزمایشی",student_number:"000000000",session_no:Number(args.session)||1,case_no:1,case_title:"کیس آزمایشی",revision_no:1,status:"submitted",score:null,feedback:null,answers:{},submitted_at:"2026-12-26T12:00:00Z"};
+     return Promise.resolve(new Response(JSON.stringify({ok:true,submissions:[fixture]}),{status:200,headers:{"Content-Type":"application/json"}}));
+    }
+    const allowed=permittedToken&&args.action==="accessState";
     return Promise.resolve(new Response(JSON.stringify(allowed?{ok:true,role:"teacher",approval_status:"approved"}:{ok:false,error:"unexpected_fixture_request"}),{status:allowed?200:403,headers:{"Content-Type":"application/json"}}));
    };
   });
@@ -249,6 +255,23 @@ async function verifyTeachingConsole(browser,name,width,height){
   const geometry=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,offenders:[...document.querySelectorAll("body *")].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+2||r.left< -2)}).slice(0,12).map(e=>({tag:e.tagName,cls:String(e.className),width:e.getBoundingClientRect().width}))}));
   assert.ok(geometry.overflow<=2,name+" teacher "+width+" horizontal overflow: "+JSON.stringify(geometry));
   if(name==="chromium")await page.screenshot({path:path.join(OUTPUT,"academic-teacher-"+width+".png"),fullPage:true});
+  await page.locator('#bottomNav [data-page="grades"]').click();
+  const worklist=page.locator(".case-review-page"),fixtureRow=worklist.locator('.case-student-record[data-submission="ob-a11y-synthetic-case"]');
+  await fixtureRow.waitFor({timeout:12000});
+  const requests=await page.evaluate(()=>window.__obCaseRequests);
+  await worklist.locator("#caseWorkStatus").selectOption("reviewed");
+  assert.ok(await worklist.locator("#caseFilterEmpty").isVisible(),"Empty local filter is explicitly visible");
+  assert.equal(await fixtureRow.isVisible(),false,"Reviewed filter cannot display submitted fixture");
+  await worklist.locator('[data-case-action="clearFilters"]').click();
+  assert.ok(await fixtureRow.isVisible(),"Clearing local filters restores the original fixture");
+  assert.equal(await page.evaluate(()=>window.__obCaseRequests),requests,"No extra server request for local filter");
+  await page.locator('[data-classroom-locale="en"]').click();
+  assert.equal(await worklist.locator("#caseWorkStats strong").first().innerText(),"1","English worklist count remains actual Latin digit");
+  assert.equal(await worklist.locator("#caseWorkStats strong").first().evaluate(e=>getComputedStyle(e).fontFeatureSettings),"normal","No Persian-only glyph styling in the English count");
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"Worklist remains responsive");
+  await page.locator('[data-classroom-locale="fa"]').click();
+  await page.locator('#bottomNav [data-page="home"]').click();
+  await page.locator(".ob-teacher-console").waitFor();
   await page.locator('a.ob-console-row[href="./participation.html?v=4"]').click();
   await page.locator("#portfolioControls select").selectOption({index:1});
   await page.locator("#classroomHistory").waitFor({timeout:12000});

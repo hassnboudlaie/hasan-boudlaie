@@ -359,7 +359,11 @@ async function run(){
  await instructorPage.locator('.case-review-form [name=score]').fill("18");
  await instructorPage.locator('.case-review-form [name=feedback]').fill("پاسخ مبتنی بر شواهد و با چارچوب دقیق است.");
  await instructorPage.locator('.case-review-form button[type=submit]').click();
- await instructorPage.getByText("ارزیابی‌شده").first().waitFor();
+ const reviewedRecord=instructorPage.locator('.case-student-record[data-submission="'+sampleSubmission.id+'"]');
+ const reviewedBadge=reviewedRecord.locator('[data-case-row-status="reviewed"]');
+ await reviewedBadge.waitFor();
+ assert.equal(await reviewedBadge.innerText(),"ارزیابی‌شده","The exact submitted fixture has a visible reviewed status");
+ assert.ok((await reviewedRecord.locator(".case-grade-chip").innerText()).includes("۱۸/۲۰"),"The reviewed fixture displays its submitted score");
  assert.ok(caseGraded,"Real teacher case evaluation reaches backend");
  await noOverflow(instructorPage,"teacher case grading");
  await save(instructorPage,"android-390-08-gradebook");
