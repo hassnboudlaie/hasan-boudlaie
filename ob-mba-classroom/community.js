@@ -5,14 +5,31 @@ const STORE="mba-ob-classroom-attendance-identity-v1";
 const app=document.getElementById("communityApp"),toastBox=document.getElementById("communityToast");
 const terms=[
  ["جلسه اول",["رفتار فردی، گروهی و سازمانی","رضایت شغلی و عملکرد","غیبت و ترک خدمت","کیفیت و بهره‌وری","توانمندسازی کارکنان","اخلاق در محیط کار"]],
- ["جلسه دوم",["ارزش‌ها و نگرش‌ها","نگرش و رفتار","رضایت شغلی","ناهماهنگی شناختی","ادراک و تفاوت برداشت‌ها","اثر هاله‌ای و خطاهای ادراکی","نظریه اسناد و خطاهای قضاوت","یادگیری و تغییر رفتار"]]
+ ["جلسه دوم",["ارزش‌ها و نگرش‌ها","نگرش و رفتار","رضایت شغلی","ناهماهنگی شناختی","ادراک و تفاوت برداشت‌ها","اثر هاله‌ای و خطاهای ادراکی","نظریه اسناد و خطاهای قضاوت","یادگیری و تغییر رفتار"]],
+ ["جلسه سوم",["شخصیت و تفاوت‌های فردی","عواطف و خلق‌وخو","هوش هیجانی","تنظیم هیجان"]],
+ ["جلسه چهارم",["نظریه دو عاملی هرزبرگ","نیاز به پیشرفت مک‌کللند","نظریه انتظار","عدالت و انگیزش"]],
+ ["جلسه پنجم",["هدف‌گذاری","طراحی شغل","انگیزش و کیفیت","پاداش و عملکرد"]]
 ];
 let topics=[],invited=new Set(),grades=[],gradeRows=[],me=null,current=null,filter="all",kind="case",parentReply=null,classmates=null,mode="feed",busy=false;
+let categoryFilter="",kindFilter="all",orderFilter="recent",summaryFilter="all",queryFilter="",lastOpened=null,requestEpoch=0,memberToken="";
+const myCred=()=>{try{return JSON.parse(localStorage.getItem(STORE)||"null")}catch{return null}};
+const localGuest=()=>myCred()?.role==="guest";
+const roleAllowed=r=>["student","teacher"].includes(r);
+function clearMember(){
+ topics=[];invited=new Set();grades=[];gradeRows=[];me=null;current=null;classmates=null;parentReply=null;memberToken="";filter="all";categoryFilter="";kindFilter="all";orderFilter="recent";summaryFilter="all";queryFilter="";lastOpened=null;requestEpoch++;mode="feed";toastBox.hidden=true;toastBox.textContent="";
+}
+function acceptMember(r,t){
+ if(!r?.me||!roleAllowed(r.me.role)||localGuest()||(myCred()?.role&&myCred().role!==r.me.role)||myToken()!==t)throw Error("session_expired");
+ if(memberToken&&memberToken!==t)clearMember();
+ memberToken=t;me=r.me;
+}
+function memberActive(){return !!me&&roleAllowed(me.role)&&memberToken===myToken()&&!localGuest()&&(!myCred()?.role||myCred().role===me.role);}
+window.addEventListener("storage",e=>{if(e.key===STORE||e.key===null){if(!memberActive())loginCard();}});
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt=s=>{try{return new Intl.DateTimeFormat("fa-IR",{year:"numeric",month:"short",day:"numeric"}).format(new Date(s))}catch{return ""}};
 const short=(s,n=200)=>s.length>n?s.slice(0,n)+"…":s;
 const kindName=x=>x==="case"?"کیس مدیریتی":"دانشنامه";
-const myToken=()=>{try{return JSON.parse(localStorage.getItem(STORE)||"null")?.token||""}catch{return ""}};
+const myToken=()=>myCred()?.token||"";
 // A link opened from a different browser/PWA may not share the classroom session.
 // Return to the original discussion after the existing classroom login succeeds.
 function loginUrl(){
@@ -24,14 +41,15 @@ function loginUrl(){
  return p.href;
 }
 function loginCard(){
+ clearMember();
  app.innerHTML='<section class="hero"><span class="eyebrow">دانشگاه علامه طباطبایی · MBA</span><h1>باشگاه اندیشه رفتار سازمانی</h1><p>یادگیری مشارکتی با دو مسیر ساده: کیس مدیریتی و دانشنامه. در این دو نمونه فرضی ببینید چگونه یک گفت‌وگوی علمی شروع و توسعه پیدا می‌کند.</p></section>'+
  '<div class="choice-grid" style="margin-bottom:18px"><article class="card"><span class="pill demo">نمونه فرضی · کیس مدیریتی</span><h2 style="font-size:1.16rem">آیا خوش‌بیانی نشانه شایستگی بیشتر است؟</h2><p>مدیر یک واحد فروش، از خوش‌بیانی یک کارشناس نتیجه گرفته که او در همه شایستگی‌ها بهتر است؛ درحالی‌که اطلاعات عملکرد، تصویر متفاوتی نشان می‌دهد.</p><p class="note">موضوع بحث: اثر هاله‌ای، شواهد عملکرد و خطاهای ادراکی</p></article>'+
  '<article class="card"><span class="pill demo">نمونه فرضی · دانشنامه</span><h2 style="font-size:1.16rem">آیا نگرش مثبت همیشه به رفتار مثبت منجر می‌شود؟</h2><p>کارمندی همکاری تیمی را ارزشمند می‌داند، اما وقتی نظام پاداش فقط عملکرد فردی را تشویق می‌کند، رفتار متفاوتی نشان می‌دهد.</p><p class="note">موضوع بحث: نگرش، رفتار، ناهماهنگی شناختی و شرایط محیط کار</p></article></div>'+
  '<section class="card"><h2>ورود و مشارکت در گفت‌وگو</h2><p>نمونه‌ها برای آشنایی اولیه قابل مشاهده‌اند. برای مطالعه پاسخ‌ها، ثبت کیس یا دانشنامه و دعوت همکلاسی‌ها، با حساب تأییدشده کلاس وارد شوید.</p><a class="btn primary" href="'+esc(loginUrl())+'">ورود با حساب کلاس</a></section>';
 }
 
-const isStudent=()=>me?.role==="student";
-const isTeacher=()=>me?.role==="teacher";
+const isStudent=()=>memberActive()&&me.role==="student";
+const isTeacher=()=>memberActive()&&me.role==="teacher";
 const owned=t=>!!me&&((isStudent()&&t.author_student_id===me.id)||(isTeacher()&&t.teacher_post));
 const safeUrl=u=>{try{const p=new URL(u);return ["https:","http:"].includes(p.protocol)?p.href:null}catch{return null}};
 function alertText(e){
@@ -40,44 +58,64 @@ function alertText(e){
 }
 function notify(v){toastBox.textContent=v;toastBox.hidden=false;clearTimeout(notify.timer);notify.timer=setTimeout(()=>toastBox.hidden=true,4500);}
 async function api(action,data={}){
- const token=myToken();if(!token)throw Error("session_expired");
+ const token=myToken();if(!token||localGuest())throw Error("session_expired");
+ if(!["feed","view"].includes(action)&&!memberActive())throw Error("session_expired");
+ if(["review","gradeReport","hideTopic","hideReply"].includes(action)&&!isTeacher())throw Error("teacher_only");
  let res,body;
  try{res=await fetch(API,{method:"POST",mode:"cors",cache:"no-store",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,token,...data})});body=await res.json();}
  catch{throw Error("network_error");}
- if(!res.ok||body?.ok===false)throw Error(body?.error||"server_error");
+ if(token!==myToken()||localGuest()){loginCard();throw Error("session_expired");}
+ if(!res.ok||body?.ok===false){if(body?.error==="session_expired")loginCard();throw Error(body?.error||"server_error");}
  return body;
 }
 function loading(){app.innerHTML='<div class="card loading"><p>در حال دریافت اطلاعات…</p></div>';}
 function crumb(){return '<div class="actions"><button type="button" class="btn link" data-action="feed">→ بازگشت به باشگاه</button></div>';}
 function filtersHTML(){
  return '<div class="filters" role="group" aria-label="فیلتر موضوعات">'+
- [["all","همه موضوعات"],["mine","موضوعات من"],["invited","دعوت‌های من"]].map(x=>'<button type="button" class="filter '+(filter===x[0]?"active":"")+'" data-action="filter" data-filter="'+x[0]+'">'+x[1]+(x[0]==="invited"&&invited.size?" ("+invited.size+")":"")+'</button>').join("")+'</div>';
+ [["all","همه موضوعات"],["mine","موضوعات من"],...(isStudent()?[["invited","دعوت‌های من"]]:[])].map(x=>'<button type="button" class="filter '+(filter===x[0]?"active":"")+'" data-action="filter" data-filter="'+x[0]+'" aria-pressed="'+(filter===x[0])+'">'+x[1]+(x[0]==="invited"&&invited.size?" ("+invited.size+")":"")+'</button>').join("")+'</div>';
+}
+const norm=s=>String(s??"").normalize("NFKC").replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/[\s\u200c]+/g," ").trim().toLowerCase();
+const count=n=>Number(n||0).toLocaleString("fa-IR");
+const timeOf=t=>Date.parse(t.last_activity_at||t.created_at)||0;
+function options(items,selected){return items.map(([value,label])=>'<option value="'+esc(value)+'" '+(value===selected?"selected":"")+'>'+esc(label)+'</option>').join("");}
+function filtersPanel(real){
+ const cats=[...new Set(real.map(t=>t.category||"موضوع آزاد"))].sort((a,b)=>a.localeCompare(b,"fa"));
+ return '<form class="academic-filter" data-form="feedFilter"><label class="field"><span>جست‌وجو در موضوعات</span><input name="search" type="search" value="'+esc(queryFilter)+'" placeholder="عنوان یا موضوع علمی"></label><label class="field"><span>دسته علمی</span><select name="category">'+options([["","همه دسته‌ها"],...cats.map(x=>[x,x])],categoryFilter)+'</select></label><label class="field"><span>نوع بحث</span><select name="kind">'+options([["all","همه"],["case","کیس مدیریتی"],["wiki","دانشنامه"]],kindFilter)+'</select></label><label class="field"><span>جمع‌بندی</span><select name="summary">'+options([["all","همه"],["yes","جمع‌بندی دارد"],["no","بدون جمع‌بندی"]],summaryFilter)+'</select></label><label class="field"><span>ترتیب</span><select name="order">'+options([["recent","آخرین فعالیت"],["created","تازه‌ترین موضوع"]],orderFilter)+'</select></label><div class="actions"><button type="submit" class="btn primary">نمایش موضوعات</button><button type="button" class="btn" data-action="clearFilters">پاک‌کردن فیلترها</button></div></form>';
+}
+function applyFilters(){
+ const real=topics.filter(t=>!t.demo);
+ return real.filter(t=>(filter==="all"||(filter==="mine"&&owned(t))||(filter==="invited"&&invited.has(t.id)))&&(!categoryFilter||(t.category||"موضوع آزاد")===categoryFilter)&&(kindFilter==="all"||t.kind===kindFilter)&&(summaryFilter==="all"||(summaryFilter==="yes"?!!String(t.summary||"").trim():!String(t.summary||"").trim()))&&(!queryFilter||norm([t.title,t.category,t.body].join(" ")).includes(norm(queryFilter)))).sort((a,b)=>orderFilter==="created"?(Date.parse(b.created_at)||0)-(Date.parse(a.created_at)||0):timeOf(b)-timeOf(a));
 }
 function topicCard(t){
  const mark=t.demo?'<span class="pill demo">نمونه آموزشی · فرضی</span>':owned(t)?'<span class="pill mine">موضوع شما · تسهیل‌گر</span>':"";
  return '<button type="button" class="topic-card" data-action="open" data-id="'+esc(t.id)+'">'+
- '<div class="tags"><span class="pill">'+kindName(t.kind)+'</span><span class="pill">'+esc(t.category)+'</span>'+mark+(invited.has(t.id)?'<span class="pill mine">دعوت شده‌اید</span>':"")+'</div>'+
+ '<div class="tags"><span class="pill">'+kindName(t.kind)+'</span><span class="pill">'+esc(t.category)+'</span>'+mark+(invited.has(t.id)?'<span class="pill mine">دعوت شده‌اید</span>':"")+(String(t.summary||"").trim()?'<span class="pill mine">جمع‌بندی دارد</span>':"")+'</div>'+
  '<h3>'+esc(t.title)+'</h3><p>'+esc(short(t.body))+'</p>'+
- '<div class="card-footer"><span>'+esc(t.author_name)+' · '+fmt(t.created_at)+'</span><span>'+Number(t.reply_count||0).toLocaleString("fa-IR")+' نظر و پاسخ</span></div></button>';
+ '<div class="card-footer"><span>'+esc(t.author_name)+' · ثبت '+fmt(t.created_at)+'</span><span>آخرین فعالیت: '+fmt(t.last_activity_at||t.created_at)+'</span><span>'+count(t.reply_count)+' نظر و پاسخ</span></div></button>';
 }
 function feedHTML(){
- const visible=topics.filter(t=>!t.demo&&(filter==="all"||(filter==="mine"&&owned(t))||(filter==="invited"&&invited.has(t.id))));
- const samples=topics.filter(t=>t.demo);
- return '<section class="hero"><span class="eyebrow">فضای گفت‌وگوی علمی کلاس</span><h1>باشگاه اندیشه رفتار سازمانی</h1><p>یک کیس یا دانشنامه ثبت کنید؛ یا به دیدگاه همکلاسی‌ها پاسخ دهید.</p></section>'+
+ const real=topics.filter(t=>!t.demo),visible=applyFilters(),samples=topics.filter(t=>t.demo);
+ const summaryCount=real.filter(t=>String(t.summary||"").trim()).length,latest=real.slice().sort((a,b)=>timeOf(b)-timeOf(a))[0];
+ const recent=lastOpened&&real.find(t=>t.id===lastOpened);
+ return '<section class="hero"><span class="eyebrow">فضای گفت‌وگوی علمی کلاس</span><h1 id="club-feed-title" tabindex="-1">باشگاه اندیشه رفتار سازمانی</h1><p>مسئله مطرح کنید، شواهد بیاورید، دیدگاه دیگران را تحلیل و بحث را جمع‌بندی کنید.</p></section>'+
  '<div class="actions"><a class="btn" href="'+(location.pathname.includes("/ob-mba-club/")?"../ob-mba-classroom/participation.html?v=4":"./participation.html?v=4")+'">'+(isTeacher()?"پرونده مشارکت دانشجویان":"پرونده مشارکت من")+'</a></div>'+
  '<div class="section-head"><h2>ثبت موضوع جدید</h2></div>'+
  '<div class="choice-grid">'+
  '<button class="choice" data-action="new" data-kind="case" type="button"><span class="choice-icon" aria-hidden="true">◇</span><span><strong>+ ثبت کیس</strong><small>طرح یک مسئله مدیریتی</small></span></button>'+
  '<button class="choice" data-action="new" data-kind="wiki" type="button"><span class="choice-icon" aria-hidden="true">▤</span><span><strong>+ ثبت دانشنامه</strong><small>اشتراک یک مفهوم یا تجربه علمی</small></span></button></div>'+
- '<div class="section-head"><h2>گفت‌وگوهای کلاس</h2>'+filtersHTML()+'</div>'+
- '<div class="list">'+(visible.length?visible.map(topicCard).join(""):'<div class="empty">هنوز موضوعی در این بخش وجود ندارد. از یکی از دو قالب بالا شروع کنید.</div>')+'</div>'+
+ '<section class="club-overview" aria-label="وضعیت واقعی موضوعات دریافت‌شده"><div><strong>'+count(real.length)+'</strong><span>موضوع در فهرست دریافتی</span></div><div><strong>'+count(summaryCount)+'</strong><span>دارای جمع‌بندی</span></div><div><strong>'+count(me.role==='teacher'?real.length-summaryCount:invited.size)+'</strong><span>'+(me.role==='teacher'?'بدون جمع‌بندی':'دعوت‌های من')+'</span></div></section>'+
+ (latest?'<section class="card club-recent"><h2>آخرین فعالیت کلاس</h2><p>'+esc(latest.title)+' · '+fmt(latest.last_activity_at||latest.created_at)+'</p><button class="btn" data-action="open" data-id="'+esc(latest.id)+'" type="button">باز کردن موضوع</button></section>':"")+
+ (recent?'<section class="card club-recent"><h2>ادامه از آخرین گفت‌وگوی همین نشست</h2><p>'+esc(recent.title)+'</p><button class="btn" data-action="open" data-id="'+esc(recent.id)+'" type="button">بازگشت به گفت‌وگو</button></section>':"")+
+ '<section class="club-safety"><h2>آداب گفت‌وگوی علمی</h2><p>با دلیل و احترام نقد کنید؛ تجربه‌های سازمانی را بدون نام یا جزئیات محرمانه بنویسید. مخالفت با نظر، نقد شخص نیست.</p></section>'+
+ '<div class="section-head"><h2>گفت‌وگوهای کلاس</h2>'+filtersHTML()+'</div>'+filtersPanel(real)+'<p id="club-result" role="status">'+count(visible.length)+' موضوع از فهرست دریافت‌شده</p>'+
+ '<div class="list">'+(visible.length?visible.map(topicCard).join(""):'<div class="empty">موضوعی با این فیلترها نیست. فیلترها را بردارید یا موضوع تازه‌ای ثبت کنید.</div>')+'</div>'+
  (isStudent()&&grades.length?'<section class="grade" style="margin-top:16px">نمره‌های تأییدشده شما در باشگاه: '+grades.length.toLocaleString("fa-IR")+' مشارکت ارزیابی‌شده · میانگین '+(grades.reduce((a,g)=>a+Number(g.score||0),0)/grades.length).toFixed(1)+' از ۱۰. برای مشاهده بازخورد، موضوع مربوط را باز کنید.</section>':"")+
  (isTeacher()?'<details class="extra"><summary>گزارش نمرات مشارکت کلاس</summary><p>فقط برای مدرس قابل مشاهده است؛ نمره هر دانشجو به تفکیک موضوع ثبت شده است.</p><button type="button" class="btn sm" data-action="loadGrades">نمایش نمرات</button><div id="gradeReport" aria-live="polite"></div></details>':"")+
  ''+(samples.length&&filter==="all"?'<details class="extra"><summary>نمونه‌های آموزشی (اختیاری)</summary><div class="list">'+samples.map(topicCard).join("")+'</div><p class="note">نمونه‌ها در نمره دانشجویان لحاظ نمی‌شوند.</p></details>':"")+'';
 }
 function categories(){
  let html='<option value="">موضوع آزاد / موضوع دیگر</option>';
- for(const [name,list] of terms){html+='<optgroup label="'+name+'">'+list.map(v=>'<option value="'+esc(v)+'" data-session="'+(name==="جلسه اول"?1:2)+'">'+esc(v)+'</option>').join("")+'</optgroup>';}
+ for(const [idx,[name,list]] of terms.entries()){html+='<optgroup label="'+name+'">'+list.map(v=>'<option value="'+esc(v)+'" data-session="'+(idx+1)+'">'+esc(v)+'</option>').join("")+'</optgroup>';}
  return html;
 }
 function formHTML(){
@@ -127,8 +165,8 @@ function reviewHTML(data){
 function detailHTML(data){
  const t=data.topic,isOwner=owned(t),actual=(data.replies||[]).filter(r=>r.author_student_id&&r.author_student_id===t.author_student_id).length;
  const link=safeUrl(t.source_url);
- return crumb()+'<article class="hero"><div class="tags"><span class="pill">'+kindName(t.kind)+'</span><span class="pill">'+esc(t.category)+'</span>'+(t.demo?'<span class="pill demo">نمونه آموزشی · فرضی</span>':"")+(isOwner?'<span class="pill mine">شما تسهیل‌گر هستید</span>':"")+'</div><h1 class="detail-title">'+esc(t.title)+'</h1><p class="meta">نویسنده: '+esc(t.author_name)+' · '+fmt(t.created_at)+' · جلسه '+Number(t.session_no).toLocaleString("fa-IR")+'</p></article>'+
- '<section class="card"><div class="detail-text">'+esc(t.body)+'</div><div class="question"><strong>پرسش برای گفت‌وگو</strong>'+esc(t.question)+'</div>'+
+ return crumb()+'<article class="hero"><div class="tags"><span class="pill">'+kindName(t.kind)+'</span><span class="pill">'+esc(t.category)+'</span>'+(t.demo?'<span class="pill demo">نمونه آموزشی · فرضی</span>':"")+(isOwner?'<span class="pill mine">شما تسهیل‌گر هستید</span>':"")+'</div><h1 class="detail-title" id="club-topic-title" tabindex="-1">'+esc(t.title)+'</h1><p class="meta">نویسنده: '+esc(t.author_name)+' · '+fmt(t.created_at)+' · جلسه '+Number(t.session_no).toLocaleString("fa-IR")+'</p></article>'+
+ '<section class="card"><div class="detail-text">'+esc(t.body)+'</div><div class="question"><strong>پرسش برای گفت‌وگو</strong>'+esc(t.question)+'</div><div class="club-theory"><strong>پیوند علمی بحث: '+esc(t.category||"موضوع آزاد")+'</strong><p>در پاسخ مشخص کنید چه مفهوم یا نظریه‌ای را به‌کار می‌گیرید، شواهد موافق و مخالف چیست و پیامد مدیریتی کدام است. عنوان دسته، ادعای تأیید علمی نیست.</p><a class="btn sm" href="'+(location.pathname.includes("/ob-mba-club/")?"../ob-mba-classroom/index.html":"./index.html")+'?view=lab">مرور نظریه‌ها در آزمایشگاه</a></div>'+
  (link?'<p class="note">منبع: <a class="external" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">'+esc(t.source_label||link)+'</a></p>':"")+
  '<div class="actions">'+(isOwner&&!t.demo&&isStudent()?'<button type="button" class="btn primary sm" data-action="invite">دعوت همکلاسی‌ها</button>':"")+
  '<button type="button" class="btn sm" data-action="share">کپی لینک بحث</button>'+
@@ -142,21 +180,23 @@ function detailHTML(data){
  '<section class="card" style="margin-top:18px"><h2 style="margin-top:0">دیدگاه خود را بنویسید</h2>'+
  '<p class="note">'+(isOwner?"به دیدگاه‌ها پاسخ بدهید و با یک پرسش تازه بحث را جلو ببرید.":"دیدگاه خود را همراه با دلیل، مثال یا پرسش تکمیلی بنویسید.")+'</p>'+
  '<form data-form="reply"><div id="replyingTo" class="meta"></div><label class="field"><span>دیدگاه یا پرسش شما</span><textarea name="body" rows="3" maxlength="2500" minlength="3" required placeholder="چه نکته‌ای به تحلیل دیگران اضافه می‌کنید؟"></textarea></label><div class="actions"><button class="btn primary" type="submit">ارسال دیدگاه</button><button type="button" class="btn sm hidden" data-action="clearReply" id="clearReply">لغو پاسخ به دیدگاه</button></div></form></section>'+
- (data.my_review?'<p class="grade">نمره مشارکت شما در این موضوع: <strong>'+Number(data.my_review.score).toLocaleString("fa-IR")+' از ۱۰</strong>'+(data.my_review.feedback?' · بازخورد مدرس: '+esc(data.my_review.feedback):"")+'</p>':"")+
+ (isStudent()&&data.my_review?'<p class="grade">نمره مشارکت شما در این موضوع: <strong>'+Number(data.my_review.score).toLocaleString("fa-IR")+' از ۱۰</strong>'+(data.my_review.feedback?' · بازخورد مدرس: '+esc(data.my_review.feedback):"")+'</p>':"")+
  responseHTML(data)+reviewHTML(data);
 }
 async function feed(changeUrl=true){
- loading();try{
- const r=await api("feed");topics=r.topics||[];invited=new Set(r.invited||[]);grades=r.grades||[];me=r.me;current=null;mode="feed";parentReply=null;
- app.innerHTML=feedHTML();if(changeUrl)history.pushState(null,"",location.pathname);
- }catch(e){if(e?.message==="session_expired"){loginCard();return}app.innerHTML='<div class="card alert">'+esc(alertText(e))+' <button class="btn" data-action="feed" type="button">تلاش مجدد</button></div>';}
+ const epoch=++requestEpoch,t=myToken();loading();try{
+ const r=await api("feed");if(epoch!==requestEpoch)return;acceptMember(r,t);topics=Array.isArray(r.topics)?r.topics:[];invited=new Set(isStudent()&&Array.isArray(r.invited)?r.invited:[]);grades=isStudent()&&Array.isArray(r.grades)?r.grades:[];current=null;mode="feed";parentReply=null;
+ app.innerHTML=feedHTML();if(changeUrl){history.pushState(null,"",location.pathname);document.getElementById("club-feed-title")?.focus({preventScroll:true});}
+ }catch(e){if(epoch!==requestEpoch)return;if(e?.message==="session_expired"){loginCard();return}clearMember();app.innerHTML='<div class="card alert">'+esc(alertText(e))+' <button class="btn" data-action="feed" type="button">تلاش مجدد</button></div>';}
 }
 async function openTopic(id,changeUrl=true){
- loading();
- try{const r=await api("view",{id});me=r.me;current=r;mode="topic";parentReply=null;app.innerHTML=detailHTML(r);if(changeUrl)history.pushState(null,"","#topic/"+id);
- }catch(e){if(e?.message==="session_expired"){loginCard();return}notify(alertText(e));await feed();}
+ const epoch=++requestEpoch,t=myToken();loading();
+ try{const r=await api("view",{id});if(epoch!==requestEpoch)return;acceptMember(r,t);if(!r.topic||r.topic.id!==id)throw Error("not_found");
+ if(!isTeacher())r.contributors=[];if(!isStudent())r.my_review=null;
+ current=r;mode="topic";parentReply=null;lastOpened=id;app.innerHTML=detailHTML(r);if(changeUrl){history.pushState(null,"","#topic/"+id);document.getElementById("club-topic-title")?.focus({preventScroll:true});}
+ }catch(e){if(epoch!==requestEpoch)return;if(e?.message==="session_expired"){loginCard();return}notify(alertText(e));await feed();}
 }
-function begin(k){if(!me){notify("ابتدا وارد کلاس شوید.");return}kind=k;mode="new";parentReply=null;app.innerHTML=formHTML();history.pushState(null,"","#new-"+k);window.scrollTo(0,0);}
+function begin(k){if(!memberActive()){notify("ابتدا وارد کلاس شوید.");return}kind=k;mode="new";parentReply=null;app.innerHTML=formHTML();history.pushState(null,"","#new-"+k);window.scrollTo(0,0);}
 async function refreshTopic(){if(current)await openTopic(current.topic.id,false);}
 async function sendTopic(form){
  const fd=new FormData(form),category=String(fd.get("category")||"").trim(),choice=form.querySelector('select[name="category"] option:checked');
@@ -183,8 +223,11 @@ function share(){
 }
 document.addEventListener("click",async e=>{
  const b=e.target.closest("[data-action]");if(!b||b.disabled)return;const action=b.dataset.action;
+ if(action!=="feed"&&!memberActive()){loginCard();return}
+ if(["loadGrades","exportGrades","hideTopic","hideReply"].includes(action)&&!isTeacher())return;
  if(action==="feed"){await feed();window.scrollTo(0,0)}
- if(action==="filter"){filter=b.dataset.filter;app.innerHTML=feedHTML()}
+ if(action==="filter"){filter=b.dataset.filter;app.innerHTML=feedHTML();app.querySelector('[data-filter="'+filter+'"]')?.focus();}
+ if(action==="clearFilters"){categoryFilter="";kindFilter="all";summaryFilter="all";queryFilter="";orderFilter="recent";filter="all";app.innerHTML=feedHTML();app.querySelector('[name="search"]')?.focus();}
  if(action==="open"){await openTopic(b.dataset.id);window.scrollTo(0,0)}
  if(action==="new"){begin(b.dataset.kind)}
  if(action==="replyTo"&&current){parentReply=b.dataset.id;const box=document.getElementById("replyingTo"),clear=document.getElementById("clearReply");if(box)box.textContent="در پاسخ به: "+b.dataset.name;if(clear)clear.classList.remove("hidden");const field=document.querySelector('form[data-form="reply"] textarea');field?.focus();field?.scrollIntoView({behavior:"smooth",block:"center"});}
@@ -194,7 +237,7 @@ document.addEventListener("click",async e=>{
  if(action==="loadGrades"){
   const root=document.getElementById("gradeReport");if(!root)return;root.textContent="در حال دریافت نمرات…";
   try{const r=await api("gradeReport");gradeRows=r.rows||[];
-   root.innerHTML='<div style="overflow:auto"><table class="grades-table"><thead><tr><th>دانشجو</th><th>موضوع</th><th>نمره از ۱۰</th><th>بازخورد</th></tr></thead><tbody>'+
+   root.innerHTML='<div style="overflow:auto" tabindex="0" role="region" aria-label="جدول نمرات مشارکت"><table class="grades-table"><thead><tr><th>دانشجو</th><th>موضوع</th><th>نمره از ۱۰</th><th>بازخورد</th></tr></thead><tbody>'+
    gradeRows.map(x=>'<tr><td>'+esc(x.student_name)+'</td><td>'+esc(x.topic_title)+'</td><td>'+Number(x.score).toLocaleString("fa-IR")+'</td><td>'+esc(x.feedback||"—")+'</td></tr>').join("")+'</tbody></table></div>'+
    (!gradeRows.length?'<p class="note">هنوز نمره‌ای ثبت نشده است.</p>':'<button type="button" class="btn sm" data-action="exportGrades">دریافت فایل CSV</button>');
   }catch(err){root.textContent=alertText(err);}
@@ -212,7 +255,9 @@ document.addEventListener("click",async e=>{
 });
 document.addEventListener("submit",async e=>{
  const form=e.target.closest("form[data-form]");if(!form)return;e.preventDefault();
- const what=form.dataset.form;
+ const what=form.dataset.form;if(!memberActive()){loginCard();return}
+ if(what==="feedFilter"){const fd=new FormData(form);queryFilter=String(fd.get("search")||"").trim();categoryFilter=String(fd.get("category")||"");kindFilter=String(fd.get("kind")||"all");summaryFilter=String(fd.get("summary")||"all");orderFilter=String(fd.get("order")||"recent");app.innerHTML=feedHTML();app.querySelector('.academic-filter button[type="submit"]')?.focus();return;}
+ if(what==="review"&&!isTeacher())return;
  if(what==="create")return sendTopic(form);
  if(!current)return;
  if(what==="reply")return withBusy(form,async()=>{await api("reply",{topic_id:current.topic.id,body:form.querySelector("textarea").value.trim(),parent_reply_id:parentReply});notify("پاسخ شما ثبت شد.");await refreshTopic();});
@@ -222,5 +267,5 @@ document.addEventListener("submit",async e=>{
  if(what==="review")return withBusy(form,async()=>{const fd=new FormData(form);await api("review",{topic_id:current.topic.id,student_id:form.dataset.student,score:Number(fd.get("score")),feedback:String(fd.get("feedback")||"")});notify("نمره مشارکت ثبت شد.");await refreshTopic();});
 });
 window.addEventListener("popstate",()=>{const match=location.hash.match(/^#topic\/([0-9a-f-]{36})$/i);if(match)openTopic(match[1],false);else feed(false);});
-(async()=>{if(!myToken()){loginCard();return}const m=location.hash.match(/^#topic\/([0-9a-f-]{36})$/i);if(m)await openTopic(m[1],false);else await feed(false)})();
+(async()=>{if(!myToken()||localGuest()){loginCard();return}const m=location.hash.match(/^#topic\/([0-9a-f-]{36})$/i);if(m)await openTopic(m[1],false);else await feed(false)})();
 })();

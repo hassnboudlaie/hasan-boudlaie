@@ -30,9 +30,11 @@ async function run(){
  await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
  const url="http://127.0.0.1:"+server.address().port+"/hasan-boudlaie/ob-mba-classroom/";
  const browser=await chromium.launch({headless:true,args:["--no-sandbox","--disable-dev-shm-usage"]});
+ const blockUnmocked=ctx=>ctx.route("**/*",route=>route.request().url().startsWith("http://127.0.0.1:")?route.continue():route.abort());
  try{
  for(const config of [{name:"android-390",width:390,height:844,mobile:true},{name:"desktop-1440",width:1440,height:900,mobile:false}]){
   const ctx=await browser.newContext({viewport:{width:config.width,height:config.height},isMobile:config.mobile,hasTouch:config.mobile,deviceScaleFactor:1});
+  await blockUnmocked(ctx);
   await ctx.addInitScript(()=>localStorage.setItem("mba-ob-classroom-attendance-identity-v1",JSON.stringify({role:"student",token:"qa-approved-device",name:"دانشجوی آزمون"})));
   let draftSent=null;
   await ctx.route("https://hxcjkewlaniahvuqwwbb.supabase.co/functions/v1/mba-ob-attendance",async route=>{
@@ -167,6 +169,7 @@ async function run(){
   await page.locator("#presenterStage").waitFor();
   assert.equal(await page.locator('#presenterStage').getAttribute('data-variant'),'en',"Original source is selected in the same app player");
   await page.locator('.presenter-original-slide img').waitFor();
+  await page.waitForFunction(()=>{const img=document.querySelector('.presenter-original-slide img');return img?.complete&&img.naturalWidth>=900;});
   assert.ok(await page.locator('.presenter-original-slide img').evaluate(img=>img.complete&&img.naturalWidth>=900),"Slide is a real full-resolution source render, not a screenshot of Google Drive");
   assert.ok((await page.locator('.presenter-count').textContent()).includes("16"),"Chapter 1 original has 16 pages");
   await noOverflow(page,config.name+" English source");
@@ -235,7 +238,7 @@ async function run(){
   await route.fulfill({status:200,contentType:"application/json",headers:{"Access-Control-Allow-Origin":"*"},body:JSON.stringify(data)});
  };
  const contexts=[],communityErrors=[];
- async function club(token,width){const ctx=await browser.newContext({viewport:{width,height:844},isMobile:width<500,hasTouch:width<500});contexts.push(ctx);await ctx.addInitScript(token=>localStorage.setItem("mba-ob-classroom-attendance-identity-v1",JSON.stringify({role:token==="teacher"?"teacher":"student",token})),token);await ctx.route("https://hxcjkewlaniahvuqwwbb.supabase.co/functions/v1/mba-ob-community",fakeApi);const page=await ctx.newPage();page.on("pageerror",err=>communityErrors.push(err.message));return page;}
+ async function club(token,width){const ctx=await browser.newContext({viewport:{width,height:844},isMobile:width<500,hasTouch:width<500});contexts.push(ctx);await blockUnmocked(ctx);await ctx.addInitScript(token=>localStorage.setItem("mba-ob-classroom-attendance-identity-v1",JSON.stringify({role:token==="teacher"?"teacher":"student",token})),token);await ctx.route("https://hxcjkewlaniahvuqwwbb.supabase.co/functions/v1/mba-ob-community",fakeApi);const page=await ctx.newPage();page.on("pageerror",err=>communityErrors.push(err.message));return page;}
  async function create(page,kind,title){await page.goto(url+"community.html");await page.locator('button[data-action="new"][data-kind="'+kind+'"]').click();const form=page.locator('form[data-form="create"]');assert.equal(await form.locator(':required').count(),3,"Only three mandatory fields");assert.equal(await form.locator('details[open]').count(),0,"Optional settings stay collapsed");await form.locator('[name=title]').fill(title);await form.locator('[name=body]').fill("یک موقعیت سازمانی برای تحلیل رفتار و تصمیم‌گیری بر اساس شواهد مطرح می‌شود.");await form.locator('[name=question]').fill("برای تصمیم‌گیری بهتر چه شواهدی لازم است؟");await form.locator('button[type=submit]').click();await page.getByText("مسئولیت توسعه گفت‌وگو با شماست").waitFor();}
  async function reply(page,topic,body){await page.goto(url+"community.html#topic/"+topic.id);const f=page.locator('form[data-form="reply"]');await f.locator('textarea').fill(body);await f.locator('button[type=submit]').click();await page.getByText(body,{exact:true}).waitFor();await noOverflow(page,"community participation");}
  try{
@@ -254,6 +257,7 @@ async function run(){
 
  // Access-gate approval flow: registration does not unlock lessons before teacher review.
  const pendingCtx=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+ await blockUnmocked(pendingCtx);
  let admitted=false;
  await pendingCtx.route("https://hxcjkewlaniahvuqwwbb.supabase.co/functions/v1/mba-ob-attendance",async route=>{
   const data=JSON.parse(route.request().postData()||"{}");
@@ -285,6 +289,7 @@ async function run(){
  let reviewed=false,caseGraded=false;
  const sampleSubmission={id:"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",student_id:"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",student_name:"دانشجوی منتظر",student_number:"991122334",session_no:1,case_title:"مرکز خدمات سپهر",answers:{problem:"مسئله خدمات","evidence":"شواهد مورد نیاز","levels":"سازمان فرد گروه","explain":"تبیین رفتار","intervention":"مداخله عملی","measurement":"شاخص سنجش"},revision_no:1,status:"submitted",score:null,feedback:null,submitted_at:new Date().toISOString()};
  
+ await blockUnmocked(instructorCtx);
  await instructorCtx.route("https://hxcjkewlaniahvuqwwbb.supabase.co/functions/v1/mba-ob-attendance",async route=>{
   const req=JSON.parse(route.request().postData()||"{}");
   let out={ok:false,error:"invalid_action"};

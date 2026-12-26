@@ -5,3 +5,19 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 .grades-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.86rem;min-width:540px}.grades-table th,.grades-table td{text-align:right;border-bottom:1px solid var(--line);padding:9px 11px;vertical-align:top}.grades-table th{background:var(--light);color:var(--ink)}
+
+/* HB Academic V2: reading-first communal learning, no decorative shadows. */
+:root{--bg:#f4f3ef;--paper:#fff;--ink:#183247;--muted:#405968;--line:#b8c5c6;--brand:#176276;--light:#e9f2f1;--shadow:none}
+body{font-size:16px;line-height:1.75}main{min-width:0}button,a,input,select,textarea{overflow-wrap:anywhere}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #a85817;outline-offset:3px}
+.shell{padding:16px clamp(8px,2vw,32px) 32px}.topbar{gap:16px;padding:8px 0 16px}.topbar .brand{min-width:0}.topbar .brand small,.meta{font-size:16px}.topbar .mark{flex:0 0 42px}.hero{padding:16px 0}.hero h1{font-size:clamp(28px,4vw,48px);font-weight:900;line-height:1.3}
+.hero .eyebrow,.note,.hint,.card-footer,.pill,.choice small,.field>span,.extra p,.radio,.reply .reply-parent{font-size:16px}.section-head h2,.card h2,.club-safety h2,.club-recent h2{font-size:20px;font-weight:900}.detail-title{font-size:clamp(28px,4vw,48px);font-weight:900;line-height:1.45}
+.card,.topic-card,.choice,.review,.extra{padding:16px;border-radius:16px;box-shadow:none}.topic-card h3,.choice strong{font-size:20px;font-weight:900}.topic-card p{font-size:16px;line-height:1.75}.card-footer{gap:8px}
+.choice-grid,.list,.actions,.filters,.row,.section-head{gap:8px}.btn,.filter,.btn.sm{min-height:44px;font-size:16px;padding:8px 16px;border-radius:8px}.filter{color:var(--ink)}.filter.active{background:#176276;color:white}.back{min-height:44px;font-size:16px;align-items:center}
+.club-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-block:16px}
+.club-overview>div{display:grid;gap:4px;padding:16px 8px;border:1px solid var(--line);border-radius:8px;background:var(--light);min-width:0;text-align:center}
+.club-overview strong{font-size:28px;line-height:1.2;color:var(--brand);font-weight:900}.club-overview span{font-size:16px}
+.club-recent,.club-safety{margin-block:16px}.club-recent h2,.club-safety h2{margin:0 0 8px}.club-safety,.club-theory{padding:16px;border:1px solid var(--line);border-inline-start:4px solid var(--brand);background:var(--light);border-radius:8px}
+.academic-filter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}.academic-filter .field{margin:0;min-width:0}.academic-filter .field:first-child,.academic-filter .actions{grid-column:1/-1}.academic-filter input,.academic-filter select{min-width:0;min-height:44px;padding:8px 12px}.academic-filter .field span{font-size:16px}
+.field input,.field select{min-height:44px}.field :is(input,textarea,select):focus{box-shadow:none;outline:3px solid #a85817;outline-offset:2px}.choice:hover{box-shadow:none}.reply-head{flex-wrap:wrap}.club-theory{margin-block:16px}.club-theory strong{font-size:20px}
+@media(min-width:1000px){.academic-filter{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:430px){.topbar{align-items:flex-start;gap:8px}.topbar .brand small{font-size:13px}.topbar .brand strong{font-size:16px}.topbar .mark{flex:0 0 32px;width:32px;height:32px}.back span{max-width:84px;white-space:normal}.shell{padding-inline:8px}.card,.topic-card,.choice{padding:12px}.club-overview span{font-size:14px}.academic-filter{padding:8px;grid-template-columns:1fr}.section-head{align-items:start;flex-wrap:wrap}.topbar .back{flex:0 0 auto}}

@@ -5,24 +5,32 @@ const credentialKey="mba-ob-classroom-attendance-identity-v1";
 const F=new Intl.NumberFormat("fa-IR");
 const make=(tag,txt,cls)=>{const a=document.createElement(tag);if(txt)a.textContent=txt;if(cls)a.className=cls;return a;};
 const button=(txt,fn,cls="lab-secondary")=>{const b=make("button",txt,cls);b.type="button";b.onclick=fn;return b;};
-const role=()=>window.OB_ACCESS?.role;
+const role=()=>window.OB_ACCESS?.approved?window.OB_ACCESS.role:null;
+const token=()=>{try{const credential=JSON.parse(localStorage.getItem(credentialKey)||"null");return credential?.role===role()?credential.token||"":""}catch{return ""}};
+const scope=()=>[role(),token()].join("|");
 const canEarn=()=>role()==="student";
 const data=()=>window.ATU_OB_LAB_BANK;
-const fresh=(id)=>({id,lens:null,decision:null,revision:null,note:"",view:0,done:false,status:"",busy:false});
+const fresh=(id)=>({id,lens:null,decision:null,revision:null,note:"",tradeoff:"",view:0,done:false,status:"",busy:false,level:"guided"});
 let state=fresh(null),mode="start",fromMode="start",listSession=5,groupId="motivation",subId="",root=null,seen=new Set(),teacherRows=null,totalStatus="",syncing=false,hydrated=false;
+let identityScope="",epoch=0,practiceLevel="guided",sessionHistory=[];
+function resetScope(){
+ const next=scope();if(next===identityScope)return;
+ identityScope=next;epoch++;state=fresh(null);mode="start";fromMode="start";seen=new Set();teacherRows=null;totalStatus="";syncing=false;hydrated=false;sessionHistory=[];practiceLevel="guided";
+}
+window.addEventListener("storage",e=>{if(e.key===credentialKey||e.key===null){resetScope();if(root?.isConnected){root.replaceChildren();if(role()==="guest")render(false);}}});
 async function api(action,payload={}){
- let token;try{token=JSON.parse(localStorage.getItem(credentialKey)||"null")?.token;}catch{}
- if(!token)throw Error("session_required");
- const response=await fetch(endpoint,{method:"POST",cache:"no-store",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(12000),body:JSON.stringify({action,...payload,token})});
- const body=await response.json();if(!response.ok||!body.ok)throw Error(body.error||"unavailable");return body;
+ const t=token(),current=scope();
+ if(!["student","teacher"].includes(role())||!t)throw Error("session_required");
+ const response=await fetch(endpoint,{method:"POST",cache:"no-store",headers:{"Content-Type":"application/json"},signal:AbortSignal.timeout(12000),body:JSON.stringify({action,...payload,token:t})});
+ const body=await response.json();if(scope()!==current)throw Error("scope_changed");if(!response.ok||!body.ok)throw Error(body.error||"unavailable");return body;
 }
 function isHere(){return root&&root.isConnected&&root.querySelector(".lab-wrapper");}
 async function refresh(){
  if(syncing||hydrated||!["student","teacher"].includes(role()))return;
- syncing=true;
- try{const b=await api(role()==="teacher"?"teacherList":"mine");if(role()==="teacher")teacherRows=b.rows||[];else seen=new Set(b.cases||[]);hydrated=true;totalStatus="";}
- catch{totalStatus="امتیازهای ثبت‌شده فعلاً بارگیری نشد.";}
- finally{syncing=false;if(isHere())render(false);}
+ syncing=true;const e=epoch,expected=role();
+ try{const b=await api(expected==="teacher"?"teacherList":"mine");if(epoch!==e||scope()!==identityScope||role()!==expected)return;if(expected==="teacher")teacherRows=Array.isArray(b.rows)?b.rows:[];else seen=new Set((Array.isArray(b.cases)?b.cases:[]).filter(id=>caseBy(id)));hydrated=true;totalStatus="";}
+ catch{if(epoch===e){totalStatus="امتیازهای ثبت‌شده فعلاً بارگیری نشد.";}}
+ finally{if(epoch===e){syncing=false;if(isHere()&&scope()===identityScope)render(false);}}
 }
 const caseBy=id=>data().cases.find(c=>c.id===id);
 function options(labels,selected,onPick){
@@ -50,13 +58,13 @@ function appendIntro(el,c){
  el.append(details);
 }
 async function award(c,s=state){
- if(s.busy||!canEarn()||seen.has(c.id))return;
- s.busy=true;s.status="در حال ثبت امتیاز…";if(isHere())render(false);
+ if(s.busy||!canEarn()||seen.has(c.id)||scope()!==identityScope)return;
+ const e=epoch;s.busy=true;s.status="در حال ثبت امتیاز…";if(isHere())render(false);
  try{
   const b=await api("complete",{caseId:c.id,lens:s.lens,decision:s.decision,revision:s.revision});
-  (b.cases||[]).forEach(id=>seen.add(id));if(!seen.has(c.id))throw Error("unavailable");s.status="";
- }catch{s.status="امتیاز هنوز ثبت نشده. دوباره تلاش کنید.";}
- finally{s.busy=false;if(isHere())render(false);}
+  if(epoch!==e||scope()!==identityScope||!canEarn())return;(Array.isArray(b.cases)?b.cases:[]).filter(id=>caseBy(id)).forEach(id=>seen.add(id));if(!seen.has(c.id))throw Error("unavailable");s.status="";
+ }catch{if(epoch===e)s.status="امتیاز هنوز ثبت نشده. دوباره تلاش کنید.";}
+ finally{if(epoch===e){s.busy=false;if(isHere()&&scope()===identityScope)render(false);}}
 }
 function rubric(el,c){
  const d=fixture(c)?.caseFramework;if(!d)return;
@@ -103,17 +111,52 @@ function simulator(i){
  el.append(h,label,stats,make("p",m.tip,"lab-sim-note"));return el;
 }
 const case52Review=[["در بازبینی فرضی، پاداش برای قطعهٔ ثبت‌شده پرداخت شده، اما مرجوعی دو روز بعد وارد گزارش می‌شود. در نتیجه کارگر نمی‌بیند کیفیت چه اثری بر پاداشش دارد.","برای یک شیفت، ثبت نقص را مستقل از پرداخت کنید و گزارش کنترل کیفیت را با مرجوعی‌ها تطبیق دهید.","تعداد گزارش‌های زودهنگام و اختلاف شمار قطعات تأییدشده با کنترل مستقل.","نرخ مرجوعیِ هر سری و گزارش نقص در همان شیفت، با سقف بودجهٔ ثابت.","سهم قطعات ثبت‌شده‌ای که تا پایان همان شیفت نتیجهٔ کنترل کیفیتشان مشخص است."],["در بازبینی فرضی، هر دو شیفت معیار یکسان دارند، اما شیفت شب به تمرین دستگاه دوم کمتر دسترسی داشته است. هنوز معلوم نیست جانشین در زمان غیبت آزاد باشد.","در شیفتی با غیبت مشابه، دسترسی واقعی به جانشین را ثبت کنید؛ آموزش را به‌تنهایی مداخلهٔ کافی فرض نکنید.","دقایق توقف در غیبت اپراتور و درصد همان بازه‌ها که جانشین آزاد بوده است.","فرصت تمرین و سهم افراد واجد مهارت، جداگانه برای هر شیفت.","سهم ساعت‌های غیبت که جانشین ماهر واقعاً در دسترس است، به تفکیک شیفت."],["در بازبینی فرضی، فرم مرجوعی شمارهٔ دستگاه و زمان تعویض قالب را ندارد. فعلاً نمی‌شود نقص را به فشار پاداش یا به دستگاه نسبت داد.","در یک تعویض قالب دیگر، عیب قطعهٔ اول را با همان محصول و دستگاه مقایسه کنید؛ هنوز قاعده را گسترش ندهید.","سهم قطعات اولِ معیوب پس از تعویض قالب، جدا برای هر دستگاه.","سهم نمونه‌های نقص که دستگاه، شیفت و نوع قطعه در آن‌ها ثبت شده است.","سهم مرجوعی‌های دارای شمارهٔ دستگاه و زمان تعویض قالب، نه خود نرخ مرجوعی."]];
+function stageTrail(n){
+ const list=make("ol","","lab-steps");list.setAttribute("aria-label","مسیر تمرین");
+ ["تحلیل","تصمیم","خبر تازه","تأمل","نتیجه"].forEach((label,i)=>{const li=make("li",label);if(i===n)li.setAttribute("aria-current","step");list.append(li)});return list;
+}
+function levelPicker(){
+ const box=make("fieldset","","lab-level"),legend=make("legend","سطح تمرین");box.append(legend);
+ for(const [id,label,description] of [["guided","هدایت‌شده","با راهنمای سنجه و پرسش کمکی"],["challenge","چالش مستقل","با محدودیت منابع و دفاع از بده‌بستان"]]){
+  const l=make("label","","lab-level-option"),r=make("input");r.type="radio";r.name="lab-level";r.value=id;r.checked=practiceLevel===id;r.onchange=()=>{practiceLevel=id;state.level=id;render(false);root.querySelector('input[name="lab-level"]:checked')?.focus();};l.append(r,make("span",label),make("small",description));box.append(l);
+ }
+ return box;
+}
+function savePractice(c){
+ if(scope()!==identityScope||!role()||state.done)return false;
+ const record={caseId:c.id,title:c.title,lens:c.branches[state.lens]?.[0],decision:state.decision,revision:state.revision,level:state.level,at:new Date().toISOString()};
+ const signature=[record.caseId,record.lens,record.decision,record.revision,record.level].join("|");
+ if(!sessionHistory.some(x=>x.signature===signature))sessionHistory.push({...record,signature});
+ // Free-text reflection is intentionally not saved to localStorage or sent to the server.
+ return true;
+}
+function renderHistory(el){
+ const h=make("h1","گزارش یادگیری شخصی");h.id="lab-screen-heading";h.tabIndex=-1;
+ el.append(goBack("آزمایشگاه","start"),h,make("p","مرور مسیرهای تمرینی همین نشست. یادداشت تأمل شما فقط در صفحه است و به سرور ارسال نمی‌شود."));
+ if(role()==="student"){
+  if(!hydrated)el.append(make("p",totalStatus||"سوابق امتیاز از سرور در انتظار بررسی است."));
+  else el.append(keyLine("کیس‌های تمرینی تأییدشدهٔ حساب",F.format(seen.size)+" کیس؛ مستقل از نمره رسمی درس"));
+ }
+ if(role()==="guest")el.append(make("p","مهمان: فقط گزارش همین نشست؛ هیچ امتیاز یا داده دانشجویان نمایش داده نمی‌شود."));
+ if(!sessionHistory.length){el.append(feedback("هنوز مسیر تمرینی ثبت نشده","یک تمرین را تا پایان انجام دهید تا گزارش همین نشست شکل بگیرد."));return;}
+ const ids=new Set(sessionHistory.map(x=>x.caseId));el.append(keyLine("تمرین‌های متفاوت",F.format(ids.size)),keyLine("مسیرهای تصمیم متفاوت",F.format(sessionHistory.length)));
+ const list=make("div","","lab-cases");
+ for(const row of sessionHistory.slice().reverse()){const card=make("article","","lab-card");card.append(make("h2",row.title),keyLine("زاویه تحلیل",row.lens),keyLine("سطح",row.level==="challenge"?"چالش مستقل":"هدایت‌شده"),keyLine("مسیر تصمیم",row.decision===0?"اقدام محدود":"بررسی شاهد پیش از اقدام"),keyLine("بازنگری",row.revision===0?"تغییر مسیر":"بررسی دوباره محدود"),button("تمرین دوباره",()=>startCase(row.caseId)));list.append(card);}
+ el.append(list);
+}
 function renderCase(el,c){
  const pane=make("article","","lab-card lab-case"),h=make("h2",c.title);h.tabIndex=-1;h.id="lab-case-heading";
  const stepNames=["","چه کار می‌کنید؟","خبر تازه","تصمیم‌تان را جمع‌بندی کنید","نتیجهٔ کیس"];
- if(!state.view){pane.append(make("p",mode==="start"?"🧪 آزمایشگاه رفتار سازمانی":"کیس تمرینی","lab-stage"),h);}
+ if(!state.view){pane.append(make("p",mode==="start"?"آزمایشگاه رفتار سازمانی":"کیس تمرینی","lab-stage"),h);}
  else {h.textContent=stepNames[state.view];pane.append(make("p",state.view===1?"۲ از ۳":state.view<4?"۳ از ۳":"تمرین کامل شد","lab-stage"),h);}
+ pane.append(stageTrail(state.view));
  const next=(n)=>{state.view=n;render(true);};
  if(!state.view){
-  appendIntro(pane,c);
+  appendIntro(pane,c);pane.append(levelPicker());
+  if(state.level==="challenge")pane.append(feedback("محدودیت تمرین مستقل · فرضی","در یک دوره کوتاه و با منابع موجود تصمیم بگیرید. اگر سرعت را بیشتر کردید، روشن کنید چه شاهدی از کیفیت یا عدالت کم می‌شود."));
   const prompts=c.id===52?["رابطهٔ عملکرد با پاداش را بررسی می‌کنم","فرصت دو شیفت را با هم مقایسه می‌کنم","ردّ نقص را از کنترل کیفیت می‌گیرم"]:c.branches.map(b=>b[0]);
   pane.append(options(prompts,state.lens,i=>{if(mode==="start"){mode="case";fromMode="start";}
-   if(state.lens!==i){state.note="";state.sim=null;}state.lens=i;state.decision=state.revision=null;state.done=false;next(1);}));
+   if(state.lens!==i){state.note="";state.tradeoff="";state.sim=null;}state.lens=i;state.decision=state.revision=null;state.done=false;next(1);}));
   const details=pane.querySelector(".lab-detail");if(details)pane.append(details);
  }else{
   const [lens,evidence,action,outcome,revision,metric]=c.branches[state.lens];
@@ -126,6 +169,7 @@ function renderCase(el,c){
   pane.append(make("span",lens,"lab-pill"));
   if(state.view===1){
     pane.append(feedback("شاهد اولیه",evidence));
+    if(state.level==="challenge")pane.append(keyLine("بده‌بستان","زمان سنجش محدود است: اجرای سریع یک ایده می‌تواند یادگیری را تسریع کند؛ تأخیر برای شاهد تازه ممکن است ریسک خطای تصمیم را کاهش دهد."));
     if(c.id===52){const peek=make("details","","lab-detail lab-tool");peek.append(make("summary",state.lens===0?"مقایسهٔ پاداش‌ها با اسلایدر":"شنیدن دو روایت کارگاه"),state.lens===0?simulator(0):contrastingClues(state.lens));pane.append(peek);}
     pane.append(make("h3","کدام اقدام را امتحان می‌کنید؟"),
       options([action,"پیش از تغییر رویه، یک دورهٔ کوتاه همین شاهد را ثبت و بررسی می‌کنم."],state.decision,i=>{state.decision=i;state.revision=null;next(2);}));
@@ -136,22 +180,30 @@ function renderCase(el,c){
   }
   if(state.view===3){
     const reason=state.revision===0?(state.decision===0?"اقدام را با خبر تازه تغییر دادید. سنجهٔ مرحلهٔ بعد باید همین فرضیهٔ اصلاح‌شده را بررسی کند.":"از مشاهدهٔ صرف به یک آزمون کوچک رسیده‌اید. هنوز دادهٔ کافی برای ادعای اثر ندارید."):"تکرار محدود وقتی مفید است که شواهد فعلی ضعیف یا دو گروه ناهماهنگ باشند. مشخص کنید چه داده‌ای کم است و در چه شرایطی انتظار را به یک آزمون کوچک تبدیل می‌کنید.";
-    const help=make("details","","lab-detail");help.append(make("summary","راهنمای نوشتن پاسخ"),make("p",reason),keyLine("سنجهٔ پیشنهادی",nextMetric));pane.append(help);
+    const help=make("details","","lab-detail");help.append(make("summary","راهنمای نوشتن پاسخ"),make("p",reason),keyLine("سنجهٔ پیشنهادی",nextMetric));if(state.level==="guided")pane.append(help);
+    else pane.append(make("p","بدون راهنمای اولیه، شواهد و هزینه فرصت تصمیم را بنویسید. سنجه پیشنهادی پس از پایان آشکار می‌شود.","lab-stage"));
     const label=make("label","چه شاهدی باعث می‌شود نظرتان را عوض کنید؟"),input=make("textarea");input.rows=3;input.maxLength=500;input.placeholder="مثلاً اگر … تغییر نکند، … را دوباره بررسی می‌کنم.";input.value=state.note;label.append(input);
-    const finish=button(canEarn()?"پایان کیس و ثبت امتیاز":"دیدن نتیجهٔ کیس",()=>{if(input.value.trim().length<12){input.reportValidity();return;}state.done=true;next(4);if(canEarn())award(c);},"lab-primary");
-    input.required=true;input.minLength=12;input.oninput=()=>{state.note=input.value;finish.disabled=state.note.trim().length<12;};finish.disabled=state.note.trim().length<12;pane.append(label,finish);
+    const challenge=state.level==="challenge",tradeLabel=make("label","برای این تصمیم چه هزینه یا ریسک دیگری پذیرفته‌اید؟"),trade=make("textarea");trade.rows=2;trade.maxLength=500;trade.value=state.tradeoff;tradeLabel.append(trade);
+    const valid=()=>input.value.trim().length>=12&&(!challenge||trade.value.trim().length>=12);
+    const finish=button(canEarn()?"پایان کیس و ثبت امتیاز":"دیدن نتیجهٔ کیس",()=>{if(!valid())return;if(!savePractice(c))return;state.done=true;next(4);if(canEarn())award(c);},"lab-primary");
+    input.required=true;input.minLength=12;input.oninput=()=>{state.note=input.value;finish.disabled=!valid();};trade.oninput=()=>{state.tradeoff=trade.value;finish.disabled=!valid();};finish.disabled=!valid();pane.append(label);if(challenge)pane.append(tradeLabel);pane.append(finish);
   }
   if(state.view===4){
     pane.append(feedback("خروجی شما",state.revision===0?"شاهد را به نظریه و آزمون بعدی پیوند دادید.":"مسیر را کامل کردید؛ برای یادگیری بیشتر پیامد گزینهٔ دیگر را هم امتحان کنید."),
       keyLine("بر اساس",lens),keyLine("اقدام بعدی",nextAction),
       keyLine("از کجا بفهمیم؟",nextMetric),keyLine("شرط بازبینی شما",state.note));
+    if(state.level==="challenge")pane.append(keyLine("بده‌بستانی که پذیرفتید",state.tradeoff));
+    const alt=state.decision===0?"پیش از تغییر رویه، یک دورهٔ کوتاه همین شاهد را ثبت و بررسی می‌کنم.":action;
+    const comparison=make("section","","lab-card lab-comparison");
+    comparison.append(make("h3","مقایسه مسیر تصمیم"),keyLine("انتخاب اولیه شما",state.decision===0?action:"ثبت شاهد پیش از تغییر"),keyLine("گزینه کنارگذاشته‌شده",alt),keyLine("مزیت و محدودیت",state.decision===0?"آزمون سریع شواهد عملی می‌دهد؛ اگر شرایط شیفت‌ها متفاوت باشد، نتیجه را زود تعمیم ندهید.":"مشاهدهٔ بیشتر خطای تشخیص را کم می‌کند؛ اگر برای اقدام زمان تعیین نکنید، مسئله همچنان باقی می‌ماند."),keyLine("نظریه مرتبط",lens),keyLine("خطر خطای شناختی","تأیید شواهد موافق و نادیده گرفتن توضیح‌های رقیب؛ یک شاهد مخالف مشخص کنید."),keyLine("انتقال به کار","یک اقدام کم‌ریسک، مسئول مشخص و موعد بازبینی تعیین کنید؛ با سنجه بالا اثر آن را بسنجید."));
+    pane.append(comparison,button("گزارش یادگیری همین نشست",()=>changeMode("history")));
     if(c.id===52&&miniModels[state.lens])pane.append(keyLine("نکته‌ای که می‌برید",miniModels[state.lens].insight));
     if(canEarn()){
       if(seen.has(c.id))pane.append(feedback("۱ امتیاز مثبت ثبت شد","این کیس فقط یک‌بار امتیاز دارد."));
       else if(!state.busy&&state.status)pane.append(button("تلاش دوباره برای ثبت امتیاز",()=>award(c),"lab-primary"));
     }else pane.append(make("p","امتیاز برای حساب دانشجو ثبت می‌شود."));
     if(state.status){const p=make("p",state.status);p.setAttribute("role","status");pane.append(p);}
-    pane.append(button("امتحان یک نظریهٔ دیگر",()=>{state=fresh(c.id);render(true);}));
+    pane.append(button("امتحان یک نظریهٔ دیگر",()=>{state=fresh(c.id);state.level=practiceLevel;render(true);}));
     const transfer=make("a","این تمرین را به مسئلهٔ خودم وصل کنم","lab-transfer");transfer.href="../your-case/?from=app&tool=ob-mba-classroom";pane.append(transfer);
   }
   if(state.view<4)pane.append(button("گام قبلی",()=>next(state.view-1),"lab-textbtn"));
@@ -171,10 +223,10 @@ function teacherPanel(el){
 }
 function mount(container){
  if(!container||!data()||!window.OB_ACCESS?.approved)return;
- root=container;render(false);refresh();
+ root=container;resetScope();render(false);refresh();
 }
 function startCase(id){
- fromMode=mode;mode="case";state=fresh(id);render(true);
+ fromMode=mode;mode="case";state=fresh(id);state.level=practiceLevel;render(true);
 }
 function changeMode(value){mode=value;render(true);}
 function goBack(label,to){
@@ -184,11 +236,11 @@ function marker(icon,txt,cls){
  const p=make("span","",cls),q=make("span",icon,"lab-emoji");q.setAttribute("aria-hidden","true");p.append(q,document.createTextNode(txt));return p;
 }
 function home(el){
- if(state.id!==52||state.view!==0||state.done)state=fresh(52);
+ if(state.id!==52||state.view!==0||state.done){state=fresh(52);state.level=practiceLevel;}
  renderCase(el,caseBy(52));
  const drawer=make("details","","lab-other");drawer.append(make("summary","کیس‌های دیگر و مرور نظریه‌ها"));
  const menu=make("div","","lab-jumps");
- menu.append(button("همهٔ کیس‌ها",()=>changeMode("cases"),"lab-textbtn"),button("مرور نظریه‌ها",()=>changeMode("topics"),"lab-textbtn"));
+ menu.append(button("همهٔ کیس‌ها",()=>changeMode("cases"),"lab-textbtn"),button("مرور نظریه‌ها",()=>changeMode("topics"),"lab-textbtn"),button("گزارش یادگیری",()=>changeMode("history"),"lab-textbtn"));
  if(["student","teacher"].includes(role()))menu.append(button(role()==="teacher"?"امتیازهای دانشجویان":"امتیازهای من",()=>changeMode("points"),"lab-textbtn"));
  const talent=make("a","آزمایشگاه کشف و توسعهٔ استعدادها ↗","lab-textbtn");
  talent.href="../organizational-behavior/talent/#learn";
@@ -236,12 +288,13 @@ function points(el){
  if(canEarn()){el.append(make("p",F.format(seen.size)+" امتیاز مثبت تمرینی. این امتیاز جدا از نمرهٔ رسمی درس است."));const list=make("ul");for(const id of seen)list.append(make("li",caseBy(id)?.title||F.format(id)));el.append(list);}
 }
 function render(focus){
- if(!root||!root.isConnected)return;
+ if(!root||!root.isConnected)return;resetScope();if(!role()){root.replaceChildren();return;}
  const wrap=make("div","","lab-wrapper lab-mode-"+mode);
  if(mode==="case"){renderCase(wrap,caseBy(state.id));wrap.append(goBack(fromMode==="cases"?"فهرست کیس‌ها":"آزمایشگاه",fromMode));}
  else if(mode==="cases")library(wrap);
  else if(mode==="topics")topics(wrap);
  else if(mode==="points")points(wrap);
+ else if(mode==="history")renderHistory(wrap);
  else home(wrap);
  root.replaceChildren(wrap);
  if(focus){const target=wrap.querySelector("#lab-case-heading,#lab-screen-heading");if(target){target.focus({preventScroll:true});target.scrollIntoView({block:"start"});}}
