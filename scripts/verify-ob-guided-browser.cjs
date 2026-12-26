@@ -423,6 +423,66 @@ async function run(){
  await cleanPage.waitForURL(u=>u.pathname.endsWith("/ob-mba-classroom/index.html")&&u.searchParams.get("next")==="club");
  await cleanCtx.close();
 
+ // Assessment race regressions: synthetic responses only, all unmocked external requests blocked.
+ for(const width of [390,1366]){
+  const mk=async()=>{
+   const ctx=await browser.newContext({viewport:{width,height:844},isMobile:width<500,hasTouch:width<500});
+   await blockUnmocked(ctx);
+   await ctx.addInitScript(()=>{localStorage.setItem("mba-ob-classroom-attendance-identity-v1",JSON.stringify({role:"teacher",token:"qa-assessment-scope"}));window.__qaFileLinks=[];const click=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){if(this.href.startsWith("https://fixture.invalid/")){window.__qaFileLinks.push(this.href);return}return click.call(this)}});
+   await ctx.route("**/functions/v1/mba-ob-attendance",async route=>{const a=JSON.parse(route.request().postData()||"{}");await route.fulfill({status:200,json:a.action==="accessState"?{ok:true,role:"teacher",approval_status:"approved"}:a.action==="caseList"?{ok:true,submissions:[]}:{ok:false,error:"unexpected_fixture_action"}})});
+   return ctx;
+  };
+  const makeAssignment=(session,name)=>({id:"synthetic-assignment-"+session,session_no:session,kind:"homework",student_name:name,student_number:"000000000",status:"submitted",revision_no:1,score:null,feedback:"",answer_text:"Synthetic",submitted_at:"2026-12-26T12:00:00Z",file_items:[{name:"synthetic.pdf",path:"fixture/synthetic-"+session,size:1024}]});
+  const ac=await mk();
+  try{
+   let heldList,heldFile,signalList,signalFile;const listReady=new Promise(r=>signalList=r),fileReady=new Promise(r=>signalFile=r);
+   await ac.route("**/functions/v1/mba-ob-assignments",async route=>{
+    const a=JSON.parse(route.request().postData()||"{}"),n=Number(a.session||0);
+    if(a.action==="list"&&n===1){heldList=route;signalList();return}
+    if(a.action==="fileUrl"){heldFile=route;signalFile();return}
+    if(a.action==="list"&&n===3){await route.fulfill({status:503,json:{ok:false,error:"synthetic_failure"}});return}
+    await route.fulfill({status:200,json:{ok:true,assignments:[makeAssignment(n||2,"SYNTHETIC_ASSIGNMENT_"+(n||2))]}});
+   });
+   const page=await ac.newPage();await page.goto(url+"?view=caseReviews");await page.getByText("پاسخ‌های متنی و فایل‌ها",{exact:true}).click();
+   await page.locator(".as-record").first().waitFor();await page.locator("#as-session").selectOption("1");await listReady;
+   await page.locator("#as-session").selectOption("2");await page.getByText("SYNTHETIC_ASSIGNMENT_2",{exact:true}).waitFor();
+   await heldList.fulfill({status:200,json:{ok:true,assignments:[makeAssignment(1,"SYNTHETIC_STALE_ASSIGNMENT_1")]}});
+   await page.waitForTimeout(100);
+   assert.equal(await page.getByText("SYNTHETIC_STALE_ASSIGNMENT_1",{exact:true}).count(),0,"Late assignment list cannot replace selected session");
+   await page.locator("#as-session").selectOption("3");await page.locator("#as-teacher-list .as-error").waitFor();
+   let downloads=0;page.on("download",()=>downloads++);await page.locator('[data-as-action="csv"]').click();await page.waitForTimeout(100);
+   assert.equal(downloads,0,"Failed assignment read cannot export a stale scope");
+   await page.locator("#as-session").selectOption("2");await page.locator(".as-record summary").first().click();await page.locator('.as-record [data-as-action="download"]').first().click();await fileReady;
+   const other=await ac.newPage();await other.route("**/synthetic-role-replacement",r=>r.fulfill({status:200,body:"<html></html>",contentType:"text/html"}));await other.goto(url+"synthetic-role-replacement");
+   await other.evaluate(()=>localStorage.setItem("mba-ob-classroom-attendance-identity-v1",JSON.stringify({role:"guest",token:"qa-synthetic-replacement"})));
+   await page.locator("#hbRoleExitTitle").waitFor();await heldFile.fulfill({status:200,json:{ok:true,url:"https://fixture.invalid/old-role.pdf"}});await page.waitForTimeout(100);
+   assert.equal(await page.evaluate(()=>window.__qaFileLinks.length),0,"Late synthetic signed file URL cannot open after role exit");
+  }finally{await ac.close()}
+  const qc=await mk();
+  try{
+   await qc.route("**/functions/v1/mba-ob-assignments",r=>r.fulfill({status:200,json:{ok:true,assignments:[]}}));
+   const bank=n=>({ok:true,session:n,question_count:1,questions:[{no:1,text:"SYNTHETIC_PREVIEW_"+n,options:["A","B","C","D"],correct_index:0,explanation:"Synthetic"}]});
+   const roster=n=>({ok:true,questions:[{text:"Synthetic "+n,options:["A","B","C","D"]}],attempts:[{student_name:"SYNTHETIC_ROSTER_"+n,student_number:"000000000",session_no:n,score:10,correct_count:1,submitted_at:"2026-12-26T12:00:00Z",details:[{answer:0,correct_index:0,explanation:"Synthetic"}]}]});
+   let hp,hr,signalPreview,signalRoster;const previewReady=new Promise(r=>signalPreview=r),rosterReady=new Promise(r=>signalRoster=r);
+   await qc.route("**/functions/v1/mba-ob-quizzes",async r=>{const a=JSON.parse(r.request().postData()||"{}"),n=Number(a.session);
+    if(a.action==="teacherStatus"){await r.fulfill({status:200,json:{ok:true,sessions:[1,3,4].map(session=>({session,question_count:1,attempt_count:0,opens_at:null,closes_at:null}))}});return}
+    if(a.action==="teacherPreview"&&n===3){hp=r;signalPreview();return}
+    if(a.action==="list"&&n===3){hr=r;signalRoster();return}
+    await r.fulfill({status:200,json:a.action==="teacherPreview"?bank(n):roster(n)});
+   });
+   const page=await qc.newPage();await page.goto(url+"?view=caseReviews");await page.locator('[data-page="quizAdmin"]').click();await page.getByText("SYNTHETIC_ROSTER_1",{exact:true}).waitFor();
+   await page.locator("#quizTeacherSession").selectOption("3");await Promise.all([previewReady,rosterReady]);
+   await page.locator("#quizTeacherSession").selectOption("4");await page.getByText("SYNTHETIC_ROSTER_4",{exact:true}).waitFor();await page.locator("#quizTeacherPreview").getByText("SYNTHETIC_PREVIEW_4",{exact:false}).waitFor();
+   await hp.fulfill({status:200,json:bank(3)});await hr.fulfill({status:200,json:roster(3)});await page.waitForTimeout(100);
+   assert.equal(await page.getByText("SYNTHETIC_ROSTER_3",{exact:true}).count(),0,"Late quiz roster cannot replace selected session");
+   assert.equal(await page.locator("#quizTeacherPreview").getByText("SYNTHETIC_PREVIEW_3",{exact:false}).count(),0,"Late answer preview cannot replace selected session");
+   await page.locator("#quizTeacherSession").selectOption("16");await page.getByText("SYNTHETIC_ROSTER_16",{exact:true}).waitFor();
+   assert.ok((await page.locator("#quizTeacherStatus").innerText()).includes("—"),"Missing quiz status is unknown, not stale or zero");
+   assert.equal(await page.locator('[data-quiz-action="schedule"]').isDisabled(),true,"Missing scope cannot schedule a quiz");
+  }finally{await qc.close()}
+  console.log("PASS assessment scope",width,"latest assignment/quiz reads, stale CSV and signed link, missing quiz status");
+ }
+
  }finally{await browser.close();await new Promise(resolve=>server.close(resolve))}
 }
 run().catch(err=>{console.error(err);process.exitCode=1;server.close()});

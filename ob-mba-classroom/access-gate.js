@@ -179,8 +179,8 @@ function unlock(role,verifiedStudentId=null){
  if(role!=="teacher"&&roleMenu)roleMenu.hidden=true;
  if(role==="teacher")addTeacherRecovery();
  // Education scripts load only after the server authorizes this device.
- const scripts=["./learning-analytics.js?v=3","./learning-journey.js?v=1","./student-devices.js?v=1","./course-content.js?v=10","./syllabus.js?v=1","./lesson-enrichment.js?v=3","./session-03-content.js?v=11","./case-portal.js?v=21","./assignment-portal.js?v=6","./guided-learning.js?v=24","./presenter-player.js?v=4"];
- const optionalScripts=["./session-case-choices.js?v=10","./case-export.js?v=9","./quiz-portal.js?v=15"];
+ const scripts=["./learning-analytics.js?v=3","./learning-journey.js?v=1","./student-devices.js?v=1","./course-content.js?v=10","./syllabus.js?v=1","./lesson-enrichment.js?v=3","./session-03-content.js?v=11","./case-portal.js?v=21","./assignment-portal.js?v=7","./guided-learning.js?v=24","./presenter-player.js?v=4"];
+ const optionalScripts=["./session-case-choices.js?v=10","./case-export.js?v=9","./quiz-portal.js?v=16"];
  const loadScript=src=>new Promise((resolve,reject)=>{
   if(revokedInTab){reject(Error("role_changed"));return}
   const tag=document.createElement("script"),item={tag,reject};pendingScripts.add(item);tag.src=src;tag.onload=()=>{pendingScripts.delete(item);if(revokedInTab)reject(Error("role_changed"));else resolve()};tag.onerror=e=>{pendingScripts.delete(item);reject(e)};

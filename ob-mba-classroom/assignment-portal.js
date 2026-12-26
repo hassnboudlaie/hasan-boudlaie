@@ -24,7 +24,15 @@ const label=k=>k==="case"?"تحلیل کیس":"تکلیف فردی";
 const stateLabel=s=>s==="reviewed"?"ارزیابی‌شده":s==="revision_requested"?"نیازمند اصلاح":"ثبت‌شده · در انتظار ارزیابی";
 const user=()=>{try{return JSON.parse(localStorage.getItem(STORE)||"null")}catch{return null}};
 const errorText=e=>messages[e?.message]||"مشکلی در ارتباط با سامانه رخ داد.";
-let my=new Map(),items=[],filterSession=0,busy=false;
+let my=new Map(),items=[],filterSession=0,busy=false,teacherToken=null,loadedSession=null,listEpoch=0,listState="idle",listError="";
+const teacherUrls=new Set();
+const teacherScope=()=>{const c=user();return window.OB_ACCESS?.approved===true&&window.OB_ACCESS.role==="teacher"&&c?.token&&(!c.role||c.role==="teacher")?c.token:null};
+function clearTeacher(){listEpoch++;teacherToken=null;loadedSession=null;items=[];busy=false;listState="idle";listError="";filterSession=0;for(const url of teacherUrls)URL.revokeObjectURL(url);teacherUrls.clear();document.querySelector("#as-teacher-list")?.replaceChildren()}
+if(typeof window!=="undefined"&&window.addEventListener){window.addEventListener("storage",e=>{if((e.key===STORE||e.key===null)&&teacherToken&&teacherScope()!==teacherToken)clearTeacher()});window.addEventListener("pageshow",()=>{if(teacherToken&&teacherScope()!==teacherToken)clearTeacher()})}
+const currentList=()=>listState==="ready"&&loadedSession===filterSession&&teacherToken&&teacherScope()===teacherToken;
+function dirtyAssignment(){return [...document.querySelectorAll("form[data-as-review] input,form[data-as-review] textarea,form[data-as-review] select")].some(el=>el.tagName==="SELECT"?el.selectedIndex!==Math.max(0,[...el.options].findIndex(o=>o.defaultSelected)):el.value!==el.defaultValue)}
+const confirmAssignmentReload=()=>!dirtyAssignment()||confirm("تغییر جلسه یا تازه‌سازی، ارزیابی ثبت‌نشده این نما را کنار می‌گذارد. ادامه می‌دهید؟");
+
 function myKey(session,kind){return session+"-"+kind}
 async function request(action,data={}){
  const token=user()?.token;if(!token)throw Error("session_expired");
@@ -110,12 +118,14 @@ function teacherHTML(){
  return '<section class="as-teacher page"><div class="page-head"><div><span class="as-caption">Submission & Assessment Inbox</span><h2>صندوق تکالیف و فایل‌های دانشجویان</h2><p>تحلیل کیس‌ها و تکالیف فردی هر ۱۶ جلسه؛ همراه با نمره و Feedback</p></div></div>'+
  '<div class="as-toolbar"><label for="as-session">جلسه</label><select id="as-session"><option value="0">همه جلسات</option>'+Array.from({length:16},(_,i)=>'<option value="'+(i+1)+'">جلسه '+(i+1)+'</option>').join("")+'</select>'+
  '<button type="button" class="btn secondary" data-as-action="refresh">تازه‌سازی</button>'+
- '<button type="button" class="btn secondary" data-as-action="csv">دانلود CSV</button></div>'+
+ '<button type="button" class="btn secondary" data-as-action="csv" aria-describedby="as-export-status">دانلود CSV</button><p id="as-export-status" role="status" class="muted"></p></div>'+
  '<div class="as-review-list" id="as-teacher-list"><p role="status">در حال دریافت تکالیف…</p></div></section>';
 }
 function drawTeacher(){
  const target=document.querySelector("#as-teacher-list");if(!target)return;
+ target.setAttribute("aria-busy",String(busy));
  if(busy){target.innerHTML='<p class="as-loading" role="status">در حال دریافت تکالیف…</p>';return}
+ if(!currentList()){target.innerHTML='<p class="as-error" role="alert">'+safe(listError||"داده معتبر برای این جلسه در دسترس نیست.")+'</p><button type="button" class="btn secondary" data-as-action="refresh">تلاش مجدد</button>';return}
  if(!items.length){target.innerHTML='<div class="card"><p>هنوز تکلیفی ارسال نشده است.</p></div>';return}
  const pending=items.filter(x=>x.status==="submitted").length;
  target.innerHTML='<div class="as-metrics"><span>کل تکالیف: '+items.length+'</span><span>در انتظار بررسی: '+pending+'</span><span>ارزیابی‌شده: '+items.filter(x=>x.status==="reviewed").length+'</span></div>'+
@@ -127,33 +137,43 @@ function drawTeacher(){
  const sel=document.querySelector("#as-session");if(sel)sel.value=String(filterSession);
 }
 async function refreshTeacher(session=filterSession){
- if(window.OB_ACCESS?.role!=="teacher")return;
- filterSession=Number(session)||0;busy=true;drawTeacher();
- try{const result=await request("list",{session:filterSession});items=result.assignments||[];busy=false;drawTeacher()}
- catch(err){busy=false;const root=document.querySelector("#as-teacher-list");if(root)root.innerHTML='<p class="as-error" role="alert">'+safe(errorText(err))+'</p>'}
+ const token=teacherScope();if(!token)return;if(teacherToken&&teacherToken!==token)clearTeacher();teacherToken=token;
+ const scope=Number(session)||0,epoch=++listEpoch;filterSession=scope;loadedSession=null;items=[];listState="loading";busy=true;listError="";
+ const sel=document.querySelector("#as-session");if(sel)sel.value=String(scope);const notice=document.querySelector("#as-export-status");if(notice)notice.textContent="";
+ drawTeacher();
+ try{
+  const result=await request("list",{session:scope});
+  if(epoch!==listEpoch||teacherScope()!==token)return;
+  if(!Array.isArray(result.assignments)||result.assignments.some(x=>!x||x.id==null||!Number.isInteger(Number(x.session_no))||Number(x.session_no)<1||Number(x.session_no)>16||scope>0&&Number(x.session_no)!==scope)||new Set(result.assignments.map(x=>String(x.id))).size!==result.assignments.length)throw Error("assignment_list_failed");
+  items=result.assignments;loadedSession=scope;listState="ready";
+ }catch(err){if(epoch!==listEpoch||teacherScope()!==token)return;items=[];loadedSession=null;listState="error";listError=errorText(err)}
+ busy=false;drawTeacher();
 }
 function csv(){
+ const notice=document.querySelector("#as-export-status");
+ if(!currentList()||busy){if(notice)notice.textContent="خروجی پس از دریافت موفق همین جلسه در دسترس است.";return}
+ if(notice)notice.textContent="خروجی همه تکالیف دریافت‌شده در این دامنه.";
  const cols=[["جلسه","نوع تکلیف","نام","شماره دانشجویی","وضعیت","نسخه","نمره","بازخورد","پاسخ","تاریخ","فایل‌ها"]];
  const cell=v=>{let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
  for(const x of items)cols.push([x.session_no,label(x.kind),x.student_name,x.student_number,stateLabel(x.status),x.revision_no,x.score??"",x.feedback||"",x.answer_text,x.submitted_at,(x.file_items||[]).map(i=>i.name).join("; ")]);
  const url=URL.createObjectURL(new Blob(["\ufeff"+cols.map(r=>r.map(cell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
- const a=document.createElement("a");a.href=url;a.download="MBA-OB-Assignments.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ const a=document.createElement("a");a.href=url;a.download="MBA-OB-Assignments.csv";a.click();teacherUrls.add(url);setTimeout(()=>{URL.revokeObjectURL(url);teacherUrls.delete(url)},2000);
 }
 document.addEventListener("submit",async e=>{
  const sf=e.target.closest?.("form[data-as-submit]");if(sf){e.preventDefault();await submitForm(sf);return}
  const form=e.target.closest?.("form[data-as-review]");if(!form)return;
- e.preventDefault();if(window.OB_ACCESS?.role!=="teacher")return;
+ e.preventDefault();if(!currentList()||!items.some(x=>String(x.id)===form.dataset.asReview))return;const token=teacherToken,epoch=listEpoch;
  const fd=new FormData(form),decision=String(fd.get("decision")||""),feedback=String(fd.get("feedback")||"").trim();
  const raw=String(fd.get("score")||"").trim(),score=decision==="reviewed"?Number(raw):null;
  const notice=form.querySelector(".as-form-notice"),btn=form.querySelector("button[type=submit]");
  if(decision==="reviewed"&&(!raw||!Number.isFinite(score)||score<0||score>20)){if(notice)notice.textContent="نمره بین ۰ تا ۲۰ وارد کنید.";return}
  if(feedback.length<8){if(notice)notice.textContent="Feedback حداقل ۸ کاراکتر باشد.";return}
  if(btn)btn.disabled=true;if(notice)notice.textContent="در حال ثبت ارزیابی…";
- try{await request("review",{id:form.dataset.asReview,decision,score,feedback});await refreshTeacher(filterSession)}
- catch(err){if(notice)notice.textContent=errorText(err);if(btn)btn.disabled=false}
+ try{await request("review",{id:form.dataset.asReview,decision,score,feedback});if(teacherScope()===token&&epoch===listEpoch)await refreshTeacher(filterSession)}
+ catch(err){if(teacherScope()===token&&epoch===listEpoch){if(notice)notice.textContent=errorText(err);if(btn)btn.disabled=false}}
 });
 document.addEventListener("change",e=>{
- if(e.target?.id==="as-session")refreshTeacher(Number(e.target.value)||0);
+ if(e.target?.id==="as-session"){if(teacherScope()&&confirmAssignmentReload())refreshTeacher(Number(e.target.value)||0);else e.target.value=String(filterSession)}
  if(e.target?.matches?.(".as-review-form select[name=decision]")){
   const input=e.target.closest("form")?.querySelector('input[name=score]');
   if(input){input.disabled=e.target.value==="revision_requested";input.required=e.target.value==="reviewed";}
@@ -161,13 +181,17 @@ document.addEventListener("change",e=>{
 });
 document.addEventListener("click",async e=>{
  const b=e.target.closest?.("[data-as-action]");if(!b)return;
- if(b.dataset.asAction==="refresh")refreshTeacher(filterSession);
+ if(b.dataset.asAction==="refresh"&&teacherScope()&&confirmAssignmentReload())refreshTeacher(filterSession);
  if(b.dataset.asAction==="csv")csv();
  if(b.dataset.asAction==="download"){
+  const c=user(),role=window.OB_ACCESS?.role,token=c?.token,epoch=listEpoch;
+  if(!token||window.OB_ACCESS?.approved!==true||!["teacher","student"].includes(role)||c?.role&&c.role!==role)return;
+  if(role==="teacher"&&(!currentList()||!items.some(x=>String(x.id)===b.dataset.id&&Array.isArray(x.file_items)&&x.file_items.some(f=>String(f.path)===b.dataset.path))))return;
+  const valid=()=>window.OB_ACCESS?.approved===true&&window.OB_ACCESS.role===role&&user()?.token===token&&user()?.role===c?.role&&b.isConnected&&(role!=="teacher"||currentList()&&epoch===listEpoch);
   b.disabled=true;
   try{const res=await request("fileUrl",{id:b.dataset.id,path:b.dataset.path});
-   const a=document.createElement("a");a.href=res.url;a.target="_blank";a.rel="noopener noreferrer";a.click();
-  }catch(err){alert(errorText(err))}finally{b.disabled=false}
+   if(!valid())return;const a=document.createElement("a");a.href=res.url;a.target="_blank";a.rel="noopener noreferrer";a.click();
+  }catch(err){if(valid())alert(errorText(err))}finally{if(valid())b.disabled=false}
  }
 });
 window.OB_ASSIGNMENTS={studentHTML,refreshStudent,teacherHTML,refreshTeacher};
