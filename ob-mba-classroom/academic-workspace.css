@@ -780,3 +780,5 @@ html[data-theme=dark] .hb-manual-copy :focus-visible{outline-color:#e8c696}
 /* Deadline display is operational metadata, not a new task or grade. */
 #site .hb-acad-agenda-list article .hb-acad-task-deadline{margin-block:8px;font-size:16px;line-height:1.55;color:inherit}
 #hbAcademicDashboard[lang="en"] .hb-acad-agenda :is(summary,.hb-acad-small,.hb-acad-agenda-list article p,.hb-acad-agenda-list article .btn,[data-agenda-refresh]){font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-feature-settings:normal;text-align:start}
+/* Journey step label on the host dark panel: preserve AA contrast. */
+html[data-theme=dark] .obj-next>small{color:#b0d7d4}

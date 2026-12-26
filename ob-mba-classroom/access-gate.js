@@ -179,7 +179,7 @@ function unlock(role,verifiedStudentId=null){
  if(role!=="teacher"&&roleMenu)roleMenu.hidden=true;
  if(role==="teacher")addTeacherRecovery();
  // Education scripts load only after the server authorizes this device.
- const scripts=["./learning-analytics.js?v=3","./learning-journey.js?v=1","./student-devices.js?v=1","./course-content.js?v=10","./syllabus.js?v=1","./lesson-enrichment.js?v=3","./session-03-content.js?v=11","./case-portal.js?v=23","./assignment-portal.js?v=8","./guided-learning.js?v=24","./presenter-player.js?v=4"];
+ const scripts=["./learning-analytics.js?v=3","./learning-journey.js?v=2","./student-devices.js?v=1","./course-content.js?v=10","./syllabus.js?v=1","./lesson-enrichment.js?v=3","./session-03-content.js?v=11","./case-portal.js?v=23","./assignment-portal.js?v=8","./guided-learning.js?v=24","./presenter-player.js?v=4"];
  const optionalScripts=["./session-case-choices.js?v=10","./case-export.js?v=9","./quiz-portal.js?v=17"];
  const loadScript=src=>new Promise((resolve,reject)=>{
   if(revokedInTab){reject(Error("role_changed"));return}
@@ -199,7 +199,7 @@ function unlock(role,verifiedStudentId=null){
    try{await Promise.race([loadScript("./academic-bookmark.js?v=1"),new Promise((_,reject)=>setTimeout(()=>reject(Error("optional_bookmark_timeout")),2000))]);window.HB_ACADEMIC_BOOKMARK=await window.HB_CREATE_NAV_MARKER?.(verifiedStudentId,credential?.token)||null}catch{window.HB_ACADEMIC_BOOKMARK=null}
    finally{delete window.HB_CREATE_NAV_MARKER}
   }
-  await loadScript("./app.js?v=96");
+  await loadScript("./app.js?v=97");
   if(!document.querySelector("#app .page"))throw Error("classroom_not_ready");
   if(revokedInTab)return;gate.hidden=true;site.hidden=false;
  })().catch(()=>{if(revokedInTab)return;loaded=false;window.OB_ACCESS=null;view="login";error="server_error";present()});

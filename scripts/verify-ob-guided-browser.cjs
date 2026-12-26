@@ -41,7 +41,7 @@ async function run(){
   await ctx.route("https://hxcjkewlaniahvuqwwbb.supabase.co/functions/v1/mba-ob-attendance",async route=>{
    const params=JSON.parse(route.request().postData()||"{}");
    let result={ok:false,error:"invalid_action"};
-   if(params.action==="accessState")result={ok:true,role:"student",approval_status:"approved",student:{name:"دانشجوی آزمون",student_number:"123456789"}};
+   if(params.action==="accessState")result={ok:true,role:"student",approval_status:"approved",student:{id:"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",name:"دانشجوی آزمون",student_number:"123456789"}};
    if(params.action==="caseMy")result={ok:true,submission:draftSent,history:[]};
    if(params.action==="caseSubmit"){
     draftSent={id:"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",session_no:params.session,answers:params.answers,
@@ -88,6 +88,18 @@ async function run(){
   assert.equal(await page.locator('.gr-stage-tab').count(),7,"Seven source topics");
   assert.ok((await page.locator('.gr-part p').first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize)))>=19,"Readable concept type >= 19px");
   assert.equal(await page.locator(".gr-stage .gr-part").count(),4,"One concept per stage, four structured parts");
+  const journey=page.locator("#objJourney");await journey.waitFor({state:"attached"});
+  await journey.evaluate(el=>el.closest("details").querySelector(":scope > summary").click());await page.evaluate(()=>window.__hbJourneyNode=document.getElementById("objJourney"));
+  await journey.locator('.obj-open[data-action="openActive"]').press('Enter');
+  await page.waitForFunction(()=>document.activeElement?.id==="main"&&scrollY===0);assert.ok(await page.evaluate(()=>window.__hbJourneyNode===document.getElementById("objJourney")),"Same lesson CTA does not rerender or discard current input");
+  await journey.locator('[data-obj-complete="0"]').click();await journey.locator('.obj-open[data-track="concepts"]').press('Enter');
+  await page.waitForFunction(()=>document.activeElement?.id==="main"&&scrollY===0);assert.ok(await page.evaluate(()=>window.__hbJourneyNode===document.getElementById("objJourney")));
+  await journey.locator('[data-obj-complete="1"]').click();await journey.locator('.obj-open[data-track="practice"]').click();
+  await page.locator(".case-linear-workspace").waitFor();assert.equal(await page.locator("#sectionSelect").inputValue(),"case");
+  assert.equal(await page.evaluate(()=>document.activeElement?.id),"main","Journey practice CTA really moves to case and focuses content");
+  assert.deepEqual(await page.evaluate(()=>window.HB_ACADEMIC_BOOKMARK?.read()),{session:1,tab:"case",step:null},"Journey records actual destination, not stale theory bookmark");
+  await selectLessonSection(page,"theory");await page.locator('.gr-shell[data-guided-mode="concepts"]').waitFor();
+
   await noOverflow(page,config.name+" concepts");
   await save(page,config.name+"-02-concept");
   await page.locator('[data-action="guidedNext"]').click();

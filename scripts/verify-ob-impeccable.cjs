@@ -46,6 +46,8 @@ assert.ok(sw.includes("./impeccable.css?v=2")&&sw.includes("./assets/fonts/Vazir
 assert.ok(fs.existsSync(path.join(root,'ob-mba-classroom/assets/fonts/OFL-Vazirmatn.txt')),'Font license available');
 const analyticsVersion=read('ob-mba-classroom/access-gate.js').match(/learning-analytics\.js\?v=(\d+)/)?.[1];
 assert.ok(analyticsVersion&&Number(analyticsVersion)>=2,'Versioned authenticated analytics remains in the access gate');
-for(const file of ['learning-analytics.js','learning-analytics.css','learning-journey.js','learning-journey.css','student-devices.js','student-devices.css']){assert.ok(fs.existsSync(path.join(root,'ob-mba-classroom',file)),'Missing '+file);assert.ok(sw.includes("./"+file+"?v="+(file==="learning-analytics.js"?analyticsVersion:1)),'Offline missing '+file)}
+const journeyVersion=read('ob-mba-classroom/access-gate.js').match(/learning-journey\.js\?v=(\d+)/)?.[1];
+assert.ok(journeyVersion&&Number(journeyVersion)>=2,'Versioned role-bound learning journey remains in the access gate');
+for(const file of ['learning-analytics.js','learning-analytics.css','learning-journey.js','learning-journey.css','student-devices.js','student-devices.css']){assert.ok(fs.existsSync(path.join(root,'ob-mba-classroom',file)),'Missing '+file);assert.ok(sw.includes("./"+file+"?v="+(file==="learning-analytics.js"?analyticsVersion:file==="learning-journey.js"?journeyVersion:1)),'Offline missing '+file)}
 assert.match(app,/OB_ANALYTICS\?\.onRender/,'Analytics wired into approved app');
 console.log('PASS Allameh Impeccable typography, focus, RTL, offline font and storage-contract QA');
