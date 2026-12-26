@@ -39,6 +39,7 @@ function start(label,title){
 }
 function render(focus=false){
  const s=preview??real;
+ document.querySelector('#opening-source').hidden=s.repair!==undefined;
  const wait=s.choice&&!preview&&!openNow(s)&&s.repair===undefined;
  let h;
  if(!s.choice){
@@ -52,7 +53,7 @@ function render(focus=false){
    if(preview)preview=state;else{real=state;save();}render(true);
   },{help:v.intro});
  }else if(wait){
-  h=start('روز اول از دو · تصمیم ثبت شد','صبح بعد خبر تازه‌ای می‌رسد');
+  h=start(broken?'روز اول از دو · تصمیم موقت در این صفحه':'روز اول از دو · تصمیم ثبت شد','صبح بعد خبر تازه‌ای می‌رسد');
   evidence('تصمیم شما',mine[s.choice].name);
   elem(scene,'p','روز دوم '+dayLabel.format(new Date(due(s.on)+'T12:00:00Z'))+' ساعت ۷ صبح به وقت تهران باز می‌شود. خبر فردا با توجه به همین انتخاب روایت می‌شود.');
  }else{
@@ -66,10 +67,15 @@ function render(focus=false){
    c.options.forEach((op,i)=>btn(box,op[0],()=>{s.repair=i;if(!preview)save();render(true);},{help:op[1]}));
   }else{
    const op=c.options[s.repair];
-   evidence('انتخاب شما',op[0]);
-   elem(scene,'p',op[2]);
-   evidence('تمرین امروز در شرکت خودتان',op[3]);
-   elem(scene,'p','درس پرونده: به‌جای اینکه فقط برای حجم بالاتر آماده شوید، از قبل روشن کنید کدام تعهد مشتری به شما اجازه می‌دهد هزینهٔ برگشت‌ناپذیر کنید.');
+   elem(scene,'h2','جمع‌بندی دو تصمیم');
+   evidence('روز اول',c.name);
+   evidence('روز دوم',op[0]);
+   elem(scene,'h2','تحلیل تصمیم');elem(scene,'p',op[2]);
+   elem(scene,'h2','درس مدیریتی');elem(scene,'p','به‌جای اینکه فقط برای حجم بالاتر آماده شوید، از قبل روشن کنید کدام تعهد مشتری به شما اجازه می‌دهد هزینهٔ برگشت‌ناپذیر کنید. فرض‌های این پرونده پیش‌بینی قطعی نتیجهٔ واقعی نیستند.');
+   evidence('اقدام برای جلسهٔ امروز',op[3]);
+   evidence('سنجه و زمان بازبینی',s.choice==='expand'?'فردا مالی و فروش، وجه نقد قابل‌وصول و موجودی فروش‌نرفته را با کف قیمت مصوب مقایسه کنند.':'پیش از پنج‌شنبه، عملیات و فروش تعداد قطعی قابل‌تحویل و زمان تحویل تأییدشدهٔ مشتری را بررسی کنند.');
+   const source=elem(scene,'details');elem(source,'summary','منبع و حدود کاربرد');elem(source,'p','بازی زنجیرهٔ تأمین MIT نوسان سفارش و اثر تصمیم‌های محلی بر موجودی را نشان می‌دهد. سناریو، اعداد و اقدام‌های این پرونده تألیفی‌اند.');const link=elem(source,'a','MIT · The Beer Distribution Game');link.href='https://web.mit.edu/jsterman/www/SDG/beergame.html';link.target='_blank';link.rel='noopener';
+   if(!preview){const dash=elem(scene,'a','مرور سوابق در مسیر رشد من ←','dashboard-link');dash.href='../dashboard/';}
    if(preview)btn(scene,'مسیر دیگر را امتحان کن',()=>{preview={};render(true);},{primary:true});
   }
  }

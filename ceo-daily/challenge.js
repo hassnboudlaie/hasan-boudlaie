@@ -88,6 +88,7 @@ function recordQuickCompletion(choice) {
 }
 
 function renderProgress() {
+  by("storage-warning").hidden = !ephemeral;
   const completedDates = new Set(released.map(completionDate).filter(Boolean));
   let pivot = tehranTime().date;
   let streak = 0;
@@ -347,15 +348,29 @@ fetch('days.json', { cache: 'no-cache' })
   });
 
 
-function executiveDebrief(parent, day) {
+function executiveDebrief(parent, day, review = {}) {
   parent.querySelector('.hb-debrief')?.remove();
-  const section=document.createElement('section');section.className='hb-debrief';
+  const section=document.createElement('section');section.className='hb-debrief';section.setAttribute('aria-label','جمع‌بندی پرونده');
   const add=(tag,text,root=section)=>{const el=document.createElement(tag);el.textContent=text;root.append(el);return el};
   add('small','✓ تمرین تصمیم‌گیری تکمیل شد');
+  if(ephemeral){const warning=add('p','ذخیرهٔ این مرورگر در دسترس نیست؛ نتیجه در مسیر رشد ثبت نشده است.');warning.setAttribute('role','status');warning.style.color='#7a2c20';}
   add('h2','جمع‌بندی مدیرعامل');
+  if (review.decision) { add('h3','تصمیم و بازنگری شما'); add('p',review.decision); }
+  if (review.analysis) { add('h3','تحلیل تصمیم'); add('p',review.analysis); }
+  if (day.conclusion) { add('h3','نتیجهٔ این پرونده');add('p',day.conclusion); }
+  const preferred=day.options.find(o=>o.grade===15);
+  if(day.id!==2&&preferred&&review.choice!==undefined&&day.options[review.choice]?.grade!==15){
+    add('h3','گزینهٔ مناسب‌تر با فرض‌های این پرونده');add('p',preferred.label);
+  }
   for(const [label,value] of [['درس مدیریتی',day.insight],['خطای رایج',day.trap],['اقدام در سازمان شما',day.takeaway],['سؤال برای تأمل',day.reflection]]){if(value){add('h3',label);add('p',value)}}
+  if(day.source){
+    const ref=add('details','');add('summary','پشتوانهٔ علمی و حرفه‌ای',ref);
+    if(/^https:\/\//.test(day.source.url)){const link=add('a',[day.source.title,day.source.publisher,day.source.date].filter(Boolean).join(' · '),ref);link.href=day.source.url;link.target='_blank';link.rel='noopener noreferrer';}
+    add('p',day.source.note,ref);
+  }
+  const reflect=add('a','تأمل هدایت‌شده درباره همین تصمیم (بدون AI)');reflect.href='think/?day='+day.id;
   const link=add('a','مشاهده مسیر رشد و سوابق');link.href='growth/';
-  const btn=add('button','داشبورد پیشرفت من');btn.type='button';btn.onclick=()=>by('library').showModal();
+  const btn=add('button','داشبورد پیشرفت من');btn.type='button';btn.onclick=()=>location.assign('dashboard/');
   parent.append(section);
 }
 function quickCase() {
@@ -401,7 +416,7 @@ function quickCase() {
   const story = find('.story');
   const comparison = find('.compare');
   const again = find('.again');
-  story.textContent = active.hook;
+  story.textContent = active.narrative || active.hook;
   find('.reserve').textContent = data.reserve + ' ' + fa(data.target);
   find('.cash-line small').textContent = data.unit;
   find('.quick-options h2').textContent = data.question;
@@ -555,11 +570,6 @@ function quickCase() {
     const note = document.createElement('p');
     note.textContent = detail;
     output.replaceChildren(decision, heading, note);
-    if (report && active.source && active.takeaway) {
-      const takeaway = document.createElement('p');
-      takeaway.textContent = 'برای جلسهٔ بعد: ' + active.takeaway;
-      output.append(takeaway);
-    }
     tasks.replaceChildren();
     if (!report) {
       for (const task of choice.tasks) {
@@ -572,7 +582,7 @@ function quickCase() {
     if (report) {
       recordQuickCompletion(choice.key);
       renderProgress();
-      executiveDebrief(output,active);
+      executiveDebrief(output,active,{choice:choice.key,decision:choice.label+'؛ بازنگری: '+label,analysis:active.options[choice.key].why+' '+active.options[choice.key].next});
     }
     heading.focus({preventScroll:true});
   }
@@ -679,6 +689,13 @@ function handover() {
   function start() {
     selected.clear();
     const body = screen(1,'«فردا دیگر اینجا نیستم.»','مدیر عملیات در آخرین شیفتش فقط برای دو کار وقت دارد. کدام دو کار را امروز به جانشین‌ها می‌سپارید؟');
+    const context=document.createElement('details');
+    const caption=document.createElement('summary');caption.textContent='روایت و محدودیت‌های پرونده';
+    const narrative=document.createElement('p');narrative.textContent=active.narrative||active.hook;
+    const constraints=document.createElement('p');constraints.textContent=active.story;
+    context.append(caption,narrative,constraints);
+    const illustration=document.createElement('img');illustration.src=active.image;illustration.alt=active.imageAlt;illustration.className='handover-illustration';illustration.width=760;illustration.height=520;
+    body.append(illustration,context);
     const status = document.createElement('p');
     status.setAttribute('role','status');
     const commit = control(body,'تأیید برنامه','primary',verify);
@@ -736,8 +753,8 @@ function handover() {
     const takeaway = document.createElement('p');
     takeaway.textContent = 'در تحویل بعدی بپرسید «آخرین بار چه کسی این کار را بدون کمک شما انجام داد؟»';
     body.append(takeaway);
-    executiveDebrief(body,active);
     if (!answerFor(active)) recordAnswer(score === 3 ? 0 : tested ? 1 : 2);
+    executiveDebrief(body,active,{decision:[...selected].map(i=>jobs[i][0]).join(' و '),analysis:'از دو کار حیاتی فردا، '+fa(tested)+' کار مستقل آزموده شده است. '+(correct?'در تمرین شعبه، شاهد اجرای مستقل را انتخاب کردید.':'در تمرین شعبه، توضیح مراحل را انتخاب کردید که شاهد کافی برای اجرا نیست.')});
     renderProgress();
     control(body,score===3?'بررسی یک مسیر دیگر':'اصلاح برنامهٔ تحویل','primary',start).id='retry';
     const next = document.createElement('small');

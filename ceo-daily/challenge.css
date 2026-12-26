@@ -355,3 +355,10 @@ header,main,footer{padding-inline:clamp(16px,4vw,32px)}
 button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #927344;outline-offset:3px}
 .game :focus-visible,.hero :focus-visible{outline-color:#f6d79e}
 @media(max-width:680px){.game-enabled .hero .hero-copy{padding:24px 16px}.game-enabled .hero img{height:clamp(150px,26svh,220px)}.game-grid .game-drop{font-size:14px}.game-lever p{font-size:13px}.game-assigned small{font-size:12px}.game-adjust{min-width:44px}.game-enabled .hero{margin-top:8px}}
+
+/* Scenario illustration, deliberately schematic rather than a stock photograph. */
+.handover-illustration{display:block;width:100%;height:clamp(112px,30vw,160px);object-fit:contain;background:#10233e;border-radius:8px;margin:12px 0}
+.hb-debrief details{padding:10px;border:1px solid #d6c6a9;border-radius:8px;margin-top:16px}.hb-debrief details a{overflow-wrap:anywhere;font-size:14px}
+
+/* Legible editorial title independently of the image: dark translucent caption only. */
+.quick-photo h1{background:#10233eeb;padding:.25rem .55rem;border-radius:6px;max-width:100%;margin-inline:0;color:#fff}

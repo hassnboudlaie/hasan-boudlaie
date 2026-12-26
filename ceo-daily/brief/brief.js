@@ -194,7 +194,8 @@ function logPractice(skill,data){
   const day=today();
   practice[day]={...practice[day],[skill]:data};
   for(const d in practice)if(Date.parse(day)-Date.parse(d)>=7*86400000)delete practice[d];
-  try{localStorage.setItem(practiceKey,JSON.stringify(practice))}catch{by('skills').textContent='ذخیرهٔ تمرین در این مرورگر ممکن نشد.';return}
+  try{localStorage.setItem(practiceKey,JSON.stringify(practice))}catch{by('skills').textContent='ذخیرهٔ تمرین در این مرورگر ممکن نشد.';by('practice-warning').hidden=by('funding-warning').hidden=false;return}
+  by('practice-warning').hidden=by('funding-warning').hidden=true;
   showPractice();
 }
 function openFunding(deal){
@@ -227,6 +228,7 @@ function openFunding(deal){
       logPractice('funding',{pct,deferred:defer.checked});
       by('review').hidden=false;
       by('award').textContent=pct===Math.ceil(cost*30/total)?'🏅 کمترین پیش‌پرداخت ممکن':'✅ هزینهٔ شروع پوشش داده شد';
+      by('funding-summary').textContent='جمع‌بندی: '+fmt(discount)+'٪ تخفیف روی '+(extra?'خرید اضافه':'کل سفارش')+'؛ '+fmt(pct)+'٪ پیش‌پرداخت'+(defer.checked?' و تعویق ۱۰٪ هزینهٔ تولید':' بدون تعویق')+'؛ '+(gap===0?'تراز دقیق نقد شروع':money(gap)+' مازاد نقد شروع')+'.';
       by('insight').textContent='با مهلت تأمین‌کننده حداقل '+fmt(Math.ceil(cost*30/total))+'٪ و بدون مهلت '+fmt(Math.ceil(cost*40/total))+'٪ لازم است. مهلت پرداخت، هزینه را حذف نمی‌کند.';
       by('terms').value='برای سفارش '+fmt(count)+' جعبه به مبلغ '+money(total)+'، تولید فقط پس از وصول '+fmt(pct)+'٪ ('+money(paid)+')'+(defer.checked?' و تأیید کتبی تعویق '+money(cost/10)+' تا وصول ماندهٔ مشتری':'')+' شروع شود. ماندهٔ فاکتور، '+money(total-paid)+'، در ۳۰ روز تسویه شود.';
       by('copied').textContent='';

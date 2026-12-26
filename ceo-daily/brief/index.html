@@ -13,7 +13,7 @@ nav,.line{display:flex;justify-content:space-between;align-items:center;gap:6px;
 nav{margin-bottom:10px;font-size:15px}
 a{color:inherit;text-decoration:none;padding:10px 0}
 article,details{border-radius:18px;background:#fffefa;overflow:hidden;border:1px solid #dedcd0}
-header{background:linear-gradient(90deg,#0c252560,#102e2dee 85%),url(../images/day-001.webp) center/cover;color:#fff;padding:22px}
+header{background:linear-gradient(90deg,#0c2525df,#102e2dee 85%),url(../images/day-001.webp) center/cover;color:#fff;padding:22px}
 header small{color:#ffdc9e}
 h1{font-size:clamp(23px,5vw,32px);line-height:1.45;margin:10px 0}
 p{margin:6px 0}
@@ -113,10 +113,11 @@ output{font-size:17px}
 <section id="memo" hidden>
 <h2 tabindex="-1">پیام پیشنهادی برای مدیر فروش</h2>
 <div id="compare"></div><p id="lesson"></p>
+<details><summary>درس مالی و منبع</summary><p>حاشیهٔ مشارکت، درآمد پس از هزینهٔ متغیر است؛ سود خالص نیست. پیش از پذیرش تخفیف، ماندهٔ کل، ظرفیت و زمان وصول را کنار هم بسنجید.</p><p><a href="https://openstax.org/books/principles-managerial-accounting/pages/3-1-explain-contribution-margin-and-calculate-contribution-margin-per-unit-contribution-margin-ratio-and-total-contribution-margin" target="_blank" rel="noopener">OpenStax · حسابداری مدیریت، حاشیهٔ مشارکت</a></p><small>سناریوی آموزشی فرضی است؛ اعداد شرکت شما فقط در همین مرورگر محاسبه می‌شوند.</small></details>
 <textarea id="message" aria-label="متن قابل ویرایش"></textarea>
 <button id="copy">کپی پیام</button> <button id="save">پیگیری فردا</button>
 <button class="primary" id="continueDeal" hidden>ادامهٔ سفارش · چقدر پیش‌پرداخت بگیرم؟</button>
-<p id="status" role="status"></p>
+<p id="status" role="status"></p><p id="practice-warning" role="status" hidden style="color:#7a2c20">ذخیرهٔ تمرین در این مرورگر ممکن نشد؛ نتیجه در مسیر رشد ثبت نمی‌شود.</p>
 <p class="hint">با ثبت پیگیری، متن پیام در همین مرورگر می‌ماند. دفعهٔ بعد که از فردا این صفحه را باز کنید، نتیجه را می‌پرسیم.</p>
 </section></article>
 <article id="funding" hidden>
@@ -133,7 +134,7 @@ output{font-size:17px}
 <button class="primary" id="confirmCash">ثبت شرط شروع تولید</button>
 <div id="review" hidden>
 <h2 tabindex="-1" id="award"></h2>
-<p id="insight"></p>
+<p id="funding-warning" role="status" hidden style="color:#7a2c20">ذخیرهٔ تمرین در این مرورگر ممکن نشد؛ نتیجه در مسیر رشد ثبت نمی‌شود.</p><p id="insight"></p><p id="funding-summary"></p><details><summary>درس و کاربرد در شرکت</summary><p>مدیر مالی پیش از شروع تولید، وصول واقعی پیش‌پرداخت و سررسید تعهد تأمین‌کننده را بررسی کند؛ در زمان وصول و پرداخت، مبلغ واقعی و اختلاف با برنامه را ثبت کند.</p><p><a href="https://business.gov.au/finance/cash-flow/set-up-a-cash-flow-statement" target="_blank" rel="noopener">راهنمای رسمی دولت استرالیا · جریان نقد</a></p><small>فرض‌های تمرین دربارهٔ مهلت و هزینه، تضمین شرایط واقعی بازار نیستند.</small></details><p><a href="../dashboard/">مرور تمرین‌ها در مسیر رشد من ←</a></p>
 <textarea id="terms" readonly aria-label="شرط شروع تولید"></textarea>
 <button id="copyTerms">کپی شرط برای تیم فروش</button>
 <small id="copied" role="status"></small>
@@ -144,4 +145,4 @@ output{font-size:17px}
 <p>حاشیهٔ مشارکت هر واحد، قیمت پس از تخفیف منهای هزینهٔ متغیر آن است. حداقل تعداد لازم برای حفظ حاشیهٔ مشارکت کل، حاصل تقسیم حاشیهٔ کل قبلی بر حاشیهٔ جدید هر واحد، با گرد کردن به بالاست.</p>
 <p>در حالت خرید اضافه، تعداد قبلی با قیمت کامل و فقط تعداد اضافه با تخفیف محاسبه می‌شود. در این حالت برای حفظ مانده، قیمت هر واحد اضافه باید حداقل برابر هزینهٔ متغیر باشد. هزینهٔ متغیر واحد ثابت فرض شده است. پیش از امضا، ظرفیت، هزینهٔ اضافه‌کاری و موعد وصول را بررسی کنید. تغییر سود خالص به هزینه‌های ثابت و سایر اقلام هم بستگی دارد.</p></details>
 <details><summary>مرور هفت روز اخیر</summary><div id="skills"></div><div id="log"></div></details>
-</main><script src="brief.js?v=51"></script></html>
+</main><script src="brief.js?v=53"></script></html>

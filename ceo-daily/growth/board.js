@@ -151,6 +151,7 @@ function summary(c){
  const b=board[c.id],r=ledger[c.id],{n,i}=r.last,[choice,title,risk,task]=b.paths[i];
  const pick=x=>(b.range?b.calc(x):b.options[x])[0];
  page(c,3,title,risk);
+ block('جمع‌بندی تصمیم‌ها','eyebrow');block('پیشنهاد اول · '+pick(n),'strong');block('پس از خبر تازه · '+choice,'gold');
  const followup=c.id==='production'?'با '+num(n)+' روز توقف، '+(n*2>7?'پشتیبان داخلی':'انحصار')+' در این مدل '+num(Math.abs(n*2-7))+' میلیارد تومان کم‌هزینه‌تر است.':c.id==='marketing'?'بودجه از '+num(n)+' به '+num(i?0:10)+' میلیون تومان برای این تبلیغ تغییر می‌کند.':c.id==='sales'&&n===(i?1300:300)?'سقف تخفیف شما ثابت ماند.':c.id==='sales'?'تغییر دامنهٔ تخفیف از '+num(n)+' به '+num(i?1300:300)+' جعبه، مانده را '+num(Math.abs(n-(i?1300:300))/100)+' میلیون تومان '+(n===(i?1300:300)?'تغییر می‌دهد.':n>(i?1300:300)?'بیشتر می‌کند.':'کمتر می‌کند.'):c.id==='culture'&&n===0?'برای اثر مالی این قاعده باید وزن کیفیت را از صفر بیشتر کنید.':'';
  if(followup)block(followup,'gold');
  block(b.lens,'strong');block(b.lesson,'lesson');block(coaching[c.id][1],'prompt');

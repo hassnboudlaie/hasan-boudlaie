@@ -81,6 +81,17 @@ for (const [index, day] of days.entries()) {
   }
   check(day.hook.trim().split(/\s+/).length <= 35, `${name}: hook exceeds 35 words`);
   check(day.story.trim().split(/\s+/).length <= 140, `${name}: story exceeds 140 words`);
+  // The editorial opening and the compact hero hook are separate. Existing
+  // editions retain the exact approved opening in narrative.
+  if ('narrative' in day) {
+    requiredText(day,'narrative',name);
+    check(day.narrative.trim().split(/\s+/).length <= 100, name + ': narrative exceeds 100 words');
+    requiredText(day,'conclusion',name);
+    check(day.source && typeof day.source === 'object', name + ': missing learning source');
+    for (const field of ['title','publisher','url','note']) requiredText(day.source,field,name+' source');
+    check(/^https:\/\//.test(day.source.url),name+': source must use HTTPS');
+  }
+
   check(/^images\/day-\d+\.webp$/.test(day.image), `${name}: use a local WebP image`);
   check(day.image === `images/day-${String(day.id).padStart(3, '0')}.webp`, `${name}: image filename must match its ID`);
   const image = new URL(day.image, root);
@@ -105,17 +116,46 @@ for (const [index, day] of days.entries()) {
   for (const scenario of day.shift) {
     for (const field of ['label','effect']) requiredText(scenario, field, name);
   }
-  validateGame(day, name);
+  // Quick-only published cases use a deliberate empty game marker to enter
+  // the quick renderer, not a fully specified allocation game. Explicit mode
+  // prevents accidental acceptance of a broken full-game schema.
+  if(day.experience==='quick'||day.experience==='handover'){
+    check(day.quick && day.game && typeof day.game==='object' && !Array.isArray(day.game) && Object.keys(day.game).length===0,name+': invalid quick-only marker');
+    check(day.experience==='handover'?day.id===2:day.id!==2,name+': mismatched handover variant');
+  } else {
+    check(!day.experience,name+': unknown experience variant');
+    validateGame(day,name);
+  }
   if (day.quick) {
     const quick = day.quick;
     for (const field of ['unit','time','question','prompt','metric','reserve']) requiredText(quick, field, name);
-    check(quick.initial > 0 && quick.target > 0 && quick.target <= quick.initial, name + ': invalid reference values');
+    check(Number.isFinite(quick.initial) && Number.isFinite(quick.target) && quick.initial > 0 && quick.target > 0 &&
+      (quick.target <= quick.initial || (quick.evidence && Number.isFinite(quick.evidence.total) && quick.target <= quick.evidence.total)), name + ': invalid reference values');
     check(quick.choices.length === 3 && new Set(quick.choices.map(item => item.key)).size === 3, name + ': expected three unique decisions');
     for (const choice of quick.choices) {
-      check(day.options[choice.key] && Number.isFinite(choice.balance), name + ': invalid decision');
+      check(Number.isInteger(choice.key) && day.options[choice.key] && Number.isFinite(choice.balance), name + ': invalid decision');
       for (const field of ['label','title','detail','short']) requiredText(choice, field, name);
       check(choice.tasks.length === 2 && choice.tasks.every(([label, amount, title, detail]) =>
         label && Number.isFinite(amount) && title && detail), name + ': incomplete follow-up');
+    }
+    const textList=(list,count)=>Array.isArray(list)&&list.length===count&&list.every(t=>typeof t==='string'&&t.trim());
+    const matrix=(list)=>Array.isArray(list)&&list.length===quick.choices.length&&list.every((row,i)=>textList(row,quick.choices[i].tasks.length));
+    if(quick.evidence){
+      const e=quick.evidence;
+      check(Number.isInteger(e.total)&&e.total>0,name+': invalid evidence total');
+      for(const field of ['subject','reason'])requiredText(e,field,name+' evidence');
+      for(const field of ['opening','revised']){
+        const rows=e[field];
+        check(Array.isArray(rows)&&rows.length>0&&rows.every(r=>typeof r.label==='string'&&r.label.trim()&&Number.isInteger(r.count)&&r.count>=0&&['confirmed','pending','outside'].includes(r.tone)),name+': invalid evidence rows');
+        check(rows.reduce((sum,r)=>sum+r.count,0)===e.total,name+': evidence rows must conserve total');
+      }
+      check(textList(e.firstLabels,quick.choices.length)&&matrix(e.outcomeLabels),name+': missing evidence decision/outcome labels');
+    }
+    if(quick.cashReview){
+      const c=quick.cashReview;
+      check(Number.isFinite(c.delta)&&c.delta>0,name+': invalid cash shock');
+      for(const field of ['first','after'])requiredText(c,field,name+' cash review');
+      check(textList(c.tradeoffs,quick.choices.length)&&matrix(c.outcomes)&&matrix(c.minutes),name+': incomplete cash review matrix');
     }
   }
 }

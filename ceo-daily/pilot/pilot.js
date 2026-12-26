@@ -8,11 +8,14 @@ let scores = {};
 let local = true;
 try { scores = JSON.parse(localStorage.getItem(key)) || {}; } catch { local = false; }
 function save() {
-  try { localStorage.setItem(key,JSON.stringify(scores)); } catch { local = false; }
+  try { localStorage.setItem(key,JSON.stringify(scores)); local=true; } catch { local = false; }
+  showStorageWarning();
 }
+function showStorageWarning(){const old=app.querySelector('.save-warning');if(local){old?.remove();return}if(old)return;const s=app.querySelector('section');if(!s)return;const p=document.createElement('p');p.className='save-warning note';p.setAttribute('role','status');p.textContent='ذخیرهٔ مرورگر در دسترس نیست؛ ارزیابی فقط در همین صفحه می‌ماند.';s.prepend(p);}
 let version, started, firstCall;
 function render(html) {
   app.innerHTML = html;
+  showStorageWarning();
   window.scrollTo(0,0);
   app.focus({preventScroll:true});
 }
@@ -37,7 +40,7 @@ function review() {
       return '<td>'+(Number.isFinite(value)?fa(value)+(i>1?'':' ث'):'—')+'</td>';
     }).join('')+'</tr>');
     document.querySelector('#results').innerHTML='<h2>زمان و ارزیابی من</h2><table><tr><th></th><th>A</th><th>B</th><th>C</th></tr>'+rows.join('')+'</table>';
-    action('پاک‌کردن ارزیابی من',()=>{scores={};save();review();},document.querySelector('#results'));
+    const clear=action('پاک‌کردن ارزیابی من',()=>{if(clear.dataset.confirm==='yes'){scores={};save();review();return;}clear.dataset.confirm='yes';clear.textContent='تأیید پاک‌کردن ارزیابی‌ها';const cancel=action('انصراف',()=>{clear.dataset.confirm='';clear.textContent='پاک‌کردن ارزیابی من';cancel.remove();},document.querySelector('#results'));},document.querySelector('#results'));
   }
   document.querySelector('#storage').textContent=local?'زمان و نظر شما فقط در همین مرورگر می‌ماند.':'ذخیرهٔ مرورگر در دسترس نیست.';
 }
@@ -121,7 +124,7 @@ function result(n,hire){
   const renewal=hire || n===2 ? 'جلسهٔ تمدید دارو برقرار است.' : deal.extended ? 'برای حفظ جلسهٔ تمدید تا ظهر فرصت دارید.' : 'جلسهٔ تمدید دارو معلق شد.';
   const insight = n===4 ? 'آیا حفظ فرصت تمدید دارو برایتان '+fa(deal.price)+' میلیون می‌ارزد؟' :
     'اعزام بیرونی هزینهٔ مستقیم را '+fa(penalty-deal.price)+' میلیون کاهش می‌دهد.';
-  render('<section><small>۹:۰۰ · فولاد '+fa(n)+' تیم، دارو '+fa(6-n)+' تیم داخلی</small><strong class="big">'+fa(cost)+' میلیون هزینهٔ مستقیم</strong><p>'+lines+' '+renewal+'</p><div class="note">'+insight+'</div><div id="actions"></div><details><summary>ارزیابی این تجربه از ۵</summary><div id="feedback"></div></details><a href="#review">دیدن هر سه نسخه ←</a></section>');
+  render('<section><small>۹:۰۰ · فولاد '+fa(n)+' تیم، دارو '+fa(6-n)+' تیم داخلی</small><strong class="big">'+fa(cost)+' میلیون هزینهٔ مستقیم</strong><p>'+lines+' '+renewal+'</p><div class="note">'+insight+'</div><h2>جمع‌بندی تصمیم</h2><p>اعزام داخلی: فولاد '+fa(n)+' و دارو '+fa(6-n)+' تیم؛ '+(hire?'اعزام دو تیم بیرونی تصویب شد.':'اعزام بیرونی تصویب نشد.')+'</p><h2>درس مدیریتی و اقدام</h2><p>جریمهٔ قطعی را جدا از ارزش احتمالی تمدید بسنجید. مدیر عملیات و فروش تا ساعت ۹، ظرفیت واقعی و مهلت مکتوب هر مشتری را تطبیق دهند؛ هزینه و احتمال تمدید را پیش از تصمیم بعدی جداگانه گزارش کنند.</p><details><summary>منبع و حدود کاربرد</summary><p>این سناریو و مبلغ‌ها فرضی‌اند. منبع مفهومی دربارهٔ تخصیص دشوار منابع در سطح مدیرعامل:</p><a href="https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/the-six-strategy-roles-a-ceo-must-not-delegate" target="_blank" rel="noopener">McKinsey · The six strategy roles a CEO must not delegate</a></details><div id="actions"></div><details><summary>ارزیابی این تجربه از ۵</summary><div id="feedback"></div></details><a href="#review">دیدن هر سه نسخه ←</a></section>');
   if (!scores[version].complete) {
     scores[version].complete=Math.max(1,Math.round((performance.now()-started)/1000));
     save();

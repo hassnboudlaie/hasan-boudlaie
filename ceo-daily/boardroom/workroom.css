@@ -1,0 +1,6 @@
+.work-card{border:1px solid #d5c9b0;background:#fffdf6;padding:16px;border-radius:8px;margin:8px 0}.work-card h3{margin:0 0 8px;font-size:20px}.work-card p{margin:4px 0}.work-card a{display:inline-flex;min-height:44px;align-items:center;color:#0b6661;font-weight:bold}.tagline{font-size:14px;color:#526174}.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}label{display:block;font-weight:bold;margin:16px 0 4px}input,textarea,select{width:100%;font:inherit;min-height:44px;background:white;border:1px solid #b7a688;padding:8px;color:#10233e;border-radius:6px;resize:vertical}button{font:inherit;font-weight:bold;min-height:44px;border:1px solid #10233e;background:#10233e;color:white;border-radius:6px;padding:8px 16px;cursor:pointer}button.secondary{color:#10233e;background:#f2e7d0}textarea:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #057973;outline-offset:3px}#save-status{color:#065f59;min-height:24px}.local-note{font-size:14px;color:#526174}
+
+@media(min-width:700px){#board-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#board-cases .work-card{margin:0}}
+
+/* Explicit readable placeholder contrast on white textarea surfaces. */
+textarea::placeholder{color:#4E5E6F;opacity:1}
