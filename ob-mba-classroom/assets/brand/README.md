@@ -1,0 +1,3 @@
+# Academic identity sources
+- University institutional seal: original unmodified ATU.svg, author MrInfo2012, Wikimedia Commons (2 Dec 2013), https://commons.wikimedia.org/wiki/File:ATU.svg , https://creativecommons.org/licenses/by-sa/3.0/ . Source SHA-1 2504889431d27452b2fef825fd09389188650973, exact downloaded file. The file identifies the university seal; this educational course uses it only to identify the institution, not to assert an official endorsement of the app. Official ATU site and the UAM-hosted factsheet returned HTTP 503 at retrieval time. No claim of fresh direct-source verification.
+- HB OB app mark: original illustration of an open book and a dialogue, created for the independent HB Academic course, distinct from institutional insignia.

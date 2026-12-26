@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="./learning-journey.css?v=1">
 <link rel="stylesheet" href="./learning-analytics.css?v=1">
 <link rel="stylesheet" href="./student-devices.css?v=1">
-<link rel="stylesheet" href="./academic-workspace.css?v=8">
+<link rel="stylesheet" href="./academic-workspace.css?v=11">
 <link rel="stylesheet" href="./ob-lab.css?v=4">
 <title>مدیریت رفتار سازمانی | MBA دانشگاه علامه طباطبایی</title>
 <link rel="stylesheet" href="../hb-wordmark.css?v=1"><script defer src="../hb-wordmark.js?v=1" data-hbw-tone="learn" data-hbw-mode="existing" data-hbw-target=".brand-copy h1"></script>
@@ -168,7 +168,7 @@ body .entrance-root .ob-locale-buttons button{padding-inline:9px}
 <div id="entryGate" class="entrance-root" tabindex="-1" aria-live="polite"><div style="max-width:440px;margin:14vh auto 0;padding:28px 22px;border-radius:22px;background:#fff;color:#243047;text-align:center;box-shadow:0 8px 35px #26344815;font:16px/2 Tahoma,Arial,sans-serif"><h1 style="font-size:22px;margin:0 0 10px">کلاس رفتار سازمانی</h1><p>در حال بارگذاری سامانه ورود…</p><p style="font-size:13px;color:#68758b">اگر بارگذاری متوقف شد، یک بار صفحه را تازه‌سازی کنید. نیازی به ثبت‌نام مجدد نیست.</p><button type="button" onclick="location.reload()" style="border:0;border-radius:12px;background:#243a68;color:white;padding:9px 20px;font:inherit">تلاش دوباره</button></div></div>
 <div id="site" class="site" hidden>
   <header class="mast">
-    <div class="brand"><div class="brand-emblem" aria-hidden="true">OB</div><div class="brand-copy"><span class="eyebrow">MBA · دانشگاه علامه طباطبایی</span><h1>مدیریت رفتار سازمانی</h1></div></div>
+    <div class="brand"><div class="ob-brand-marks"><img class="ob-atu-mark" src="./assets/brand/atu-university-seal.svg" width="42" height="42" alt="نشان دانشگاه علامه طباطبایی" lang="fa"><img class="ob-app-mark" src="./assets/brand/hb-ob-mark.svg" width="42" height="42" alt="نشان مستقل اپ رفتار سازمانی" lang="fa"></div><div class="brand-copy"><span class="eyebrow">MBA · دانشگاه علامه طباطبایی</span><h1>مدیریت رفتار سازمانی</h1></div></div>
     <div class="header-actions">
       <details class="demo-role-menu"><summary id="roleSummary" aria-label="انتخاب نمای اپ">دانشجو</summary><div class="rolebar" id="rolebar" role="group" aria-label="انتخاب نمای کلاس">
         <button class="role-tab active" data-role="student" aria-pressed="true">دانشجو</button>
@@ -180,7 +180,6 @@ body .entrance-root .ob-locale-buttons button{padding-inline:9px}
   </header>
   <div id="classroomLanguage" class="classroom-language" hidden>
     <div role="group" aria-label="زبان راهبری"><button type="button" lang="fa" data-classroom-locale="fa" aria-pressed="true">فارسی</button><button type="button" lang="en" data-classroom-locale="en" aria-pressed="false">English</button></div>
-    <p id="classroomLanguageNote">زبان راهبری؛ محتوای درس فعلاً فارسی است.</p>
   </div>
   <nav id="contextNav" class="context-nav" aria-label="راهبری صفحات داخل اپ" hidden>
     <div class="context-nav-actions">
@@ -266,6 +265,7 @@ document.getElementById('classroomSkip').addEventListener('click', event => {
     "معرفی دوره":"Course overview",
     "دانشگاه علامه طباطبایی":"Allameh Tabataba’i University",
     "دوره MBA":"MBA program",
+    "مدیریت رفتار سازمانی":"Organizational Behavior",
     "مدیریت":"Organizational ",
     "رفتار سازمانی":"Behavior",
     "مسیر یادگیری تعاملی برای شناخت رفتار فرد، گروه و سازمان؛ از مفاهیم پایه تا تحلیل موقعیت‌های مدیریتی.":"An interactive learning journey exploring individual, group and organizational behavior, from foundational concepts to managerial case analysis.",
@@ -297,8 +297,8 @@ document.getElementById('classroomSkip').addEventListener('click', event => {
   }));
   const originalText = new WeakMap(), originalAttrs = new WeakMap();
   const copy = {
-    fa:{switch:"زبان صفحه ورود",note:"صفحه ورود و پیش‌نمایش دوزبانه‌اند؛ محتوای اصلی کلاس در حال حاضر فارسی است.",review:"مشاهدهٔ نمونه آموزشی بدون ورود",skip:"رفتن به محتوا"},
-    en:{switch:"Entrance language",note:"The entrance and reviewer preview are bilingual. The classroom itself is currently in Persian.",review:"Explore the learning preview without signing in",skip:"Skip to content"}
+    fa:{switch:"زبان صفحه ورود",review:"نمونه آموزشی بدون ورود",skip:"رفتن به محتوا"},
+    en:{switch:"Entrance language",review:"Explore a class preview",skip:"Skip to content"}
   };
   function localize() {
     if(gate.hidden){
@@ -332,7 +332,7 @@ document.getElementById('classroomSkip').addEventListener('click', event => {
     let controls=side.querySelector('.ob-locale-controls');
     if(!controls){
       controls=document.createElement('div');controls.className='ob-locale-controls';
-      controls.innerHTML='<div class="ob-locale-buttons" role="group"><button type="button" lang="fa" data-ob-locale="fa">فارسی</button><button type="button" lang="en" data-ob-locale="en">English</button></div><p class="ob-locale-note"></p><a class="ob-locale-review" href="./review/"></a>';
+      controls.innerHTML='<div class="ob-locale-buttons" role="group"><button type="button" lang="fa" data-ob-locale="fa">فارسی</button><button type="button" lang="en" data-ob-locale="en">English</button></div><a class="ob-locale-review" href="./review/"></a>';
       side.prepend(controls);
       controls.addEventListener('click',event=>{
         const target=event.target.closest('button[data-ob-locale]');
@@ -344,7 +344,6 @@ document.getElementById('classroomSkip').addEventListener('click', event => {
     }
     controls.querySelector('[role=group]').setAttribute('aria-label',copy[language].switch);
     controls.querySelectorAll('[data-ob-locale]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.obLocale===language)));
-    controls.querySelector('.ob-locale-note').textContent=copy[language].note;
     controls.querySelector('.ob-locale-review').textContent=copy[language].review;
     if(skip){skip.textContent=copy[language].skip;skip.lang=language;}
   }
@@ -354,7 +353,7 @@ document.getElementById('classroomSkip').addEventListener('click', event => {
 })();
 
 </script>
-<script defer src="./access-gate.js?v=90"></script>
+<script defer src="./access-gate.js?v=92"></script>
 <script defer src="./acknowledgements.js?v=3"></script>
-<script>if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=107',{scope:'./',updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));</script>
+<script>if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=110',{scope:'./',updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{}));</script>
 </body></html>

@@ -82,9 +82,9 @@ function present(){
   inner='<h2>فعال‌سازی دستگاه مدرس</h2><form id="entranceTeacherSetup" class="entrance-form"><label for="teacherNational">کد ملی مدرس</label><input id="teacherNational" name="national_id" dir="ltr" inputmode="numeric" pattern="[0-9۰-۹]{10}" maxlength="10" required autocomplete="off"><label for="teacherPass">رمز مدیریت فعلی (فقط بار اول روی این دستگاه)</label><input id="teacherPass" name="password" type="password" minlength="16" maxlength="100" autocomplete="current-password" required><button class="entrance-primary" type="submit">تأیید دستگاه و ورود</button></form><p class="entrance-hint">پس از فعال‌سازی، روی همین دستگاه تنها کد ملی را وارد می‌کنید.</p>';
  }
  gate.innerHTML='<div class="entrance-shell ob-entrance-shell">'
- +'<aside class="ob-entrance-intro" aria-label="معرفی دوره"><div class="ob-entrance-school"><span class="ob-entrance-school-mark" aria-hidden="true">OB</span><div><strong>دانشگاه علامه طباطبایی</strong><small>دوره MBA</small></div></div>'
- +'<div class="ob-entrance-editorial"><h1>مدیریت<br>رفتار سازمانی</h1><p>مسیر یادگیری تعاملی برای شناخت رفتار فرد، گروه و سازمان؛ از مفاهیم پایه تا تحلیل موقعیت‌های مدیریتی.</p></div>'
- +'<div class="ob-entrance-course-route" aria-label="مشخصات دوره"><div><strong>۱۶</strong><span>جلسه آموزشی</span></div><div><strong>۴۸</strong><span>ساعت یادگیری</span></div><div><strong>۳</strong><span>سطح تحلیل</span></div></div>'
+ +'<aside class="ob-entrance-intro" aria-label="معرفی دوره"><div class="ob-entrance-school"><span class="ob-brand-marks"><img class="ob-atu-mark" src="./assets/brand/atu-university-seal.svg" width="44" height="44" alt="نشان دانشگاه علامه طباطبایی" lang="fa"><img class="ob-app-mark" src="./assets/brand/hb-ob-mark.svg" width="44" height="44" alt="نشان مستقل اپ رفتار سازمانی" lang="fa"></span><div><strong>دانشگاه علامه طباطبایی</strong><small>دوره MBA</small></div></div>'
+ +'<div class="ob-entrance-editorial"><h1>مدیریت رفتار سازمانی</h1><p>مسیر یادگیری تعاملی برای شناخت رفتار فرد، گروه و سازمان؛ از مفاهیم پایه تا تحلیل موقعیت‌های مدیریتی.</p></div>'
+ +'<div class="ob-entrance-course-route" role="group" aria-label="مشخصات دوره"><div><strong>۱۶</strong><span>جلسه آموزشی</span></div><div><strong>۴۸</strong><span>ساعت یادگیری</span></div><div><strong>۳</strong><span>سطح تحلیل</span></div></div>'
  +'<p class="ob-entrance-intro-note">دسترسی به محتوای کلاس برای دانشجویان با تأیید اولیه مدرس فعال می‌شود.</p></aside>'
  +'<div class="ob-entrance-form-side"><div class="entrance-brand"><span class="entrance-logo" aria-hidden="true">OB</span><div><small>فضای آموزشی دانشگاه</small><strong>ورود به کلاس</strong></div></div>'
  +'<div class="entrance-card">'+(view==="login"?tabs:"")+inner+flash+'</div>'
@@ -161,7 +161,7 @@ function unlock(role){
   await loadScript("./motivation-content.js?v=8");
   await loadScript("./session-terminology.js?v=1");
   await Promise.allSettled([loadScript("./lab-bank.js?v=1"),loadScript("./ob-lab.js?v=5")]);
-  await loadScript("./app.js?v=83");
+  await loadScript("./app.js?v=84");
  })().catch(()=>{loaded=false;error="server_error";present()});
 }
 async function check(){
