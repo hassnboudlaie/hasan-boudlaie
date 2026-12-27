@@ -203,7 +203,7 @@ function unlock(role,verifiedStudentId=null){
    try{await Promise.race([loadScript("./academic-personal-notes.js?v=1"),new Promise((_,reject)=>setTimeout(()=>reject(Error("optional_notes_timeout")),2000))]);window.HB_PERSONAL_NOTES=await window.HB_CREATE_PERSONAL_NOTES?.(verifiedStudentId,credential?.token)||null}catch{window.HB_PERSONAL_NOTES=null}
    finally{delete window.HB_CREATE_PERSONAL_NOTES}
   }
-  await loadScript("./app.js?v=100");
+  await loadScript("./app.js?v=101");
   if(!document.querySelector("#app .page"))throw Error("classroom_not_ready");
   if(revokedInTab)return;gate.hidden=true;site.hidden=false;
  })().catch(()=>{if(revokedInTab)return;loaded=false;window.OB_ACCESS=null;view="login";error="server_error";present()});
