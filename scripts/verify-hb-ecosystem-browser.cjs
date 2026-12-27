@@ -154,7 +154,8 @@ async function hubCheck(browser,name,w,h){
   const direct=page.locator('.hb-direct-grid > a').nth(1);
   for(const edge of ['header','dock']){
    if(edge==='dock'&&!await page.locator('.hb-floating-nav').isVisible())continue;
-   await direct.evaluate((el,edge)=>{
+   const targetControl=edge==='header'?direct:category;
+   await targetControl.evaluate((el,edge)=>{
     document.activeElement?.blur();
     const bar=document.querySelector(edge==='header'?'.hb-shell-header':'.hb-floating-nav').getBoundingClientRect();
     const r=el.getBoundingClientRect();
@@ -163,13 +164,13 @@ async function hubCheck(browser,name,w,h){
     el.focus({preventScroll:true});
    },edge);
    await page.waitForFunction(()=>{
-    const e=document.activeElement;if(!e?.matches('.hb-direct-grid > a'))return false;
+    const e=document.activeElement;if(!e?.matches('.hb-direct-grid > a,#hubCategory'))return false;
     const r=e.getBoundingClientRect(),h=document.querySelector('.hb-shell-header').getBoundingClientRect(),d=document.querySelector('.hb-floating-nav').getBoundingClientRect();
     const top=h.bottom,bottom=d.height?d.top:innerHeight;
     return r.top>=top&&r.bottom<=bottom&&r.height>=44;
    });
-   const reachable=await direct.evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))});
-   assert.ok(reachable,'Focused direct task obscured by '+edge);
+   const reachable=await targetControl.evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))});
+   assert.ok(reachable,'Focused Hub control obscured by '+edge);
   }
   await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo({top:0,behavior:'instant'});});
   await page.waitForFunction(()=>window.scrollY===0);
