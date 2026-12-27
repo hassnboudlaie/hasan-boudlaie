@@ -122,8 +122,8 @@
    emptyMessage.textContent=translate(emptyMessage.dataset.en,emptyMessage.dataset.fa);
   }
   const fa=lang()==='fa';
-  if(status)status.textContent=fa?'نمایش '+count.toLocaleString('fa-IR')+' اپلیکیشن':
-   'Showing '+count+' application'+(count===1?'':'s');
+  if(status)status.textContent=fa?'نمایش '+count.toLocaleString('fa-IR')+' مسیر دسترسی':
+   'Showing '+count+' launcher entr'+(count===1?'y':'ies');
   input.setAttribute('aria-label',translate('Search applications','جست‌وجوی اپلیکیشن‌ها'));
   categorySelect.setAttribute('aria-label',translate('Application category','حوزه فعالیت'));
   const disclosure=document.getElementById('hubQuickDisclosure');if(disclosure)disclosure.hidden=!!query||active!=='all'||(!saved.length&&!recent.length);

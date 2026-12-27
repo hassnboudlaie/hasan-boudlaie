@@ -3,6 +3,7 @@
 const {chromium,webkit}=require("playwright");
 const AxeBuilder=require("@axe-core/playwright").default;
 const http=require("node:http"),fs=require("node:fs"),path=require("node:path"),assert=require("node:assert/strict");
+const {inventory,expected}=require("./verify-app-directory.cjs");
 const ROOT=path.resolve(__dirname,".."),OUT=path.join(ROOT,"qa-artifacts","hb-impeccable");
 fs.mkdirSync(OUT,{recursive:true});
 const mime={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",
@@ -23,6 +24,7 @@ const server=http.createServer((req,res)=>{
 const base=()=> "http://127.0.0.1:"+server.address().port+"/hasan-boudlaie/";
 async function makeContext(browser,width,height){
  const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,isMobile:width<=390,hasTouch:width<=390});
+ await context.route("**/*",route=>route.request().url().startsWith(base().split("/hasan-boudlaie/")[0]+"/")?route.continue():route.abort());
  await context.addInitScript(()=>{try{localStorage.setItem("hb-lang","fa")}catch(e){}});
  return context;
 }
@@ -44,7 +46,7 @@ async function hubCheck(browser,name,w,h){
   page.on("pageerror",e=>errors.push(e.message));
   const rsp=await page.goto(base()+"hub/",{waitUntil:"domcontentloaded",timeout:30000});
   assert.equal(rsp.status(),200);
-  await page.locator("#superResultCount").filter({hasText:/31|۳۱/}).waitFor({timeout:25000});
+  await page.locator(".super-favorite").first().waitFor({state:"attached",timeout:25000});
   const metric=await checkFont(page,name+" Hub "+w);
   if(w===320){
    const dimensions=await page.evaluate(()=>{
@@ -57,38 +59,40 @@ async function hubCheck(browser,name,w,h){
    console.log("MOBILE_LAYOUT_DIAG",JSON.stringify(dimensions));
    assert.ok(dimensions.innerWidth<=w+2,"320px layout viewport expanded to "+dimensions.innerWidth);
   }
-  assert.equal(await page.locator(".super-app-link").count(),31);
+  assert.equal(await page.locator(".super-app-link").count(),expected.length);
   assert.ok(metric.overflow<=2,name+" Hub "+w+" overflow="+metric.overflow);
   const axe=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa","wcag22aa"]).analyze();
   const high=axe.violations.filter(v=>["serious","critical"].includes(v.impact));
   if(high.length)throw Error("Hub "+name+" "+w+" accessibility "+high.map(v=>v.id+":"+v.nodes.map(n=>n.target.join(" ")).slice(0,2).join(",")).join("; "));
   if(w===320||w===390||w===1366)await page.screenshot({path:path.join(OUT,name+"-"+w+"-hub.png"),fullPage:true});
-  await page.locator("#superSearch").fill("my finance");
-  assert.equal(await page.locator(".super-app-link:visible").count(),1);
-  
-  await page.locator("#superSearch").fill("مديريت مالي من");
-  assert.equal(await page.locator(".super-app-link:visible").count(),1,"Arabic-variant Persian search must match My Finance");
-  await page.locator("#superSearch").press("Escape");
-  assert.equal(await page.locator(".super-app-link:visible").count(),31,"Escape must clear search");
-  await page.locator("#superSearch").fill("not-a-real-app-name-9285");
-  assert.equal(await page.locator(".super-app-link:visible").count(),0,"Search empty state failed");
+  const query=page.locator("#superSearch"),category=page.locator("#hubCategory"),expand=page.locator("#hbExpandAll");
+  const count=()=>page.locator(".super-app-link:visible").count();
+  const result=async n=>assert.equal(await page.locator("#superResultCount").innerText(), "نمایش "+n.toLocaleString("fa-IR")+" مسیر دسترسی");
+  await result(expected.length);
+  assert.equal(await count(),0,"Directory should initially keep groups collapsed");
+  await expand.click();assert.equal(await count(),expected.length);
+  await expand.click();assert.equal(await count(),0);
+  await query.fill("my finance");
+  assert.equal(await count(),1);
+  await query.fill("مديريت مالي من");assert.equal(await count(),1,"Arabic-variant Persian search must match My Finance");
+  await query.press("Escape");assert.equal(await query.inputValue(),"");await result(expected.length);
+  await query.fill("not-a-real-app-name-9285");assert.equal(await count(),0);
   assert.equal(await page.locator("#superReset:visible").count(),1,"No reset action in empty state");
-  await page.locator("#superReset").click();
-  assert.equal(await page.locator(".super-app-link:visible").count(),31,"Reset did not restore directory");
-  console.log("FILTER_DIAG",JSON.stringify(await page.evaluate(()=>{
-   const b=document.querySelector('[data-super-filter="personal"]'),p=b?.parentElement;
-   const r=b?.getBoundingClientRect(),pr=p?.getBoundingClientRect();
-   const mid=r?{x:r.x+r.width/2,y:r.y+r.height/2}:null;
-   const e=mid?document.elementFromPoint(mid.x,mid.y):null;
-   return {vw:innerWidth,scrollY,button:r?.toJSON(),parent:pr?.toJSON(),
-    parentStyle:{display:getComputedStyle(p).display,flexWrap:getComputedStyle(p).flexWrap,overflow:getComputedStyle(p).overflow},
-    targetAtMid:e?.outerHTML?.slice(0,170),clickedLabel:b?.textContent};
-  })));
-  await page.locator('[data-super-filter="personal"]').click();
-  assert.equal(await page.locator(".super-app-link:visible").count(),6);
-  await page.locator('[data-super-filter="all"]').click();
-  assert.equal(await page.locator(".super-app-link:visible").count(),31);
-  
+  await page.locator("#superReset").click();await result(expected.length);assert.equal(await query.inputValue(),"");
+  for(const [name,urls] of Object.entries(inventory)){
+   await category.selectOption(name);assert.equal(await count(),urls.length);
+   await result(urls.length);
+  }
+  await category.selectOption("personal");await query.fill("okr service");
+  assert.equal(await count(),0);assert.ok(await page.locator("#superExpandSearch").isVisible());
+  await page.locator("#superExpandSearch").click();assert.equal(await category.inputValue(),"all");assert.equal(await count(),1);
+  await query.press("Escape");await result(expected.length);
+  // Real deep links: the old products route redirects to the current category.
+  await page.goto(base()+"products.html#questionnaires",{waitUntil:"domcontentloaded"});
+  await page.waitForURL(/hub\/#people$/);
+  await page.locator(".super-favorite").first().waitFor({state:"attached"});
+  assert.equal(await category.inputValue(),"people");assert.equal(await count(),inventory.people.length);
+  await category.selectOption("all");
   if(await page.locator(".menu-toggle").isVisible()){
    await page.locator(".menu-toggle").click();
    assert.equal(await page.locator(".menu-toggle").getAttribute("aria-expanded"),"true");
@@ -96,37 +100,60 @@ async function hubCheck(browser,name,w,h){
    assert.equal(await page.locator(".menu-toggle").getAttribute("aria-expanded"),"false","Escape must close navigation");
    assert.equal(await page.evaluate(()=>document.activeElement?.classList?.contains("menu-toggle")),true,"Menu focus must be restored");
   }
-    /* Returning-user journey: save > filter > reopen > recent > clear > unsave.
-     Does not touch child app data or credentials. */
+  // Returning-user journey: save, show disclosure, filter, reload, open, clear, unsave.
+  await category.selectOption("personal");
   const financeFavorite=page.locator('.super-app-entry:has(a[href="../my-finance/"]) > .super-favorite');
-  await financeFavorite.click();
+  await financeFavorite.focus();await financeFavorite.press("Enter");
   assert.equal(await financeFavorite.getAttribute("aria-pressed"),"true","Favorite state must be announced");
-  assert.equal(await page.locator('#hubQuickAccess:visible').count(),1,"Quick access must appear");
-  assert.equal(await page.locator('#hubPinnedList .hub-quick-link').count(),1,"Saved shortcut missing");
-  await page.locator('[data-super-filter="pinned"]').click();
-  assert.equal(await page.locator('.super-app-link:visible').count(),1,"Saved filter must show the favorite");
-  await page.reload({waitUntil:"domcontentloaded"});
-  await page.locator("#superResultCount").filter({hasText:/31|۳۱/}).waitFor();
-  assert.equal(await page.locator('#hubPinnedList .hub-quick-link').count(),1,"Saved apps not persisted");
+  await category.selectOption("all");
+  const disclosure=page.locator("#hubQuickDisclosure");
+  assert.ok(await disclosure.isVisible(),"Quick-access disclosure must appear");
+  await disclosure.locator("summary").click();
+  assert.ok(await page.locator("#hubQuickAccess").isVisible());
+  assert.equal(await page.locator("#hubPinnedList .hub-quick-link").count(),1);
+  await category.selectOption("pinned");
+  assert.equal(await count(),1,"Saved filter must show favorite");
+  await page.goto(base()+"hub/",{waitUntil:"domcontentloaded"});
+  await page.locator(".super-favorite").first().waitFor({state:"attached"});
+  assert.equal(await page.locator("#hubPinnedList .hub-quick-link").count(),1,"Saved apps not persisted");
   assert.equal(await page.locator('.super-favorite[aria-pressed="true"]').count(),1);
+  await category.selectOption("strategy");
   await page.locator('a.super-app-link[href="../okr-service/index.html"]').click();
   await page.waitForURL(/okr-service/);
   await page.goto(base()+"hub/",{waitUntil:"domcontentloaded"});
-  await page.locator('#hubRecentList .hub-quick-link').first().waitFor();
-  assert.equal(await page.locator('#hubRecentList .hub-quick-link').count(),1,"Recent app not recorded");
-  assert.ok((await page.locator('#hubRecentList .hub-quick-link').first().getAttribute('href')).includes("okr-service"));
-  await page.locator('#hubClearRecents').click();
-  assert.equal(await page.locator('#hubRecentList .hub-quick-link').count(),0,"Clear history failed");
-  assert.equal(await page.locator('#hubQuickAccess:visible').count(),1,"Saved apps should remain");
-  await page.locator('.super-app-entry:has(a[href="../my-finance/"]) > .super-favorite').click();
-  assert.equal(await page.locator('#hubQuickAccess:visible').count(),0,"Quick access should hide when empty");
+  await page.locator("#hubQuickDisclosure").waitFor();
+  assert.equal(await page.locator("#hubRecentList .hub-quick-link").count(),1,"Recent app not recorded");
+  assert.ok((await page.locator("#hubRecentList .hub-quick-link").first().getAttribute("href")).includes("okr-service"));
+  await disclosure.locator("summary").click();
+  await page.locator("#hubClearRecents").click();
+  assert.equal(await page.locator("#hubRecentList .hub-quick-link").count(),0,"Clear history failed");
+  assert.ok(await page.locator("#hubQuickAccess").isVisible(),"Saved apps should remain");
+  await category.selectOption("personal");
+  await financeFavorite.click();await category.selectOption("all");
+  assert.equal(await disclosure.isVisible(),false,"Quick access must hide when empty");
   assert.equal(await page.locator('.super-favorite[aria-pressed="true"]').count(),0);
+  // Invalid/corrupted stored destinations must never be rendered as quick links.
+  await page.evaluate(()=>localStorage.setItem("hb-hub-saved-apps-v1",JSON.stringify(["https://example.invalid/","../my-finance/","../my-finance/"])));
+  await page.reload({waitUntil:"domcontentloaded"});
+  await page.locator(".super-favorite").first().waitFor({state:"attached"});
+  assert.equal(await page.locator("#hubPinnedList .hub-quick-link").count(),1);
+  assert.equal(await page.locator("#hubPinnedList .hub-quick-link").getAttribute("href"),"../my-finance/");
+  await page.evaluate(()=>localStorage.removeItem("hb-hub-saved-apps-v1"));
+  await page.reload({waitUntil:"domcontentloaded"});
+  await page.locator(".super-favorite").first().waitFor({state:"attached"});
+  // Switch language, preserving directory structure and search.
+  await page.locator('[data-lang="en"]').click();
+  assert.equal(await page.locator("html").getAttribute("dir"),"ltr");
+  await query.fill("my finance");assert.equal(await count(),1);
+  await page.locator('[data-lang="fa"]').click();
+  assert.equal(await page.locator("html").getAttribute("dir"),"rtl");
+  await query.press("Escape");await result(expected.length);
   const a11yAfter=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa","wcag22aa"]).analyze();
   const newViolations=a11yAfter.violations.filter(v=>["serious","critical"].includes(v.impact));
   if(newViolations.length)console.error("HUB_JOURNEY_AXE",JSON.stringify(newViolations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.slice(0,12).map(n=>({target:n.target,summary:n.failureSummary}))}))));
   assert.equal(newViolations.length,0,"New controls accessibility failure");
   assert.deepEqual(errors,[],"Hub runtime errors");
-  console.log("PASS Hub",name,w,"31 apps, task descriptions, favorites, recents, keyboard, RTL, axe serious/critical=0");
+  console.log("PASS Hub",name,w,expected.length+" entries, task descriptions, favorites, recents, keyboard, bilingual, axe serious/critical=0");
  }finally{await ctx.close()}
 }
 const entries=["okr-system/","okr-service/","business-model-canvas/studio.html","small-business/",

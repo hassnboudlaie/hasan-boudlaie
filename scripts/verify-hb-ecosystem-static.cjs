@@ -31,48 +31,48 @@ assert.match(bmcJs,/setAttribute\('aria-valuenow'/,"BMC accessible progress shou
 const clinic=read("clinic-customer-app/sw.js");
 assert.match(clinic,/keys\.filter\(k=>k\.startsWith\(PREFIX\)&&k!==CACHE\)/,"Unsafe cross-app CacheStorage deletion");
 const hub=read("hub/index.html");
+const {expected,inventory}=require('./verify-app-directory.cjs');
 assert.match(hub,/impeccable\.css\?v=20261115/);
 assert.match(hub,/superResultCount/);
 assert.ok(hub.indexOf('id="superDirectory"')<hub.indexOf('class="site-shortcuts"'),"Application catalog must precede secondary website shortcuts");
 assert.match(hub,/id="superReset"/,"Search empty state recovery missing");
-for(const token of ['id="hubQuickAccess"','id="hubPinnedList"','id="hubRecentList"','id="hubClearRecents"','data-super-filter="pinned"'])
+for(const token of ['id="hubQuickAccess"','id="hubPinnedList"','id="hubRecentList"','id="hubClearRecents"','value="pinned"','id="hubQuickDisclosure"','id="hubCategory"'])
  assert.ok(hub.includes(token),"Quick access flow missing: "+token);
-const descriptions=[...hub.matchAll(/<a class="super-app-link"[^>]*>[\s\S]*?<small data-en="([^"]+)" data-fa="([^"]+)"/g)];
-assert.equal(descriptions.length,31,"Each app needs one task-oriented description");
-assert.equal(descriptions.filter(x=>x[1]==="Open independent app").length,0,"Generic app descriptions are not actionable");
+// Bilingual descriptions checked individually by verify-app-directory.cjs.
 for(const token of ['hb-hub-saved-apps-v1','hb-hub-recent-apps-v1','hub-quick-link','aria-pressed','replaceChildren','const valid=values=>'])
  assert.ok(read("hub/catalog.js").includes(token),"Safe local-only quick access missing "+token);
 
-assert.match(hub,/catalog\.js\?v=7/,"Hub must load deep-audit search");
+assert.match(hub,/catalog\.js\?v=\d+/,"Hub must load versioned deep-audit search");
 const search=read("hub/catalog.js");
-for(const token of ["normalize('NFKC')","replace(/[يى]/g","replace(/ك/g","superReset","menu-toggle","Escape"])
+for(const token of ["normalize('NFKC')","replace(/[يى]/g","replace(/ك/g","superReset","Escape"])
  assert.ok(search.includes(token),"Hub search/navigation regression: "+token);
+assert.ok(read("experience.js").includes("menu-toggle")&&read("experience.js").includes("Escape"),"Shared navigation keyboard regression");
 const parastoo=read("ba-parastoo/index.html");
 for(const token of ['id="mobileNavToggle"','id="mobileNav"','class="skip-link"','modalReturnFocus','setMobileNav'])
  assert.ok(parastoo.includes(token),"Ba Parastoo mobile/focus flow missing "+token);
 const links=[...hub.matchAll(/<a class="super-app-link" href="([^"]+)"/g)].map(m=>m[1]);
-assert.equal(links.length,31,"HB Hub must preserve all 31 directory entries");
-assert.equal(new Set(links).size,31,"Hub has duplicate entries");
-assert.equal([...hub.matchAll(/<section class="super-group" data-group="([^"]+)"/g)].length,6);
+assert.deepEqual([...links].sort(),[...expected].sort(),"HB Hub must preserve explicit directory inventory");
+assert.equal(new Set(links).size,expected.length,"Hub has duplicate entries");
+assert.equal([...hub.matchAll(/<section[^>]*class="super-group"[^>]*data-group="([^"]+)"/g)].length,Object.keys(inventory).length);
 let internal=0,external=0;
 for(const url of links){
  if(url.startsWith("https://")){external++;continue}
  assert.ok(url.startsWith("../"),"Unexpected app href "+url);
- const rel=url.slice(3),dest=rel.endsWith("/")?rel+"index.html":rel;
+ const rel=url.slice(3).split("?")[0],dest=rel.endsWith("/")?rel+"index.html":rel;
  assert.ok(fs.existsSync(path.join(ROOT,dest)),"Missing app "+url);
  internal++;
 }
-assert.equal(internal,27);assert.equal(external,4);
+assert.equal(internal,30);assert.equal(external,6);
 for(const excluded of ["ob-mba-classroom/index.html","sabanaft/app/index.html",
 "alborz-communication-skills/index.html"]){
  assert.ok(!read(excluded).includes("hb-impeccable-shared.css"),"Protected app modified: "+excluded);
 }
 const hubSw=read("hub/sw.js");
-for(const asset of ["../experience.css?v=2.0","../experience.js?v=2.0",
+for(const asset of ["../experience.css?v=2.0","../experience.js?v=2.1",
 "./impeccable.css?v=20261115","../assets/fonts/Vazirmatn.woff2"])
  assert.ok(hubSw.includes(asset),"Hub offline cache missing "+asset);
 const resume=read("resume-studio/index.html");
 assert.ok(links.includes("../resume-studio/"),"Resume Studio missing from Hub");
 for(const marker of ["pdfjs-dist","mammoth","JSZip","hb-resume-studio-v1","photoFile","sourceFile","window.print()"])assert.ok(resume.includes(marker),"Resume Studio missing "+marker);
 for(const m of resume.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(m[1]);
-console.log("PASS: 31 app links, 6 groups, 10 local app entrypoints, 9 offline shells, protected exclusions.");
+console.log("PASS: "+expected.length+" app links, 6 groups, 10 local app entrypoints, 9 offline shells, protected exclusions.");
