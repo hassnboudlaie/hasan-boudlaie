@@ -148,6 +148,31 @@ async function hubCheck(browser,name,w,h){
   await page.locator('[data-lang="fa"]').click();
   assert.equal(await page.locator("html").getAttribute("dir"),"rtl");
   await query.press("Escape");await result(expected.length);
+  // Verify genuine focus recovery when a direct task link starts beneath each fixed bar.
+  // A full-page Axe scan is then performed from a deterministic settled viewport;
+  // arbitrary mid-scroll clipping is not mistaken for a permanently tiny control.
+  const direct=page.locator('.hb-direct-grid > a').nth(1);
+  for(const edge of ['header','dock']){
+   if(edge==='dock'&&!await page.locator('.hb-floating-nav').isVisible())continue;
+   await direct.evaluate((el,edge)=>{
+    document.activeElement?.blur();
+    const bar=document.querySelector(edge==='header'?'.hb-shell-header':'.hb-floating-nav').getBoundingClientRect();
+    const r=el.getBoundingClientRect();
+    const target=edge==='header'?bar.bottom-r.height/2:bar.top-r.height/2;
+    window.scrollBy({top:r.top-target,behavior:'instant'});
+    el.focus({preventScroll:true});
+   },edge);
+   await page.waitForFunction(()=>{
+    const e=document.activeElement;if(!e?.matches('.hb-direct-grid > a'))return false;
+    const r=e.getBoundingClientRect(),h=document.querySelector('.hb-shell-header').getBoundingClientRect(),d=document.querySelector('.hb-floating-nav').getBoundingClientRect();
+    const top=h.bottom,bottom=d.height?d.top:innerHeight;
+    return r.top>=top&&r.bottom<=bottom&&r.height>=44;
+   });
+   const reachable=await direct.evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))});
+   assert.ok(reachable,'Focused direct task obscured by '+edge);
+  }
+  await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo({top:0,behavior:'instant'});});
+  await page.waitForFunction(()=>window.scrollY===0);
   const a11yAfter=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21aa","wcag22aa"]).analyze();
   const newViolations=a11yAfter.violations.filter(v=>["serious","critical"].includes(v.impact));
   if(newViolations.length)console.error("HUB_JOURNEY_AXE",JSON.stringify(newViolations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.slice(0,12).map(n=>({target:n.target,summary:n.failureSummary}))}))));

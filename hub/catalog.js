@@ -177,6 +177,27 @@
  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{
   renderQuick();update();
  }));
+ // Keep keyboard focus clear of the sticky header and mobile shortcut dock.
+ // Normal scrolling remains unchanged; only an obscured focused main control moves.
+ document.addEventListener('focusin',event=>{
+  const target=event.target;
+  if(!(target instanceof HTMLElement)||!target.closest('main')||!target.matches('a,button,input,select,textarea,summary,[tabindex]'))return;
+  requestAnimationFrame(()=>{
+   if(document.activeElement!==target)return;
+   const r=target.getBoundingClientRect();
+   if(!r.width||!r.height)return;
+   const header=document.querySelector('.hb-shell-header'),dock=document.querySelector('.hb-floating-nav');
+   const h=header?.getBoundingClientRect(),d=dock?.getBoundingClientRect();
+   const top=(h&&h.height&&h.top<=0?h.bottom:0)+8;
+   const bottom=(d&&d.height&&d.top>0?Math.min(innerHeight,d.top):innerHeight)-8;
+   if(bottom<=top)return;
+   if(r.top<top||r.bottom>bottom){
+    const usable=bottom-top;
+    const delta=r.height>usable?r.top-top:r.top<top?r.top-top:r.bottom-bottom;
+    window.scrollBy({top:delta,behavior:'instant'});
+   }
+  });
+ });
  const all=options.find(o=>o.value==='all');
  if(all){
   all.dataset.en='All ('+appLinks.length+')';
