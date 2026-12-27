@@ -266,6 +266,11 @@ function show(days) {
   renderProgress();
   const answer = answerFor(active);
   if (answer && !room) renderChoice(answer.choice, false);
+  if (new URL(location.href).searchParams.get('archive') === '1') {
+    by('archive').open = true;
+    if (active.game) by('library').showModal();
+    else by('archive').scrollIntoView({block:'start'});
+  }
 }
 
 function clearFeedback() {
