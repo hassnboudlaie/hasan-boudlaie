@@ -18,8 +18,63 @@ function supplementary(){
  const funding=recent.filter(([,v])=>v.funding&&Number.isInteger(v.funding.pct)&&v.funding.pct>=0&&v.funding.pct<=30&&typeof v.funding.deferred==='boolean').length;
  for(const [title,href,status] of [['پروندهٔ دو روزه · لغو سفارش','../two-days/',done?'هر دو تصمیم ثبت شده':validChoice?'تصمیم اول ثبت شده؛ روز دوم را در پرونده بررسی کنید':'شروع نشده'],['مذاکره و نقدینگی','../brief/',fa(pricing)+' روز قیمت‌گذاری · '+fa(funding)+' روز شرط تأمین مالی در هفت روز اخیر']]){const e=el('div',null,'entry'),a=el('a',title);a.href=href;add(e,a,el('span',status));add(by('other-practice'),e)}
 }
+
+// Review only recorded decisions; do not infer a personality or reconstruct absent legacy paths.
+function decisionReview(completed){
+ const host=by('review-body');
+ if(!completed.length)return;
+ const list=completed.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.d.id-a.d.id);
+ const label=el('label','کدام تصمیم را مرور می‌کنید؟','review-label'),select=el('select');select.id='review-case';label.htmlFor=select.id;
+ for(const {d,date} of list){const o=el('option','پرونده '+fa(d.id)+' · '+d.title);o.value=String(d.id);select.append(o)}
+ const article=el('article',null,'review-article');article.setAttribute('aria-live','polite');
+ function draw(){
+  const item=list.find(({d})=>String(d.id)===select.value)||list[0],{d,r}=item,option=d.options[r.choice],quick=d.quick?.choices?.find(c=>c.key===r.choice);
+  article.replaceChildren();
+  add(article,el('h3',d.title,'review-title'));
+  add(article,el('small','تاریخ تکمیل: '+new Intl.DateTimeFormat('fa-IR',{day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(item.date+'T12:00:00Z')),'review-date note'));
+  const block=(title,body,cls)=>{const box=el('div',null,'review-block'+(cls?' '+cls:''));add(box,el('h4',title),el('p',body));add(article,box);return box};
+  let next=d.takeaway;
+  if(d.id===2){
+   const h=r.handoverRun;
+   const good=h?.v===1&&Array.isArray(h.jobs)&&h.jobs.length===2&&new Set(h.jobs).size===2&&h.jobs.every(i=>Number.isInteger(i)&&i>=0&&i<3)&&typeof h.executionVerified==='boolean'&&typeof h.transferVerified==='boolean';
+   const tested=good&&h.executionVerified?h.jobs.filter(i=>i<2).length:0,expected=tested+Number(good&&h.transferVerified)===3?0:tested?1:2;
+   if(good&&expected===r.choice){
+    const jobs=['ارسال سفارش‌ها','رسیدگی به مرجوعی‌ها','گزارش هفتگی'];
+    block('انتخاب ثبت‌شده',h.jobs.map(i=>jobs[i]).join(' و '));
+    block('نتیجهٔ تمرین',fa(tested)+' از دو کار حیاتی با اجرای مستقل آزموده شد. '+(h.transferVerified?'در تمرین شعبه، شاهد اصلاح مستقل مغایرت را انتخاب کردید.':'در تمرین شعبه، فقط توضیح مراحل را انتخاب کردید؛ این شاهد برای واگذاری کافی نیست.'));
+    next=tested<2?'برای کار حیاتی باقی‌مانده، جانشین مشخص کنید و اجرای مستقل یک نمونه را ببینید.':!h.transferVerified?'از جانشین بخواهید یک مغایرت واقعی‌نما را در محیط آزمایشی پیدا و اصلاح کند.':'همین آزمون اجرای مستقل را برای واگذاری یک کار حیاتی دیگر تکرار کنید.';
+   }else{
+    block('سابقهٔ ثبت‌شده','نتیجهٔ کلی تمرین تحویل کار ثبت شده است؛ جزئیات انتخاب‌ها در این سابقه موجود نیست.');
+    next=d.takeaway;
+   }
+  }else{
+   block('انتخاب نخست ثبت‌شده',quick?.label||option.label);
+   block('تحلیل همان انتخاب',option.why);
+   const p=r.completedPath,choice=p?.v===1&&Number.isInteger(p.choice)&&d.options[p.choice]&&d.quick?.choices?.find(c=>c.key===p.choice);
+   const task=choice&&Number.isInteger(p.task)&&choice.tasks[p.task];
+   if(task&&Array.isArray(task)&&typeof task[0]==='string'&&typeof task[3]==='string'){
+    block('نخستین مسیر تکمیل‌شده',p.choice===r.choice?task[0]:choice.label+'؛ '+task[0]);
+    block('پیامد در سناریوی فرضی',task[2]+'؛ '+task[3]);
+    // The scenario-specific next step may repeat the simulated outcome; use the existing transferable workplace action.
+   }else if(d.quick){
+    add(article,el('p','جزئیات بازنگری دوم در این سابقه ثبت نشده است.','note'));
+   }
+  }
+  block('اقدام پیشنهادی برای جلسه بعد',next||d.takeaway,'review-next');
+  const links=el('div',null,'review-links'),mission=el('a','ثبت و پیگیری اقدام'),caseLink=el('a','مرور پرونده');
+  mission.href='#mission-'+d.id;caseLink.href='../?day='+d.id;add(links,mission,caseLink);add(article,links);
+  add(article,el('small','بر اساس نخستین تکمیل ثبت‌شده در همین مرورگر؛ پیامدها فرضی هستند، نه تشخیص شخصیت یا عملکرد واقعی سازمان.','note'));
+ }
+ host.replaceChildren(label,select,article);
+ const preferred=new URLSearchParams(location.search).get('review');
+ if(list.some(({d})=>String(d.id)===preferred))select.value=preferred;
+ select.addEventListener('change',draw);
+ draw();
+}
+
 function render(days){supplementary();by('status').textContent=storageOK?'داده‌های ثبت‌شده در این دستگاه':'برخی داده‌ها خوانده نشدند؛ سوابق موجود دست‌نخورده‌اند.';
  const tehranHour=Number(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tehran',hour:'2-digit',hourCycle:'h23'}).format(new Date()));const available=days.filter(d=>dateOK(d.date)&&(d.date<now()||d.id===1||tehranHour>=7));const complete=available.map(records).filter(Boolean);const dates=new Set(complete.map(r=>r.date));let streak=0,pivot=dates.has(now())?now():priorDay(now());while(dates.has(pivot)){streak++;pivot=priorDay(pivot)}
+ decisionReview(complete);
  const timeline=[];let day=now();for(let i=0;i<7;i++){timeline.unshift({day,count:complete.filter(r=>r.date===day).length});day=priorDay(day)}
  const scale=Math.max(1,...timeline.map(x=>x.count));
  for(const row of timeline){const box=el('div',null,'activity-row'),date=el('span',new Intl.DateTimeFormat('fa-IR',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(row.day+'T12:00:00Z'))),bar=el('progress');bar.max=scale;bar.value=row.count;bar.setAttribute('aria-label',date.textContent+'، '+fa(row.count)+' پرونده کامل');add(box,date,bar,el('b',fa(row.count)));add(by('activity-chart'),box)}
@@ -49,7 +104,7 @@ function render(days){supplementary();by('status').textContent=storageOK?'داد
  const priorNotes=available.filter(d=>!doneIds.has(d.id)&&noteValid(missionNotes[missionId(d)]));
  if(!complete.length&&!priorNotes.length)add(by('missions'),el('p','بعد از نخستین پرونده کامل، اقدام پیشنهادی همان پرونده اینجا نمایش داده می‌شود.'));
  for(const d of [...complete.map(({d})=>d),...priorNotes].sort((a,b)=>b.id-a.id)){
-  const card=el('div',null,'mission'),label=el('label',d.title+' — '+d.takeaway),select=el('select');select.setAttribute('aria-label','وضعیت اقدام: '+d.title);
+  const card=el('div',null,'mission'),label=el('label',d.title+' — '+d.takeaway),select=el('select');card.id='mission-'+d.id;select.setAttribute('aria-label','وضعیت اقدام: '+d.title);
   for(const [v,t] of [['pending','هنوز اقدام نکرده‌ام'],['planned','در برنامه جلسه گذاشتم'],['reviewed','نتیجه را بررسی کردم']]){const o=el('option',t);o.value=v;select.append(o)}
   const k=d.revision?d.id+'@'+d.revision:String(d.id);select.value=['pending','planned','reviewed'].includes(actions[k])?actions[k]:'pending';select.onchange=()=>{actions[k]=select.value;try{localStorage.setItem(actionKey,JSON.stringify(actions));}catch{by('status').textContent='ذخیره ممکن نشد؛ وضعیت این جلسه موقت است.'}};
   if(doneIds.has(d.id)){add(label,select);add(card,label)}else add(card,el('p',d.title+' — یادداشت قبلی مستقل از پیشرفت باقی مانده است.','note'));
@@ -64,4 +119,4 @@ function render(days){supplementary();by('status').textContent=storageOK?'داد
  }
  for(const d of available.slice().reverse()){const rec=records(d),e=el('div',null,'entry'),a=el('a',d.title);a.href='../?day='+d.id;add(e,a,el('span',rec?'تکمیل‌شده · '+fa(d.options[rec.r.choice].grade)+' امتیاز تصمیم نخست': 'در انتظار تکمیل'));add(by('history'),e)}
 }
-fetch('../days.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('load');return r.json()}).then(render).catch(()=>by('status').textContent='بارگیری پرونده‌ها ممکن نشد. صفحه را دوباره بارگیری کنید؛ سوابق تغییری نکرده‌اند.').finally(()=>window.hbReady?.());
+fetch('../days.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('load');return r.json()}).then(render).catch(()=>by('status').textContent='بارگیری پرونده‌ها ممکن نشد. صفحه را دوباره بارگیری کنید؛ سوابق تغییری نکرده‌اند.').finally(()=>{window.hbReady?.();if(location.hash==='#decision-review'){const section=by('decision-review');section.focus({preventScroll:true});section.scrollIntoView({block:'start'});}});

@@ -55,11 +55,11 @@ function answerFor(day) {
     typeof answer.on === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(answer.on) ? answer : null;
 }
 
-function recordAnswer(choice, game) {
+function recordAnswer(choice, game, handoverRun) {
   if (!ephemeral) progress = { ...progress, ...readProgress() };
   const saved = answerFor(active);
   if (saved && (!game || CeoDecisionRoom.evaluate(active, saved.game))) return saved;
-  progress[progressId(active)] = { ...(saved || { choice, on: tehranTime().date }), ...(game ? { game } : {}) };
+  progress[progressId(active)] = { ...(saved || { choice, on: tehranTime().date, ...(handoverRun ? { handoverRun } : {}) }), ...(game ? { game } : {}) };
   try {
     localStorage.setItem(storageKey, JSON.stringify(progress));
   } catch {
@@ -76,10 +76,12 @@ function completionDate(day) {
     ? answer.completedOn : null;
 }
 
-function recordQuickCompletion(choice) {
+function recordQuickCompletion(choice, taskIndex) {
   const answer = recordAnswer(choice);
   if (completionDate(active)) return;
-  progress[progressId(active)] = {...answer, completedOn: tehranTime().date};
+  const branch = active.quick?.choices?.find(c => c.key === choice);
+  const completedPath = branch && Number.isInteger(taskIndex) && branch.tasks[taskIndex] ? {v:1, choice, task:taskIndex} : null;
+  progress[progressId(active)] = {...answer, completedOn: tehranTime().date, ...(completedPath ? {completedPath} : {})};
   try {
     localStorage.setItem(storageKey, JSON.stringify(progress));
   } catch {
@@ -378,7 +380,7 @@ function executiveDebrief(parent, day, review = {}) {
   }
   const reflect=add('a','تأمل درباره همین تصمیم');reflect.href='think/?day='+day.id;
   const link=add('a','مشاهده مسیر رشد و سوابق');link.href='growth/';
-  const btn=add('button','داشبورد پیشرفت من');btn.type='button';btn.onclick=()=>location.assign('dashboard/');
+  const btn=add('button','داشبورد پیشرفت من');btn.type='button';btn.onclick=()=>location.assign(ephemeral?'dashboard/':'dashboard/?review='+day.id+'#decision-review');
   parent.append(section);
 }
 function quickCase() {
@@ -590,7 +592,7 @@ function quickCase() {
       }
     }
     if (report) {
-      recordQuickCompletion(choice.key);
+      recordQuickCompletion(choice.key, choice.tasks.indexOf(report));
       renderProgress();
       executiveDebrief(output,active,{choice:choice.key,decision:choice.label+'؛ بازنگری: '+label,analysis:active.options[choice.key].why+' '+active.options[choice.key].next});
     }
@@ -679,6 +681,7 @@ function handover() {
   ];
   const selected = new Set();
   let tested;
+  let executionVerified = false;
   let previous;
   function screen(step, title, copy) {
     panel.innerHTML = `<div class="phase"><small>روز ۲ · شرکت پخش مواد غذایی · فرضی</small>
@@ -744,6 +747,7 @@ function handover() {
     control(body,'تغییر دو کار','subtle',start);
   }
   function review(executed) {
+    executionVerified = executed;
     tested = executed ? [...selected].filter(i=>i<2).length : 0;
     const missing = [0,1].filter(i=>!selected.has(i)).map(i=>jobs[i][0]);
     const reason = executed ? 'هر دو نفر کار خود را مستقل انجام دادند.' : 'هر دو مراحل را درست گفتند. هنوز اجرای مستقل را ندیده‌اید.';
@@ -764,7 +768,7 @@ function handover() {
     const takeaway = document.createElement('p');
     takeaway.textContent = 'در تحویل بعدی بپرسید «آخرین بار چه کسی این کار را بدون کمک شما انجام داد؟»';
     body.append(takeaway);
-    if (!answerFor(active)) recordAnswer(score === 3 ? 0 : tested ? 1 : 2);
+    if (!answerFor(active)) recordAnswer(score === 3 ? 0 : tested ? 1 : 2, undefined, {v:1,jobs:[...selected].sort((a,b)=>a-b),executionVerified,transferVerified:correct});
     executiveDebrief(body,active,{decision:[...selected].map(i=>jobs[i][0]).join(' و '),analysis:'از دو کار حیاتی فردا، '+fa(tested)+' کار مستقل آزموده شده است. '+(correct?'در تمرین شعبه، شاهد اجرای مستقل را انتخاب کردید.':'در تمرین شعبه، توضیح مراحل را انتخاب کردید که شاهد کافی برای اجرا نیست.')});
     const alternative=document.createElement('details');alternative.className='handover-comparison';
     const caption=document.createElement('summary');caption.textContent='مقایسهٔ سه برنامه تحویل';alternative.append(caption);
