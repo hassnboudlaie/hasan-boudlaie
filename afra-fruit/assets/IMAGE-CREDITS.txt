@@ -23,3 +23,11 @@ Optional illustrative 3D model: Food Apple 01 by Oliver Harries, Poly Haven, CC0
 https://polyhaven.com/a/food_apple_01
 https://polyhaven.com/license
 Model and three 1K JPG textures downloaded from official Poly Haven API with MD5 verification. Generic illustrative apple, not AFRA FRUIT produce. Three.js MIT notice in assets/apple-3d/THREE-LICENSE.txt.
+
+Urmia apple harvest crates, 2025: Mojtaba Esmaeilzad / Tasnim News Agency, 25 October 2025. Genuine regional archive illustration, not AFRA FRUIT facilities or stock.
+https://commons.wikimedia.org/wiki/File:Harvesting_apples_from_Urmia_orchards_17_(2025)_Tasnim.jpg
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ WebP re-encode; original credit remains visible.
+
+Red apples at a market, India: Gkm563, 21 September 2026. Generic market illustration, not AFRA FRUIT produce.
+https://commons.wikimedia.org/wiki/File:Red_apples_arranged_in_wooden_market_display_crate,_India.jpg
+CC0 https://creativecommons.org/publicdomain/zero/1.0/ Cropped & resized WebP.
