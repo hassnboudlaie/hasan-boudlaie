@@ -61,7 +61,7 @@ function go(page){
  const finance=$('#financeArea'), host=$(page==='price'?'#quickPriceArea':'#fullFinanceArea');
  if(finance.parentElement!==host)host.append(finance);
  for(const key of ['cash','burn']) $('[data-fin="'+key+'"]').closest('label').style.display=page==='price'?'none':'';
- if(page!=='price')$('#priceReview').hidden=true;
+ if(page!=='price'){$('#priceReview').hidden=true;$('#downloadPriceNote').hidden=true;$('#downloadPriceNote').disabled=true;}
  if(page==='price'){
   finance.open=true;
   const summary=finance.querySelector('summary');
@@ -255,6 +255,23 @@ function parseAmount(x){
  const val=Number(clean);return Number.isFinite(val)&&val<=1e15?val:null;
 }
 function financeData(){const calc=calculate();return{inputs:{...state.finance},...calc}}
+function canPriceNote(calc){
+ const volume=parseAmount(state.finance.volume),fixed=parseAmount(state.finance.fixed);
+ return activePage==='price'&&Number.isSafeInteger(volume)&&volume>=0&&fixed!==null&&calc.margin!==null&&Number.isFinite(calc.margin)&&calc.profit!==null&&Number.isFinite(calc.profit)&&Math.abs(calc.profit)<=Number.MAX_SAFE_INTEGER&&(calc.margin<=0||Number.isSafeInteger(calc.breakEven));
+}
+function priceNote(){
+ const calc=calculate();if(!canPriceNote(calc))return;
+ const volume=parseAmount(state.finance.volume),fixed=parseAmount(state.finance.fixed),price=parseAmount(state.finance.price),variable=parseAmount(state.finance.variable);
+ const precise=n=>new Intl.NumberFormat('fa-IR',{maximumSignificantDigits:15}).format(n);
+ const money=n=>precise(n)+' '+calc.currency;
+ const positive=calc.margin>0;
+ const decision=positive?$('#priceReviewDecision').textContent:'فروش بیشتر با این حاشیه، هزینه‌های ثابت را پوشش نمی‌دهد.';
+ const action=positive?$('#priceReviewAction').textContent:'مالک یا مسئول فروش: ابتدا یک قیمت یا هزینهٔ متغیر جایگزین را بررسی کند؛ قبل از اجرای گسترده، حاشیهٔ هر واحد را دوباره محاسبه کند.';
+ const check=positive?$('#priceReviewCheck').textContent:'معیار بازبینی: قیمت دریافتی باید از هزینهٔ متغیر هر واحد بیشتر باشد. سپس هزینهٔ ثابت و تعداد فروش همان ماه را برای برآورد سربه‌سر وارد کنید.';
+ const lines=['برگهٔ تصمیم قیمت | همیار کسب‌وکار','تاریخ برآورد: '+new Date().toLocaleDateString('fa-IR'),'این فایل فقط بر پایهٔ اعداد واردشده تهیه شده است؛ نه فروش ثبت‌شده یا پیش‌بینی قطعی.','','فرض‌های یک کالا یا خدمت در یک ماه','قیمت هر واحد: '+money(price),'هزینهٔ متغیر هر واحد: '+money(variable),'هزینهٔ ثابت ماهانه: '+money(fixed),'تعداد فروش ماهانه برآوردی: '+precise(volume)+' واحد','','نتیجهٔ محاسبه','حاشیهٔ سود هر واحد: '+money(calc.margin),'فروش لازم برای سربه‌سر ماهانه: '+(positive?precise(calc.breakEven)+' واحد':'ناممکن با این قیمت و هزینهٔ متغیر'),'سود یا زیان ماهانه برآوردی: '+money(calc.profit),'','تصمیم پیشنهادی: '+decision,'اقدام بعد: '+action,check,'','حدود: محاسبهٔ ساده برای یک کالا یا خدمت؛ مالیات، هزینهٔ مالی، تغییر تقاضا و محدودیت ظرفیت به‌صورت خودکار لحاظ نشده‌اند.','روش محاسبهٔ سربه‌سر: راهنمای U.S. Small Business Administration (SBA): https://www.sba.gov/counseling/plan-your-business/break-even-point-calculator/'];
+ downloadBlob(lines.join('\n'),'برگه-تصمیم-قیمت.txt','text/plain;charset=utf-8');toast('برگهٔ تصمیم قیمت آماده شد');
+}
+
 function renderFinance(){
  const root=$('#financeResults');root.replaceChildren();
  const calc=calculate();
@@ -277,6 +294,7 @@ function renderFinance(){
   else if(volume===calc.breakEven)next.textContent='فروش برآوردی روی حداقل تعداد لازم است. یک فروش کمتر را هم امتحان کنید تا حساسیت قیمت روشن شود.';
   else next.textContent='در این برآورد هزینه‌ها پوشش داده می‌شوند. قیمت را محدود امتحان کنید و فروش واقعی و هزینهٔ هر واحد را دوباره بسنجید.';
  }
+ const noteButton=$('#downloadPriceNote'), ready=canPriceNote(calc);noteButton.hidden=!ready;noteButton.disabled=!ready;
  const trial=$('#priceReview');
  const testable=activePage==='price'&&calc.margin>0&&calc.breakEven!==null&&Number.isSafeInteger(volume)&&Number.isSafeInteger(calc.breakEven);
  trial.hidden=!testable;
@@ -390,6 +408,7 @@ function init(){
  $('#nextStep').addEventListener('click',()=>moveStep(1));
  $('#skipStep').addEventListener('click',()=>moveStep(1));
  $('#downloadReport').addEventListener('click',downloadReport);
+ $('#downloadPriceNote').addEventListener('click',priceNote);
  $('#printReport').addEventListener('click',()=>{go('plan');window.print()});
  $('#backupBtn').addEventListener('click',backup);
  $('#restoreBtn').addEventListener('click',()=>$('#restoreFile').click());
