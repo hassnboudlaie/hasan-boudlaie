@@ -3,3 +3,23 @@ Photographer: auoob farabi
 Source: https://commons.wikimedia.org/wiki/File:(((%D8%B3%DB%8C%D8%A8_%D9%85%D8%B1%D8%A7%D8%BA%D9%87_)))_-_panoramio_(1).jpg
 License: CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
 Both WebP derivatives cropped, resized and converted; derivatives are CC BY-SA 3.0. Wikimedia 2023 version. Archive photo; not an AFRA FRUIT or family orchard.
+
+Red apple illustrative product photograph (not AFRA FRUIT stock):
+Nenad Stojković (Shixart1985), Fresh red apple closeup, 1 April 2020.
+https://commons.wikimedia.org/wiki/File:Fresh_red_apple_closeup.jpg
+CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+Cropped and resized, encoded WebP. red-apple-640.webp, red-apple-1280.webp.
+
+Regional harvest archive photograph, Urmia 2025 (not AFRA FRUIT facilities):
+Mojtaba Esmaeilzad / Tasnim News Agency, 25 Oct 2025.
+https://commons.wikimedia.org/wiki/File:Harvesting_apples_from_Urmia_orchards_9_(2025)_Tasnim.jpg
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+WebP re-encode. urmia-harvest.webp.
+Maragheh archival orchard derivative (orchard-hero-640.webp, orchard-hero-1280.webp): crop/resized of previously attributed orchard-archive.webp, same CC BY-SA 3.0.
+Vinschgau apple harvest (illustrative regional archive, not AFRA FRUIT facilities):
+Erwin Lindemann, 2007. https://commons.wikimedia.org/wiki/File:Apfelkiste.jpg
+Public domain dedication. Cropped, resized WebP (harvest-crate.webp).
+Optional illustrative 3D model: Food Apple 01 by Oliver Harries, Poly Haven, CC0.
+https://polyhaven.com/a/food_apple_01
+https://polyhaven.com/license
+Model and three 1K JPG textures downloaded from official Poly Haven API with MD5 verification. Generic illustrative apple, not AFRA FRUIT produce. Three.js MIT notice in assets/apple-3d/THREE-LICENSE.txt.
