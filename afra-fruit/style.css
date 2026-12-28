@@ -72,3 +72,13 @@ footer .wordmark{width:205px}.button,.text-link{gap:0}.hero .button{justify-cont
 .rfq-save[hidden]{display:none}
 .rfq-save{margin-block-start:6px;margin-inline-end:8px;background:var(--navy);color:white;max-width:100%;text-align:center;white-space:normal}
 .rfq-save:hover{background:#173c5b;color:white}
+
+/* Respect system high-contrast colors; preserve contrast of rasterized wordmarks. */
+@media (forced-colors: active) {
+  .brand img.brand-logotype { forced-color-adjust:none; background:#fff; }
+  .footer-brand img.brand-logotype { forced-color-adjust:none; background:#03203D; }
+  .hero .button, .rfq-form .button, .rfq-form button[type=submit], .model-controls button {
+    border:1px solid ButtonText;
+  }
+  .site-footer a:focus-visible, .hero .button:focus-visible { outline-color:Highlight; }
+}
