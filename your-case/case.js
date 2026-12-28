@@ -40,9 +40,9 @@ $("doc").addEventListener("change",async e=>{
  if(!fSize(f,150000)||!(/\.(txt|md|csv)$/i.test(f.name))) {msg("fileStatus","یک فایل متنی با حجم حداکثر ۱۵۰ کیلوبایت انتخاب کنید.");return;}
  try{const t=new TextDecoder("utf-8",{fatal:true}).decode(await f.arrayBuffer()).replace(/^\uFEFF/,"").trim();if(token!==fileToken)return;
  if(!t||/[\u0000-\u0008]/.test(t))throw Error();
- const prior=clean("problem"),next=prior?prior+"\n\n"+t:t;
+ const prior=isUntouchedExample()?"":clean("problem"),next=prior?prior+"\n\n"+t:t;
  if(next.length>8000){msg("fileStatus","متن وارد نشد: مجموع متن بیش از ۸۰۰۰ نویسه است. گزیده‌ای کوتاه‌تر وارد کنید.");return;}
- $("problem").value=next;msg("fileStatus","متن فایل اضافه شد. پیش از تحلیل، آن را بازبینی کنید.");
+ $("problem").value=next;lastExample="";syncExampleNote();msg("fileStatus","متن فایل اضافه شد. پیش از تحلیل، آن را بازبینی کنید.");
  }catch{if(token===fileToken)msg("fileStatus","خواندن فایل ممکن نشد. آن را با قالب UTF-8 ذخیره کنید یا متن را اینجا بچسبانید.");}
 });
 $("audiofile").addEventListener("change",event=>{
@@ -79,12 +79,12 @@ $("audio-consent").addEventListener("change",()=>{
  $("transcribe").disabled=Boolean(audioRequest)||!$("audio-consent").checked;
 });
 function insertTranscript(transcript){
- const combined=[clean("problem"),transcript].filter(Boolean).join("\n\n");
+ const combined=[isUntouchedExample()?"":clean("problem"),transcript].filter(Boolean).join("\n\n");
  if(combined.length>8000){
   msg("fileStatus","مجموع متن بیش از ۸۰۰۰ نویسه است. از بخش‌های کوتاه‌تر فایل استفاده کنید.");
   return;
  }
- $("problem").value=combined;
+ $("problem").value=combined;lastExample="";syncExampleNote();
  msg("fileStatus","متن اضافه شد. واژه‌ها و اعداد را پیش از تحلیل مرور کنید.");
 }
 $("transcribe-local").addEventListener("click",async()=>{
@@ -166,6 +166,12 @@ $("transcribe").addEventListener("click",async()=>{
 });
 const quickTask=$("quick-task");
 let lastExample="";
+const problemInput=$("problem"), sampleNote=$("sample-note");
+function isUntouchedExample(){return Boolean(lastExample&&problemInput.value===lastExample);}
+function syncExampleNote(){sampleNote.hidden=!isUntouchedExample();}
+function clearUntouchedExample(){if(isUntouchedExample())problemInput.value="";lastExample="";syncExampleNote();}
+problemInput.addEventListener("input",syncExampleNote);
+$("clear-example").addEventListener("click",()=>{clearUntouchedExample();problemInput.focus();});
 function syncEvidenceBranches(){
  for(const id of ["delay","waste","cash","performance","conflict"]){
   const active=quickTask.value===id, evidence=$(id+"-evidence");
@@ -174,9 +180,9 @@ function syncEvidenceBranches(){
   if(!active)evidence.value="";
  }
 }
-function applyQuickTask(){syncEvidenceBranches();const task=window.HB_QUICK_TASKS?.get(quickTask.value);if(!task)return; $("topic").value=task.topic;const text=$("problem");if(!text.value.trim()||text.value===lastExample)text.value=task.example;lastExample=task.example;}
+function applyQuickTask(){syncEvidenceBranches();const task=window.HB_QUICK_TASKS?.get(quickTask.value);if(!task){clearUntouchedExample();return;} $("topic").value=task.topic;if(!problemInput.value.trim()||isUntouchedExample()){problemInput.value=task.example;lastExample=task.example;}syncExampleNote();}
 quickTask?.addEventListener("change",applyQuickTask);
-$("topic").addEventListener("change",()=>{const t=window.HB_QUICK_TASKS?.get(quickTask?.value);if(t&&t.topic!==$("topic").value)quickTask.value="";syncEvidenceBranches();});
+$("topic").addEventListener("change",()=>{const t=window.HB_QUICK_TASKS?.get(quickTask?.value);if(t&&t.topic!==$("topic").value){quickTask.value="";clearUntouchedExample();}syncEvidenceBranches();});
 syncEvidenceBranches();
 if(quickTask&&window.HB_QUICK_TASKS?.get(params.get("task"))){quickTask.value=params.get("task");applyQuickTask();}
 function choose(topic,text){
@@ -197,7 +203,8 @@ $("caseform").addEventListener("submit",e=>{
  const whole=clean("depth")==="whole";
  const decision=clean("decision");
  const relevantModule=!evidenceRoute&&module&&picked.key===book.topic?module:null;
- const c="حوزه: "+name+(picked.auto?" (پیشنهاد سامانه؛ از منوی حوزه قابل تغییر)":"")+(role?"\nنقش: "+role:"")+(scope?"\nدامنه: "+scope:"")+(evidenceRoute?"\nشاهد انتخاب‌شده: "+evidenceRoute.label:"")+"\nموقعیت: "+(problem||"با نتیجهٔ مطلوب و شاهد زیر توضیح داده شده است.")+"\nنتیجهٔ مطلوب: "+(goal||"هنوز تعریف نشده؛ یک تغییر قابل‌اندازه‌گیری بنویسید.")+"\nشاهد فعلی: "+(proof||"ثبت نشده؛ یک نمونهٔ واقعی و بی‌نام ثبت کنید.")+(lim?"\nقید اجرا: "+lim:"");
+ const exampleOnly=isUntouchedExample();
+ const c=(exampleOnly?"شرح نمونهٔ آموزشی؛ جایگزین مسئلهٔ واقعی شما نیست.\n":"")+"حوزه: "+name+(picked.auto?" (پیشنهاد سامانه؛ از منوی حوزه قابل تغییر)":"")+(role?"\nنقش: "+role:"")+(scope?"\nدامنه: "+scope:"")+(evidenceRoute?"\nشاهد انتخاب‌شده: "+evidenceRoute.label:"")+"\nموقعیت: "+(problem||"با نتیجهٔ مطلوب و شاهد زیر توضیح داده شده است.")+"\nنتیجهٔ مطلوب: "+(goal||"هنوز تعریف نشده؛ یک تغییر قابل‌اندازه‌گیری بنویسید.")+"\nشاهد فعلی: "+(proof||"ثبت نشده؛ یک نمونهٔ واقعی و بی‌نام ثبت کنید.")+(lim?"\nقید اجرا: "+lim:"");
  sections=[["اقدام اول",relevantModule?relevantModule.action:action],["چگونه نتیجه را بسنجید؟",(relevantModule?relevantModule.question+"\nمعیار: "+relevantModule.metric:exercise)+(lim?" پیش از شروع کنترل کنید اقدام در این محدودیت شدنی باشد.":"")],["صورت‌مسئلهٔ قابل بررسی",c],["لنز نظری",relevantModule?relevantModule.lens+" ("+book.source+"، "+relevantModule.ref+")":theory]];
  if(Object.hasOwn(toolPrompt,entryKey)&&picked.key==="people")sections.push(["تمرین مرتبط با ابزار مبدأ",toolPrompt[entryKey]]);
  if(whole)sections.push(["کیس تصمیم‌گیری برای تمرین",
@@ -209,6 +216,7 @@ $("caseform").addEventListener("submit",e=>{
  const focused=quickTask?.value==="delegation"&&selected&&!relevantModule;
  result.classList.toggle("decision-result",Boolean(focused));
  heading.textContent=focused?"اول، یک تصمیم را واگذار کنید":"۲. پاسخ اولیهٔ شما";
+ $("result-context").textContent=exampleOnly?"پاسخ به مثال آموزشی است. برای مسئلهٔ خودتان، شرح را تغییر دهید و دوباره پاسخ بگیرید.":"پیشنهاد اولیه است؛ پیش از اجرا با شواهد خود بررسی‌اش کنید.";
  out.replaceChildren();
  const a=el("a",(relevantModule?relevantModule.title:kit)+" ←");
  a.href=relevantModule?"../management-tools/leadership/?"+new URLSearchParams({book:linkedTool,module:relevantModule.key}):href;

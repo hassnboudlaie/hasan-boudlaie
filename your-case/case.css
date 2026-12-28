@@ -16,3 +16,6 @@
 .decision-result .decision-details summary{color:#215849}
 .decision-result .decision-background{border-block-start:1px solid #e3dccf;padding-block:9px}
 @media print{.decision-result .decision-details:not([open])>*:not(summary){display:block!important}.decision-result .decision-details summary,.decision-result .decision-continue{display:none!important}.decision-result .decision-first{background:white!important}}
+
+/* Keep worked examples visibly separate from user-entered problems. */
+.sample-note{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 12px;color:#36564b;font-size:14px}.sample-note[hidden]{display:none}.sample-note button{min-height:44px;background:transparent;color:#204f43;border:1px solid #8da49a;padding:6px 12px;margin:0;border-radius:8px;font-size:14px}.sample-note button:focus-visible{outline:2px solid #204f43;outline-offset:3px}
