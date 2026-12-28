@@ -1,55 +1,84 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>صبح مدیرعامل | شروع تصمیم</title>
-<meta name="theme-color" content="#10233e">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صبح مدیرعامل | میز تصمیم</title>
+<meta name="theme-color" content="#172b42">
 <link rel="preload" href="../../assets/fonts/Vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=1">
-<script defer src="app.js?v=1"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script defer src="store.js?v=1"></script><script defer src="app.js?v=3"></script>
 </head>
 <body>
-<header class="top">
- <div class="shell top-inner">
-  <a class="brand" href="../" aria-label="خانه صبح مدیرعامل"><img src="../morning.webp" alt="صبح مدیرعامل" width="184" height="64"></a>
-  <details id="home-menu" class="menu">
-   <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>فهرست</span></summary>
-   <nav class="menu-panel" aria-label="مسیرهای صبح مدیرعامل">
-    <a href="../?mode=today">پرونده روزانه</a>
-    <a href="../dashboard/">داشبورد من</a>
-    <details class="tool-group"><summary>تمرین‌ها و ابزارها <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-     <a href="../growth/">تمرین‌های هشت حوزه</a>
-     <a href="../boardroom/">اتاق هیئت‌مدیره</a>
-     <a href="../flight/">شبیه‌ساز پرواز مدیران</a>
-     <a href="../think/">راهنمای تصمیم</a>
-     <a href="../two-days/">پرونده دو‌روزه</a>
-     <a href="../brief/">مذاکره و نقدینگی</a>
-    </details>
-    <a href="../?archive=1">آرشیو پرونده‌ها</a>
-    <a class="hub-link" href="../../hub/">HB Hub</a>
-   </nav>
-  </details>
- </div>
-</header>
-<main class="shell">
- <article class="entry" aria-labelledby="case-title">
-  <div class="entry-copy">
-   <h1 id="case-title">یک تصمیم مدیریتی</h1>
-   <p class="meta" id="case-meta">پرونده روزانه</p>
-   <p id="case-hook" class="hook">یک مسئله را بررسی کنید، تصمیم بگیرید و پیامد انتخاب خود را ببینید.</p>
-   <a id="primary-action" class="primary" href="../?mode=today">
-    <span id="primary-label">ورود به پرونده روزانه</span>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
-   </a>
-   <p id="case-status" class="status" role="status"></p>
-  </div>
-  <div class="entry-art" hidden><img id="case-image" width="760" height="520" alt=""></div>
- </article>
- <nav class="secondary" aria-label="مسیرهای دیگر">
-  <a href="../dashboard/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M5 15l4-4 4 2 6-7"/><path d="M15 6h4v4"/></svg><span>مسیر رشد من</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></a>
-  <a href="../growth/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span>تمرین‌های تخصصی</span><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM9 21v-7h6v7"/></symbol>
+<symbol id="i-decisions" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></symbol>
+<symbol id="i-library" viewBox="0 0 24 24"><path d="M4 5h4v15H4zM10 5h4v15h-4zM16 5l4-1 4 15-4 1z"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18m-14 5h3m4 0h3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+</defs></svg>
+<a class="skip" href="#content">رفتن به محتوا</a>
+<header class="app-header"><div class="head-inner">
+ <a class="brand" href="#today" aria-label="خانه صبح مدیرعامل"><img src="../morning.webp" width="184" height="64" alt="صبح مدیرعامل"></a>
+ <span class="brand-sub">میز تصمیم</span>
+ <span id="header-date" class="header-date"></span>
+</div></header>
+<div class="app-layout">
+ <nav id="main-nav" class="app-nav" aria-label="منوی اصلی">
+  <a href="#today" data-view="today" aria-current="page"><svg aria-hidden="true"><use href="#i-home"/></svg><span>امروز</span></a>
+  <a href="#decisions" data-view="decisions"><svg aria-hidden="true"><use href="#i-decisions"/></svg><span>تصمیم‌های من</span></a>
+  <a href="#library" data-view="library"><svg aria-hidden="true"><use href="#i-library"/></svg><span>کتابخانه</span></a>
  </nav>
-</main>
-<footer class="shell">HB · EXECUTIVE DEVELOPMENT</footer>
-</body>
-</html>
+ <main id="content" tabindex="-1">
+  <p id="status-banner" class="status-banner" role="status" hidden></p>
+  <section id="view-today" class="view" aria-labelledby="today-heading">
+   <div class="page-top"><div><h1 id="today-heading" tabindex="-1">صبح بخیر</h1><p id="today-subtitle">یک تصمیم مهم را روشن کنید.</p></div><div class="date-stamp" aria-hidden="true"><span id="day-number"></span><span id="day-month"></span></div></div>
+   <div class="today-layout">
+    <article id="focus-card" class="focus-panel" aria-labelledby="focus-title">
+     <div id="focus-content"><h2 id="focus-title">امروز چه تصمیمی باید بگیرید؟</h2><p>مسئله خودتان را وارد کنید؛ آن را به یک تصمیم قابل پیگیری تبدیل کنید.</p>
+      <form id="quick-start"><label for="quick-title">عنوان تصمیم</label><div class="quick-field"><input id="quick-title" name="title" maxlength="120" required placeholder="مثلاً پذیرش یک سفارش بزرگ"><button class="primary" type="submit">شروع <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div><p id="quick-error" class="field-error" role="alert" hidden></p></form>
+     </div>
+     <div class="decision-sequence" aria-label="مراحل تصمیم"><span><b>۱</b> مسئله</span><i></i><span><b>۲</b> گزینه‌ها</span><i></i><span><b>۳</b> اقدام و بازبینی</span></div>
+    </article>
+    <aside class="agenda" aria-labelledby="agenda-title"><div class="section-title"><h2 id="agenda-title">در دست پیگیری</h2><a href="#decisions">همه تصمیم‌ها <svg aria-hidden="true"><use href="#i-chevron"/></svg></a></div><div id="agenda-list" class="agenda-list"><p class="empty">هنوز تصمیمی ثبت نشده است.</p></div></aside>
+   </div>
+   <section class="practice-preview" aria-labelledby="practice-title"><div class="section-title"><h2 id="practice-title">تمرین برای تصمیم بهتر</h2><a href="#library">مشاهده کتابخانه <svg aria-hidden="true"><use href="#i-chevron"/></svg></a></div><div id="practice-card" class="practice-card"><div><h3>پرونده‌های مدیریتی</h3><p>مسائل فرضی واقعی‌نما و تحلیل انتخاب‌ها</p><a class="text-action" href="../?archive=1">مشاهده پرونده‌ها <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></section>
+   <p class="privacy-line"><svg aria-hidden="true"><use href="#i-lock"/></svg> دفتر تصمیم فقط در همین مرورگر ذخیره می‌شود؛ روی دستگاه مشترک، اطلاعات محرمانه وارد نکنید.</p>
+  </section>
+  <section id="view-decisions" class="view" aria-labelledby="decisions-heading" hidden>
+   <div class="page-top"><div><h1 id="decisions-heading" tabindex="-1">تصمیم‌های من</h1><p>از مسئله تا نتیجه؛ یک سابقه قابل بازبینی.</p></div><a class="primary compact" href="#new"><svg aria-hidden="true"><use href="#i-plus"/></svg> تصمیم جدید</a></div>
+   <div id="decision-counts" class="summary-strip" aria-label="وضعیت واقعی تصمیم‌ها"></div>
+   <div class="filter-bar"><div id="decision-filters" class="filter-group" aria-label="فیلتر تصمیم‌ها"><button type="button" data-filter="all" aria-pressed="true">همه</button><button type="button" data-filter="draft" aria-pressed="false">پیش‌نویس</button><button type="button" data-filter="active" aria-pressed="false">در پیگیری</button><button type="button" data-filter="reviewed" aria-pressed="false">مرور شده</button></div><label class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="decision-search" type="search" placeholder="جست‌وجو در تصمیم‌ها" aria-label="جست‌وجو در تصمیم‌ها"></label></div>
+   <div id="decision-list" class="decision-list"></div><button id="export-all" class="secondary download-all" type="button" hidden><svg aria-hidden="true"><use href="#i-down"/></svg> دانلود دفتر تصمیم (JSON)</button><p class="privacy-line"><svg aria-hidden="true"><use href="#i-lock"/></svg> ذخیره محلی است؛ همگام‌سازی یا حساب ابری فعال نیست. روی دستگاه مشترک، اطلاعات محرمانه وارد نکنید.</p>
+  </section>
+  <section id="view-editor" class="view" hidden aria-labelledby="editor-heading">
+   <a class="back-link" href="#decisions"><svg aria-hidden="true"><use href="#i-back"/></svg> تصمیم‌های من</a>
+   <header class="editor-header"><h1 id="editor-heading" tabindex="-1">تصمیم جدید</h1><p id="editor-subtitle"></p></header>
+   <div id="editor-content"></div><p id="editor-status" class="editor-status" role="status"></p>
+  </section>
+  <section id="view-library" class="view" hidden aria-labelledby="library-heading">
+   <div class="page-top"><div><h1 id="library-heading" tabindex="-1">کتابخانه</h1><p>تمرین، چارچوب و ابزار برای یک مسئله واقعی.</p></div></div>
+   <div class="library-grid"><section class="case-library" aria-labelledby="cases-heading"><div class="section-title"><h2 id="cases-heading">پرونده‌های تمرینی</h2><span id="case-count"></span></div><label class="search library-search"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="case-search" placeholder="جست‌وجوی موضوع یا پرونده" aria-label="جست‌وجوی پرونده‌ها"></label><div id="case-list"><p class="empty">در حال بارگیری پرونده‌ها…</p></div></section>
+    <section class="tools-library" aria-labelledby="tools-title"><h2 id="tools-title">ابزارهای تمرین</h2><div class="tool-list">
+     <a href="../growth/"><span><strong>مسیر رشد</strong><small>تمرین‌های هشت حوزه مدیریتی</small></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+     <a href="../boardroom/"><span><strong>اتاق هیئت‌مدیره</strong><small>تمرین آماده‌سازی یک تصمیم راهبردی</small></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+     <a href="../flight/"><span><strong>شبیه‌ساز پرواز مدیران</strong><small>واکنش و تصمیم در یک رخداد مدیریتی</small></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+     <a href="../think/"><span><strong>راهنمای تصمیم</strong><small>تأمل هدایت‌شده در پرونده‌ها</small></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+     <a href="../two-days/"><span><strong>پرونده دو‌روزه</strong><small>تصمیم و بازنگری با تغییر شرایط</small></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+     <a href="../brief/"><span><strong>مذاکره و نقدینگی</strong><small>مقایسه شرایط و تعهد مالی</small></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+     <a href="../dashboard/"><span><strong>داشبورد تمرین‌ها</strong><small>سوابق، دستاورد و مأموریت‌های قبلی</small></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+     <a href="../?archive=1"><span><strong>آرشیو کلاسیک</strong><small>دسترسی مستقیم به همه پرونده‌ها</small></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+     <a href="../../hub/"><span><strong>HB Hub</strong><small>سایر محصولات HB</small></span><svg aria-hidden="true"><use href="#i-chevron"/></svg></a>
+    </div></section></div>
+  </section>
+  <noscript><p>برای دفتر تصمیم، جاوااسکریپت مرورگر را فعال کنید. <a href="../?mode=today">پرونده روزانه</a> · <a href="../?archive=1">آرشیو</a> · <a href="../dashboard/">داشبورد تمرین</a> · <a href="../growth/">تمرین تخصصی</a>.</p></noscript>
+ </main>
+</div>
+</body></html>

@@ -1,37 +1,96 @@
 'use strict';
 (() => {
- const by=id=>document.getElementById(id);
+ const D=window.DecisionDesk, $=id=>document.getElementById(id);
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const icon=n=>'<svg aria-hidden="true"><use href="#i-'+n+'"/></svg>';
  const fa=n=>new Intl.NumberFormat('fa-IR').format(n);
- const key='hb-ceo-daily-progress-v1';
- const clock=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'});
- const time=()=>{const {year,month,day,hour}=Object.fromEntries(clock.formatToParts(new Date()).map(({type,value})=>[type,value]));return {date:year+'-'+month+'-'+day,hour:+hour}};
- const validDate=(s,now)=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&s<=now;
- const menu=by('home-menu');
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});
- document.addEventListener('pointerdown',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false});
- let days=null;
- function progress(){try{const p=JSON.parse(localStorage.getItem(key)||'{}');return p&&typeof p==='object'&&!Array.isArray(p)?p:{}}catch{return {}}}
- function setPrimary(label,href){by('primary-label').textContent=label;by('primary-action').href=href}
- function render(){
-  const {date,hour}=time();
-  const released=days.filter(d=>validDate(d.date,date)&&(d.date<date||d.id===1||hour>=7));
-  const latest=released.at(-1);
-  if(!latest){by('case-title').textContent='هنوز پرونده‌ای منتشر نشده است';by('case-meta').textContent='تمرین‌های تخصصی';by('case-hook').textContent='تا انتشار نخستین پرونده، یکی از حوزه‌های مدیریت را تمرین کنید.';setPrimary('شروع تمرین تخصصی','../growth/');return}
-  by('case-title').textContent=latest.title;
-  by('case-meta').textContent=(latest.date===date?'پرونده امروز':'آخرین پرونده منتشرشده')+' · '+latest.minutes;
-  by('case-hook').textContent=latest.hook;
-  const r=progress()[latest.revision?latest.id+'@'+latest.revision:String(latest.id)];
-  const chosen=r&&Number.isInteger(r.choice)&&latest.options[r.choice]&&validDate(r.on,date);
-  const completed=chosen&&(!(latest.quick&&latest.id!==2)||validDate(r.completedOn,date));
-  if(completed){setPrimary('مرور تصمیم من','../dashboard/?review='+latest.id+'#decision-review');by('case-status').textContent='این پرونده را تکمیل کرده‌اید.'}
-  else {setPrimary(chosen?'بازگشت به پرونده':'شروع تصمیم‌گیری','../?day='+latest.id);by('case-status').textContent=''}
-  const img=by('case-image'),art=img.parentElement;
-  if(typeof latest.image==='string'&&/^images\/day-\d{3}\.webp$/.test(latest.image)){
-   const src='../'+latest.image;
-   if(img.getAttribute('src')!==src){img.onload=()=>{art.hidden=false};img.onerror=()=>{art.hidden=true};img.alt=latest.imageAlt||'';img.src=src;}
-   if(img.complete&&img.naturalWidth)art.hidden=false;
+ const format=d=>new Intl.DateTimeFormat('fa-IR',{timeZone:'Asia/Tehran',year:'numeric',month:'long',day:'numeric'}).format(new Date(d+'T12:00:00Z'));
+ const topics={strategy:'راهبرد و سرمایه‌گذاری',finance:'مالی و نقدینگی',people:'منابع انسانی و رهبری',operations:'عملیات و زنجیره تأمین',customer:'مشتری و بازار',governance:'ریسک و حاکمیت',other:'سایر مسائل'};
+ const results={met:'هدف محقق شد',partial:'بخشی از هدف محقق شد',notMet:'هدف محقق نشد',unknown:'هنوز قابل سنجش نیست'};
+ const priority=e=>e.status==='active'&&e.reviewDate<=D.today()?0:e.status==='draft'?1:e.status==='active'?2:3;
+ const sorted=entries=>[...entries].sort((a,b)=>priority(a)-priority(b)||(priority(a)===0||priority(a)===2?a.reviewDate.localeCompare(b.reviewDate):b.updatedAt.localeCompare(a.updatedAt)));
+ const label=e=>e.status==='draft'?'پیش‌نویس':e.status==='reviewed'?'مرور شده':priority(e)===0?'موعد بازبینی':'در پیگیری';
+ const tag=e=>'<span class="tag '+(priority(e)===0?'due':e.status)+'">'+label(e)+'</span>';
+ const href=e=>'#decision/'+e.id;
+ const action=(title,url,cls='primary')=>'<a class="'+cls+'" href="'+esc(url)+'">'+title+' '+icon('arrow')+'</a>';
+ const desc=e=>e.status==='draft'?'مرحله '+fa(e.step)+' از ۳':e.status==='reviewed'?'بازبینی انجام شد':'بازبینی: '+format(e.reviewDate);
+ const choices=e=>e.choice==='a'?'گزینه اول: '+e.a:e.choice==='b'?'گزینه دوم: '+e.b:'تعویق تصمیم، مشروط به اقدام مشخص';
+ let filter='all',cases=null,caseError=false,activeRoute='',dirty=false,entry=null,initial=true,busy=false;
+ const quick=$('focus-content').innerHTML;
+ function status(message='',error=false){$('editor-status').textContent=message;$('editor-status').classList.toggle('error',error)}
+ function banner(){const {mode}=D.read(), b=$('status-banner');b.hidden=mode==='local';b.textContent=mode==='corrupt'?'داده محلی موجود قابل خواندن نیست؛ اصل اطلاعات دست‌نخورده باقی مانده است. تصمیم‌های جدید فقط تا بستن یا تازه‌سازی صفحه باقی می‌مانند. حتماً فایل خروجی بگیرید.':mode==='denied'?'مرورگر اجازه ذخیره‌سازی نمی‌دهد. اطلاعات این نوبت فقط تا بستن یا تازه‌سازی صفحه در دسترس است؛ حتماً فایل خروجی بگیرید.':''}
+ function setDate(){const now=new Date(),date=new Intl.DateTimeFormat('fa-IR',{timeZone:'Asia/Tehran',weekday:'long',year:'numeric',month:'long',day:'numeric'});$('header-date').textContent=date.format(now);const p=Object.fromEntries(date.formatToParts(now).map(x=>[x.type,x.value]));$('day-number').textContent=p.day;$('day-month').textContent=p.month}
+ function fail(r){banner();const msgs={title:'عنوان تصمیم را وارد کنید.',limit:'ظرفیت دفتر ۲۰۰ تصمیم است. یک خروجی بگیرید و موارد غیرضروری را حذف کنید.',conflict:'این تصمیم در تب دیگری تغییر کرده است. تغییرات این فرم ثبت نشد؛ متن را برای خود نگه دارید و صفحه را پس از آن تازه‌سازی کنید.',problem:'مسئله و عنوان را کامل کنید.',options:'دو گزینه متفاوت و عملی وارد کنید.',evidence:'شواهد، مجهولات، معیار و ریسک را تکمیل کنید.',action:'انتخاب، دلیل، اقدام و معیار موفقیت را مشخص کنید.',date:'تاریخ بازبینی باید امروز یا پس از امروز باشد.',review:'نتیجه، درس‌آموخته و وضعیت تحقق را ثبت کنید.'};return msgs[r.reason]||'ثبت انجام نشد. اطلاعات فرم را دوباره بررسی کنید.'}
+ function renderToday(){
+  const entries=sorted(D.read().state.entries),focus=entries.find(e=>priority(e)<2),c=$('focus-content'),unfinished=$('quick-title')?.value||'';
+  if(focus){
+   c.innerHTML='<h2 id="focus-title">'+(focus.status==='draft'?'تصمیم ناتمام شما':'وقت بازبینی این تصمیم است')+'</h2><p class="focus-title-value">'+esc(focus.title)+'</p><p>'+esc(focus.status==='draft'?desc(focus):'نتیجه واقعی اقدام را ثبت کنید؛ آیا هدف محقق شد؟')+'</p>'+action(focus.status==='draft'?'ادامه تصمیم':'ثبت نتیجه',href(focus),'primary focus-action');
+  }else{
+   c.innerHTML=quick;$('quick-title').value=unfinished;
+   $('quick-start').addEventListener('submit',e=>{e.preventDefault();const title=$('quick-title').value;const r=D.create(title);if(!r.ok){$('quick-error').hidden=false;$('quick-error').textContent=fail(r);return}go(href(r.entry))});
   }
+  $('agenda-list').innerHTML=entries.filter(e=>e.status!=='reviewed').slice(0,4).map(e=>'<a href="'+href(e)+'"><span><strong>'+esc(e.title)+'</strong><small>'+esc(desc(e))+'</small></span>'+tag(e)+'</a>').join('')||'<p class="empty">هنوز تصمیمی برای پیگیری ندارید.</p>';
+  renderPractice();
  }
- fetch('../days.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('load');return r.json()}).then(v=>{if(!Array.isArray(v))throw Error('data');days=v;render()}).catch(()=>{by('case-meta').textContent='پرونده روزانه';by('case-status').textContent='عنوان پرونده بارگیری نشد؛ از مسیر ورود دوباره تلاش کنید.'});
- addEventListener('pageshow',()=>{if(days)render()});addEventListener('storage',e=>{if(days&&(e.key===key||e.key===null))render()});
+ function renderList(){
+  const entries=sorted(D.read().state.entries);
+  $('decision-counts').innerHTML=[['draft','پیش‌نویس'],['active','در پیگیری'],['reviewed','مرور شده']].map(([k,l])=>'<div><b>'+fa(entries.filter(e=>e.status===k).length)+'</b><span>'+l+'</span></div>').join('');
+  const q=D.comparable($('decision-search').value),visible=entries.filter(e=>(filter==='all'||e.status===filter)&&(!q||D.comparable([e.title,e.problem,e.reason,e.action,topics[e.topic]].join(' ')).includes(q)));
+  $('decision-list').innerHTML=visible.map(e=>'<article class="decision-row"><div><a href="'+href(e)+'"><strong>'+esc(e.title)+'</strong></a><small>'+esc(topics[e.topic]+' · '+desc(e))+'</small></div><div class="meta">'+tag(e)+'</div></article>').join('')||'<div class="empty-view"><h3>'+(!entries.length?'دفتر تصمیم شما هنوز خالی است':'نتیجه‌ای یافت نشد')+'</h3><p>'+(!entries.length?'اولین مسئله واقعی خود را ثبت کنید.':'فیلتر یا عبارت جست‌وجو را تغییر دهید.')+'</p>'+(!entries.length?action('تصمیم جدید','#new'):'')+'</div>';
+  $('export-all').hidden=!entries.length;
+ }
+ function download(name,text,type){const u=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+ function memo(e){return ['صبح مدیرعامل | یادداشت تصمیم',e.title,'موضوع: '+topics[e.topic],'وضعیت: '+label(e),'ثبت: '+format(e.createdAt.slice(0,10)),...Object.entries({problem:'مسئله',a:'گزینه اول',b:'گزینه دوم',evidence:'شواهد',unknown:'مجهولات',criterion:'معیار انتخاب',risk:'ریسک'}).map(([k,l])=>l+': '+(e[k]||'ثبت نشده')),...(e.status==='draft'?[]:['انتخاب: '+choices(e),'دلیل: '+e.reason,'اقدام: '+e.action,'مسئول: '+(e.owner||'تعیین نشده'),'معیار موفقیت: '+e.signal,'بازبینی: '+format(e.reviewDate)]),...(e.status==='reviewed'?['نتیجه: '+results[e.result],'مشاهده واقعی: '+e.outcome,'درس: '+e.lesson]:[])].join('\n\n')}
+ function field(k,title,v,help='',type='textarea',req=true){return '<div class="field"><label for="f-'+k+'">'+title+(req?'':' (اختیاری)')+'</label>'+(type==='textarea'?'<textarea id="f-'+k+'" name="'+k+'" maxlength="'+D.limits[k]+'" '+(req?'required':'')+' '+(help?'aria-describedby="help-'+k+'"':'')+'>'+esc(v)+'</textarea>':'<input id="f-'+k+'" name="'+k+'" type="'+type+'" '+(D.limits[k]?'maxlength="'+D.limits[k]+'"':'')+' '+(req?'required':'')+' '+(type==='date'?'min="'+D.today()+'"':'')+' value="'+esc(v)+'" '+(help?'aria-describedby="help-'+k+'"':'')+'>')+(help?'<small id="help-'+k+'">'+help+'</small>':'')+'</div>'}
+ function select(k,title,v,options,placeholder=''){return '<div class="field"><label for="f-'+k+'">'+title+'</label><select required name="'+k+'" id="f-'+k+'">'+(placeholder?'<option value="">'+placeholder+'</option>':'')+Object.entries(options).map(([x,l])=>'<option value="'+esc(x)+'" '+(v===x?'selected':'')+'>'+esc(l)+'</option>').join('')+'</select></div>'}
+ function track(step){return '<div class="step-track" aria-label="مراحل تصمیم">'+['تعریف مسئله','سنجش گزینه‌ها','تصمیم و اقدام'].map((l,i)=>'<span class="'+(step===i+1?'current':step>i+1?'complete':'')+'" '+(step===i+1?'aria-current="step"':'')+'><b>'+fa(i+1)+'</b>'+l+'</span>').join('')+'</div>'}
+ function options(e){return '<fieldset class="field choice-set"><legend>انتخاب شما</legend><div class="option-list">'+[['a','گزینه اول: '+e.a],['b','گزینه دوم: '+e.b],['defer','تعویق با اقدام مشخص']].map(([v,l])=>'<label><input type="radio" name="choice" value="'+v+'" '+(v===e.choice?'checked':'')+' required><span>'+esc(l)+'</span></label>').join('')+'</div></fieldset>'}
+ function deleteUI(){return '<div class="delete-wrap"><button type="button" class="danger-text" id="delete-toggle">حذف این تصمیم</button><div class="delete-confirm" id="delete-confirm" hidden><p>این تصمیم فقط از همین مرورگر حذف می‌شود و قابل بازیابی نیست. اگر نیاز دارید ابتدا خروجی بگیرید.</p><button class="danger-button" type="button" id="delete-do">حذف قطعی</button><button type="button" class="secondary" id="delete-cancel">انصراف</button></div></div>'}
+ function bindDelete(e){$('delete-toggle').onclick=()=>{$('delete-confirm').hidden=false;$('delete-cancel').focus()};$('delete-cancel').onclick=()=>{$('delete-confirm').hidden=true;$('delete-toggle').focus()};$('delete-do').onclick=()=>{const r=D.remove(e.id,e.rev);if(!r.ok){status(fail(r),true);return}dirty=false;go('#decisions')}}
+ function values(f){return Object.fromEntries(new FormData(f).entries())}
+ function checkForm(f,step){if(!f.reportValidity())return false;for(const x of f.querySelectorAll('[required]:not([type=radio])'))if(!x.value.trim()){x.setAttribute('aria-invalid','true');x.focus();status('لطفاً این قسمت را کامل کنید.',true);return false}if(step===2&&D.comparable(f.elements.a.value)===D.comparable(f.elements.b.value)){f.elements.b.setAttribute('aria-invalid','true');f.elements.b.focus();status('گزینه دوم باید واقعاً مسیر متفاوتی باشد.',true);return false}return true}
+ function watchForm(f){f.addEventListener('input',e=>{dirty=true;e.target.removeAttribute('aria-invalid')});f.addEventListener('change',()=>{dirty=true})}
+ function renderNew(){entry=null;$('editor-heading').textContent='تصمیم جدید';$('editor-subtitle').textContent='از یک مسئله واقعی شروع کنید.';$('editor-content').innerHTML='<div class="editor-panel"><form id="edit-form">'+field('title','عنوان تصمیم','','','text')+field('problem','مسئله چیست؟','','موقعیت، محدودیت یا پیامد اصلی را در چند جمله بنویسید.')+select('topic','موضوع','other',topics)+'<div class="editor-actions"><a class="secondary" href="#decisions">انصراف</a><button type="submit" class="primary in-form">شروع سنجش گزینه‌ها '+icon('arrow')+'</button></div></form></div>';
+ const f=$('edit-form');watchForm(f);f.onsubmit=ev=>{ev.preventDefault();if(!checkForm(f,1))return;const v=values(f),r=D.create(v.title,v);if(!r.ok){status(fail(r),true);return}const s=D.update(r.entry.id,r.entry.rev,v,2);dirty=false;go(href(r.entry));if(!s.ok)status(fail(s),true)}}
+ function renderDraft(e,step=e.step){
+  entry=e;$('editor-heading').textContent=e.title;$('editor-subtitle').textContent='پیش‌نویس · مرحله '+fa(step)+' از ۳';
+  let content=step===1?'<h2>تصمیم را تعریف کنید.</h2><p class="step-intro">قرار است دقیقاً چه چیزی تغییر کند؟</p>'+field('title','عنوان تصمیم',e.title,'','text')+field('problem','مسئله چیست؟',e.problem,'موقعیت، محدودیت و پیامد مهم را مشخص کنید.')+select('topic','موضوع',e.topic,topics):step===2?'<h2>پیش از انتخاب، دو مسیر را بسنجید.</h2><p class="step-intro">آنچه می‌دانید از آنچه هنوز نمی‌دانید جدا کنید.</p><div class="field-pair">'+field('a','گزینه اول',e.a)+field('b','گزینه دوم',e.b)+'</div><div class="field-pair">'+field('evidence','چه شواهدی دارید؟',e.evidence,'داده واقعی؛ اگر شواهدی ندارید، صریح بنویسید.')+field('unknown','چه چیزی هنوز نامعلوم است؟',e.unknown,'فرض‌های مهمی که باید بررسی شوند.')+'</div>'+field('criterion','معیار انتخاب شما چیست؟',e.criterion,'مثلاً حفظ نقدینگی یا کاهش زمان تحویل')+field('risk','مهم‌ترین ریسک چیست؟',e.risk):'<h2>تصمیم را به اقدام تبدیل کنید.</h2><p class="step-intro">پس از ثبت نهایی، اصل تصمیم برای مقایسه با نتیجه تغییر نمی‌کند.</p>'+options(e)+field('reason','چرا این گزینه؟',e.reason)+field('action','نخستین اقدام',e.action,'اقدام مشخص، نه هدف کلی.')+field('owner','مسئول اقدام',e.owner,'','text',false)+field('signal','نشانه موفقیت',e.signal,'هنگام بازبینی با چه شاهدی نتیجه را می‌سنجید؟')+field('reviewDate','تاریخ بازبینی',e.reviewDate||D.plusDays(7),'تاریخ را در تقویم دستگاه انتخاب کنید.','date');
+  $('editor-content').innerHTML='<div class="editor-panel">'+track(step)+'<form id="edit-form">'+content+'<div class="editor-actions">'+(step>1?'<button type="button" id="step-back" class="secondary">'+icon('back')+' مرحله قبل</button>':'<a class="secondary" href="#decisions">بازگشت</a>')+'<button type="button" class="secondary" id="save-draft">ذخیره پیش‌نویس</button><button type="submit" class="primary in-form">'+(step===3?'ثبت نهایی تصمیم':'ادامه')+' '+icon('arrow')+'</button></div></form>'+deleteUI()+'</div>';
+  const f=$('edit-form');watchForm(f);bindDelete(e);
+  function save(next,leave=false){const r=D.update(e.id,e.rev,values(f),next);if(!r.ok){status(fail(r),true);return false}dirty=false;banner();if(leave){go('#decisions')}else{renderDraft(r.entry,next);status(r.mode==='local'?'پیش‌نویس ذخیره شد.':'پیش‌نویس موقت ثبت شد؛ خروجی بگیرید.');focusing()}return true}
+  $('save-draft').onclick=()=>save(step,true);
+  if(step>1)$('step-back').onclick=()=>save(step-1);
+  f.onsubmit=ev=>{ev.preventDefault();if(!checkForm(f,step))return;if(step<3)save(step+1);else{const r=D.commit(e.id,e.rev,values(f));if(!r.ok){status(fail(r),true);return}dirty=false;banner();renderRecord(r.entry);status('تصمیم ثبت شد. در موعد بازبینی نتیجه را ثبت کنید.');focusing()}};
+ }
+ function block(title,value){return '<div class="record-block"><h3>'+title+'</h3><p>'+esc(value||'ثبت نشده')+'</p></div>'}
+ function renderRecord(e){entry=e;dirty=false;$('editor-heading').textContent=e.title;$('editor-subtitle').textContent=topics[e.topic]+' · ثبت '+format(e.committedAt.slice(0,10));$('editor-content').innerHTML='<article class="editor-panel"><div class="record-head">'+tag(e)+'<button type="button" class="secondary" id="memo-download">'+icon('down')+' دانلود یادداشت</button></div><div class="choice-highlight"><h2>تصمیم ثبت‌شده</h2><p>'+esc(choices(e))+'</p></div>'+block('دلیل انتخاب',e.reason)+block('نخستین اقدام',e.action)+block('مسئول اقدام',e.owner)+block('نشانه موفقیت',e.signal)+block('موعد بازبینی',format(e.reviewDate))+'<details class="step-details"><summary>زمینه و گزینه‌های بررسی‌شده</summary><div>'+block('مسئله',e.problem)+block('گزینه اول',e.a)+block('گزینه دوم',e.b)+block('شواهد',e.evidence)+block('مجهولات',e.unknown)+block('معیار انتخاب',e.criterion)+block('ریسک',e.risk)+'</div></details>'+(e.status==='reviewed'?'<section class="review-result"><h2>نتیجه و یادگیری</h2>'+block('وضعیت تحقق هدف',results[e.result])+block('آنچه رخ داد',e.outcome)+block('درس‌آموخته',e.lesson)+'</section>':'<div class="editor-actions"><button type="button" class="primary in-form" id="review-start">ثبت نتیجه و یادگیری '+icon('arrow')+'</button></div><div id="review-panel"></div>')+deleteUI()+'</article>';
+  $('memo-download').onclick=()=>download('decision-'+e.id+'.txt',memo(e),'text/plain;charset=utf-8');bindDelete(e);if(e.status==='active')$('review-start').onclick=()=>renderReview(e);
+ }
+ function renderReview(e){$('review-start').parentElement.hidden=true;const el=$('review-panel');el.innerHTML='<form id="review-form"><h2 tabindex="-1" id="review-heading">بازبینی تصمیم</h2><p class="step-intro">مقایسه نتیجه واقعی با نشانه موفقیت: '+esc(e.signal)+'</p>'+select('result','هدف چه‌قدر محقق شد؟','',results,'انتخاب کنید')+field('outcome','واقعاً چه اتفاقی افتاد؟','','مشاهده قابل تأیید؛ اگر نتیجه نامعلوم است، علت آن را توضیح دهید.')+field('lesson','از این تصمیم چه آموختید؟','','برای تصمیم مشابه بعدی چه تغییری می‌دهید؟')+'<div class="editor-actions"><button type="button" id="review-cancel" class="secondary">انصراف</button><button type="submit" class="primary in-form">ثبت بازبینی '+icon('check')+'</button></div></form>';
+  const f=$('review-form');watchForm(f);$('review-heading').focus();$('review-cancel').onclick=()=>{if(dirty&&!confirm('تغییرات ثبت نشده بازبینی کنار گذاشته شود؟'))return;renderRecord(e);$('review-start').focus()};f.onsubmit=ev=>{ev.preventDefault();if(!checkForm(f))return;const r=D.review(e.id,e.rev,values(f));if(!r.ok){status(fail(r),true);return}renderRecord(r.entry);banner();status('بازبینی ثبت شد.');focusing()};
+ }
+ function released(v){const hour=+new Intl.DateTimeFormat('en-CA',{hour:'2-digit',hourCycle:'h23',timeZone:'Asia/Tehran'}).format(new Date());return v.filter(d=>d&&Number.isInteger(d.id)&&D.isoDay(d.date)&&typeof d.title==='string'&&typeof d.topic==='string'&&d.date<=D.today()&&(d.date<D.today()||d.id===1||hour>=7)).sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id)}
+ const map={strategy:[4,10],finance:[1,3,10],people:[2,7,11],operations:[8,9],customer:[1,3,7,8],governance:[5,6,11]};
+ function image(d){return typeof d.image==='string'&&/^images\/day-\d{3}\.webp$/.test(d.image)?'<img loading="lazy" src="../'+d.image+'" alt="'+esc(d.imageAlt||'')+'">':''}
+ function renderPractice(){if(cases===null)return;const focus=sorted(D.read().state.entries).find(e=>e.status!=='reviewed'),arr=map[focus?.topic],d=(arr?cases.filter(x=>arr.includes(x.id)):cases).at(-1)||cases.at(-1);if(!d)return;$('practice-card').innerHTML=image(d)+'<div><h3>'+esc(d.title)+'</h3><p>'+esc(d.topic+' · '+d.minutes)+'</p>'+action('مشاهده پرونده تمرینی','../?day='+d.id,'text-action')+'</div>'}
+ function renderLibrary(){if(cases===null){if(caseError){$('case-list').innerHTML='<p class="empty">پرونده‌ها بارگیری نشدند. <a class="text-action" href="../?archive=1">آرشیو کلاسیک را باز کنید.</a></p>'}return}const q=D.comparable($('case-search').value),v=[...cases].reverse().filter(d=>!q||D.comparable(d.title+' '+d.topic+' '+d.hook).includes(q));$('case-count').textContent=fa(v.length)+' پرونده';$('case-list').innerHTML=v.map(d=>'<a class="case-row" href="../?day='+d.id+'">'+image(d)+'<div><strong>'+esc(d.title)+'</strong><small>'+esc(d.topic+' · '+d.minutes)+'</small></div>'+icon('chevron')+'</a>').join('')||'<p class="empty">پرونده‌ای یافت نشد.</p>'}
+ function focusing(){document.querySelector('#view-editor h1').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
+ function go(hash){if(hash===location.hash){route();return}location.hash=hash}
+ function route(){
+ const h=location.hash||'#today';if(h==='#content'){return}if(busy)return;if(dirty&&h!==activeRoute&&!confirm('تغییرات ذخیره نشده‌اند. از این صفحه خارج شوید؟')){busy=true;history.replaceState(null,'',activeRoute);busy=false;return}
+ dirty=false;entry=null;status();banner();let view='today';if(h==='#decisions')view='decisions';else if(h==='#library')view='library';else if(h==='#new'||/^#decision\/[a-z0-9-]{8,70}$/.test(h))view='editor';activeRoute=h;
+ for(const v of ['today','decisions','library','editor'])$('view-'+v).hidden=v!==view;
+ document.body.classList.toggle('editing',view==='editor');for(const a of document.querySelectorAll('#main-nav a')){if(a.dataset.view===(view==='editor'?'decisions':view))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ if(view==='today')renderToday();else if(view==='decisions')renderList();else if(view==='library')renderLibrary();else if(h==='#new')renderNew();else{const e=D.get(h.split('/')[1]);if(!e){$('editor-heading').textContent='تصمیم پیدا نشد';$('editor-subtitle').textContent='ممکن است در مرورگر دیگری ثبت یا حذف شده باشد.';$('editor-content').innerHTML=action('بازگشت به دفتر تصمیم','#decisions','secondary')}else if(e.status==='draft')renderDraft(e);else renderRecord(e)}
+ if(!initial){const heading=$('view-'+view).querySelector('h1');heading.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}initial=false;
+ }
+ $('decision-filters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;filter=b.dataset.filter;for(const x of $('decision-filters').querySelectorAll('button'))x.setAttribute('aria-pressed',String(x===b));renderList()});
+ $('decision-search').addEventListener('input',renderList);$('case-search').addEventListener('input',renderLibrary);
+ $('export-all').onclick=()=>download('ceo-decisions-'+D.today()+'.json',JSON.stringify(D.read().state,null,2),'application/json;charset=utf-8');
+ document.querySelector('.skip').onclick=e=>{e.preventDefault();$('content').focus()};
+ addEventListener('hashchange',route);addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+ addEventListener('storage',e=>{if(e.key!==D.KEY&&e.key!==null)return;banner();if(!dirty&&!entry){if(activeRoute==='#decisions')renderList();else if(activeRoute==='#today')renderToday()}else if(entry&&D.get(entry.id)?.rev!==entry.rev)status('این تصمیم در تب دیگری تغییر کرده است. پیش از ادامه، نسخه جدید را بررسی کنید.',true)});
+ addEventListener('pageshow',e=>{if(e.persisted&&!dirty&&!entry)route()});
+ setDate();route();
+ fetch('../days.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('load');return r.json()}).then(v=>{if(!Array.isArray(v))throw Error('data');cases=released(v);renderPractice();renderLibrary()}).catch(()=>{caseError=true;renderLibrary()});
 })();
