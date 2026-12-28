@@ -1,6 +1,6 @@
 @font-face{font-family:Vazirmatn;src:url(assets/Vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:AfraHindi;src:url(assets/Hindi-r5.ttf) format("truetype");font-display:swap}
-@font-face{font-family:AfraChinese;src:url(assets/Chinese-r5.otf) format("opentype");font-display:swap}
+@font-face{font-family:AfraHindi;src:url(assets/Hindi-r6.woff2) format("woff2");font-display:swap}
+@font-face{font-family:AfraChinese;src:url(assets/Chinese-r6.woff2) format("woff2");font-display:swap}
 :root{--navy:#03203D;--stone:#639CC5;--scarlet:#EB2F33;--paper:#fff;--cream:#f6f5f0;--light:#eff5f9;--ink:#172b3b;--muted:#415568;--line:#c8d6df;--gutter:clamp(16px,5vw,76px);font:16px/1.65 Arial,system-ui,sans-serif;color:var(--ink);background:var(--paper);color-scheme:light}
 html[lang=fa],html[lang=ar]{font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.85}html[lang=hi]{font-family:AfraHindi,"Noto Sans Devanagari",Mangal,Arial,sans-serif}html[lang=zh-Hans]{font-family:AfraChinese,"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
 *{box-sizing:border-box}body{margin:0}img{display:block;width:100%;height:auto}figure{margin:0}a{color:inherit;text-underline-offset:.2em}a:focus-visible,summary:focus-visible{outline:3px solid var(--navy);outline-offset:3px}a:hover{text-decoration-thickness:2px}.shell{width:min(100%,1440px);padding-inline:var(--gutter);margin:auto}.skip{position:absolute;background:white;color:var(--navy);padding:12px;z-index:20;transform:translateY(-200px)}.skip:focus{transform:none}
