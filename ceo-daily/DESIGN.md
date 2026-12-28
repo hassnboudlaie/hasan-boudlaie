@@ -5,8 +5,14 @@ entry route groups the experience into Today / Decisions / Library and preserves
 the practice, XP, scoring, original case URLs and existing practice history.
 No new course, customer, payment or AI service is represented as active.
 
-**Design**: HB identity and existing morning.webp mark, lapis, off-white, gold
-primary task with restrained green interaction, Vazirmatn typography, eight-pixel
+**Design**: HB identity and existing morning.webp mark, Executive Edge (HB-P03):
+Egyptian blue #03203D anchors identity and the decision workspace, stone blue
+#639CC5 signals active navigation and process, and scarlet #EB2F33 is reserved for
+the next non-destructive primary action. Neutral paper remains for reading and forms.
+Black action labels on scarlet meet AA; Egyptian blue on stone blue meets AA.
+Semantic error, warning and success retain distinct labeled states. The palette
+updates the active decision desk only; archived exercises and their assets stay intact.
+Vazirmatn typography, eight-pixel
 spacing, responsive RTL navigation, quiet status and visible field labels.
 The home surface has one prominent action: due review, unfinished draft or new
 decision, in that order. On mobile the global navigation is persistent except
