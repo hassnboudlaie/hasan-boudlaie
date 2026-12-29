@@ -1,0 +1,270 @@
+{
+  "days": [
+    {
+      "date": "2026-12-29",
+      "reviewed": true,
+      "questions": [
+        {
+          "id": "D01-1",
+          "stem": "Which passenger meets the manual's age definition of an adult?",
+          "options": [
+            "A passenger aged 12",
+            "A passenger aged 10",
+            "A passenger aged 11",
+            "A passenger aged 8"
+          ],
+          "answer": 0,
+          "explanation": "حداقل سن Adult در جزوه ۱۲ سال است.",
+          "source": "OM-CCOM 00.pdf | PDF page 5 | Definitions"
+        },
+        {
+          "id": "D01-2",
+          "stem": "What does an AOC authorize?",
+          "options": [
+            "Individual pilot licensing",
+            "Specified commercial air transport operations",
+            "Airport maintenance inspections",
+            "Passenger security screening"
+          ],
+          "answer": 1,
+          "explanation": "AOC مجوز انجام عملیات مشخص حمل‌ونقل هوایی تجاری است.",
+          "source": "OM-CCOM 00.pdf | PDF page 5 | Definitions"
+        },
+        {
+          "id": "D01-3",
+          "stem": "What is the reference datum for altitude?",
+          "options": [
+            "Airport terminal floor",
+            "Cabin floor",
+            "Mean sea level",
+            "Aircraft parking stand"
+          ],
+          "answer": 2,
+          "explanation": "Altitude نسبت به Mean Sea Level اندازه‌گیری می‌شود.",
+          "source": "OM-CCOM 00.pdf | PDF page 5 | Definitions"
+        },
+        {
+          "id": "D01-4",
+          "stem": "Which area accommodates aircraft for loading, parking or fueling?",
+          "options": [
+            "Flight deck",
+            "Cabin",
+            "Cruising level",
+            "Apron"
+          ],
+          "answer": 3,
+          "explanation": "Apron محل انجام فعالیت‌های زمینی یادشده است.",
+          "source": "OM-CCOM 00.pdf | PDF page 5 | Definitions"
+        },
+        {
+          "id": "D01-5",
+          "stem": "What distinguishes an alternate aerodrome?",
+          "options": [
+            "It is an option when landing at the intended aerodrome is impossible or inadvisable",
+            "It is always the departure aerodrome",
+            "It is exclusively a maintenance facility",
+            "It is exclusively a cargo terminal"
+          ],
+          "answer": 0,
+          "explanation": "Alternate Aerodrome جایگزین مقصد اصلی در شرایط تعریف‌شده است.",
+          "source": "OM-CCOM 00.pdf | PDF page 5 | Definitions"
+        },
+        {
+          "id": "D01-6",
+          "stem": "What constitutes formal approval in the manual's definition?",
+          "options": [
+            "Verbal agreement by a passenger",
+            "Written approval issued by the Authority after review",
+            "A crew scheduling entry",
+            "An internal catering request"
+          ],
+          "answer": 1,
+          "explanation": "تعریف Approved مستلزم بررسی و تأیید کتبی Authority است.",
+          "source": "OM-CCOM 00.pdf | PDF page 5 | Definitions"
+        },
+        {
+          "id": "D01-7",
+          "stem": "Which record must remain with the aircraft at all times?",
+          "options": [
+            "Passenger boarding pass",
+            "Crew vacation plan",
+            "Aircraft Maintenance Logbook",
+            "Catering menu"
+          ],
+          "answer": 2,
+          "explanation": "طبق تعریف جزوه، Maintenance Logbook باید همراه هواپیما بماند.",
+          "source": "OM-CCOM 00.pdf | PDF page 5 | Definitions"
+        },
+        {
+          "id": "D01-8",
+          "stem": "Which characteristic is essential to an audit?",
+          "options": [
+            "Informal undocumented conversation",
+            "Passenger preference survey only",
+            "Random allocation of crew",
+            "Systematic, independent and documented evaluation"
+          ],
+          "answer": 3,
+          "explanation": "Audit فرایندی نظام‌مند، مستقل و مستند است.",
+          "source": "OM-CCOM 00.pdf | PDF page 6 | Definitions"
+        },
+        {
+          "id": "D01-9",
+          "stem": "Who is an auditor?",
+          "options": [
+            "A person qualified and competent to conduct an audit",
+            "Any passenger with a boarding pass",
+            "Any catering employee",
+            "Any airport visitor"
+          ],
+          "answer": 0,
+          "explanation": "Auditor باید صلاحیت و شایستگی انجام ممیزی داشته باشد.",
+          "source": "OM-CCOM 00.pdf | PDF page 6 | Definitions"
+        },
+        {
+          "id": "D01-10",
+          "stem": "Which aircraft component is described as an alternate power plant in the tail?",
+          "options": [
+            "Bulkhead",
+            "APU",
+            "Meal cart",
+            "Call light"
+          ],
+          "answer": 1,
+          "explanation": "جزوه APU را منبع جایگزین توان در بخش انتهایی هواپیما معرفی می‌کند.",
+          "source": "OM-CCOM 00.pdf | PDF page 6 | Definitions"
+        },
+        {
+          "id": "D01-11",
+          "stem": "What is a bulkhead?",
+          "options": [
+            "A wheeled service container",
+            "A passenger ticket",
+            "A partition separating aircraft areas",
+            "A crew roster"
+          ],
+          "answer": 2,
+          "explanation": "Bulkhead جداکننده بخش‌های هواپیما است.",
+          "source": "OM-CCOM 00.pdf | PDF page 6 | Definitions"
+        },
+        {
+          "id": "D01-12",
+          "stem": "Which activity is a pre-flight briefing?",
+          "options": [
+            "A passenger baggage purchase",
+            "An aircraft seating redesign",
+            "A catering inventory sale",
+            "A crew meeting reviewing expectations before departure"
+          ],
+          "answer": 3,
+          "explanation": "Briefing جلسه هماهنگی خدمه پیش از پرواز است.",
+          "source": "OM-CCOM 00.pdf | PDF page 6 | Definitions"
+        },
+        {
+          "id": "D01-13",
+          "stem": "What does cabin altitude describe?",
+          "options": [
+            "Altitude maintained inside the pressurized cabin",
+            "Distance between two airports",
+            "Height of a terminal building",
+            "Length of the runway"
+          ],
+          "answer": 0,
+          "explanation": "Cabin Altitude ارتفاع معادل فشار داخل کابین است.",
+          "source": "OM-CCOM 00.pdf | PDF page 7 | Definitions"
+        },
+        {
+          "id": "D01-14",
+          "stem": "A passenger activates a call light. What is its purpose?",
+          "options": [
+            "To assign a cruising level",
+            "To signal cabin crew to respond to passenger needs",
+            "To schedule crew vacations",
+            "To classify cargo"
+          ],
+          "answer": 1,
+          "explanation": "Call Light برای جلب توجه خدمه به نیاز مسافر است.",
+          "source": "OM-CCOM 00.pdf | PDF page 7 | Definitions"
+        },
+        {
+          "id": "D01-15",
+          "stem": "Which item is a meal cart?",
+          "options": [
+            "A partition between cabin areas",
+            "A flight navigation control",
+            "A wheeled container used in cabin service",
+            "A passenger boarding document"
+          ],
+          "answer": 2,
+          "explanation": "Meal Cart محفظه چرخ‌دار خدمات کابین است.",
+          "source": "OM-CCOM 00.pdf | PDF page 7 | Definitions"
+        },
+        {
+          "id": "D01-16",
+          "stem": "Which term describes the ascent after takeoff until leveling off?",
+          "options": [
+            "Configuration",
+            "Catering",
+            "Cruising level",
+            "Climb"
+          ],
+          "answer": 3,
+          "explanation": "Climb مرحله اوج‌گیری تا رسیدن به ارتفاع کروز است.",
+          "source": "OM-CCOM 00.pdf | PDF page 7 | Definitions"
+        },
+        {
+          "id": "D01-17",
+          "stem": "What does aircraft configuration refer to in this definition?",
+          "options": [
+            "Interior seating and cabin arrangement",
+            "Passenger meal preferences",
+            "Crew vacation entitlement",
+            "Airport weather conditions"
+          ],
+          "answer": 0,
+          "explanation": "Configuration به چیدمان صندلی‌ها و کابین اشاره دارد.",
+          "source": "OM-CCOM 00.pdf | PDF page 7 | Definitions"
+        },
+        {
+          "id": "D01-18",
+          "stem": "Which passenger falls within the definition of children?",
+          "options": [
+            "A passenger aged 12",
+            "A passenger aged 7",
+            "A passenger aged 15",
+            "A passenger aged 18"
+          ],
+          "answer": 1,
+          "explanation": "Children در جزوه از دو سال تا کمتر از ۱۲ سال تعریف شده است.",
+          "source": "OM-CCOM 00.pdf | PDF page 8 | Definitions"
+        },
+        {
+          "id": "D01-19",
+          "stem": "What is the primary purpose of CRM?",
+          "options": [
+            "Increase ticket sales through advertising",
+            "Determine catering prices",
+            "Improve operational safety through effective use of resources and crew coordination",
+            "Allocate airport parking fees"
+          ],
+          "answer": 2,
+          "explanation": "CRM با بهبود ارتباط و هماهنگی و استفاده مؤثر از منابع، ایمنی را تقویت می‌کند.",
+          "source": "OM-CCOM 00.pdf | PDF page 8 | Definitions"
+        },
+        {
+          "id": "D01-20",
+          "stem": "Which term describes a level maintained during a significant portion of flight?",
+          "options": [
+            "Apron",
+            "Bulkhead",
+            "Alternate aerodrome",
+            "Cruising level"
+          ],
+          "answer": 3,
+          "explanation": "Cruising Level سطحی است که در بخش قابل توجهی از پرواز حفظ می‌شود.",
+          "source": "OM-CCOM 00.pdf | PDF page 8 | Definitions"
+        }
+      ]
+    }
+  ]
+}
