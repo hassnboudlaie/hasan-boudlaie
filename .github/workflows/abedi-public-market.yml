@@ -1,0 +1,23 @@
+name: Tehran apartment index
+on:
+  schedule:
+    - cron: '17 */4 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'abedi-real-estate/refresh.py'
+permissions:
+  contents: write
+concurrency: abedi-public-market
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 abedi-real-estate/refresh.py
+      - run: |
+          git config user.name "Abedi market"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add abedi-real-estate/market.json
+          git diff --cached --quiet || (git commit -m "Refresh public apartment observations" && git pull --rebase && git push)
