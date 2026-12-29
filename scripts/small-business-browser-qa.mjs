@@ -62,7 +62,7 @@ try{
  assert.equal(await page.locator('#decisionGrid .decision').count(),10);
  assert.equal(await page.locator('#roadmap .roadmap-phase').count(),3);
  assert((await page.locator('#planSummary').innerText()).includes(fa(total)),'Answered question count missing');
- await page.locator('#financeArea summary').click();
+ await page.locator('#financeArea > summary').click();
  const vals={price:'2000',variable:'800',fixed:'12000',volume:'50',cash:'50000',burn:'10000'};
  for(const [key,val] of Object.entries(vals))await page.locator('[data-fin="'+key+'"]').fill(val);
  const financeText=await page.locator('#financeResults').innerText();
@@ -155,8 +155,35 @@ for(const sector of sectors){
  }catch(e){check('Free demo',false,e.stack||String(e))}
  finally{await context.close()}
 }
+
+{
+ const context=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});
+ const p=await context.newPage();p.on('pageerror',e=>errors.push('price comparison: '+e.message));
+ try{
+  const res=await p.goto(ROOT+'?view=price',{waitUntil:'domcontentloaded'});assert(res.ok());
+  await p.locator('#page-price.active').waitFor();
+  for(const [key,val] of Object.entries({price:'500000',variable:'200000',fixed:'30000000',volume:'130'}))await p.locator('[data-fin="'+key+'"]').fill(val);
+  const base=await p.locator('#financeResults').innerText();
+  await p.locator('#priceComparison > summary').click();
+  assert(!(await p.locator('#priceCompareResults').isVisible()));
+  await p.locator('[data-fin=altPrice]').fill('450000');
+  await p.locator('[data-fin=altVolume]').fill('160');
+  assert.deepEqual((await p.locator('#priceCompareResults b').allTextContents()).map(s=>s.replace(/\u200e/g,'')),['۹٬۰۰۰٬۰۰۰ تومان','۱۰٬۰۰۰٬۰۰۰ تومان','۱۰۰ واحد','۱۲۰ واحد']);
+  assert.equal(await p.locator('#financeResults').innerText(),base);
+  await p.reload({waitUntil:'domcontentloaded'});
+  assert.equal(await p.locator('[data-fin=altPrice]').inputValue(),'450000');
+  assert.equal(await p.locator('[data-fin=altVolume]').inputValue(),'160');
+  await p.locator('#priceComparison > summary').click();
+  await p.locator('[data-fin=altVolume]').fill('1.5');
+  assert(!(await p.locator('#priceCompareResults').isVisible()));
+  await p.locator('[data-nav=plan]').click();assert(!(await p.locator('#priceComparison').isVisible()));
+  check('Price comparison: independent scenarios, reload, invalid-input gate',true);
+ }catch(e){check('Price comparison',false,e.stack||String(e))}
+ finally{await context.close()}
+}
 await browser.close();
 const out={passed:results.filter(x=>x.pass).length,failed:results.filter(x=>!x.pass).length,errors,results};
 await fs.writeFile(path.join(DIR,'summary.json'),JSON.stringify(out,null,2));
 console.log('SUMMARY',JSON.stringify({passed:out.passed,failed:out.failed,errors:out.errors},null,2));
 if(out.failed||errors.length)process.exitCode=1;
+

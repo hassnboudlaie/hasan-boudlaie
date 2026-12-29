@@ -61,7 +61,7 @@ function go(page){
  const finance=$('#financeArea'), host=$(page==='price'?'#quickPriceArea':'#fullFinanceArea');
  if(finance.parentElement!==host)host.append(finance);
  for(const key of ['cash','burn']) $('[data-fin="'+key+'"]').closest('label').style.display=page==='price'?'none':'';
- if(page!=='price'){$('#priceReview').hidden=true;$('#downloadPriceNote').hidden=true;$('#downloadPriceNote').disabled=true;}
+ if(page!=='price'){$('#priceComparison').hidden=true;$('#priceReview').hidden=true;$('#downloadPriceNote').hidden=true;$('#downloadPriceNote').disabled=true;}
  if(page==='price'){
   finance.open=true;
   const summary=finance.querySelector('summary');
@@ -249,8 +249,7 @@ function decimalNumber(integer,scale){
  const value=Number(integer.toString()+'e-'+scale);
  return Number.isFinite(value)&&Math.abs(value)<=Number.MAX_SAFE_INTEGER?value:null;
 }
-function calculate(){
- const f=state.finance;
+function calculate(f=state.finance){
  const n=k=>parseAmount(f[k]), part=k=>decimalParts(normalizedAmount(f[k]));
  const price=part('price'),variable=part('variable'),fixed=part('fixed'),volume=part('volume'),cash=n('cash'),burn=n('burn');
  const currency=state.profile.currency||'واحد پول انتخابی';
@@ -284,6 +283,25 @@ function priceNote(){
  downloadBlob(lines.join('\n'),'برگه-تصمیم-قیمت.txt','text/plain;charset=utf-8');toast('برگهٔ تصمیم قیمت آماده شد');
 }
 
+function comparePrice(base){
+ const box=$('#priceComparison'),results=$('#priceCompareResults'),message=$('#priceCompareStatus');
+ box.hidden=activePage!=='price';if(box.hidden){box.open=false;results.hidden=true;return}
+ const f=state.finance, volume=parseAmount(f.volume),altVolume=parseAmount(f.altVolume);
+ const alternative=calculate({...f,price:f.altPrice,volume:f.altVolume});
+ const complete=(c,v)=>Number.isSafeInteger(v)&&v>=0&&c.margin!==null&&c.profit!==null&&(c.margin<=0||Number.isSafeInteger(c.breakEven));
+ results.replaceChildren();results.hidden=true;
+ if(!complete(base,volume)){message.textContent='ابتدا قیمت، هزینه‌ها و تعداد فروش کامل گزینهٔ اصلی را وارد کنید.';return}
+ if(!complete(alternative,altVolume)){message.textContent='برای گزینهٔ دوم، قیمت مثبت و تعداد فروش ماهانه به عدد کامل وارد کنید.';return}
+ const table=document.createElement('table');table.setAttribute('aria-label','مقایسه دو گزینه قیمت');
+ const header=table.createTHead().insertRow();for(const title of ['شاخص ماهانه','گزینهٔ اصلی','گزینهٔ دوم']){const th=document.createElement('th');th.scope='col';th.textContent=title;header.append(th)}
+ const body=table.createTBody();const breakEven=c=>c.margin<=0?'دست‌نیافتنی':faNum(c.breakEven)+' واحد';
+ for(const row of [['سود / زیان',formatMoney(base.profit,base.currency),formatMoney(alternative.profit,base.currency)],['سربه‌سر',breakEven(base),breakEven(alternative)]]){const tr=body.insertRow(),th=document.createElement('th');th.scope='row';th.textContent=row[0];tr.append(th);for(const value of row.slice(1)){const b=document.createElement('b');b.textContent=value;tr.insertCell().append(b)}}
+ results.append(table);
+ results.hidden=false;
+ if(base.profit<0&&alternative.profit<0)message.textContent='هر دو گزینه در این برآورد زیان‌ده‌اند. قبل از انتخاب، هزینه‌ها یا قیمت را دوباره بررسی کنید.';
+ else if(base.profit===alternative.profit)message.textContent='سود یا زیان برآوردی هر دو گزینه برابر است. دست‌یابی به حجم فروش و ریسک قیمت را مقایسه کنید.';
+ else message.textContent=(alternative.profit>base.profit?'گزینهٔ دوم':'گزینهٔ اصلی')+' با فرض تعداد فروش واردشده، نتیجهٔ مالی بهتری دارد. قبل از تغییر سراسری، تقاضای واقعی را در یک فروش آزمایشی بسنجید.';
+}
 function renderFinance(){
  const root=$('#financeResults');root.replaceChildren();
  const calc=calculate();
@@ -326,6 +344,7 @@ function renderFinance(){
  for(const row of lines){const div=document.createElement('div');div.className='fin-cell';
   const value=document.createElement('b');value.textContent=row[1];const label=document.createElement('span');label.textContent=row[0];div.append(value,label);root.append(div)}
  if(calc.warning){const note=document.createElement('div');note.className='fin-note';note.textContent=calc.warning;root.append(note)}
+ comparePrice(calc);
 }
 function populateFinance(){for(const el of $$('[data-fin]'))el.value=state.finance[el.dataset.fin]??'';renderFinance()}
 function renderPlan(){

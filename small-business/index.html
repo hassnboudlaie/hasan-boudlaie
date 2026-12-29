@@ -13,11 +13,13 @@
 <link rel="stylesheet" href="./style.css?v=1">
 <title>همیار کسب‌وکار | راه‌اندازی کسب‌وکار من</title>
 <script src="./steps.js?v=1" defer></script>
-<script src="./app.js?v=6" defer></script>
+<script src="./app.js?v=7" defer></script>
 <link rel="stylesheet" href="../hb-impeccable-shared.css?v=20261114">
 <style>
  .sb-decisions{margin-block:1.15rem}.sb-decisions h2{font-size:clamp(1.13rem,4vw,1.35rem);margin-block:0 .55rem}.sb-decision-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.5rem;list-style:none;padding:0;margin:0}.sb-decision-list a{display:flex;align-items:center;justify-content:space-between;gap:.45rem;min-height:44px;padding:.45rem .75rem;border-radius:.7rem;border:1px solid #6b9282;background:#f0f8f4;color:#123f37;font-size:1rem;font-weight:700;text-decoration:none}.sb-decision-list a:hover{background:#dceee5}.sb-decision-list a:focus-visible{outline:2px solid #123f37;outline-offset:2px}
 @media(max-width:360px){.project-select select{width:104px}}
+ #priceComparison .muted-note{color:#425d4e;font-size:.875rem}#priceComparison>summary{min-height:44px}
+ .price-comparison{margin-block:16px}.price-comparison[hidden]{display:none}.price-comparison table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;border:1px solid #c9ded0;border-radius:12px;overflow:hidden;font-size:clamp(.75rem,2.4vw,.95rem);line-height:1.75;background:#f7fbf6}.price-comparison th,.price-comparison td{padding:10px 6px;text-align:center;overflow-wrap:anywhere;vertical-align:middle;border-bottom:1px solid #d5e5d7}.price-comparison tbody th{text-align:start;color:#254d40;font-weight:600}.price-comparison thead th{background:#e5eee8;color:#183d32;font-weight:700}.price-comparison tbody td{color:#145c44}.price-comparison tbody tr:last-child>*{border-bottom:0}.price-comparison b{font-weight:750}
 </style>
 <link rel="stylesheet" href="../hb-wordmark.css?v=1"><script defer src="../hb-wordmark.js?v=1" data-hbw-tone="growth"></script>
 </head>
@@ -175,6 +177,19 @@
           <p><strong id="priceReviewDecision"></strong></p>
           <p id="priceReviewAction"></p>
           <p id="priceReviewCheck"></p>
+        </div>
+      </details>
+      <details class="finance" id="priceComparison" hidden>
+        <summary>قیمت دیگری را هم بسنجید</summary>
+        <div class="finance-body">
+          <p class="muted-note">هزینهٔ ثابت و متغیر همان است. فقط قیمت و تعداد فروش ماهانهٔ احتمالی را برای گزینهٔ دوم وارد کنید؛ اطلاعات اصلی دست‌نخورده می‌ماند.</p>
+          <div class="finance-grid">
+            <label class="field"><span>قیمت جایگزین هر واحد</span><input type="text" inputmode="decimal" data-fin="altPrice" placeholder="مثلاً ۴۵۰۰۰۰"></label>
+            <label class="field"><span>تعداد فروش ماهانه با قیمت جایگزین</span><input type="text" inputmode="numeric" data-fin="altVolume" placeholder="مثلاً ۱۶۰"></label>
+          </div>
+          <div id="priceCompareResults" class="price-comparison" hidden></div>
+          <p id="priceCompareStatus" class="fin-note" role="status">ابتدا ارقام هر دو گزینه را کامل کنید.</p>
+          <p class="muted-note">این مقایسه برآورد مشروط است؛ تغییر تقاضا را پیش‌بینی نمی‌کند.</p>
         </div>
       </details>
       <p class="muted-note">این محاسبه ساده است؛ مالیات، هزینه مالی، تغییر قیمت و محدودیت ظرفیت به‌طور خودکار در آن لحاظ نمی‌شود.</p>
