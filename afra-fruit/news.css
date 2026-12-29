@@ -8,10 +8,10 @@
 .news-picture figcaption{font-size:.78rem;line-height:1.6;margin:8px 0 0}
 .news-text{max-width:740px;margin:32px auto 10px;line-height:1.85;font-size:1.06rem}
 .news-text p{margin-block:0 18px}
-.news-source a{font-size:.91rem;display:inline-flex;align-items:center;min-height:44px;color:var(--navy)}
+.news-source a{font-size:.91rem;display:inline-flex;align-items:center;min-height:44px;color:var(--afra-trade)}
 .news-linkline{padding-block:20px;border-block-start:1px solid var(--line);display:flex}
 .news-linkline p{margin:0;color:var(--muted);font-size:.81rem;font-weight:650}
-.news-linkline a{font-weight:700;color:var(--navy);display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.news-linkline a{font-weight:700;color:var(--afra-trade);display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .news-linkline a:hover{text-decoration:underline}
 @media(max-width:760px){.news-main{padding-block:24px 36px}.news-article-head{margin-bottom:18px}.news-text{margin-top:22px;font-size:1rem}.news-picture img{max-height:330px}.news-linkline{padding-block:14px}}
 @font-face{font-family:AfraHindiNews;src:url(assets/Hindi-news-r1.woff2) format("woff2");font-display:swap}
