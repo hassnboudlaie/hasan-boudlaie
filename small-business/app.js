@@ -10,7 +10,7 @@ const profileNames={sectors:{services:'خدمات',retail:'فروشگاه و خ�
 const qIndex=new Map(GUIDE.stages.flatMap((step,i)=>step.questions.map(q=>[q.id,{...q,step:i}]))); 
 const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const faNum=value=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:1}).format(value);
-const formatMoney=(value,currency)=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(value)+(currency?' '+currency:'');
+const formatMoney=(value,currency)=>new Intl.NumberFormat('fa-IR',{maximumSignificantDigits:15}).format(value)+(currency?' '+currency:'');
 const unique=values=>[...new Set(values.filter(Boolean))];
 const createId=()=>('smb-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9));
 function fresh(){return{version:1,profile:{...profileDefaults},answers:{},notes:{},finance:{},tasks:{},step:0,createdAt:new Date().toISOString(),updatedAt:''}}
@@ -230,29 +230,41 @@ function actionPlan(){
  ];
  return[{label:'۳۰ روز اول',items:days30},{label:'۶۰ روز',items:days60},{label:'۹۰ روز',items:days90}];
 }
-function calculate(){
- const f=state.finance;
- const n=k=>parseAmount(f[k]);
- const price=n('price'),variable=n('variable'),fixed=n('fixed'),volume=n('volume'),cash=n('cash'),burn=n('burn');
- const currency=state.profile.currency||'واحد پول انتخابی';
- const valid=(...vals)=>vals.every(x=>Number.isFinite(x)&&x>=0);
- let margin=null,breakEven=null,profit=null,runway=null,warning='';
- if(valid(price,variable)&&price>0){
-  margin=price-variable;
-  if(margin>0&&valid(fixed))breakEven=Math.ceil(fixed/margin);
-  if(margin<=0)warning='هزینه متغیر هر فروش، کمتر از قیمت نیست؛ نقطه سربه‌سر با افزایش فروش به دست نمی‌آید.';
-  if(valid(fixed,volume))profit=margin*volume-fixed;
- }
- if(valid(cash,burn)&&burn>0)runway=cash/burn;
- return{margin,breakEven,profit,runway,warning,currency};
-}
-function parseAmount(x){
+// Use decimal integers for the break-even boundary; binary floats can add an extra unit.
+function normalizedAmount(x){
  if(x===null||x===undefined||String(x).trim()==='')return null;
  const clean=String(x).replace(/[۰-۹]/g,ch=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(ch)))
  .replace(/[٠-٩]/g,ch=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(ch)))
  .replace(/[٬,،\s]/g,'').replace(/[٫]/g,'.');
- if(!/^\d+(\.\d+)?$/.test(clean))return null;
- const val=Number(clean);return Number.isFinite(val)&&val<=1e15?val:null;
+ if(!/^\d+(\.\d+)?$/.test(clean)||clean.length>64)return null;
+ const val=Number(clean);return Number.isFinite(val)&&val<=1e15?clean:null;
+}
+function parseAmount(x){const raw=normalizedAmount(x);return raw===null?null:Number(raw)}
+function decimalParts(raw){
+ if(raw===null)return null;
+ const [whole,fraction='']=raw.split('.');return {n:BigInt(whole+fraction),scale:fraction.length};
+}
+function toScale(parts,scale){return parts.n*10n**BigInt(scale-parts.scale)}
+function decimalNumber(integer,scale){
+ const value=Number(integer.toString()+'e-'+scale);
+ return Number.isFinite(value)&&Math.abs(value)<=Number.MAX_SAFE_INTEGER?value:null;
+}
+function calculate(){
+ const f=state.finance;
+ const n=k=>parseAmount(f[k]), part=k=>decimalParts(normalizedAmount(f[k]));
+ const price=part('price'),variable=part('variable'),fixed=part('fixed'),volume=part('volume'),cash=n('cash'),burn=n('burn');
+ const currency=state.profile.currency||'واحد پول انتخابی';
+ const valid=(...vals)=>vals.every(x=>Number.isFinite(x)&&x>=0);
+ let margin=null,breakEven=null,profit=null,runway=null,warning='';
+ if(price&&variable&&price.n>0n){
+  const scale=Math.max(price.scale,variable.scale,fixed?.scale||0), m=toScale(price,scale)-toScale(variable,scale);
+  margin=decimalNumber(m,scale);
+  if(m>0n&&fixed){const fxd=toScale(fixed,scale),count=(fxd+m-1n)/m; if(count<=BigInt(Number.MAX_SAFE_INTEGER))breakEven=Number(count)}
+  if(m<=0n)warning='هزینه متغیر هر فروش، کمتر از قیمت نیست؛ نقطه سربه‌سر با افزایش فروش به دست نمی‌آید.';
+  if(fixed&&volume){const fxd=toScale(fixed,scale);profit=decimalNumber(m*volume.n-fxd*10n**BigInt(volume.scale),scale+volume.scale)}
+ }
+ if(valid(cash,burn)&&burn>0)runway=cash/burn;
+ return{margin,breakEven,profit,runway,warning,currency};
 }
 function financeData(){const calc=calculate();return{inputs:{...state.finance},...calc}}
 function canPriceNote(calc){
