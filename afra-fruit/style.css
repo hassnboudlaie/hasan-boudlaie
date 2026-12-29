@@ -82,3 +82,17 @@ footer .wordmark{width:205px}.button,.text-link{gap:0}.hero .button{justify-cont
   }
   .site-footer a:focus-visible, .hero .button:focus-visible { outline-color:Highlight; }
 }
+
+/* Keep the buyer's action near the product on short landscape screens. */
+@media (orientation:landscape) and (min-width:540px) and (max-width:950px) and (max-height:430px) {
+  .hero {grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr); padding-block: 10px 24px; align-items:stretch;}
+  .hero-photo {justify-content:center}
+  .hero-photo img {aspect-ratio:1.26}
+  .hero-photo figcaption {padding:5px 6px; font-size:.72rem}
+  .hero-copy {padding:14px 14px 16px; border-block-start:3px solid var(--scarlet)}
+  .hero-copy .eyebrow {font-size:.77rem; margin-block-end:6px;line-height:1.45}
+  .hero h1 {font-size:clamp(1.65rem,3.8vw,2.4rem); margin-block-end:7px;line-height:1.18}
+  .hero h1 span {font-size:.58em;line-height:1.37;margin-block-start:5px}
+  .hero .lede {font-size:.87rem;line-height:1.5;margin-block-end:10px}
+  .hero .button {min-height:44px;padding:8px 12px;font-size:.94rem}
+}
