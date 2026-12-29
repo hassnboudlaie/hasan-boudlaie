@@ -37,16 +37,16 @@ body{background:var(--paper)}
 .option input,.survey input{accent-color:var(--rose-ink)}
 .option:focus-within{outline:2px solid var(--rose-ink);outline-offset:2px}
 .flag[aria-pressed=true]{background:var(--rose-soft);border-color:var(--rose-ink);color:var(--rose-ink);font-weight:750}
-.numbergrid{gap:7px}
-.numbergrid button{width:44px;height:44px;background:var(--surface);border-color:#B99DA3}
+.numbergrid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px}
+.numbergrid button{width:100%;height:44px;background:var(--surface);border-color:#B99DA3}
 .numbergrid button.done{background:var(--rose-soft);border-color:var(--rose-ink)}
 .numbergrid button.current{background:var(--navy);color:var(--paper);border:2px solid var(--navy)}
 .numbergrid button.marked{box-shadow:inset 0 -4px var(--rose-ink)}
 .numbergrid button.current.marked{box-shadow:inset 0 -4px var(--sheida-flamingo)}
-.score{display:inline-block;background:var(--navy);color:var(--sheida-flamingo);padding:10px 24px;border-radius:4px 4px 20px 4px;line-height:1.35}
+.score{direction:ltr;unicode-bidi:isolate;display:inline-block;background:var(--navy);color:var(--sheida-flamingo);padding:10px 24px;border-radius:4px 4px 20px 4px;line-height:1.35}
 .answerblock{border-block-start-color:var(--line)}
 .correct{color:#245E45}.wrong{color:#92364F}
-.listrow b{color:var(--navy);text-align:left;overflow-wrap:anywhere}
+.listrow>b{direction:ltr;unicode-bidi:isolate;color:var(--navy);text-align:left;overflow-wrap:anywhere}
 .listrow>span,.listrow>div{min-width:0;overflow-wrap:anywhere}
 .survey label{min-height:44px}
 .survey label:has(input:checked){background:var(--rose-soft);border-radius:4px;padding-inline:8px}
@@ -58,8 +58,8 @@ body{background:var(--paper)}
  .top{margin-block-end:13px;padding-block-end:12px}
  .hero .pattern{width:62%;opacity:.19}
  .hero{border-radius:4px 4px 28px 4px}
- .numbergrid{gap:6px}
- .numbergrid button{width:44px;height:44px}
+ .numbergrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ .numbergrid button{width:100%;height:44px}
  .nav button{min-width:0;padding-inline:10px}
  .nav .action.gold{flex-basis:100%}
  .score{font-size:38px}
