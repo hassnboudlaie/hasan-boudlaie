@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
-<title>Business Model Lab | آزمایشگاه مدل کسب‌وکار</title>
+<title>بوم مدل کسب‌وکار املاک | HB Real Estate Canvas</title>
 <style>
 :root{--ink:#172b29;--muted:#60716c;--paper:#f5f6f3;--white:#fff;--line:#dce4df;--brand:#17624f;--brand-dark:#103e34;--soft:#eaf3ed;--warn:#94601b;--red:#a02f2f;--radius:18px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 Tahoma,"Segoe UI",Arial,sans-serif}
@@ -47,7 +47,70 @@ button.action{border:1px solid var(--line);border-radius:11px;padding:10px 16px;
 </style>
 </head>
 <body>
-<header class="header"><div class="brand"><div class="mark" aria-hidden="true">B</div><div><strong>Business Model Lab</strong><small>آزمایشگاه مدل کسب‌وکار · نسخه ۲</small></div></div><div class="status" id="status" role="status">آماده تکمیل پرسشنامه</div></header>
+<style>
+body:not(.legacy) .header,body:not(.legacy) .shell,.legacy #estate{display:none}
+#estate{max-width:1450px;margin:auto;padding:2vw 3vw 40px}
+#estate .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0}
+#estate h1{font-size:clamp(23px,3vw,34px);margin:0}#estate small{font-size:13px;color:var(--muted)}
+#board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:9px;margin:18px 0}
+#board button{grid-column:span 2;display:flex;flex-direction:column;text-align:start;padding:16px;border:1px solid #cddbd4;border-radius:14px;background:white;color:var(--ink);min-height:145px;overflow-wrap:anywhere;white-space:pre-line}
+#board button:hover{border-color:var(--brand)}#board b{font-size:17px}#board span{font-size:14px;margin-top:12px}#board em{font-size:12px;font-style:normal;color:var(--brand);margin-top:auto;padding-top:10px}
+#board .tall{grid-row:span 2}#board .wide{grid-column:span 5}#board #cell1{background:#123f35;color:white}#cell1 small,#board #cell1 em{color:#c6e4d7}
+#estate dialog{width:min(580px,94vw);max-height:90dvh;border:0;border-radius:20px;padding:24px;color:var(--ink)}#estate dialog::backdrop{background:#0d2928aa}#estate h2{margin:0;font-size:21px}
+#estate .choice{font-weight:400}#estate .choice:has(:checked){font-weight:bold}#estate textarea{min-height:88px}#estate select{width:auto;max-width:100%}
+#estate .brief{background:#e5eee8;padding:18px;border-radius:16px;overflow-wrap:anywhere}#estate summary{cursor:pointer;font-weight:bold}
+#estate pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px}
+@media(max-width:900px){#board{grid-template-columns:repeat(2,minmax(0,1fr))}#board button,#board .tall,#board .wide{grid-row:auto;grid-column:auto;min-height:125px;padding:12px}#board #cell1{grid-column:span 2}#estate{padding:14px}#board b{font-size:15px}#board small{font-size:11px}}
+@media(max-width:360px){#board{display:flex;flex-direction:column}}
+@media print{#estate .bar button,#estate .brief,#estate details,#estate #memory{display:none}#board button{break-inside:avoid}#board #cell1,#board #cell1 small{color:black;background:white}}
+</style>
+<main id="estate">
+<div class="bar"><strong dir="ltr">HB &nbsp; / &nbsp; Real Estate Canvas</strong><small id="memory" role="status"></small></div>
+<h1>بوم مدل کسب‌وکار املاک</h1>
+<div class="bar"><span id="completion"></span><button class="action primary" id="advance"></button></div>
+<div class="bar"><label>بازار اولیه <select id="market"></select></label><label>نوع ملک <select id="asset"></select></label></div>
+<div id="board"></div>
+<section class="brief"><h2>همکاری با دستیار املاک</h2>
+<p id="guide"></p><details><summary>مشاهده متن آماده برای Real Estate Agent</summary><pre id="prompt"></pre></details>
+<div class="bar"><button class="action primary" id="copybrief">کپی بوم و درخواست تحلیل</button><button class="action" id="exportbrief">دانلود بوم متنی</button><button class="action" id="paper">چاپ / PDF</button></div>
+<small>ارسال خودکار انجام نمی‌شود. متن را پس از بازبینی در گفت‌وگو قرار دهید. پاسخ‌ها فقط در این مرورگر ذخیره می‌شوند. اطلاعات هویتی و اسناد ملک را وارد نکنید.</small></section>
+<div class="bar"><button id="old" class="action">پرسشنامه قبلی و محاسبات مالی</button><small>پاسخ‌های فرم قبلی جداگانه حفظ می‌شوند.</small></div>
+<dialog id="edit" aria-labelledby="question"><small id="block"></small><h2 id="question"></h2><p>می‌توانید چند گزینه انتخاب کنید.</p><div class="choicegrid" id="choices"></div>
+<label for="detail">توضیحات اختیاری</label><textarea id="detail" maxlength="4000" placeholder="جزئیات انتخاب یا گزینه دیگر را بنویسید."></textarea>
+<div class="bar"><button class="action primary" id="apply">ثبت در بوم</button><button class="action" id="discard">انصراف</button></div></dialog>
+</main>
+<script>
+(()=>{
+const get=id=>document.getElementById(id),parts=[["مشتریان","Customer Segments","چه کسی بابت خدمت شما پول می‌دهد؟","خریدار مصرفی","سرمایه‌گذار غیرساکن","مالک فروشنده","مالک اجاره‌دهنده","مستأجر","سازنده یا انبوه‌ساز","دفتر املاک"],["ارزش پیشنهادی","Value Propositions","مشتری برای کدام نتیجه شما را انتخاب می‌کند؟","فهرست کوتاه متناسب با بودجه","مقایسه مستند قیمت‌های پیشنهادی","کاهش بازدیدهای بی‌نتیجه","جذب متقاضی واجد شرایط","مدیریت ملک از راه دور","بازاریابی پروژه‌های ساختمانی"],["کانال‌ها","Channels","اولین درخواست‌ها از کجا می‌آیند؟","معرفی مشتریان","شبکه مالکان و سازندگان","همکاری با مشاوران محلی","پلتفرم‌های آگهی ملک","صفحه اختصاصی ملک","شبکه‌های اجتماعی"],["ارتباط با مشتری","Customer Relationships","از اولین تماس تا پس از معامله چگونه همراه مشتری می‌مانید؟","جلسه نیازسنجی","مشاور اختصاصی","گزارش هفتگی فرصت‌ها","پیگیری پس از بازدید","پنل شخصی مشتری","پشتیبانی پس از قرارداد"],["درآمد","Revenue Streams","مبنای دریافت پول چیست؟","حق‌الزحمه گزارش مقایسه","کارمزد جست‌وجوی اختصاصی","کمیسیون معامله","تعرفه بازاریابی هر ملک","اشتراک ماهانه","حق مدیریت اجاره"],["منابع کلیدی","Key Resources","برای ارائه خدمت به چه منابعی نیاز دارید؟","فایل‌های تأییدشده و به‌روز","داده قیمت معاملات قطعی","شبکه محلی بازدید","کارشناس بازار","سیستم CRM","دستیار Real Estate Agent"],["فعالیت‌های کلیدی","Key Activities","کدام کارها به‌طور منظم انجام می‌شوند؟","کنترل موجودی و قیمت فایل","مقایسه املاک","نیازسنجی و پیگیری متقاضی","تهیه آگهی و معرفی ملک","هماهنگی بازدید","مذاکره حضوری","پیگیری موعدهای قرارداد"],["شرکای کلیدی","Key Partners","برای ارائه خدمت به همکاری چه کسانی نیاز دارید؟","دفتر املاک دارای مجوز","کارشناس ارزیابی","مشاور حقوقی","مدیر ساختمان","سازنده","عکاس ملک","نماینده محلی بازدید"],["ساختار هزینه","Cost Structure","هزینه‌های اصلی مدل کدام‌اند؟","بازاریابی و درج آگهی","حقوق تیم","سهم همکار محلی","بازدید و رفت‌وآمد","داده و نرم‌افزار","عکاسی و تولید محتوا","دفتر و عملیات","خدمات حقوقی"]],key='hb-estate-canvas-1';
+let data={rows:{},market:'',asset:''},index=0;
+try{let raw=JSON.parse(localStorage.getItem(key));if(raw?.rows)data=raw;get('memory').textContent=raw?'بوم ذخیره‌شده در این مرورگر':'ذخیره محلی در مرورگر'}catch{get('memory').textContent='ذخیره محلی در دسترس نیست'}
+function saveAll(){try{localStorage.setItem(key,JSON.stringify(data));get('memory').textContent='در این مرورگر ذخیره شد'}catch{get('memory').textContent='ذخیره نشد. خروجی متنی بگیرید.'}draw()}
+for(let [id,list] of [['market',['کیش','تهران','مسقط','دبی','چند شهر','سایر مناطق']],['asset',['مسکونی','تجاری','اداری','زمین','ویلا','صنعتی','چند نوع ملک']]]){
+const select=get(id);select.add(new Option('هنوز مشخص نیست',''));for(let v of list)select.add(new Option(v,v));select.value=data[id];select.onchange=()=>{data[id]=select.value;saveAll()}}
+const row=i=>data.rows[i]||{choices:[],note:''},show=i=>[row(i).choices.join('، '),row(i).note].filter(Boolean).join('\n');
+function openCell(i){index=i;const [name,en,q,...list]=parts[i];get('block').textContent=name+' · '+en;get('question').textContent=q;get('choices').replaceChildren();for(let value of [...list,'سایر']){let label=document.createElement('label'),box=document.createElement('input');label.className='choice';box.type='checkbox';box.value=value;box.checked=row(i).choices.includes(value);label.append(box,document.createTextNode(value));get('choices').append(label)}get('detail').value=row(i).note;get('edit').showModal()}
+get('apply').onclick=()=>{data.rows[index]={choices:Array.from(get('choices').querySelectorAll('input:checked'),x=>x.value),note:get('detail').value.trim()};get('edit').close();saveAll()};
+get('discard').onclick=()=>get('edit').close();
+function draw(){
+let todo=parts.map((_,i)=>i).filter(i=>!row(i).choices.length);
+get('completion').textContent=(9-todo.length).toLocaleString('fa-IR')+' از ۹ خانه دارای انتخاب است';
+get('advance').textContent=todo.length?'تکمیل '+parts[todo[0]][0]:'مرور درخواست تحلیل';
+get('advance').onclick=()=>{if(todo.length)openCell(todo[0]);else{get('prompt').parentElement.open=true;get('prompt').scrollIntoView()}};
+get('board').replaceChildren();
+for(let i of [0,3,1,6,7,2,5,4,8]){
+let btn=document.createElement('button');btn.id='cell'+i;btn.className=[0,1,7].includes(i)?'tall':[4,8].includes(i)?'wide':'';
+for(let [tag,val] of [['b',parts[i][0]],['small',parts[i][1]],['span',show(i)||parts[i][2]],['em',show(i)?'ویرایش':'انتخاب گزینه‌ها +']]){let t=document.createElement(tag);t.textContent=val;btn.append(t)}
+btn.onclick=()=>openCell(i);get('board').append(btn)}
+let work=[];
+for(const [phrase,task] of [['مقایسه','جدول مقایسه فایل‌ها را با منبع و تاریخ بساز و قیمت آگهی را از قیمت قطعی جدا کن.'],['پیگیری متقاضی','بر اساس سابقه واقعی تماس، اولویت پیگیری و پیش‌نویس پیام را پیشنهاد بده.'],['آگهی','با مشخصات تأییدشده ملک، آگهی بنویس و موارد نیازمند تأیید را فهرست کن.'],['موعد','از روی اسناد ارائه‌شده، جدول موعدها و مسئول هر کار را استخراج کن.'],['پنل','ساختار صفحه شخصی مشتری را پیشنهاد بده.']])if([1,3,6].some(i=>row(i).choices.some(v=>v.includes(phrase))))work.push(task);
+get('guide').textContent=work.length?'وظیفه پیشنهادی بر اساس انتخاب‌های شما • '+work.join(' '):'برای تعیین نقش دستیار، از خانه فعالیت‌های کلیدی شروع کنید. مقایسه فایل‌ها، تهیه آگهی و پیگیری متقاضی از گزینه‌های این بخش‌اند.';
+get('prompt').textContent=['بوم مدل کسب‌وکار املاک','بازار اولیه • '+(data.market||'نامشخص'),'نوع ملک • '+(data.asset||'نامشخص'),...parts.map((p,i)=>p[0]+' • '+(show(i)||'تعیین نشده')),'','با کمک Real Estate Agent این بوم را بررسی کن. فرضیه‌ها و شواهد را جدا کن. اگر اطلاعات کافی نیست، مهم‌ترین سؤال را با گزینه‌های بسته بپرس. تناسب مشتری، ارزش و درآمد را بررسی کن و یک آزمون هفت‌روزه با معیار تصمیم پیشنهاد بده. وظایف انسانی را از کارهای دستیار جدا کن. برای موارد زیر ابتدا داده لازم را مشخص کن. داده نساز و چیزی ارسال یا منتشر نکن.',...work].join('\n')}
+get('copybrief').onclick=async()=>{try{await navigator.clipboard.writeText(get('prompt').textContent);get('memory').textContent='متن کپی شد';get('copybrief').textContent='کپی شد';setTimeout(()=>get('copybrief').textContent='کپی بوم و درخواست تحلیل',1800)}catch{get('prompt').parentElement.open=true;let range=document.createRange();range.selectNodeContents(get('prompt'));getSelection().removeAllRanges();getSelection().addRange(range);get('copybrief').textContent='متن را دستی کپی کنید'}};
+get('exportbrief').onclick=()=>download('Real-Estate-Canvas.txt',get('prompt').textContent,'text/plain');
+get('paper').onclick=()=>window.print();
+get('old').onclick=()=>{document.body.classList.add('legacy');scrollTo(0,0)};draw()
+})();
+</script><header class="header"><button class="action" onclick="document.body.classList.remove('legacy');scrollTo(0,0)">بازگشت به بوم املاک</button><div class="brand"><div class="mark" aria-hidden="true">B</div><div><strong>Business Model Lab</strong><small>آزمایشگاه مدل کسب‌وکار · نسخه ۲</small></div></div><div class="status" id="status" role="status">آماده تکمیل پرسشنامه</div></header>
 <main class="shell">
 <section class="intro"><div><small><bdi>IDEA → VALIDATION → LAUNCH</bdi></small><h1>ایده را به یک کسب‌وکار قابل‌اجرا تبدیل کنید.</h1><p>برای هر سؤال گزینه مناسب را انتخاب کنید؛ در صورت نیاز توضیحات خود را بنویسید. پاسخ‌ها به‌صورت خودکار به بوم مدل کسب‌وکار، برآورد اقتصادی و برنامه اعتبارسنجی تبدیل می‌شوند.</p></div><div class="progress-box"><div class="progress-num" id="pct">۰٪</div><div class="track" role="progressbar" aria-label="پیشرفت تکمیل" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="fill"></div></div><div class="progress-caption" id="count"></div></div></section>
 <div class="layout"><aside class="sidebar"><h2>مسیر طراحی مدل</h2><nav class="nav" id="nav" aria-label="مراحل پرسشنامه"></nav><div class="utilities"><button id="backup">گرفتن نسخه پشتیبان JSON</button><button id="restore">بازیابی پاسخ‌ها</button><button id="reset">شروع دوباره</button><input id="importfile" type="file" accept=".json,application/json" hidden></div></aside>
