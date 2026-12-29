@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="referrer" content="no-referrer">
+<title>Business Model Lab | آزمایشگاه مدل کسب‌وکار</title>
+<style>
+:root{--ink:#172b29;--muted:#60716c;--paper:#f5f6f3;--white:#fff;--line:#dce4df;--brand:#17624f;--brand-dark:#103e34;--soft:#eaf3ed;--warn:#94601b;--red:#a02f2f;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 Tahoma,"Segoe UI",Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #65a997;outline-offset:3px}
+.header{background:var(--white);border-bottom:1px solid var(--line);padding:16px 5vw;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:37px;height:37px;border-radius:11px;background:var(--brand-dark);color:#fff;font-weight:bold;display:grid;place-items:center;direction:ltr}
+.brand strong{display:block;font:700 17px/1.2 Georgia,serif;direction:ltr}.brand small{font-size:12px;color:var(--muted)}
+.status{font-size:13px;color:var(--muted)}.shell{max-width:1250px;margin:auto;padding:36px 24px 60px}.intro{background:var(--brand-dark);color:#fff;border-radius:24px;padding:32px 38px;display:grid;grid-template-columns:1fr minmax(180px,270px);gap:30px;align-items:center}
+.intro small{color:#bed9cd;font-size:13px}.intro h1{font-size:clamp(25px,3vw,40px);margin:5px 0 8px;line-height:1.55}.intro p{margin:0;color:#d9ebe4;font-size:15px;max-width:690px}
+.progress-box{border-inline-start:1px solid #527f70;padding-inline-start:24px}.progress-num{font:600 52px/1.2 Georgia,serif;direction:ltr;text-align:start}.progress-num span{font-size:22px}
+.track{height:8px;background:#41675d;border-radius:999px;overflow:hidden;margin:12px 0}.fill{height:100%;width:0;background:#bcdac5;transition:width .25s}.progress-caption{font-size:13px;color:#d9ebe4}
+.layout{display:grid;grid-template-columns:265px minmax(0,1fr);gap:24px;align-items:start;margin-top:24px}.sidebar{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;position:sticky;top:18px}
+.sidebar h2{font-size:15px;margin:0 10px 12px}.nav{display:grid;gap:6px}.nav button{display:flex;align-items:center;gap:11px;padding:11px 8px;border:0;border-radius:11px;text-align:start;background:transparent;color:var(--muted);min-height:48px}
+.nav button:hover{background:#f1f5f2}.nav button.active{background:var(--soft);color:var(--brand-dark);font-weight:bold}.nav button small{display:block;font:12px/1.4 Arial,sans-serif;color:var(--muted);direction:ltr;text-align:right}
+.stepno{width:28px;height:28px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;flex:none;font-size:12px;background:#fff}.nav button.active .stepno{background:var(--brand);color:#fff;border-color:var(--brand)}.stepno.done{color:var(--brand);border-color:#9fc6b3}
+.panel{min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 32px}.panelhead{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:20px}.panelhead .english{font:600 13px/1.5 Arial,sans-serif;color:var(--brand);direction:ltr;display:inline-block}.panel h2{font-size:25px;margin:2px 0 8px;line-height:1.5}.panel p{font-size:14px;color:var(--muted);margin:0}
+.fields{display:grid;gap:21px}.field{min-width:0}.field label{display:block;font-weight:bold;margin-bottom:7px;line-height:1.6}.hint{display:block;font-size:13px;font-weight:normal;color:var(--muted);margin-top:3px;line-height:1.65}
+input:not([type=file]),textarea,select{width:100%;border:1px solid #cbd6d0;background:#fcfdfc;color:var(--ink);border-radius:11px;padding:12px 14px;min-height:48px;outline-offset:0}textarea{resize:vertical;min-height:105px}input::placeholder,textarea::placeholder{color:#7b8882}.money{direction:ltr;text-align:right}
+.controls{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:26px;padding-top:20px}
+button.action{border:1px solid var(--line);border-radius:11px;padding:10px 16px;min-height:46px;background:#fff;color:var(--ink);font-weight:bold}.action.primary{background:var(--brand);border-color:var(--brand);color:#fff}.action:hover{filter:brightness(.96)}.action:disabled{opacity:.45;cursor:not-allowed}
+.utilities{display:grid;gap:7px;border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.utilities button{background:#fff;color:var(--muted);border:0;text-align:start;padding:9px 10px;min-height:44px;border-radius:8px}.utilities button:hover{background:var(--paper)}
+.note{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13px;color:var(--muted);margin-top:18px}.note strong{color:var(--ink)}.summarygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.tile{border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0}.tile h3,.tile h4{font-size:15px;margin:0 0 5px}.tile p{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);font-size:14px}.tile .en{color:var(--muted);font:12px/1.5 Arial,sans-serif;direction:ltr;display:block;text-align:right;margin-bottom:7px}.missing{color:var(--muted)!important}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}.metric{background:var(--soft);border-radius:12px;padding:13px;overflow-wrap:anywhere}.metric small{display:block;color:var(--muted);font-size:12px}.metric b{font-size:20px;line-height:1.5;display:block}
+.sectiontitle{font-size:19px;margin:28px 0 8px}.tasklist{padding-inline-start:1.3em;font-size:14px}.tasklist li{margin:8px 0}.error{color:var(--red);font-weight:bold;font-size:14px}.resultbanner{border-inline-start:4px solid var(--brand);background:var(--soft);padding:15px 18px;border-radius:10px;margin:15px 0}.resultbanner p{color:var(--ink)}.resultbanner.warn{background:#fdf5e5;border-color:#c4954d}
+#toast{position:fixed;inset:auto 16px 16px auto;max-width:calc(100% - 32px);background:#173d33;color:white;padding:13px 20px;border-radius:12px;box-shadow:0 5px 30px #0002;z-index:10;display:none;font-size:14px}
+.footer{margin:20px 2px;color:var(--muted);font-size:12px}.mobile-step{display:none}.exportrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:14px}.sidebar{position:static;padding:13px}.nav{grid-template-columns:repeat(3,minmax(0,1fr))}.nav button{padding:9px;min-width:0}.nav button small{display:none}.nav button span:last-child{font-size:12px}.sidebar h2{display:none}.utilities{grid-template-columns:repeat(2,minmax(0,1fr))}.utilities button{font-size:13px}.intro{padding:24px;grid-template-columns:1fr}.progress-box{padding:0;border:0}.progress-num{font-size:28px}.shell{padding:20px 15px 35px}.panel{padding:22px 18px}.intro h1{font-size:27px}}
+@media(max-width:440px){.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.nav button{gap:7px}.summarygrid,.metrics{grid-template-columns:1fr}.header{padding:12px 15px}.status{font-size:11px}.intro{padding:22px}.controls .action{flex:1}.controls .steptext{order:-1;width:100%;text-align:center}.panel h2{font-size:22px}.brand strong{font-size:15px}.mark{width:32px;height:32px}}
+@media print{.header,.sidebar,.intro,.controls,.footer,.exportrow,#toast{display:none!important}.layout,.shell{display:block;padding:0;margin:0}.panel{border:0;padding:0}.tile,.metric{break-inside:avoid}.sectiontitle{break-after:avoid}}
+</style>
+</head>
+<body>
+<header class="header"><div class="brand"><div class="mark" aria-hidden="true">B</div><div><strong>Business Model Lab</strong><small>آزمایشگاه مدل کسب‌وکار</small></div></div><div class="status" id="status" role="status">آماده تکمیل پرسشنامه</div></header>
+<main class="shell">
+<section class="intro"><div><small><bdi>IDEA → VALIDATION → LAUNCH</bdi></small><h1>ایده را به یک کسب‌وکار قابل‌اجرا تبدیل کنید.</h1><p>پرسش‌ها را به‌ترتیب یا انتخابی پاسخ دهید. پاسخ‌ها به‌صورت خودکار به بوم مدل کسب‌وکار، برآورد اقتصادی و برنامه اعتبارسنجی تبدیل می‌شوند.</p></div><div class="progress-box"><div class="progress-num" id="pct">۰٪</div><div class="track" role="progressbar" aria-label="پیشرفت تکمیل" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="fill"></div></div><div class="progress-caption" id="count"></div></div></section>
+<div class="layout"><aside class="sidebar"><h2>مسیر طراحی مدل</h2><nav class="nav" id="nav" aria-label="مراحل پرسشنامه"></nav><div class="utilities"><button id="backup">گرفتن نسخه پشتیبان JSON</button><button id="restore">بازیابی پاسخ‌ها</button><button id="reset">شروع دوباره</button><input id="importfile" type="file" accept=".json,application/json" hidden></div></aside>
+<section class="panel" id="panel" aria-labelledby="stage-title"></section></div>
+<p class="footer">پاسخ‌ها فقط در حافظه محلی همین مرورگر ذخیره می‌شوند؛ هیچ حساب کاربری یا سروری متصل نیست. حافظه محلی رمزنگاری نشده است. در دستگاه مشترک، اطلاعات محرمانه وارد نکنید و نسخه پشتیبان را در محل امن نگه دارید.</p>
+</main><div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const steps=[
+{fa:"ایده و هدف",en:"Venture Thesis",desc:"ابتدا مشخص کنید چه کسب‌وکاری می‌خواهید بسازید و این تصمیم از کجا آمده است.",fields:[
+["name","نام موقت ایده","مثلاً نام پروژه یا برند موردنظر.","text"],
+["sector","حوزه فعالیت","مدل می‌تواند ملکی یا در هر صنعت دیگری باشد.","select",["املاک و مستغلات","خدمات حرفه‌ای","بازرگانی","خرده‌فروشی","فناوری و پلتفرم","سایر / هنوز نامشخص"]],
+["idea","ایده کسب‌وکار در یک جمله","چه چیزی، برای چه کسی، در کدام بازار؟"],
+["location","بازار جغرافیایی اولیه","کشور، شهر یا منطقه اولویت‌دار.","text"],
+["goal","هدف شخصی و نقش شما","مثلاً مؤسس، شریک عملیاتی یا سرمایه‌گذار؛ درآمد و زمان موردانتظار."]]},
+{fa:"مسئله و مشتری",en:"Market & Customer",desc:"قبل از انتخاب راه‌حل، مسئله واقعی مشتری و میزان تقاضا را روشن کنید.",fields:[
+["segment","مشتری هدف دقیقاً چه کسی است؟","در املاک: خریدار، مستأجر، مالک، توسعه‌دهنده یا سرمایه‌گذار؛ در سایر حوزه‌ها گروه خریدار را تعریف کنید."],
+["problem","چه مشکل مهمی برای مشتری حل نشده است؟","از تجربه یا نمونه مشخص بگویید؛ شدت و تکرار مسئله را شرح دهید."],
+["alternatives","مشتری امروز چگونه این مشکل را حل می‌کند؟","رقبای مستقیم، جایگزین‌ها، روش سنتی یا عدم اقدام."],
+["evidence","چه شواهدی از تقاضای واقعی دارید؟","مصاحبه، درخواست خرید، بررسی آگهی، قرارداد، پرداخت یا منبع؛ تاریخ و تعداد را ذکر کنید."],
+["evidenceLevel","سطح شواهد فعلی","مرحله واقعی را انتخاب کنید؛ علاقه به خرید با پرداخت واقعی یکی نیست.","select",["فقط فرضیه","مشاهده یا تحقیق اولیه","مصاحبه با مشتری هدف","درخواست یا پیش‌تعهد مستند","خرید یا پرداخت واقعی"]]]},
+{fa:"ارزش پیشنهادی",en:"Value Proposition",desc:"پیشنهاد خود را از دید مشتری تعریف کنید؛ نه فقط از دید محصول.",fields:[
+["offer","دقیقاً چه محصول یا خدمتی می‌فروشید؟","اولین نسخه قابل‌فروش؛ در املاک می‌تواند خدمات جست‌وجو، بازاریابی، کارگزاری یا مدیریت ملک باشد."],
+["value","چرا مشتری باید شما را انتخاب کند؟","زمان، هزینه، کیفیت، اعتماد، دسترسی یا منفعت قابل‌اندازه‌گیری."],
+["advantage","مزیت رقابتی پایدار شما چیست؟","دارایی، شبکه، تخصص، داده، فناوری یا قرارداد قابل اتکا؛ فرق مزیت با ادعا را در نظر بگیرید."],
+["mvp","کوچک‌ترین نسخه قابل‌فروش (MVP) چیست؟","چه چیزی را می‌توان با کمترین هزینه به اولین مشتری عرضه کرد؟"]]},
+{fa:"درآمد و اقتصاد",en:"Revenue & Unit Economics",desc:"ابعاد مالی را با یک واحد مشترک وارد کنید. برآوردها هنوز فرضیه‌اند، مگر اینکه شواهد ارائه کنید.",fields:[
+["revenue","منطق درآمدی","کمیسیون، حق اشتراک، کارمزد، فروش، اجاره، خدمات پروژه‌ای یا ترکیب آن‌ها."],
+["currency","واحد پول تمام ارقام","همه اعداد را در همین واحد وارد کنید؛ مثلاً تومان یا دلار.","select",["تومان","ریال","دلار آمریکا","ریال عمان","یورو","درهم امارات","واحد دیگر"]],
+["unit","واحد فروش یا تراکنش","مثلاً یک قرارداد، یک معامله، یک مشتری یا یک محصول.","text"],
+["price","درآمد متوسط هر واحد فروش","قیمت یا درآمد خالص کمیسیون کسب‌وکار، نه ارزش کل ملک.","number"],
+["variable","هزینه متغیر هر واحد","هزینه مستقیم تحویل، کمیسیون همکار و سایر هزینه‌های وابسته به فروش.","number"],
+["volume","تعداد واحد فروش در ماه","برآورد عددی، می‌تواند اعشاری باشد.","number"],
+["fixed","هزینه ثابت ماهانه","حقوق، اجاره، نرم‌افزار، بازاریابی ثابت و سربار.","number"],
+["startup","سرمایه اولیه موردنیاز","هزینه راه‌اندازی و سرمایه در گردش اولیه؛ صفر فقط اگر واقعاً صفر است.","number"],
+["financeEvidence","مبنای اعداد و منابع تأمین مالی","کدام ارقام واقعی‌اند؟ کدام فرضیه‌اند؟ چه مبلغی در اختیار دارید و چه کسری وجود دارد؟"]]},
+{fa:"جذب و حفظ مشتری",en:"Go-to-Market",desc:"مسیر رسیدن به اولین فروش را طراحی کنید.",fields:[
+["channels","از کدام کانال‌ها مشتری جذب می‌کنید؟","مثلاً معرفی، شبکه شرکا، آگهی ملکی، LinkedIn، تبلیغات یا ارتباط مستقیم."],
+["relationship","چگونه اعتماد می‌سازید و مشتری را حفظ می‌کنید؟","پاسخ‌گویی، ضمانت، CRM، پیگیری، شفافیت و خدمات پس از فروش."],
+["firstSales","برای پیدا کردن ۱۰ مشتری اول چه می‌کنید؟","نام کانال یا گروه هدف، اقدام مشخص و زمان؛ نه صرفاً عنوان بازاریابی."]]},
+{fa:"عملیات و منابع",en:"Operating Model",desc:"ببینید برای تحویل ارزش چه چیزی واقعاً لازم است.",fields:[
+["activities","فعالیت‌های کلیدی روزانه کسب‌وکار چیست؟","جذب مشتری، عرضه، ارزیابی، تحویل، کنترل کیفیت یا تسویه."],
+["resources","منابع و قابلیت‌های ضروری شما چیست؟","تیم، زمان، سرمایه، سیستم، تخصص، داده و زیرساخت."],
+["partners","به چه شرکای کلیدی نیاز دارید؟","چه کسی، برای چه کار و با چه منطق همکاری؟"],
+["owner","مسئولیت تصمیم‌ها و اجرا با چه کسی است؟","نقش مؤسس، شریک، تیم و تصمیم‌های کلیدی."]]},
+{fa:"ریسک و اعتبارسنجی",en:"Risk & Validation",desc:"فرضیه‌های پرریسک را قبل از هزینه‌کرد جدی به آزمون تبدیل کنید.",fields:[
+["risks","سه فرضیه یا ریسک اصلی کسب‌وکار چیست؟","تقاضا، قیمت‌پذیری، اعتماد، نقدینگی، تأمین یا رقابت."],
+["legal","چه مجوزها و محدودیت‌های قانونی، قراردادی یا مالیاتی باید بررسی شوند؟","هنوز تأییدشده فرض نکنید؛ مرجع و مسئول بررسی را ثبت کنید."],
+["experiment","اولین آزمون بازار چیست؟","مثلاً ۱۰ مصاحبه، ارائه پیشنهاد واقعی، فهرست انتظار یا اجرای پایلوت."],
+["testMetric","معیار موفقیت آزمون چیست؟","معیار عددی، بازه زمانی و شرط ادامه یا توقف."],
+["budgetCap","سقف هزینه آزمایشی چقدر است؟","مبلغ، واحد پول و تصمیم‌گیرنده؛ بودجه هنوز مجوز هزینه‌کرد نیست."]]},
+{fa:"برنامه اجرایی",en:"90-Day Launch Plan",desc:"اهداف را به اقدام، مسئول و موعد تبدیل کنید.",fields:[
+["day30","تا روز ۳۰ چه خروجی مشخصی باید ایجاد شود؟","مثلاً مصاحبه، پیشنهاد آزمایشی و ارزیابی اولیه."],
+["day60","تا روز ۶۰ چه خروجی ملموسی باید داشته باشید؟","مثلاً پایلوت و اولین فروش؛ هدف را متناسب با شواهد انتخاب کنید."],
+["day90","تا روز ۹۰ چه هدف تجاری یا عملیاتی دارید؟","درآمد، مشتری پرداخت‌کننده، حاشیه سود یا تصمیم توقف."],
+["next","اولین اقدام در ۴۸ ساعت آینده چیست؟","رفتار مشخص، مسئول و زمان اجرای آن."]]}
+];
+const fields=steps.flatMap(s=>s.fields), keys=new Set(fields.map(f=>f[0])), storageKey="business-model-lab-v1";
+const fa=n=>Number(n).toLocaleString("fa-IR",{maximumFractionDigits:2}), toFa=s=>String(s).replace(/[0-9]/g,x=>"۰۱۲۳۴۵۶۷۸۹"[x]);
+const $=id=>document.getElementById(id);
+let state={version:1,step:0,answers:{}}, storageOK=true, toastTimer;
+function isFilled(k){return typeof state.answers[k]==="string" && state.answers[k].trim()!==""}
+function cleanNum(s){return String(s??"").replace(/[۰-۹]/g,c=>"۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/[٠-٩]/g,c=>"٠١٢٣٤٥٦٧٨٩".indexOf(c)).replace(/[,،٬\s]/g,"").replace(/٫/g,".")}
+function numeric(s){const c=cleanNum(s);return /^(?:\d+(?:\.\d+)?|\.\d+)$/.test(c)&&Number.isFinite(Number(c))?Number(c):null}
+function validField(f){return isFilled(f[0])&&(f[3]!=="number"||numeric(state.answers[f[0]])!==null)}
+function sanitize(raw){if(!raw||raw.version!==1||!raw.answers||typeof raw.answers!=="object"||Array.isArray(raw.answers))throw Error("Invalid backup");let a={};for(const f of fields){let v=raw.answers[f[0]];if(typeof v==="string"){v=v.slice(0,12000);if(f[3]==="select"&&!f[4].includes(v))continue;a[f[0]]=v}}return {version:1,step:Number.isInteger(raw.step)?Math.min(steps.length,Math.max(0,raw.step)):0,answers:a}}
+try{const saved=localStorage.getItem(storageKey);if(saved)state=sanitize(JSON.parse(saved))}catch(e){storageOK=false}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));storageOK=true;$("status").textContent="ذخیره خودکار در این مرورگر"}catch(e){storageOK=false;$("status").textContent="ذخیره محلی در دسترس نیست؛ نسخه پشتیبان بگیرید."}}
+function say(s){$("toast").textContent=s;$("toast").style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").style.display="none",3500)}
+function el(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function btn(txt,fn,primary=false){let b=el("button","action"+(primary?" primary":""),txt);b.type="button";b.addEventListener("click",fn);return b}
+function progress(){const n=fields.filter(validField).length,p=Math.round(n/fields.length*100);$("pct").textContent=fa(p)+"٪";$("fill").style.width=p+"%";document.querySelector(".track").setAttribute("aria-valuenow",p);$("count").textContent=fa(n)+" از "+fa(fields.length)+" پاسخ تکمیل شده";document.querySelectorAll(".nav button").forEach((b,i)=>{const done=i<steps.length&&steps[i].fields.every(validField);b.querySelector(".stepno").classList.toggle("done",done);b.querySelector(".stepno").textContent=done?"✓":toFa(i+1)})}
+function go(i){state.step=i;save();render();document.getElementById("panel").scrollIntoView({block:"start",behavior:"smooth"});const heading=$("stage-title");heading.focus({preventScroll:true})}
+function nav(){let n=$("nav");n.replaceChildren();[...steps,{fa:"بوم و برنامه اجرا",en:"Business Model Canvas"}].forEach((s,i)=>{let b=el("button",i===state.step?"active":"");b.type="button";if(i===state.step)b.setAttribute("aria-current","step");let number=el("span","stepno",toFa(i+1)),t=el("span",null,s.fa);t.append(el("small",null,s.en));b.append(number,t);b.addEventListener("click",()=>go(i));n.append(b)})}
+function head(p,faTitle,en,desc){let h=el("div","panelhead");h.append(el("span","english",en));let title=el("h2",null,faTitle);title.id="stage-title";title.tabIndex=-1;h.append(title,el("p",null,desc));p.append(h)}
+function fieldUI(f){const [k,label,hint,type="textarea",options]=f,wrap=el("div","field"),l=el("label",null,label);l.htmlFor="f-"+k;let h=el("span","hint",hint);h.id="h-"+k;l.append(h);let input;
+if(type==="select"){input=el("select");let defaultOpt=el("option",null,"انتخاب کنید");defaultOpt.value="";input.append(defaultOpt);options.forEach(o=>{let opt=el("option",null,o);opt.value=o;input.append(opt)})}
+else if(type==="textarea"){input=el("textarea");input.rows=3;input.dir="auto";input.placeholder="پاسخ شما…"}
+else{input=el("input",type==="number"?"money":"");input.type="text";input.dir=type==="number"?"ltr":"auto";input.placeholder=type==="number"?"0":"پاسخ شما…";if(type==="number")input.inputMode="decimal"}
+input.id="f-"+k;input.value=state.answers[k]??"";input.maxLength=12000;input.setAttribute("aria-describedby",h.id+" err-"+k);let error=el("div","error");error.id="err-"+k;error.setAttribute("aria-live","polite");function validate(){const bad=type==="number"&&isFilled(k)&&numeric(input.value)===null;input.setAttribute("aria-invalid",String(bad));error.textContent=bad?"عدد غیرمنفی معتبر وارد کنید.":""}input.addEventListener("input",()=>{state.answers[k]=input.value;validate();save();progress()});wrap.append(l,input,error);validate();return wrap}
+function model(){return [
+["بخش‌های مشتری","Customer Segments",["segment"]],
+["ارزش پیشنهادی","Value Proposition",["offer","value","advantage"]],
+["کانال‌ها","Channels",["channels","firstSales"]],
+["ارتباط با مشتری","Customer Relationships",["relationship"]],
+["جریان درآمد","Revenue Streams",["revenue","price","unit"]],
+["منابع کلیدی","Key Resources",["resources","owner"]],
+["فعالیت‌های کلیدی","Key Activities",["activities"]],
+["شرکای کلیدی","Key Partners",["partners"]],
+["ساختار هزینه","Cost Structure",["variable","fixed","startup"]]
+]}
+function answerLine(k){const f=fields.find(x=>x[0]===k);let a=state.answers[k];if(!validField(f))return null;if(f[3]==="number")a=fa(numeric(a));if(["price","variable","fixed","startup"].includes(k)&&isFilled("currency"))a+=" "+state.answers.currency;return (f[0]==="segment"||f[0]==="offer"?a:f[1]+": "+a)}
+function unitMetrics(){let names=["price","variable","volume","fixed","startup"], v=Object.fromEntries(names.map(k=>[k,numeric(state.answers[k])]));let complete=names.slice(0,4).every(k=>v[k]!==null)&&isFilled("currency")&&isFilled("unit");if(!complete)return null;let contribution=v.price-v.variable, revenue=v.price*v.volume, op=revenue-(v.variable*v.volume)-v.fixed, breakeven=contribution>0?Math.ceil(v.fixed/contribution):null,payback=op>0&&v.startup!==null?v.startup/op:null;if(![contribution,revenue,op].every(Number.isFinite)||breakeven!==null&&!Number.isFinite(breakeven)||payback!==null&&!Number.isFinite(payback))return null;return {contribution,revenue,op,breakeven,payback,currency:state.answers.currency}}
+function metricsLines(m){if(!m)return [["درآمد و هزینه","برای محاسبه، واحد پول، واحد فروش و چهار عدد اصلی را وارد کنید."]];return [["درآمد ماهانه",fa(m.revenue)+" "+m.currency],["سود عملیاتی تقریبی ماهانه",fa(m.op)+" "+m.currency],["حاشیه مشارکت هر واحد",fa(m.contribution)+" "+m.currency],["نقطه سربه‌سر (واحد در ماه)",m.breakeven===null?"با این حاشیه به سربه‌سر نمی‌رسد":fa(m.breakeven)],["بازگشت ساده سرمایه (ماه)",m.payback===null?"قابل محاسبه نیست":fa(m.payback)]]}
+function readiness(){const evidence=state.answers.evidenceLevel, proof=isFilled("evidence"), test=["experiment","testMetric","budgetCap"].every(isFilled), gaps=["segment","problem","offer","value","revenue","channels","risks","legal","next"].filter(k=>!isFilled(k));const m=unitMetrics();if(gaps.length||!proof||!evidence||!m||!test)return ["نیازمند تکمیل و اعتبارسنجی","ابتدا فرضیه‌ها، شواهد بازار، اقتصاد واحد فروش و آزمون را کامل کنید. این وضعیت رتبه‌بندی موفقیت نیست."];if(m.contribution<=0||m.op<=0)return ["نیازمند بازطراحی اقتصادی","برآورد فعلی سودآور نیست. قیمت، هزینه و حجم فروش را دوباره بررسی کنید."];if(!["درخواست یا پیش‌تعهد مستند","خرید یا پرداخت واقعی"].includes(evidence))return ["آماده آزمون، نه توسعه","با بودجه محدود، فرضیه تقاضا و آمادگی پرداخت را آزمون کنید."];return ["نامزد بررسی پایلوت","شواهد و برآوردهای ثبت‌شده امکان بررسی پایلوت را فراهم می‌کنند؛ تصمیم نهایی به راستی‌آزمایی، مجوزها و ریسک وابسته است."]}
+function tile(title,en,body){let t=el("article","tile");t.append(el("h3",null,title),el("span","en",en),el("p",body?"":"missing",body||"هنوز تکمیل نشده"));return t}
+function summary(p){head(p,"بوم و برنامه اجرا","Business Model Canvas & Launch Plan","این خروجی بر اساس پاسخ‌های واردشده ساخته شده است؛ داده‌های بازار یا اعتبارسنجی مستقل نیست.");
+let [r,d]=readiness(),rb=el("div","resultbanner"+(r==="نامزد بررسی پایلوت"?"":" warn"));rb.append(el("strong",null,r),el("p",null,d));p.append(rb);
+let intro=tile(state.answers.name?.trim()||"ایده بدون نام","Venture Thesis",[answerLine("idea"),answerLine("location"),answerLine("goal"),answerLine("evidenceLevel"),answerLine("evidence")].filter(Boolean).join("\n\n"));p.append(intro);
+p.append(el("h3","sectiontitle","بوم مدل کسب‌وکار"));let grid=el("div","summarygrid");model().forEach(([faTitle,en,ks])=>grid.append(tile(faTitle,en,ks.map(answerLine).filter(Boolean).join("\n\n"))));p.append(grid);
+p.append(el("h3","sectiontitle","اقتصاد مدل درآمدی"));let mg=el("div","metrics");metricsLines(unitMetrics()).forEach(([k,v])=>{let m=el("div","metric");m.append(el("small",null,k),el("b",null,v));mg.append(m)});p.append(mg,el("p",null,"سود عملیاتی تقریبی قبل از مالیات، بهره و استهلاک است. بازگشت سرمایه بر پایه جریان ساده و ثابت فرض شده و جایگزین مدل نقدینگی نیست."));
+p.append(el("h3","sectiontitle","آزمون بازار و برنامه ۹۰روزه"));let g=el("div","summarygrid");[["فرضیه‌ها و ریسک","Risk & Compliance",["risks","legal"]],["آزمون و معیار تصمیم","Validation Experiment",["experiment","testMetric","budgetCap"]],["روز ۳۰","Day 30",["day30"]],["روز ۶۰","Day 60",["day60"]],["روز ۹۰","Day 90",["day90"]],["اقدام ۴۸ ساعته","Next Best Step",["next"]]].forEach(([t,e,k])=>g.append(tile(t,e,k.map(answerLine).filter(Boolean).join("\n\n"))));p.append(g);
+let missing=fields.filter(f=>!validField(f));if(missing.length){p.append(el("h3","sectiontitle","موارد نیازمند تکمیل"));let ul=el("ul","tasklist");missing.forEach(f=>{let li=el("li",null,f[1]);ul.append(li)});p.append(ul)}
+let exp=el("div","exportrow");exp.append(btn("دریافت گزارش متنی",()=>download("business-model-report.md",report(),"text/markdown"),true),btn("نسخه پشتیبان JSON",backup),btn("چاپ / ذخیره PDF",()=>window.print()));p.append(exp)}
+function report(){let out=["# گزارش مدل کسب‌وکار", "وضعیت: "+readiness()[0],readiness()[1],"", "## پاسخ‌های پرسشنامه"];steps.forEach(s=>{out.push("\n### "+s.fa+" ("+s.en+")");s.fields.forEach(f=>out.push("- "+f[1]+": "+(validField(f)?state.answers[f[0]]:"تکمیل نشده")))});out.push("\n## بوم مدل کسب‌وکار");model().forEach(([t,e,ks])=>out.push("\n### "+t+" ("+e+")\n"+(ks.map(answerLine).filter(Boolean).join("\n")||"تکمیل نشده")));out.push("\n## اقتصاد تقریبی",...metricsLines(unitMetrics()).map(([k,v])=>"- "+k+": "+v),"\nاین گزارش براساس ورودی کاربر است، نه اعتبارسنجی مستقل. محاسبات قبل از مالیات، بهره و استهلاک‌اند.");return out.join("\n")}
+function download(name,content,type){const blob=new Blob([content],{type:type+";charset=utf-8"}),url=URL.createObjectURL(blob),a=el("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function backup(){download("business-model-backup.json",JSON.stringify(state,null,2),"application/json");say("نسخه پشتیبان آماده شد.")}
+function render(){nav();let p=$("panel");p.replaceChildren();if(state.step===steps.length)summary(p);else{let s=steps[state.step];head(p,s.fa,s.en,s.desc);let f=el("div","fields");s.fields.forEach(x=>f.append(fieldUI(x)));p.append(f);if(state.step===0)p.append(el("div","note","اگر هنوز بخشی از مدل مشخص نیست، آن را خالی بگذارید؛ لازم نیست جواب قطعی بسازید. در هر مرحله می‌توانید به بوم نهایی بروید."))}
+let controls=el("div","controls"),prev=btn("مرحله قبل",()=>go(state.step-1));prev.disabled=state.step===0;let step=el("span","steptext",fa(state.step+1)+" از "+fa(steps.length+1));let next=btn(state.step===steps.length?"بازگشت به پرسشنامه":state.step===steps.length-1?"مشاهده بوم":"مرحله بعد",()=>go(state.step===steps.length?0:state.step+1),true);controls.append(prev,step,next);p.append(controls);progress();if(!storageOK)$("status").textContent="ذخیره محلی در دسترس نیست؛ نسخه پشتیبان بگیرید."}
+$("backup").onclick=backup;$("restore").onclick=()=>$("importfile").click();$("importfile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>1000000)throw Error("too large");let restored=sanitize(JSON.parse(await f.text()));if(confirm("پاسخ‌های فعلی با نسخه پشتیبان جایگزین شوند؟")){state=restored;save();render();say("پاسخ‌ها بازیابی شدند.")}}catch(err){say("فایل پشتیبان معتبر نیست؛ پاسخ‌های فعلی حفظ شدند.")}e.target.value=""};
+$("reset").onclick=()=>{if(confirm("همه پاسخ‌های این مرورگر پاک شوند؟ ابتدا می‌توانید نسخه پشتیبان بگیرید.")){state={version:1,step:0,answers:{}};try{localStorage.removeItem(storageKey)}catch(e){}save();render();say("پرسشنامه خالی شد.")}};
+render();
+</script>
+</body></html>
