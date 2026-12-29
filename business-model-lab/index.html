@@ -64,15 +64,46 @@ body:not(.legacy) .header,body:not(.legacy) .shell,.legacy #estate{display:none}
 @media(max-width:360px){#board{display:flex;flex-direction:column}}
 @media print{#estate .bar button,#estate .brief,#estate details,#estate #memory{display:none}#board button{break-inside:avoid}#board #cell1,#board #cell1 small{color:black;background:white}}
 </style>
-<main id="estate">
-<div class="bar"><strong dir="ltr">HB &nbsp; / &nbsp; Real Estate Canvas</strong><small id="memory" role="status"></small></div>
-<h1>بوم مدل کسب‌وکار املاک</h1>
+<style>
+:root{--ink:#281629;--muted:#685469;--paper:#fff8fc;--line:#ead7e4;--brand:#004afd;--brand-dark:#672044;--soft:#ffeaf5;--pink:#fac7e1;--plum:#a5467c}
+body{background:linear-gradient(155deg,#fff8fc 28%,#f7f5ff);min-height:100vh;font-family:Vazirmatn,"Segoe UI",Tahoma,sans-serif}
+#estate{max-width:1320px;padding-top:16px}
+#estate .mast{direction:ltr;display:flex;align-items:center;gap:12px;font:700 16px Arial;color:#2d1830}
+.mast i{background:linear-gradient(90deg,var(--pink) 33%,var(--plum) 33% 66%,var(--brand) 66%);width:45px;height:24px;border-radius:6px;transform:skew(-14deg)}
+#estate .hero{position:relative;isolation:isolate;overflow:hidden;padding:28px 34px;border-radius:24px;background:linear-gradient(112deg,#a5467c,#fac7e1 52%,#ffe4f2)}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;bottom:-80px;left:8%;width:18%;height:145%;background:repeating-linear-gradient(90deg,#ffffff42 0 2px,transparent 2px 12px),linear-gradient(120deg,#004afd,#242573 68%);transform:skewY(-26deg);box-shadow:28px 14px 0 #621f5088}
+.hero:after{height:94%;left:21%;width:13%;transform:skewY(26deg);background:repeating-linear-gradient(0deg,#fff4 0 2px,transparent 2px 12px),linear-gradient(125deg,#ffd9ef,#a5467c)}
+#estate .hero .bar{max-width:64%;margin:12px 0 0}
+#estate .hero h1{max-width:65%}#estate .hero select{min-height:40px;padding:5px 10px;background:#fffc;border-color:#a5467c66}
+#estate .hero label{font-size:14px;font-weight:bold}
+#board button{border-color:var(--line);border-radius:16px;padding:17px;box-shadow:0 3px 8px #50244905}
+#board button:hover{border-color:var(--brand);box-shadow:0 5px 18px #004afd12}
+#board #cell1{background:linear-gradient(150deg,#004afd,#1838bc);color:white}
+#board #cell1 small,#board #cell1 em{color:white}
+#board #cell4{background:#fac7e1;border-color:#f6b6d6}#board #cell4 em,#board #cell4 small{color:#5d1b40}
+#board #cell8{background:#a5467c;color:white;border-color:#a5467c}#board #cell8 small,#board #cell8 em{color:white}
+#estate .brief{background:#fff;border:1px solid var(--line);padding:24px;border-radius:20px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.pair article{border-inline-start:4px solid var(--brand);background:#f1f5ff;padding:14px;border-radius:10px;font-size:14px}
+.pair article+article{background:#fff0f8;border-color:var(--plum)}
+.pair p{margin:5px 0 0;white-space:pre-line}.pair b{color:#003cca}.pair article+article b{color:#912d68}
+#estate .choice{background:white;border-color:var(--line)}#estate .choice:has(:checked){background:var(--soft);border-color:var(--plum)}
+#estate dialog::backdrop{background:#21142caa}#estate dialog{border-top:6px solid var(--plum)}
+#estate details{color:var(--brand-dark)}#estate pre{color:var(--ink)}
+.legacy .intro{background:var(--brand-dark)}.legacy .intro *{color:white}.legacy .fill{background:var(--pink)}.legacy .track{background:var(--plum)}
+:focus-visible{outline:3px solid #004afd!important;outline-offset:3px}
+@media(max-width:700px){#estate .hero{padding:18px}#estate .hero h1,#estate .hero .bar{max-width:100%}.hero:after,.hero:before{display:none}#estate .hero{background:linear-gradient(125deg,#fac7e1,#ffeaf6);border-bottom:5px solid var(--plum)}#estate .hero label{display:flex;justify-content:space-between;align-items:center;width:100%}#estate .hero select{width:63%}.pair{grid-template-columns:1fr}#estate .brief{padding:15px}#estate .brief button{width:100%}#board button{padding:12px}#estate .mast{font-size:14px}}
+@media print{#estate .hero:before,#estate .hero:after{display:none}#board button,#board button *{color:#201020!important;background:white!important}}
+</style><main id="estate">
+<div class="bar"><div class="mast"><i aria-hidden="true"></i>HB &nbsp; Real Estate × Marketing</div><small id="memory" role="status"></small></div>
+<section class="hero"><h1>بوم مدل کسب‌وکار املاک</h1>
 <div class="bar"><span id="completion"></span><button class="action primary" id="advance"></button></div>
 <div class="bar"><label>بازار اولیه <select id="market"></select></label><label>نوع ملک <select id="asset"></select></label></div>
-<div id="board"></div>
-<section class="brief"><h2>همکاری با دستیار املاک</h2>
-<p id="guide"></p><details><summary>مشاهده متن آماده برای Real Estate Agent</summary><pre id="prompt"></pre></details>
-<div class="bar"><button class="action primary" id="copybrief">کپی بوم و درخواست تحلیل</button><button class="action" id="exportbrief">دانلود بوم متنی</button><button class="action" id="paper">چاپ / PDF</button></div>
+</section><div id="board"></div>
+<section class="brief"><h2>از تحلیل ملک تا جذب مشتری</h2>
+<div class="bar"><label>هدف بازاریابی <select id="target"></select></label></div>
+<div class="pair"><article><b dir="ltr">Real Estate Agent</b><p id="guide"></p></article><article><b dir="ltr">Marketing</b><p id="promo"></p></article></div><details><summary>مرور درخواست مشترک دو دستیار</summary><pre id="prompt"></pre></details>
+<div class="bar"><button class="action primary" id="copybrief">کپی درخواست مشترک</button><button class="action" id="exportbrief">دانلود بوم و بریف</button><button class="action" id="paper">چاپ / PDF</button></div>
 <small>ارسال خودکار انجام نمی‌شود. متن را پس از بازبینی در گفت‌وگو قرار دهید. پاسخ‌ها فقط در این مرورگر ذخیره می‌شوند. اطلاعات هویتی و اسناد ملک را وارد نکنید.</small></section>
 <div class="bar"><button id="old" class="action">پرسشنامه قبلی و محاسبات مالی</button><small>پاسخ‌های فرم قبلی جداگانه حفظ می‌شوند.</small></div>
 <dialog id="edit" aria-labelledby="question"><small id="block"></small><h2 id="question"></h2><p>می‌توانید چند گزینه انتخاب کنید.</p><div class="choicegrid" id="choices"></div>
@@ -85,8 +116,8 @@ const get=id=>document.getElementById(id),parts=[["مشتریان","Customer Seg
 let data={rows:{},market:'',asset:''},index=0;
 try{let raw=JSON.parse(localStorage.getItem(key));if(raw?.rows)data=raw;get('memory').textContent=raw?'بوم ذخیره‌شده در این مرورگر':'ذخیره محلی در مرورگر'}catch{get('memory').textContent='ذخیره محلی در دسترس نیست'}
 function saveAll(){try{localStorage.setItem(key,JSON.stringify(data));get('memory').textContent='در این مرورگر ذخیره شد'}catch{get('memory').textContent='ذخیره نشد. خروجی متنی بگیرید.'}draw()}
-for(let [id,list] of [['market',['کیش','تهران','مسقط','دبی','چند شهر','سایر مناطق']],['asset',['مسکونی','تجاری','اداری','زمین','ویلا','صنعتی','چند نوع ملک']]]){
-const select=get(id);select.add(new Option('هنوز مشخص نیست',''));for(let v of list)select.add(new Option(v,v));select.value=data[id];select.onchange=()=>{data[id]=select.value;saveAll()}}
+for(let [id,list] of [['target',['جذب فایل از مالک','جذب خریدار واجد شرایط','جذب مستأجر','رزرو بازدید','جذب سازنده برای همکاری']],['market',['کیش','تهران','مسقط','دبی','چند شهر','سایر مناطق']],['asset',['مسکونی','تجاری','اداری','زمین','ویلا','صنعتی','چند نوع ملک']]]){
+const select=get(id);select.add(new Option('هنوز مشخص نیست',''));for(let v of list)select.add(new Option(v,v));select.value=data[id]||"";select.onchange=()=>{data[id]=select.value;saveAll()}}
 const row=i=>data.rows[i]||{choices:[],note:''},show=i=>[row(i).choices.join('، '),row(i).note].filter(Boolean).join('\n');
 function openCell(i){index=i;const [name,en,q,...list]=parts[i];get('block').textContent=name+' · '+en;get('question').textContent=q;get('choices').replaceChildren();for(let value of [...list,'سایر']){let label=document.createElement('label'),box=document.createElement('input');label.className='choice';box.type='checkbox';box.value=value;box.checked=row(i).choices.includes(value);label.append(box,document.createTextNode(value));get('choices').append(label)}get('detail').value=row(i).note;get('edit').showModal()}
 get('apply').onclick=()=>{data.rows[index]={choices:Array.from(get('choices').querySelectorAll('input:checked'),x=>x.value),note:get('detail').value.trim()};get('edit').close();saveAll()};
@@ -103,9 +134,13 @@ for(let [tag,val] of [['b',parts[i][0]],['small',parts[i][1]],['span',show(i)||p
 btn.onclick=()=>openCell(i);get('board').append(btn)}
 let work=[];
 for(const [phrase,task] of [['مقایسه','جدول مقایسه فایل‌ها را با منبع و تاریخ بساز و قیمت آگهی را از قیمت قطعی جدا کن.'],['پیگیری متقاضی','بر اساس سابقه واقعی تماس، اولویت پیگیری و پیش‌نویس پیام را پیشنهاد بده.'],['آگهی','با مشخصات تأییدشده ملک، آگهی بنویس و موارد نیازمند تأیید را فهرست کن.'],['موعد','از روی اسناد ارائه‌شده، جدول موعدها و مسئول هر کار را استخراج کن.'],['پنل','ساختار صفحه شخصی مشتری را پیشنهاد بده.']])if([1,3,6].some(i=>row(i).choices.some(v=>v.includes(phrase))))work.push(task);
-get('guide').textContent=work.length?'وظیفه پیشنهادی بر اساس انتخاب‌های شما • '+work.join(' '):'برای تعیین نقش دستیار، از خانه فعالیت‌های کلیدی شروع کنید. مقایسه فایل‌ها، تهیه آگهی و پیگیری متقاضی از گزینه‌های این بخش‌اند.';
-get('prompt').textContent=['بوم مدل کسب‌وکار املاک','بازار اولیه • '+(data.market||'نامشخص'),'نوع ملک • '+(data.asset||'نامشخص'),...parts.map((p,i)=>p[0]+' • '+(show(i)||'تعیین نشده')),'','با کمک Real Estate Agent این بوم را بررسی کن. فرضیه‌ها و شواهد را جدا کن. اگر اطلاعات کافی نیست، مهم‌ترین سؤال را با گزینه‌های بسته بپرس. تناسب مشتری، ارزش و درآمد را بررسی کن و یک آزمون هفت‌روزه با معیار تصمیم پیشنهاد بده. وظایف انسانی را از کارهای دستیار جدا کن. برای موارد زیر ابتدا داده لازم را مشخص کن. داده نساز و چیزی ارسال یا منتشر نکن.',...work].join('\n')}
-get('copybrief').onclick=async()=>{try{await navigator.clipboard.writeText(get('prompt').textContent);get('memory').textContent='متن کپی شد';get('copybrief').textContent='کپی شد';setTimeout(()=>get('copybrief').textContent='کپی بوم و درخواست تحلیل',1800)}catch{get('prompt').parentElement.open=true;let range=document.createRange();range.selectNodeContents(get('prompt'));getSelection().removeAllRanges();getSelection().addRange(range);get('copybrief').textContent='متن را دستی کپی کنید'}};
+const goal=data.target||'تعیین هدف پس از انتخاب مشتری',metric=({'جذب فایل از مالک':'تعداد فایل‌های تأییدشده با رضایت مالک','جذب خریدار واجد شرایط':'تعداد خریداران با بودجه و زمان خرید مشخص','جذب مستأجر':'تعداد درخواست‌های متناسب با شرایط اجاره','رزرو بازدید':'نرخ تبدیل درخواست به بازدید انجام‌شده','جذب سازنده برای همکاری':'تعداد جلسات با تصمیم‌گیرندگان پروژه'})[data.target]||'انتخاب شاخص متناسب با هدف';
+const analysis=work.length?work.join('\n'):'بازار و نوع ملک را بررسی کن و برای مقایسه فایل‌ها، اطلاعات لازم و موارد فاقد مدرک را مشخص کن.';
+get('guide').textContent=analysis;
+const marketing=['هدف • '+goal,'مخاطب پرداخت‌کننده • '+(show(0)||'انتخاب نشده'),'کانال • '+(show(2)||'انتخاب نشده'),'شاخص پیشنهادی • '+metric].join('\n');
+get('promo').textContent=marketing;
+get('prompt').textContent=['بوم مدل کسب‌وکار املاک','بازار اولیه • '+(data.market||'نامشخص'),'نوع ملک • '+(data.asset||'نامشخص'),...parts.map((p,i)=>p[0]+' • '+(show(i)||'تعیین نشده')),'','مرحله اول | Real Estate Agent',analysis,'فرضیه‌ها را از اطلاعات تأییدشده جدا کن. برای هر ادعای ملکی، منبع و تاریخ یا وضعیت نیازمند بررسی را ذکر کن. قیمت پیشنهادی و معامله قطعی را تفکیک کن.','مرحله دوم | Marketing',marketing,'با استفاده از یافته‌های مرحله اول، تناسب مخاطب کمپین، پرداخت‌کننده و پیشنهاد ارزش را بررسی کن. اگر اطلاعات کافی است، یک پیام برای هر کانال منتخب، دعوت به اقدام و آزمون هفت‌روزه با معیار تصمیم پیشنهاد بده. ادعای تأییدنشده را وارد تبلیغات نکن.','اگر داده کافی نیست، مهم‌ترین سؤال را با گزینه‌های بسته و امکان توضیح بپرس. هیچ پیامی ارسال یا منتشر نکن.'].join('\n')}
+get('copybrief').onclick=async()=>{try{await navigator.clipboard.writeText(get('prompt').textContent);get('memory').textContent='متن کپی شد';get('copybrief').textContent='کپی شد';setTimeout(()=>get('copybrief').textContent='کپی درخواست مشترک',1800)}catch{get('prompt').parentElement.open=true;let range=document.createRange();range.selectNodeContents(get('prompt'));getSelection().removeAllRanges();getSelection().addRange(range);get('copybrief').textContent='متن را دستی کپی کنید'}};
 get('exportbrief').onclick=()=>download('Real-Estate-Canvas.txt',get('prompt').textContent,'text/plain');
 get('paper').onclick=()=>window.print();
 get('old').onclick=()=>{document.body.classList.add('legacy');scrollTo(0,0)};draw()
