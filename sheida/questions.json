@@ -367,6 +367,375 @@
           "objective": "Recognize cruising level"
         }
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "reviewed": true,
+      "day": 2,
+      "title": "Aircraft, airport and passenger terminology",
+      "questions": [
+        {
+          "id": "D02-1",
+          "stem": "A passenger leaves the aircraft after arrival. What term describes this action?",
+          "options": [
+            "Descend",
+            "Disembark",
+            "Layover",
+            "Positioning"
+          ],
+          "answer": 1,
+          "explanation": "Disembark خروج مسافر از هواپیماست. Descend کاهش ارتفاع پرواز، Layover فاصله بین پروازها یا استراحت خدمه، و Positioning جابه‌جایی هواپیما برای مقصد بعدی است.",
+          "source": "OM-CCOM 00.pdf | PDF page 9 | Definitions",
+          "page": 9,
+          "topic": "Aviation terminology",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Identify deplaning"
+        },
+        {
+          "id": "D02-2",
+          "stem": "Which term describes the aircraft beginning to reduce its altitude?",
+          "options": [
+            "Cruising",
+            "Taxiing",
+            "Boarding",
+            "Descend"
+          ],
+          "answer": 3,
+          "explanation": "Descend به شروع کاهش ارتفاع گفته می‌شود؛ Cruising حفظ سطح پروازی، Taxiing حرکت زمینی و Boarding سوار شدن مسافر است.",
+          "source": "OM-CCOM 00.pdf | PDF page 9 | Definitions",
+          "page": 9,
+          "topic": "Flight phases",
+          "kind": "Comprehension",
+          "difficulty": "basic",
+          "objective": "Recognize descent"
+        },
+        {
+          "id": "D02-3",
+          "stem": "An empty aircraft is flown to a maintenance base specifically for maintenance work. What type of flight is described?",
+          "options": [
+            "Ferry flight",
+            "Positioning flight",
+            "Scheduled passenger flight",
+            "Transit flight"
+          ],
+          "answer": 0,
+          "explanation": "Ferry Flight در این تعریف، پرواز بدون مسافر به پایگاه تعمیراتی برای انجام تعمیرات است. Positioning Flight برای حمل مسافر از مقصد بعدی است؛ پرواز برنامه‌ای مسافری و Transit به این هدف خاص اشاره ندارند.",
+          "source": "OM-CCOM 00.pdf | PDF page 9 | Definitions",
+          "page": 9,
+          "topic": "Operations",
+          "kind": "Scenario",
+          "difficulty": "moderate",
+          "objective": "Distinguish ferry flight by purpose"
+        },
+        {
+          "id": "D02-4",
+          "stem": "Which term means the official number assigned to a commercial flight?",
+          "options": [
+            "Aircraft registration",
+            "Gate number",
+            "Flight Number",
+            "Crew roster number"
+          ],
+          "answer": 2,
+          "explanation": "Flight Number شماره رسمی پرواز تجاری است. Registration شناسه هواپیما، Gate number شماره گیت و Crew roster number شماره برنامه یا فهرست خدمه است.",
+          "source": "OM-CCOM 00.pdf | PDF page 9 | Definitions",
+          "page": 9,
+          "topic": "Operations",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Identify a flight number"
+        },
+        {
+          "id": "D02-5",
+          "stem": "During familiarization, which direction is described by the term Forward?",
+          "options": [
+            "Toward the tail",
+            "Toward either wingtip",
+            "Toward the cabin ceiling",
+            "Toward the aircraft nose"
+          ],
+          "answer": 3,
+          "explanation": "Forward به بخش جلویی یا سمت دماغه اشاره دارد؛ دم هواپیما در جهت عقب، نوک بال در جهت جانبی و سقف در جهت بالا قرار دارد.",
+          "source": "OM-CCOM 00.pdf | PDF page 10 | Definitions",
+          "page": 10,
+          "topic": "Aircraft terminology",
+          "kind": "Comprehension",
+          "difficulty": "basic",
+          "objective": "Recognize forward direction"
+        },
+        {
+          "id": "D02-6",
+          "stem": "Which term refers to the aircraft's main body, excluding the wings and tail?",
+          "options": [
+            "Fuselage",
+            "Galley",
+            "Aerobridge",
+            "Ramp"
+          ],
+          "answer": 0,
+          "explanation": "Fuselage بدنه اصلی حامل مسافر و بار است و طبق تعریف بال و دم را شامل نمی‌شود. Galley فضای خدمات، Aerobridge راهروی اتصال به هواپیما و Ramp محوطه توقف زمینی است.",
+          "source": "OM-CCOM 00.pdf | PDF page 10 | Definitions",
+          "page": 10,
+          "topic": "Aircraft terminology",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Identify fuselage"
+        },
+        {
+          "id": "D02-7",
+          "stem": "A trainee is looking for the area where food and beverages are prepared and stored. Which part should they identify?",
+          "options": [
+            "Gate",
+            "Overhead bin",
+            "Galley",
+            "Fuselage"
+          ],
+          "answer": 2,
+          "explanation": "Galley محل نگهداری و آماده‌سازی غذا و نوشیدنی است. Gate خروجی سالن پرواز، Overhead bin محل بار دستی بالای صندلی و Fuselage نام کل بدنه اصلی است.",
+          "source": "OM-CCOM 00.pdf | PDF page 10 | Definitions",
+          "page": 10,
+          "topic": "Cabin terminology",
+          "kind": "Application",
+          "difficulty": "basic",
+          "objective": "Identify galley"
+        },
+        {
+          "id": "D02-8",
+          "stem": "Which airport term describes an enclosed passageway connecting the terminal to the aircraft?",
+          "options": [
+            "Runway",
+            "Aerobridge (jet way)",
+            "Departure gate",
+            "Taxiway"
+          ],
+          "answer": 1,
+          "explanation": "Aerobridge یا Jet way راهروی سرپوشیده اتصال به هواپیماست. Runway برای نشست و برخاست، Gate خروجی سالن و Taxiway مسیر حرکت زمینی هواپیماست.",
+          "source": "OM-CCOM 00.pdf | PDF page 10 | Definitions",
+          "page": 10,
+          "topic": "Airport terminology",
+          "kind": "Comprehension",
+          "difficulty": "basic",
+          "objective": "Distinguish aerobridge from gate"
+        },
+        {
+          "id": "D02-9",
+          "stem": "An aircraft and crew remain on the ground between two flights. What general term describes this interval?",
+          "options": [
+            "Ground time",
+            "Cruising level",
+            "Flight number",
+            "Cabin altitude"
+          ],
+          "answer": 0,
+          "explanation": "Ground Time فاصله زمانی حضور هواپیما یا خدمه روی زمین بین دو پرواز است. Cruising Level سطح پروازی، Flight Number شماره پرواز و Cabin Altitude ارتفاع معادل داخل کابین است.",
+          "source": "OM-CCOM 00.pdf | PDF page 10 | Definitions",
+          "page": 10,
+          "topic": "Ground operations",
+          "kind": "Scenario",
+          "difficulty": "moderate",
+          "objective": "Distinguish ground time and layover"
+        },
+        {
+          "id": "D02-10",
+          "stem": "A passenger is 18 months old on the day of travel. Which age category applies under the manual?",
+          "options": [
+            "Adult",
+            "Child aged 2 to under 12",
+            "Flight crew",
+            "Infant"
+          ],
+          "answer": 3,
+          "explanation": "Infant یعنی شخص کمتر از دو سال؛ مسافر ۱۸ ماهه هنوز Infant است. کودک گروه ۲ تا کمتر از ۱۲، Adult از ۱۲ سال و Flight Crew گروه شغلی است.",
+          "source": "OM-CCOM 00.pdf | PDF page 10 | Definitions",
+          "page": 10,
+          "topic": "Passenger categories",
+          "kind": "Application",
+          "difficulty": "basic",
+          "objective": "Recognize infant definition"
+        },
+        {
+          "id": "D02-11",
+          "stem": "What does the term Mitigation (Control) refer to in the safety terminology?",
+          "options": [
+            "Recording a hazard without action",
+            "Measures to remove a hazard or reduce risk likelihood/severity",
+            "Estimating the number of passengers",
+            "Issuing a flight number"
+          ],
+          "answer": 1,
+          "explanation": "Mitigation اقدام برای حذف Hazard یا کاهش احتمال و/یا شدت Risk است. ثبت صرف خطر اقدام کنترلی نیست؛ شمارش مسافر و تعیین شماره پرواز نیز این مفهوم نیستند.",
+          "source": "OM-CCOM 00.pdf | PDF page 11 | Definitions",
+          "page": 11,
+          "topic": "Safety concepts",
+          "kind": "Comprehension",
+          "difficulty": "moderate",
+          "objective": "Identify mitigation"
+        },
+        {
+          "id": "D02-12",
+          "stem": "Which cabin layout is characteristic of a narrow-body aircraft in the manual's definition?",
+          "options": [
+            "Two aisles",
+            "No cabin aisle",
+            "One aisle",
+            "Three aisles"
+          ],
+          "answer": 2,
+          "explanation": "Narrow-Body Aircraft در این جزوه هواپیمای تک‌راهرو است؛ دو راهرو، سه راهرو یا نبود راهرو با این تعریف سازگار نیست.",
+          "source": "OM-CCOM 00.pdf | PDF page 11 | Definitions",
+          "page": 11,
+          "topic": "Aircraft types",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Recognize narrow-body aircraft"
+        },
+        {
+          "id": "D02-13",
+          "stem": "A passenger has obtained a boarding pass but never arrives for boarding. What term can apply?",
+          "options": [
+            "Transit passenger",
+            "No Show",
+            "Infant",
+            "Unaccompanied minor"
+          ],
+          "answer": 1,
+          "explanation": "No Show درباره مسافری به کار می‌رود که کارت پرواز دارد اما برای سوار شدن حاضر نمی‌شود. Transit Passenger مسیر خود را پس از توقف ادامه می‌دهد؛ Infant و UM دسته‌های دیگر مسافرند.",
+          "source": "OM-CCOM 00.pdf | PDF page 11 | Definitions",
+          "page": 11,
+          "topic": "Passenger categories",
+          "kind": "Scenario",
+          "difficulty": "basic",
+          "objective": "Recognize no-show"
+        },
+        {
+          "id": "D02-14",
+          "stem": "Which cabin compartment is intended for passengers' carry-on luggage above their seats?",
+          "options": [
+            "Galley",
+            "Fuselage",
+            "Passenger service unit",
+            "Overhead bin"
+          ],
+          "answer": 3,
+          "explanation": "Overhead Bin محفظه بار دستی بالای صندلی‌هاست. Galley فضای غذا، Fuselage بدنه اصلی و Passenger Service Unit مجموعه خدمات و امکانات بالای صندلی است.",
+          "source": "OM-CCOM 00.pdf | PDF page 11 | Definitions",
+          "page": 11,
+          "topic": "Cabin terminology",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Identify overhead bin"
+        },
+        {
+          "id": "D02-15",
+          "stem": "In a familiarization lesson, what does the abbreviation PA stand for when referring to announcements?",
+          "options": [
+            "Public Address",
+            "Passenger Assistance",
+            "Personal Announcement",
+            "Passenger Area"
+          ],
+          "answer": 0,
+          "explanation": "PA در تعاریف جزوه Public Address، سیستم اعلام عمومی است. سایر گزینه‌ها عبارت‌های نزدیک به حروف PA هستند اما نام تعریف‌شده سامانه نیستند.",
+          "source": "OM-CCOM 00.pdf | PDF page 11 | Definitions",
+          "page": 11,
+          "topic": "Cabin communication",
+          "kind": "Application",
+          "difficulty": "basic",
+          "objective": "Identify public address"
+        },
+        {
+          "id": "D02-16",
+          "stem": "An operations summary shows the total number of passengers aboard. Which term describes this figure?",
+          "options": [
+            "Ground Time",
+            "Flight Number",
+            "Passenger Load",
+            "Cabin Altitude"
+          ],
+          "answer": 2,
+          "explanation": "Passenger Load تعداد کل مسافران داخل هواپیماست. Ground Time زمان زمینی، Flight Number شماره پرواز و Cabin Altitude ارتفاع معادل کابین است.",
+          "source": "OM-CCOM 00.pdf | PDF page 12 | Definitions",
+          "page": 12,
+          "topic": "Passenger terminology",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Identify passenger load"
+        },
+        {
+          "id": "D02-17",
+          "stem": "An aircraft flies empty to another airport specifically to carry passengers from that airport on its next flight. Which term fits?",
+          "options": [
+            "Positioning flight",
+            "Ferry flight",
+            "Transit passenger",
+            "Ground time"
+          ],
+          "answer": 0,
+          "explanation": "Positioning Flight پرواز بدون مسافر به محلی است که قرار است از آنجا مسافر حمل شود. Ferry Flight به پایگاه تعمیرات مربوط است؛ Transit Passenger دسته مسافر و Ground Time فاصله زمینی است.",
+          "source": "OM-CCOM 00.pdf | PDF page 12 | Definitions",
+          "page": 12,
+          "topic": "Operations",
+          "kind": "Scenario",
+          "difficulty": "moderate",
+          "objective": "Distinguish positioning flight"
+        },
+        {
+          "id": "D02-18",
+          "stem": "Which defined rectangular area is prepared for aircraft takeoffs and landings?",
+          "options": [
+            "Ramp",
+            "Gate",
+            "Aerobridge",
+            "Runway"
+          ],
+          "answer": 3,
+          "explanation": "Runway ناحیه مستطیلی آماده نشست و برخاست است. Ramp برای توقف و بارگیری، Gate خروجی سالن و Aerobridge مسیر ارتباطی ترمینال به هواپیماست.",
+          "source": "OM-CCOM 00.pdf | PDF page 12 | Definitions",
+          "page": 12,
+          "topic": "Airport terminology",
+          "kind": "Comprehension",
+          "difficulty": "basic",
+          "objective": "Recognize runway"
+        },
+        {
+          "id": "D02-19",
+          "stem": "A traveller continues the same journey through an intermediate stop. Which term is appropriate?",
+          "options": [
+            "No Show",
+            "Transit passenger",
+            "Flight crew member",
+            "Ferry flight"
+          ],
+          "answer": 1,
+          "explanation": "Transit Passenger یا Through Passenger مسافری است که سفر را از توقف میانی ادامه می‌دهد. No Show برای مسافر حاضرنشده، Flight Crew Member برای عضو خدمه و Ferry Flight نوع پرواز است.",
+          "source": "OM-CCOM 00.pdf | PDF page 13 | Definitions",
+          "page": 13,
+          "topic": "Passenger categories",
+          "kind": "Scenario",
+          "difficulty": "basic",
+          "objective": "Recognize transit passenger"
+        },
+        {
+          "id": "D02-20",
+          "stem": "Which defined path provides a link between different parts of a land aerodrome for aircraft taxiing?",
+          "options": [
+            "Runway",
+            "Aerobridge",
+            "Taxiway",
+            "Gate"
+          ],
+          "answer": 2,
+          "explanation": "Taxiway مسیر تعریف‌شده برای حرکت زمینی و ایجاد پیوند بین بخش‌های فرودگاه است. Runway برای نشست و برخاست، Aerobridge برای اتصال مسافر و Gate خروجی سالن است.",
+          "source": "OM-CCOM 00.pdf | PDF page 13 | Definitions",
+          "page": 13,
+          "topic": "Airport terminology",
+          "kind": "Comprehension",
+          "difficulty": "basic",
+          "objective": "Distinguish taxiway from runway"
+        }
+      ],
+      "titleFa": "اصطلاحات هواپیما، فرودگاه و مسافر"
     }
   ]
 }
