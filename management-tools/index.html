@@ -18,12 +18,12 @@
 .hb-tool-surface .tool .request-link{text-decoration:underline;text-underline-offset:3px;border:0;background:transparent}
 .hb-tool-surface .tool .tool-more{font-size:15px;color:#60432f}.hb-tool-surface .tool .tool-more a{font-size:15px;text-decoration:underline}
 @media(max-width:600px){.hb-tool-surface .controls label:first-child{grid-column:auto}.hb-tool-surface .grid{grid-template-columns:1fr}.hb-tool-surface .nav-links{display:none}}
-</style><link rel="stylesheet" href="../hb-wordmark.css?v=1"><script defer src="../hb-wordmark.js?v=1" data-hbw-tone="strategy"></script>
+.hb-tool-surface .tool-results-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-block:0 6px}.hb-tool-surface .tool-results-bar:has(#result:empty):has(#clearFilters[hidden]){display:none}.hb-tool-surface .tool-results-bar .note{font-size:15px;margin:0;color:#68584a}.hb-tool-surface .tool-clear{min-height:44px;padding:7px 10px;color:#60432f;background:#fffdf9;border:1px solid #aa9274;border-radius:5px;font-size:15px;text-align:center;cursor:pointer} .hb-tool-surface .tool-clear:focus-visible{outline:3px solid #244D82;outline-offset:3px}@media(max-width:600px){.hb-tool-surface .controls{grid-template-columns:1fr 1fr}}@media(max-width:360px){.hb-tool-surface .controls{grid-template-columns:1fr}}</style><link rel="stylesheet" href="../hb-wordmark.css?v=1"><script defer src="../hb-wordmark.js?v=1" data-hbw-tone="strategy"></script>
 </head>
 <body class="hb-tool-surface hb-dock-enabled"><nav class="hb-floating-nav" aria-labelledby="hb-floating-nav-label"><span id="hb-floating-nav-label" class="hb-floating-nav-label" data-fa="دسترسی سریع" data-en="Quick navigation">دسترسی سریع</span><a class="hb-floating-link" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v6H4a1 1 0 0 1-1-1V10Z"/></svg><span data-fa="خانه" data-en="Home">خانه</span></a><a class="hb-floating-link" href="../management-tools/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m-13 6h18m-11 0v2h4v-2"/></svg><span data-fa="ابزارها" data-en="Tools">ابزارها</span></a><a class="hb-floating-link" href="../hub/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-fa="اپ‌ها" data-en="Apps">اپ‌ها</span></a><a class="hb-floating-link" href="../advisory.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3v4l5-4h8a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1ZM7 9h10m-10 4h6"/></svg><span data-fa="مشاوره" data-en="Advice">مشاوره</span></a><a class="hb-floating-link" href="../contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span data-fa="تماس" data-en="Contact">تماس</span></a></nav><main class="wrap"><nav class="nav"><a class="brand" href="../">HB · دکتر حسن بودلایی</a><div class="nav-links"><a href="../">وب‌سایت</a><a href="../hub/">فضای کار HB Hub</a><a href="./kpi-dashboard/">داشبورد مدیریتی KPI</a><a href="./try/?tool=general#request">درخواست خدمات</a></div></nav>
-<header class="hero"><h1>ابزارهای مدیریت</h1><a class="hb-case-start" href="../your-case/?from=tools">مسئلهٔ خود را مطرح کنید ←</a></header>
-<div class="controls"><label>جست‌وجو<input id="search" type="search" placeholder="مثلاً SWOT، مذاکره، بودجه..." autocomplete="off"></label><label>دسته<select id="category"><option value="">همه دسته‌ها</option></select></label></div><details class="tool-filter-more"><summary>فیلترهای بیشتر</summary><div class="tool-filter-panel"><label>وضعیت<select id="status"><option value="">همه وضعیت‌ها</option><option value="available">نسخه اجرایی موجود</option><option value="restricted">نسخه اختصاصی / دسترسی محدود</option><option value="guide">راهنمای موجود</option><option value="planned">در برنامه توسعه</option></select></label><label>نمایش<select id="favorites"><option value="">همه ابزارها</option><option value="favorites">علاقه‌مندی‌ها</option></select></label></div></details>
-<p class="note" id="result" aria-live="polite"></p><div id="library"></div><noscript>برای نمایش فهرست، جاوااسکریپت مرورگر را فعال کنید.</noscript></main>
+<header class="hero"><h1>ابزارهای مدیریت</h1><a class="hb-case-start" href="../your-case/?from=tools">مسئلهٔ خود را مطرح کنید</a></header>
+<div class="controls"><label>جست‌وجو<input id="search" type="search" placeholder="مثلاً SWOT، مذاکره، بودجه..." autocomplete="off" maxlength="300"></label><label>دسته<select id="category"><option value="">همه دسته‌ها</option></select></label></div><details class="tool-filter-more"><summary>فیلترهای بیشتر</summary><div class="tool-filter-panel"><label>وضعیت<select id="status"><option value="">همه وضعیت‌ها</option><option value="available">نسخه اجرایی موجود</option><option value="restricted">نسخه اختصاصی / دسترسی محدود</option><option value="guide">راهنمای موجود</option><option value="planned">در برنامه توسعه</option></select></label><label>نمایش<select id="favorites"><option value="">همه ابزارها</option><option value="favorites">علاقه‌مندی‌ها</option></select></label></div></details>
+<div class="tool-results-bar"><p class="note" id="result" aria-live="polite"></p><button id="clearFilters" type="button" class="tool-clear" hidden>پاک‌کردن فیلترها</button></div><div id="library"></div><noscript>برای نمایش فهرست، جاوااسکریپت مرورگر را فعال کنید.</noscript></main>
 <script src="./catalog.js?v=10"></script><script>
 (function(){'use strict';const data=window.HB_TOOL_CATALOG,el=id=>document.getElementById(id);if(!Array.isArray(data)){el('result').textContent='فهرست بارگذاری نشد؛ صفحه را تازه‌سازی کنید.';return;}const items=data.flatMap(g=>g.tools),num=n=>n.toLocaleString('fa-IR'),labels={available:'نسخه اجرایی موجود',restricted:'نسخه اختصاصی / دسترسی محدود',guide:'راهنمای موجود',planned:'در برنامه توسعه'};
 const make=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
@@ -81,12 +81,12 @@ function renderCard(t){
 }
 function render(){
  const q=norm(el('search').value), words=q?q.split(' '):[], cat=el('category').value, status=el('status').value, only=Boolean(el('favorites').value), host=el('library');
- host.replaceChildren();const landing=!q&&!cat&&!status&&!only&&!expanded;
+ host.replaceChildren();const landing=!q&&!cat&&!status&&!only&&!expanded;el('clearFilters').hidden=!(q||cat||status||only);
  if(landing){
   const featured=make('section','section'), grid=make('div','grid');featured.append(make('h2','','ابزارهای منتخب'));
   for(const id of featuredIds){const t=items.find(i=>i.id===id);if(t)grid.append(renderCard(t));}
   featured.append(grid);host.append(featured);
-  const all=make('button','hb-show-all','همهٔ '+num(items.length)+' ابزار');all.type='button';all.onclick=()=>{expanded=true;render();const t=host.querySelector('h2');if(t){t.tabIndex=-1;t.focus();}};host.append(all);el('result').textContent='';return;
+  const all=make('button','hb-show-all','همهٔ '+num(items.length)+' ابزار');all.type='button';all.onclick=()=>{expanded=true;saveDiscovery();render();const t=host.querySelector('h2');if(t){t.tabIndex=-1;t.focus();}};host.append(all);el('result').textContent='';return;
  }
  let count=0;for(const g of data){
   if(cat&&g.id!==cat)continue;
@@ -94,12 +94,25 @@ function render(){
   count+=list.length;const section=make('section','section'), grid=make('div','grid');section.append(make('h2','',g.fa));list.forEach(t=>grid.append(renderCard(t)));section.append(grid);host.append(section);
  }
  el('result').textContent=count?num(count)+' ابزار':only&&!marked.size?'هنوز ابزاری به علاقه‌مندی‌ها اضافه نکرده‌اید.':'با این جست‌وجو و فیلترها ابزاری پیدا نشد.';
- if (!count) {
-  const reset=make('button','hb-show-all tool-empty-reset','پاک‌کردن جست‌وجو و فیلترها');
-  reset.type='button';
-  reset.onclick=()=>{for(const id of ['search','category','status','favorites'])el(id).value='';expanded=false;render();el('search').focus();};
-  host.append(reset);
- }
+
 }
-const params=new URLSearchParams(location.search);el('search').value=params.get('q')||'';const catParam=params.get('category');if(data.some(g=>g.id===catParam))el('category').value=catParam;['search','category','status','favorites'].forEach(id=>el(id).addEventListener(id==='search'?'input':'change',()=>{expanded=false;render()}));render();})();
+// Keep discovery state in this browser history entry; never put typed searches in the URL or transmit them.
+const more=document.querySelector('.tool-filter-more'),filterIds=['search','category','status','favorites'];
+function saveDiscovery(url=location.href){
+ try{const prior=history.state&&typeof history.state==='object'?history.state:{};history.replaceState({...prior,hbToolDiscovery:{version:1,search:el('search').value,category:el('category').value,status:el('status').value,favorites:el('favorites').value,expanded,more:more.open}},'',url);}catch{}
+}
+function restoreDiscovery(){
+ const params=new URLSearchParams(location.search),saved=history.state?.hbToolDiscovery;
+ const state=saved?.version===1&&typeof saved.search==='string'?saved:null;
+ el('search').value=(state?state.search:params.get('q')||'').slice(0,300);
+ const cat=state?state.category:params.get('category');el('category').value=data.some(g=>g.id===cat)?cat:'';
+ el('status').value=state&&Object.hasOwn(labels,state.status)?state.status:'';
+ el('favorites').value=state?.favorites==='favorites'?'favorites':'';
+ expanded=Boolean(state?.expanded);more.open=Boolean(state?.more||el('status').value||el('favorites').value);
+}
+el('clearFilters').onclick=()=>{for(const id of filterIds)el(id).value='';expanded=false;more.open=false;const url=new URL(location.href);url.searchParams.delete('q');url.searchParams.delete('category');saveDiscovery(url.href);render();el('search').focus();};
+filterIds.forEach(id=>el(id).addEventListener(id==='search'?'input':'change',()=>{expanded=false;saveDiscovery();render()}));
+more.addEventListener('toggle',()=>saveDiscovery());
+window.addEventListener('popstate',()=>{restoreDiscovery();render()});
+restoreDiscovery();render();})();
 </script><script defer src="../hb-contacts.js?v=1"></script></body></html>
