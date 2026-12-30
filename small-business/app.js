@@ -280,27 +280,37 @@ function priceNote(){
  const action=positive?$('#priceReviewAction').textContent:'مالک یا مسئول فروش: ابتدا یک قیمت یا هزینهٔ متغیر جایگزین را بررسی کند؛ قبل از اجرای گسترده، حاشیهٔ هر واحد را دوباره محاسبه کند.';
  const check=positive?$('#priceReviewCheck').textContent:'معیار بازبینی: قیمت دریافتی باید از هزینهٔ متغیر هر واحد بیشتر باشد. سپس هزینهٔ ثابت و تعداد فروش همان ماه را برای برآورد سربه‌سر وارد کنید.';
  const lines=['برگهٔ تصمیم قیمت | همیار کسب‌وکار','تاریخ برآورد: '+new Date().toLocaleDateString('fa-IR'),'این فایل فقط بر پایهٔ اعداد واردشده تهیه شده است؛ نه فروش ثبت‌شده یا پیش‌بینی قطعی.','','فرض‌های یک کالا یا خدمت در یک ماه','قیمت هر واحد: '+money(price),'هزینهٔ متغیر هر واحد: '+money(variable),'هزینهٔ ثابت ماهانه: '+money(fixed),'تعداد فروش ماهانه برآوردی: '+precise(volume)+' واحد','','نتیجهٔ محاسبه','حاشیهٔ سود هر واحد: '+money(calc.margin),'فروش لازم برای سربه‌سر ماهانه: '+(positive?precise(calc.breakEven)+' واحد':'ناممکن با این قیمت و هزینهٔ متغیر'),'سود یا زیان ماهانه برآوردی: '+money(calc.profit),'','تصمیم پیشنهادی: '+decision,'اقدام بعد: '+action,check,'','حدود: محاسبهٔ ساده برای یک کالا یا خدمت؛ مالیات، هزینهٔ مالی، تغییر تقاضا و محدودیت ظرفیت به‌صورت خودکار لحاظ نشده‌اند.','روش محاسبهٔ سربه‌سر: راهنمای U.S. Small Business Administration (SBA): https://www.sba.gov/counseling/plan-your-business/break-even-point-calculator/'];
+ const f=state.finance, altVolume=parseAmount(f.altVolume),altPrice=parseAmount(f.altPrice);
+ const alt=calculate({...f,price:f.altPrice,volume:f.altVolume});
+ if(completePriceOption(calc,volume)&&completePriceOption(alt,altVolume)){
+  lines.splice(lines.length-2,0,'مقایسهٔ دو گزینه با هزینه‌های یکسان','قیمت گزینهٔ اصلی: '+money(price)+' | تعداد: '+precise(volume),'قیمت گزینهٔ دوم: '+money(altPrice)+' | تعداد: '+precise(altVolume),'حاشیهٔ هر واحد در گزینهٔ دوم: '+money(alt.margin),'سربه‌سر گزینهٔ دوم: '+(alt.margin>0?precise(alt.breakEven)+' واحد':'دست‌نیافتنی'),'سود یا زیان گزینهٔ دوم: '+money(alt.profit),'نتیجهٔ مقایسه: '+priceComparisonVerdict(calc,alt),'مقایسه فرضی است؛ نتیجه برای انتخاب قطعی قیمت یا پیش‌بینی تقاضا کافی نیست.','');
+ }
  downloadBlob(lines.join('\n'),'برگه-تصمیم-قیمت.txt','text/plain;charset=utf-8');toast('برگهٔ تصمیم قیمت آماده شد');
 }
 
+function completePriceOption(c,v){
+ return Number.isSafeInteger(v)&&v>=0&&c.margin!==null&&Number.isFinite(c.margin)&&c.profit!==null&&Number.isFinite(c.profit)&&(c.margin<=0||Number.isSafeInteger(c.breakEven));
+}
+function priceComparisonVerdict(base,alternative){
+ if(base.profit<0&&alternative.profit<0)return 'هر دو گزینه در این برآورد زیان‌ده‌اند. قبل از انتخاب، هزینه‌ها یا قیمت را دوباره بررسی کنید.';
+ if(base.profit===alternative.profit)return 'سود یا زیان برآوردی هر دو گزینه برابر است. دست‌یابی به حجم فروش و ریسک قیمت را مقایسه کنید.';
+ return (alternative.profit>base.profit?'گزینهٔ دوم':'گزینهٔ اصلی')+' با فرض تعداد فروش واردشده، نتیجهٔ مالی بهتری دارد. قبل از تغییر سراسری، تقاضای واقعی را در یک فروش آزمایشی بسنجید.';
+}
 function comparePrice(base){
  const box=$('#priceComparison'),results=$('#priceCompareResults'),message=$('#priceCompareStatus');
  box.hidden=activePage!=='price';if(box.hidden){box.open=false;results.hidden=true;return}
  const f=state.finance, volume=parseAmount(f.volume),altVolume=parseAmount(f.altVolume);
  const alternative=calculate({...f,price:f.altPrice,volume:f.altVolume});
- const complete=(c,v)=>Number.isSafeInteger(v)&&v>=0&&c.margin!==null&&c.profit!==null&&(c.margin<=0||Number.isSafeInteger(c.breakEven));
  results.replaceChildren();results.hidden=true;
- if(!complete(base,volume)){message.textContent='ابتدا قیمت، هزینه‌ها و تعداد فروش کامل گزینهٔ اصلی را وارد کنید.';return}
- if(!complete(alternative,altVolume)){message.textContent='برای گزینهٔ دوم، قیمت مثبت و تعداد فروش ماهانه به عدد کامل وارد کنید.';return}
+ if(!completePriceOption(base,volume)){message.textContent='ابتدا قیمت، هزینه‌ها و تعداد فروش کامل گزینهٔ اصلی را وارد کنید.';return}
+ if(!completePriceOption(alternative,altVolume)){message.textContent='برای گزینهٔ دوم، قیمت مثبت و تعداد فروش ماهانه به عدد کامل وارد کنید.';return}
  const table=document.createElement('table');table.setAttribute('aria-label','مقایسه دو گزینه قیمت');
  const header=table.createTHead().insertRow();for(const title of ['شاخص ماهانه','گزینهٔ اصلی','گزینهٔ دوم']){const th=document.createElement('th');th.scope='col';th.textContent=title;header.append(th)}
  const body=table.createTBody();const breakEven=c=>c.margin<=0?'دست‌نیافتنی':faNum(c.breakEven)+' واحد';
  for(const row of [['سود / زیان',formatMoney(base.profit,base.currency),formatMoney(alternative.profit,base.currency)],['سربه‌سر',breakEven(base),breakEven(alternative)]]){const tr=body.insertRow(),th=document.createElement('th');th.scope='row';th.textContent=row[0];tr.append(th);for(const value of row.slice(1)){const b=document.createElement('b');b.textContent=value;tr.insertCell().append(b)}}
  results.append(table);
  results.hidden=false;
- if(base.profit<0&&alternative.profit<0)message.textContent='هر دو گزینه در این برآورد زیان‌ده‌اند. قبل از انتخاب، هزینه‌ها یا قیمت را دوباره بررسی کنید.';
- else if(base.profit===alternative.profit)message.textContent='سود یا زیان برآوردی هر دو گزینه برابر است. دست‌یابی به حجم فروش و ریسک قیمت را مقایسه کنید.';
- else message.textContent=(alternative.profit>base.profit?'گزینهٔ دوم':'گزینهٔ اصلی')+' با فرض تعداد فروش واردشده، نتیجهٔ مالی بهتری دارد. قبل از تغییر سراسری، تقاضای واقعی را در یک فروش آزمایشی بسنجید.';
+ message.textContent=priceComparisonVerdict(base,alternative);
 }
 function renderFinance(){
  const root=$('#financeResults');root.replaceChildren();
