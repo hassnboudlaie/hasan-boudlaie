@@ -41,7 +41,16 @@ const addFavorite=(container,t)=>{
   favorite.onclick=()=>{
     if(marked.has(t.id))marked.delete(t.id);else marked.add(t.id);
     try{localStorage.setItem(favoriteKey,JSON.stringify([...marked]));}catch{}
-    if(el('favorites').value)render();else update();
+    if(el('favorites').value){
+      // When a saved item disappears, keep keyboard position on the nearest remaining saved tool.
+      const prior=Array.from(el('library').querySelectorAll('button.favorite'));
+      const position=prior.indexOf(favorite),restoreFocus=document.activeElement===favorite;
+      render();
+      if(restoreFocus){
+        const remaining=Array.from(el('library').querySelectorAll('button.favorite'));
+        (remaining[Math.min(Math.max(0,position),remaining.length-1)]||el('favorites')).focus();
+      }
+    }else update();
   };
   update();container.append(favorite);
 };
