@@ -599,7 +599,7 @@ function quickCase() {
     if (report) {
       recordQuickCompletion(choice.key, choice.tasks.indexOf(report));
       renderProgress();
-      executiveDebrief(output,active,{choice:choice.key,decision:choice.label+'؛ بازنگری: '+label,analysis:active.options[choice.key].why+' '+active.options[choice.key].next});
+      executiveDebrief(output,active,{choice:choice.key,decision:choice.label+'؛ بازنگری: '+label,analysis:active.options[choice.key].why+' '+(active.id===10 ? report[3] : active.options[choice.key].next)});
     }
     heading.focus({preventScroll:true});
   }
