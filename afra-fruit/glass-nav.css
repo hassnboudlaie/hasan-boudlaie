@@ -1,0 +1,39 @@
+/* AFRAMAD PRIME — tactile mobile navigation. No third-party assets. */
+.prime-dock{display:none}
+@media (max-width:760px) and (min-height:420px) {
+  body:has(.prime-dock){padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+  body:has(.prime-dock) .mobile-menu{display:none}
+  .prime-dock{
+    position:fixed; z-index:12; inset-inline: max(10px,env(safe-area-inset-left,0px)) max(10px,env(safe-area-inset-right,0px));
+    bottom:calc(10px + env(safe-area-inset-bottom,0px)); max-width:540px; margin-inline:auto;
+    display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:2px; padding:6px;
+    background:rgba(16,39,30,.96); border-radius:30px; color:#F8FAFC;
+    box-shadow:0 10px 24px rgba(2,6,23,.21),inset 0 1px 0 rgba(248,250,252,.27);
+    isolation:isolate; text-align:center;
+  }
+  @supports (backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px)) {
+    .prime-dock{background:rgba(16,39,30,.91);backdrop-filter:blur(20px) saturate(115%);-webkit-backdrop-filter:blur(20px) saturate(115%)}
+  }
+  .prime-dock a{
+    min-width:0; min-height:58px; position:relative; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:3px; border-radius:23px; text-decoration:none; padding:3px 1px;
+    font-weight:600; font-size:clamp(10px,2.9vw,12px); line-height:1.35;
+    color:#F8FAFC; -webkit-tap-highlight-color:transparent;
+  }
+  .prime-dock .dock-icon{width:30px;height:29px;display:grid;place-items:center;position:relative;transform:translateY(0);border-radius:16px;transition:transform .32s cubic-bezier(.15,1.3,.35,1),background-color .2s ease}
+  .prime-dock svg{width:21px;height:21px;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .prime-dock .dock-label{overflow-wrap:normal;white-space:nowrap;letter-spacing:0}
+  .prime-dock a[aria-current="location"]{background:rgba(248,250,252,.12);color:#fff;font-weight:750}
+  .prime-dock a[aria-current="location"] .dock-icon{transform:translateY(-2px);background:#EAF6EC;color:#163D29}
+  .prime-dock a[aria-current="location"]::after{content:"";position:absolute;top:-6px;left:50%;width:18px;height:3px;transform:translateX(-50%);border-radius:4px;background:#1DCF74}
+  .prime-dock a:focus-visible{outline:2px solid #FFF;outline-offset:-2px}
+  .prime-dock a:active .dock-icon{transform:scale(.92)}
+  body:has(.rfq-form :is(input,textarea,select):focus) .prime-dock{display:none}
+  html:has(.prime-dock){scroll-padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:360px) {
+  .prime-dock{inset-inline:8px;gap:0;padding:5px}
+  .prime-dock .dock-label{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.prime-dock .dock-icon{transition:none!important}}
+@media(forced-colors:active){.prime-dock{border:1px solid CanvasText;background:Canvas;color:CanvasText;backdrop-filter:none}.prime-dock a{color:LinkText}.prime-dock a[aria-current="location"]{outline:2px solid Highlight}.prime-dock a[aria-current="location"] .dock-icon{background:Canvas;color:CanvasText}}
