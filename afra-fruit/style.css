@@ -162,3 +162,9 @@ main:has(>.hero) h2{font-size:var(--type-section);line-height:1.35;margin:0 0 va
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}.hero-photo:hover img,.spec-photo:hover img{transform:none!important}}
 /* Ensure existing mobile-wide controls span all 12 columns, not implicit auto tracks. */
 .rfq-fields label.wide{grid-column:1/-1}.rfq-fields label :is(input,textarea){border:1px solid #73886f;border-radius:var(--radius-control);min-height:48px;padding:var(--space-1) var(--space-2);font-size:var(--type-body);width:100%;min-width:0}.rfq-fields label textarea{min-height:96px}.rfq-fields label:nth-child(3){grid-column:1/-1}@media(min-width:1051px){.rfq-fields label:not(.wide){grid-column:span 4}}@media(max-width:760px){.rfq-fields label,.rfq-fields label.wide,.rfq-fields label:nth-child(3){grid-column:1/-1}}
+
+/* AFRAMAD PRIME — approved brand identity. Preserve responsive navigation and grid. */
+.brand img[src*="aframad-prime-wordmark"]{display:block;width:100%;height:auto;max-height:46px;object-fit:contain;object-position:center;background:#fff}
+.footer-brand img[src*="aframad-prime-wordmark"]{display:block;width:100%;height:auto;max-height:44px;object-fit:contain;background:#fff;border-radius:4px;padding:3px;box-sizing:border-box}
+.brand-values{font-size:clamp(.85rem,1.3vw,1.05rem);font-weight:750;color:var(--afra-lemon,#FFEFA6);line-height:1.55;margin:.25rem 0 1rem;letter-spacing:normal}
+@media(max-width:760px){.brand img[src*="aframad-prime-wordmark"]{max-height:38px}.footer-brand img[src*="aframad-prime-wordmark"]{max-height:34px}.brand-values{margin:.25rem 0 .75rem}}
