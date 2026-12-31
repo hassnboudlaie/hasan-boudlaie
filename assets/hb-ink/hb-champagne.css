@@ -1,0 +1,60 @@
+/* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
+:root{--hb-canvas:#F8F8F5;--hb-champagne:#C9C5BF;--hb-champagne-light:#ECEBE7;--hb-champagne-deep:#8B8178;--hb-espresso:#050505;--hb-cocoa:#1D4ED8;--hb-secondary:#615A54;--hb-hairline:#C4BFB9;--hb-cream:#F8F8F5}
+.hb-unified :where(.topbar,.site-header){background:#F8F8F5}
+.hb-unified .brand-mark,.hb-unified .btn-dark,.hb-unified .btn.primary{background:#1D4ED8;border-color:#1D4ED8;color:#F8F8F5}
+.hb-unified :where(.btn,.hb-text-link,.hb-path-link):hover{color:#050505}
+.hb-unified .btn-dark:hover,.hb-unified .btn.primary:hover{background:#050505}
+.hb-unified .hb-product-hero.hb-hero-simple,.hb-tool-surface .hero,.hb-trial-surface .hero,.hb-financial-surface header{background:linear-gradient(125deg,#ECEBE7 0%,#C9C5BF 56%,#B9B3AC 100%);border:1px solid #C4BFB9}
+.hb-unified .hb-hero-simple p,.hb-tool-surface .hero p,.hb-trial-surface .hero p,.hb-financial-surface header p{color:#615A54}
+.hb-unified .hb-product-kicker,.hb-financial-surface header small,.hb-tool-surface .hero .eyebrow,.hb-trial-surface .hero .eyebrow{color:#615A54}
+.hb-unified .hb-hero-simple .hb-product-search input{background:#F8F8F5;border:1px solid #C4BFB9}
+.hb-unified .hb-hero-simple .hb-product-search button,.hb-unified .hb-product-cta,.hb-trial-surface .primary,.hb-financial-surface button.main,.hb-financial-surface .hb-wizard-actions .hb-next,.hb-trial-surface .hb-wizard-actions .hb-next{background:#1D4ED8;color:#F8F8F5;border:1px solid #1D4ED8}
+.hb-unified .hb-product-hero a.hb-product-secondary{color:#050505}
+.hb-unified .hb-section-title a,.hb-unified .hb-home-more{color:#1D4ED8}
+.hb-unified .hb-product-categories .hb-cat-mark{background:#DFDDD8}
+.hb-unified .hb-product-categories>a:hover,.hb-unified .hb-feature-section .hb-product-preview a:hover,.hb-unified .hb-hub-shortcuts>a:hover{background:#ECEBE7;border-color:#8B8178}
+.hb-unified .hb-product-code{background:#DFDDD8!important;color:#1D4ED8!important}
+.hb-unified .hb-product-path article{border-inline-start:2px solid #C4BFB9}
+.hb-unified .hb-product-path article small{color:#615A54}
+.hb-unified .hb-workspace-icon,.hb-unified .super-app-media,.hb-unified .hb-group-toggle .group-count{background:#ECEBE7;color:#1D4ED8}
+.hb-unified .super-filters button[aria-pressed=true],.hb-unified .lang-toggle button[aria-pressed=true]{background:#1D4ED8;border-color:#1D4ED8}
+.hb-unified .hb-group-toggle:after{color:#1D4ED8}
+.hb-unified .hb-work{background:#ECEBE7}
+.hb-unified .hb-mobile-nav{background:#F8F8F5}
+.hb-unified .hb-mobile-nav a[aria-current=page]{background:#DFDDD8;color:#050505}
+.hb-tool-surface .hero .metric{background:#F8F8F5;color:#050505;border-color:#C4BFB9}
+.hb-tool-surface .hero .metric small{color:#615A54}
+.hb-tool-surface .hb-category-overview button:hover,.hb-tool-surface .tool .request-link:hover{background:#ECEBE7;border-color:#8B8178}
+.hb-tool-surface .trial-link,.hb-tool-surface .chips button[aria-pressed=true],.hb-trial-surface .steps [aria-current=step],.hb-wizard-tabs button[aria-current=step]{background:#1D4ED8;color:#F8F8F5;border-color:#1D4ED8}
+.hb-tool-surface .tool .request-link,.hb-tool-surface .hb-show-all{color:#1D4ED8}
+.hb-trial-surface .hb-ai-card,.hb-financial-surface details.hb-coach-disclosure{background:#ECEBE7}
+.hb-financial-surface details.hb-coach-disclosure summary{color:#1D4ED8}
+.hb-financial-surface .coach{color:#615A54}
+.hb-wizard-progress{background:#DFDDD8}
+.hb-wizard-progress span{background:#8B8178}
+.hb-financial-surface .metric.primary{background:#1D4ED8}
+.hb-financial-surface .metric.primary b,.hb-financial-surface .metric.primary small{color:#F8F8F5}
+.hb-financial-surface .choice:has(input:checked){background:#ECEBE7;outline-color:#8B8178;border-color:#8B8178}
+.hb-unified :focus-visible,.hb-tool-surface :focus-visible,.hb-trial-surface :focus-visible,.hb-financial-surface :focus-visible{outline:3px solid #8B8178}
+.hb-unified .hb-hub-more{background:#F8F8F5}
+.hb-unified .hb-hub-compact .btn-light{background:#DFDDD8;border:1px solid #C4BFB9;color:#1D4ED8}
+.hb-unified .hb-hub-shortcuts>a{box-shadow:0 3px 14px #05050508}
+.hb-tool-surface .hb-product-path article{background:#F8F8F5}
+.hb-trial-surface .hb-ai-card button.primary{background:#1D4ED8}
+.hb-financial-surface .num{background:#DFDDD8;color:#1D4ED8}
+.hb-financial-surface :where(input:not([type=radio]),select,textarea),.hb-trial-surface :where(input:not([type=checkbox]),select,textarea){background:#F8F8F5;border-color:#C4BFB9}
+.hb-financial-surface .note,.hb-financial-surface th{background:#ECEBE7;color:#615A54}
+.hb-financial-surface .note{border-right-color:#8B8178}
+.hb-unified .hb-smart-search .hb-search-field{background:#F8F8F5;border:1px solid #C4BFB9}
+.hb-unified .hb-hero-simple .hb-smart-search .hb-category-trigger{border-inline-start:1px solid #C4BFB9;color:#1D4ED8}
+.hb-unified .hb-smart-search .hb-category-menu{background:#F8F8F5;border:1px solid #C4BFB9;box-shadow:0 12px 30px #05050520}
+.hb-unified .hb-smart-search .hb-category-menu p{color:#615A54}
+.hb-unified .hb-smart-search .hb-category-menu a{color:#050505}
+.hb-unified .hb-smart-search .hb-category-menu a:hover,.hb-unified .hb-smart-search .hb-category-menu a:focus-visible{background:#ECEBE7}
+.hb-unified .hb-smart-search .hb-category-menu small{color:#615A54}
+.hb-unified .footer{background:#050505;color:#F8F8F5;border-top:1px solid #4C4540}
+.hb-unified .footer h3,.hb-unified .footer a,.hb-unified .footer a span{color:#F8F8F5}
+.hb-unified .footer p,.hb-unified .footer-bottom,.hb-unified .footer-bottom span{color:#C9C5BF}
+.hb-unified .footer-bottom{border-top-color:#4C4540}
+.hb-unified .footer a:hover{color:#F8F8F5}
+.hb-unified .footer :focus-visible{outline:2px solid #C4BFB9}

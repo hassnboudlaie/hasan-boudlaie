@@ -1,0 +1,32 @@
+/* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
+body.hb-unified{--hb-bg:#F8F8F5;--hb-paper:#F8F8F5;--hb-ink:#050505;--hb-muted:#615A54;--hb-line:#C4BFB9;--hb-primary:#1D4ED8;--hb-gold:#8B8178;--surface:#F8F8F5}
+.hb-unified :focus-visible{outline:3px solid #8B8178}
+.hb-unified .topbar,.hb-unified .site-header{background:#F8F8F5ed}
+.hb-unified .hb-more-menu{box-shadow:0 12px 30px #05050513}
+.hb-unified .hb-more-menu a:hover,.hb-unified .hb-more-menu a[aria-current=page]{background:#F8F8F5}
+.hb-unified .hb-work{background:#F8F8F5}
+.hb-unified .hb-workspace{background:#F8F8F5}
+.hb-unified .hb-workspace-card{background:#F8F8F5}
+.hb-unified .hb-workspace-card:hover{background:#F8F8F5;border-color:#8B8178}
+.hb-unified .hb-workspace-card[aria-current=page]{background:#F8F8F5;border-color:#8B8178}
+.hb-unified .hb-workspace-icon{background:#ECEBE7;color:#1D4ED8}
+.hb-unified .hub-card{background:#1D4ED8}
+.hb-unified .super-group{background:#F8F8F5}
+.hb-unified .hb-group-toggle:after{color:#615A54}
+.hb-unified .hb-group-toggle .group-count{background:#F8F8F5;color:#615A54}
+.hb-unified .super-app-entry{background:#F8F8F5}
+.hb-unified .super-app-meta small{color:#615A54}
+body.hb-tool-surface{background:#F8F8F5;color:#050505}
+.hb-tool-surface .hero{background:#1D4ED8}
+.hb-tool-surface .panel,.hb-tool-surface .tool,.hb-tool-surface .card{border-color:#C4BFB9}
+.hb-tool-surface .nav{border-bottom:1px solid #C4BFB9}
+body.hb-unified{--hb-bg:#F8F8F5;--hb-line:#C4BFB9;--hb-primary:#1D4ED8;--hb-gold:#8B8178}
+.hb-unified .topbar,.hb-unified .site-header{background:#F8F8F5;border-bottom-color:#C4BFB9}
+.hb-unified .brand-mark{background:#1D4ED8}
+.hb-unified .btn-dark,.hb-unified .btn.primary{background:#1D4ED8;border-color:#1D4ED8}
+.hb-unified :where(.page-intro,.cases-hero,.hb-intro) .lead{color:#615A54}
+.hb-unified :where(.contact-panel,.contact-option,.research-link-panel,.case-detail,.hb-training,.hb-service,.hb-case,.super-group){border:1px solid #C4BFB9;background:#F8F8F5}
+.hb-unified :where(.contact-option,.hb-workspace-card,.super-app-entry):hover{background:#F8F8F5;border-color:#C4BFB9}
+.hb-unified .super-app-entry{background:#F8F8F5;border-color:#C4BFB9}
+.hb-unified .super-filters button[aria-pressed=true]{background:#1D4ED8;border-color:#1D4ED8}
+.hb-unified .footer{border-top:1px solid #C4BFB9}

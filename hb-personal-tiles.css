@@ -1,9 +1,9 @@
-/* Personal site only — Ceramic / Tile identity; 60 / 30 / 10 visual roles.
+/* Personal site only — Ink / Paper identity; 60 / 30 / 10 visual roles.
    Shared HB application styles are deliberately untouched. */
 body.hb-personal-tiles{
- --personal-ceramic:#F8F4E3;--personal-tile:#005F99;--personal-cobalt:#003F88;--personal-sun:#F9C74F;--personal-clay:#BC4749;
- --personal-border:color-mix(in srgb,var(--personal-tile) 27%,var(--personal-ceramic));
- --personal-tint:color-mix(in srgb,var(--personal-tile) 8%,var(--personal-ceramic));
+ --hb-ink-gray:#8B8178;--personal-ceramic:#F8F8F5;--personal-tile:#1D4ED8;--personal-cobalt:#050505;--personal-sun:#1D4ED8;--personal-clay:#C1121F;
+ --personal-border:color-mix(in srgb,var(--hb-ink-gray) 38%,var(--personal-ceramic));
+ --personal-tint:color-mix(in srgb,var(--hb-ink-gray) 8%,var(--personal-ceramic));
  --hb-canvas:var(--personal-ceramic);--hb-cream:var(--personal-ceramic);--hb-espresso:var(--personal-cobalt);--hb-cocoa:var(--personal-tile);--hb-secondary:var(--personal-cobalt);--hb-hairline:var(--personal-border);--hb-champagne:var(--personal-sun);--hb-champagne-light:var(--personal-tint);--hb-champagne-deep:var(--personal-tile);
  --bg:var(--personal-ceramic);--paper:var(--personal-ceramic);--surface:var(--personal-ceramic);--ink:var(--personal-cobalt);--teal:var(--personal-tile);--deep:var(--personal-cobalt);--muted:var(--personal-tile);--line:var(--personal-border);--warm:var(--personal-clay);
  background:var(--personal-ceramic)!important;color:var(--personal-cobalt)!important;
@@ -16,7 +16,7 @@ body.hb-personal-tiles .hb-shell-header .lang-toggle :is(a[aria-current=true],bu
 body.hb-personal-tiles .hb-shell-header .hb-brand-portrait{border-color:var(--personal-tile)}
 body.hb-personal-tiles .hb-shell-footer{background:var(--personal-cobalt)!important;color:var(--personal-ceramic)!important;border-color:var(--personal-tile)}
 body.hb-personal-tiles .hb-shell-footer :is(strong,p,a,span){color:var(--personal-ceramic)!important}
-body.hb-personal-tiles .hb-floating-nav{background:var(--personal-ceramic);border-color:var(--personal-border);color:var(--personal-cobalt);box-shadow:0 6px 26px #003f8826}
+body.hb-personal-tiles .hb-floating-nav{background:var(--personal-ceramic);border-color:var(--personal-border);color:var(--personal-cobalt);box-shadow:0 6px 26px #05050526}
 body.hb-personal-tiles .hb-floating-nav .hb-floating-link{color:var(--personal-cobalt)}
 body.hb-personal-tiles .hb-floating-nav .hb-floating-link[aria-current]{background:var(--personal-cobalt);color:var(--personal-ceramic)}
 body.hb-personal-tiles :is(.hb-welcome-copy,.hb-welcome-hero,.hb-welcome-tile,.hb-ia-panel,.case-detail,.hb-photo-gallery){background:var(--personal-ceramic);color:var(--personal-cobalt);border-color:var(--personal-border)}
@@ -25,7 +25,7 @@ body.hb-personal-tiles .hb-welcome-photo:after{background:linear-gradient(180deg
 body.hb-personal-tiles :is(.hb-welcome-copy,.hb-welcome-tile,.hb-ia-main,.cases-hero,.case-detail,.hb-photo-gallery) :is(h1,h2,h3,strong){color:var(--personal-cobalt)}
 body.hb-personal-tiles :is(.hb-welcome-copy,.hb-ia-main,.cases-hero,.case-detail,.hb-photo-gallery) :is(p,small,.hb-ia-meta,.proof-client){color:var(--personal-cobalt)}
 body.hb-personal-tiles .hb-welcome-actions a{border-color:var(--personal-cobalt)}
-body.hb-personal-tiles :is(.hb-welcome-primary,.hb-ia-cta,.case-footer .btn-dark,.case-cta .btn-light){background:var(--personal-sun)!important;color:var(--personal-cobalt)!important;border-color:var(--personal-cobalt)}
+body.hb-personal-tiles :is(.hb-welcome-primary,.hb-ia-cta,.case-footer .btn-dark,.case-cta .btn-light){background:var(--personal-sun)!important;color:var(--personal-ceramic)!important;border-color:var(--personal-cobalt)}
 body.hb-personal-tiles :is(.hb-welcome-primary,.hb-ia-cta,.case-footer .btn-dark,.case-cta .btn-light):hover{background:var(--personal-cobalt)!important;color:var(--personal-ceramic)!important}
 body.hb-personal-tiles .hb-welcome-secondary{background:var(--personal-ceramic);color:var(--personal-cobalt)}
 body.hb-personal-tiles .hb-welcome-tile{color:var(--personal-tile);border:1px solid var(--personal-border);border-top:3px solid var(--personal-tile)}
@@ -39,7 +39,7 @@ body.hb-personal-tiles :is(.hb-bib-nav a,.case-jump a,.proof-tag,.hb-bib-search)
 body.hb-personal-tiles :is(.hb-bib-search input,.hb-bib-search button){background:var(--personal-ceramic);color:var(--personal-cobalt);border-color:var(--personal-tile)}
 body.hb-personal-tiles .hb-photo>a{background:var(--personal-tint)}
 body.hb-personal-tiles :focus-visible{outline:2px solid var(--personal-tile)!important;outline-offset:3px}
-body.hb-personal-tiles :is(.hb-welcome-next,.case-cta .cta-band,.hb-shell-footer) :focus-visible{outline-color:var(--personal-sun)!important}
+body.hb-personal-tiles :is(.hb-welcome-next,.case-cta .cta-band,.hb-shell-footer) :focus-visible{outline-color:var(--personal-ceramic)!important}
 body.hb-personal-tiles .hb-welcome-next a :is(span,strong){color:inherit!important}
 /* One secondary route: the clay tone is a restrained editorial accent. */
 body.hb-personal-tiles .hb-welcome-actions .hb-welcome-secondary{color:var(--personal-clay);border-color:var(--personal-clay)}

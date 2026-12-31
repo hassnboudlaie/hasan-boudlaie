@@ -1,0 +1,5 @@
+/* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
+@media  screen and (max-width:780px), screen and (max-width:1024px) and (pointer:coarse) and (hover:none) {.hb-floating-nav{border:1px solid #C4BFB9;background:#F8F8F5;color:#050505;box-shadow:0 6px 26px #05050529}
+.hb-floating-nav .hb-floating-link{color:#050505}
+.hb-floating-nav .hb-floating-link[aria-current]{background:#DFDDD8;color:#050505}
+.hb-floating-nav .hb-floating-link:focus-visible{outline:2px solid #4C4540}}

@@ -1,0 +1,37 @@
+/* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #8B8178}
+.hub-card{background:#1D4ED8}
+.site-shortcuts a{background:#F8F8F5;border-color:#C4BFB9}
+.site-shortcuts a:hover{background:#ECEBE7;border-color:#C4BFB9}
+.super-search input{border:1px solid #C4BFB9;background:#F8F8F5;color:#1D4ED8}
+.super-search input:focus{border-color:#1D4ED8}
+.super-search>span{color:#615A54}
+.super-filters button{border-color:#C4BFB9}
+.super-filters button:hover:not([aria-pressed=true]){background:#ECEBE7}
+.super-filters button[aria-pressed=true]{background:#1D4ED8;color:#F8F8F5}
+.super-results-count{color:#615A54}
+.super-app-link{border:1px solid #C4BFB9;background:#F8F8F5}
+.super-app-link:hover{border-color:#8B8178;background:#F8F8F5}
+.super-app-meta small{color:#615A54}
+.super-arrow{color:#615A54}
+.super-reset{color:#F8F8F5;background:#1D4ED8;border:1px solid #1D4ED8}
+.super-reset:hover{background:#4C4540;border-color:#4C4540}
+.hub-directory-help{color:#615A54}
+.super-favorite{background:#F8F8F5;color:#615A54;border:1px solid #C4BFB9}
+.super-favorite:hover{background:#ECEBE7;border-color:#8B8178}
+.super-favorite[aria-pressed=true]{background:#F8F8F5;color:#615A54;border-color:#8B8178}
+.super-favorite[aria-pressed=true] svg{fill:#615A54}
+.hub-quick-section{border-top:1px solid #C4BFB9}
+.hub-quick-head h2{color:#050505}
+.hub-quick-head p{color:#615A54}
+.hub-quick-panel{border:1px solid #C4BFB9;background:#F8F8F5}
+.hub-quick-panel h3{color:#050505}
+.hub-recent-heading button{color:#615A54;border:1px solid #C4BFB9;background:#F8F8F5}
+.hub-quick-link{background:#F8F8F5;border:1px solid #C4BFB9;color:#050505}
+.hub-quick-link:hover{border-color:#8B8178;background:#F8F8F5}
+.hub-quick-media{background:#ECEBE7}
+.hub-quick-meta small{color:#615A54}
+.hub-quick-empty{color:#615A54}
+.super-app-entry{border:1px solid #C4BFB9;background:#F8F8F5}
+.super-app-entry:hover{border-color:#8B8178;background:#F8F8F5}
+.super-app-entry:focus-within{border-color:#8B8178}

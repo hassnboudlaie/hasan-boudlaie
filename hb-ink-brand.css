@@ -1,0 +1,16 @@
+/* Hasan Boudlaie: approved Ink & Paper brand. Shared client applications are intentionally excluded. */
+:root{--hb-ink-black:#050505;--hb-ink-paper:#F8F8F5;--hb-ink-gray:#8B8178;--hb-ink-red:#C1121F;--hb-ink-blue:#1D4ED8;--hb-ink-muted:#615A54;--hb-ink-soft:color-mix(in srgb,var(--hb-ink-gray) 8%,var(--hb-ink-paper));--hb-ink-line:color-mix(in srgb,var(--hb-ink-gray) 37%,var(--hb-ink-paper));}
+html{background:var(--hb-ink-paper);color:var(--hb-ink-black);accent-color:var(--hb-ink-blue)}
+body{background-color:var(--hb-ink-paper);color:var(--hb-ink-black)}
+::selection{background:var(--hb-ink-blue);color:var(--hb-ink-paper)}
+:focus-visible{outline:2px solid var(--hb-ink-blue);outline-offset:3px}
+input,textarea{caret-color:var(--hb-ink-blue)}
+.hb-shell-header,.hb-floating-nav{border-color:var(--hb-ink-line)}
+.hb-shell-header .topnav a[aria-current=page]{text-decoration:underline;text-underline-offset:.35em}
+.hb-shell-header .brand-info small{color:var(--hb-ink-muted)}
+.hb-shell-header .hb-brand-portrait{border-color:var(--hb-ink-gray)}
+.hb-welcome-primary,.hb-ia-cta{background:var(--hb-ink-blue)!important;color:var(--hb-ink-paper)!important;border-color:var(--hb-ink-blue)!important}
+.hb-welcome-primary:hover,.hb-ia-cta:hover{background:var(--hb-ink-black)!important;color:var(--hb-ink-paper)!important}
+.hb-welcome-next,.hb-shell-footer,.case-cta .cta-band{background:var(--hb-ink-black)!important;color:var(--hb-ink-paper)!important}
+.hb-welcome-next :focus-visible,.hb-shell-footer :focus-visible,.case-cta .cta-band :focus-visible{outline-color:var(--hb-ink-paper)!important}
+.hb-welcome-secondary{border-color:var(--hb-ink-red);color:var(--hb-ink-red)}

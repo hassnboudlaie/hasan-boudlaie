@@ -1,0 +1,14 @@
+/* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
+.super-search>span{color:#615A54}
+.super-search input{border:1px solid #C4BFB9;color:#050505}
+.super-filters button{border:1px solid #C4BFB9;background:#F8F8F5;color:#1D4ED8}
+.super-filters button[aria-pressed=true]{background:#1D4ED8;color:#F8F8F5;border-color:#1D4ED8}
+.super-group-head h3{color:#050505}
+.super-group-head .group-count{background:#ECEBE7;color:#615A54}
+.super-app-link{border:1px solid #C4BFB9;box-shadow:0 4px 15px #05050508;color:#050505}
+.super-app-link:hover{border-color:#C4BFB9}
+.super-app-media{background:#F8F8F5}
+.super-fallback{background:#050505;color:#F8F8F5}
+.super-app-meta small{color:#615A54}
+.super-arrow{color:#615A54}
+.super-no-results{border:1px dashed #C4BFB9;background:#F8F8F5;color:#615A54}

@@ -12,7 +12,7 @@
 - Contact: canonical direct contact and request entry.
 
 ## Release checks
-One H1 per page; one primary purpose; no copy-pasted service or app catalogs; shared navigation and champagne palette; verified publication links; keep legacy app URLs and access controls intact; test desktop/mobile and offline shell before declaring visual completion.
+One H1 per page; one primary purpose; no copy-pasted service or app catalogs; shared navigation and approved Ink & Paper palette (see HB-PERSONAL-INK-BRAND.md); verified publication links; keep legacy app URLs and access controls intact; test desktop/mobile and offline shell before declaring visual completion.
 
 ## Distill / photo-first standard
 - Apply HB App Builder Pro and Impeccable Distill before modifying public navigation or layouts. Use Persian Writing for formal-but-human RTL copy.

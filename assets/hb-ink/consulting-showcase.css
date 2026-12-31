@@ -1,0 +1,13 @@
+/* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
+.consulting-showcase .consulting-head p:last-child{color:#615A54}
+.consulting-showcase .consulting-eyebrow{color:#615A54}
+.consulting-showcase .consulting-group{background:#F8F8F5;border:1px solid #C4BFB9}
+.consulting-showcase .consulting-group-heading small{color:#615A54}
+.consulting-showcase .consulting-product{background:#F8F8F5;border:1px solid #C4BFB9}
+.consulting-showcase .consulting-symbol{background:#DFDDD8;color:#1D4ED8}
+.consulting-showcase .consulting-product h4{color:#050505}
+.consulting-showcase .consulting-product p{color:#615A54}
+.consulting-showcase .consulting-status{background:#F8F8F5;color:#615A54}
+.consulting-showcase .consulting-status.pending{background:#F8F8F5;color:#615A54}
+.consulting-showcase .consulting-link{background:#050505}
+.consulting-showcase .consulting-link.secondary{background:#ECEBE7;color:#615A54}

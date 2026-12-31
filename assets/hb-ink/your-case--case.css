@@ -1,0 +1,25 @@
+/* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
+body{background:#F8F8F5;color:#050505}
+header{background:#F8F8F5;border-bottom:1px solid #C4BFB9}
+.intro{background:#050505;color:#F8F8F5}
+.kicker{color:#C9C5BF}
+form,#result,.contact{border:1px solid #C4BFB9;background:#F8F8F5}
+.privacy,.hint,#message,#fileStatus{color:#615A54}
+.privacy{background:#F8F8F5}
+input,textarea,select{border:1px solid #C4BFB9;background:#F8F8F5;color:#050505}
+button{border:1px solid #4C4540;background:#F8F8F5;color:#050505}
+button.primary{background:#1D4ED8;color:#F8F8F5;border-color:#1D4ED8}
+a{color:#1D4ED8}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #C1121F}
+details{border-block-start:1px solid #C4BFB9}
+#output section{border-block-start:1px solid #C4BFB9}
+@media  print{.hint{color:#050505}}
+#result.decision-result{border-color:#C4BFB9;background:#F8F8F5}
+.decision-result .decision-kicker{color:#615A54}
+.decision-result #output .decision-first{background:#ECEBE7;border-inline-start:4px solid #4C4540}
+.decision-result .decision-continue{background:#1D4ED8;color:#F8F8F5}
+.decision-result .decision-details summary{color:#1D4ED8}
+.decision-result .decision-background{border-block-start:1px solid #C4BFB9}
+.sample-note{color:#615A54}
+.sample-note button{color:#1D4ED8;border:1px solid #8B8178}
+.sample-note button:focus-visible{outline:2px solid #1D4ED8}

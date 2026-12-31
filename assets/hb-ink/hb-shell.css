@@ -1,0 +1,23 @@
+/* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
+.hb-unified .hb-shell-header{background:#F8F8F5;border-bottom:1px solid #C4BFB9}
+.hb-unified .hb-shell-header .hb-brand-portrait{border:1px solid #C4BFB9}
+.hb-unified .hb-shell-header .brand-info strong{color:#050505}
+.hb-unified .hb-shell-header .brand-info small{color:#615A54}
+.hb-unified .hb-shell-header .topnav a,.hb-unified .hb-shell-header .hb-more summary{color:#615A54}
+.hb-unified .hb-shell-header .topnav a[aria-current=page]{color:#1D4ED8}
+.hb-unified .hb-shell-header .hb-more-menu{background:#F8F8F5;border:1px solid #C4BFB9}
+.hb-unified .hb-shell-header .hb-more-menu a:hover,.hb-unified .hb-shell-header .hb-more-menu a[aria-current=page]{background:#DFDDD8}
+.hb-unified .hb-shell-header .menu-toggle{background:#F8F8F5;color:#050505;border-color:#C4BFB9}
+.hb-unified .hb-shell-header .lang-toggle button[aria-pressed=true]{background:#1D4ED8;color:#F8F8F5}
+.hb-unified .hb-shell-header :focus-visible{outline:2px solid #8B8178}
+.hb-unified .hb-shell-footer{background:#050505!important;color:#F8F8F5!important;border-top:1px solid #4C4540}
+.hb-unified .hb-shell-footer strong,.hb-unified .hb-shell-footer a{color:#F8F8F5}
+.hb-unified .hb-shell-footer p{color:#C9C5BF}
+@media (max-width:1100px){.hb-unified .hb-shell-header .topnav{background:#F8F8F5;border:1px solid #C4BFB9;box-shadow:0 12px 24px #05050516}
+.hb-unified .hb-shell-header .topnav a[aria-current=page]{background:#DFDDD8}}
+.hb-unified .hb-hub-filterbar .hb-hub-field{color:#050505}
+.hb-unified .hb-hub-filterbar select{background:#F8F8F5;border:1px solid #C4BFB9;color:#050505}
+.hb-unified .hb-hub-filterbar .super-search input{color:#050505}
+.hb-unified .hb-hub-quick-disclosure{border-bottom:1px solid #C4BFB9}
+.hb-unified .hb-hub-quick-disclosure>summary{color:#050505}
+.hb-unified .hb-hub-compact h1{color:#050505}

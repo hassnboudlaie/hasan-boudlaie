@@ -1,0 +1,6 @@
+/* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
+[data-hbw-ink]{--hbw-1:#4C4540;--hbw-2:#B9B3AC}
+[data-hbw-ink="learn"]{--hbw-1:#4C4540;--hbw-2:#B9B3AC}
+[data-hbw-ink="growth"]{--hbw-1:#4C4540;--hbw-2:#B9B3AC}
+[data-hbw-ink="strategy"]{--hbw-1:#1D4ED8;--hbw-2:#B9B3AC}
+[data-hbw-ink="client"]{--hbw-1:#4C4540;--hbw-2:#C9C5BF}
