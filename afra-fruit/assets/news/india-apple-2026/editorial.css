@@ -15,3 +15,13 @@ main{max-width:977px;padding:44px 24px 56px;margin:auto}.article-top{max-width:8
 @font-face{font-family:AfraHindiArticle;src:url("hindi.woff2") format("woff2");font-weight:100 900;font-display:swap}html[lang=hi] body{font-family:AfraHindiArticle,Vazirmatn,Arial,sans-serif;line-height:1.75}html[lang=hi] .article-top h1,html[lang=hi] .article-body h2{letter-spacing:0}html[lang=en] body{font-family:system-ui,Arial,sans-serif;line-height:1.7}html[lang=en] .article-top h1,html[lang=en] .article-body h2{font-family:Georgia,serif;letter-spacing:-.03em}html[lang=en] .lead{line-height:1.7}.mast-actions{display:flex;align-items:center;gap:12px}.lang-menu{position:relative}.lang-menu summary{list-style:none;display:grid;place-items:center;min-height:44px;min-width:44px;cursor:pointer;color:var(--wine)}.lang-menu summary::-webkit-details-marker{display:none}.lang-menu svg{width:21px;height:21px}.lang-menu nav{position:absolute;inset-inline-end:0;top:44px;z-index:5;min-width:120px;padding:4px;background:var(--white);border:1px solid var(--gray);box-shadow:0 6px 15px #1112}.lang-menu a{min-height:44px;display:flex;align-items:center;padding:5px 12px;color:var(--wine);font-size:13px;font-weight:600;text-decoration:none}.lang-menu a[aria-current=page]{background:#EFF4FA;color:var(--wine)}@media(max-width:600px){.mast-actions{gap:4px}.lang-menu summary{min-width:38px}.brand img{width:147px}.mast-inner{gap:6px}.lang-menu nav{inset-inline-end:0}.article-body h2{overflow-wrap:break-word}}
 /* approved brand wordmark */
 .brand img[src*="aframad-prime-wordmark"]{max-height:48px;object-fit:contain;height:auto;background:#fff;}
+
+/* White-led editorial surface; links and publication metadata remain intact. */
+:root{--stamp:#FF0033;--ink:#020617;--white:#F8FAFC;--wine:#020617;--paper:#fff;--line:#D9E1E9}
+body{background:#fff}
+.masthead{background:#fff;border-bottom-color:var(--line)}
+.home-link,.sources a,.related a,.meta a{color:#005DFF}
+.site-foot{background:#F8FAFC;color:#020617;border-top:1px solid var(--line)}
+.site-foot a{color:#020617}.share-button{border-color:#64748B}
+.share-button:hover{background:#EEF5FF}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline-color:#005DFF}

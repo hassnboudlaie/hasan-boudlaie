@@ -169,16 +169,70 @@ main:has(>.hero) h2{font-size:var(--type-section);line-height:1.35;margin:0 0 va
 .brand-values{font-size:clamp(.85rem,1.3vw,1.05rem);font-weight:750;color:var(--afra-lemon,#00FF66);line-height:1.55;margin:.25rem 0 1rem;letter-spacing:normal}
 @media(max-width:760px){.brand img[src*="aframad-prime-wordmark"]{max-height:38px}.footer-brand img[src*="aframad-prime-wordmark"]{max-height:34px}.brand-values{margin:.25rem 0 .75rem}}
 
-/* AFRAMAD PRIME — approved five-color palette, 31 Dec 2026.
-   Red, green and blue are targeted highlights; white and deep black carry the layout. */
-:root{--prime-red:#FF0033;--prime-green:#00FF66;--prime-blue:#005DFF;--prime-black:#020617;--prime-white:#F8FAFC;--paper:var(--prime-white);--surface:var(--prime-white);--focus:var(--prime-blue)}
-html,body{background:var(--prime-white)}
-.hero-copy{background:var(--prime-black)}
-.hero-copy .eyebrow,.hero h1 span{color:#E2E8F0}
-.hero-copy .brand-values{color:var(--prime-green)}
-.hero .button,.rfq-form button[type=submit]{background:var(--prime-red);color:var(--prime-black);border-color:var(--prime-red);font-weight:800}
-.hero .button:hover,.rfq-form button[type=submit]:hover{background:var(--prime-green);color:var(--prime-black);border-color:var(--prime-green)}
-.hero .button:focus-visible{outline-color:var(--prime-white)}
-.product-section{background:var(--prime-white)}
-.contact{background:#EFF4FA}
-.site-footer{background:var(--prime-black)}
+
+/* AFRAMAD PRIME — white-led fresh produce identity.
+   Saturated approved swatches are small signals, never large surfaces or body text.
+   Tone derivations support readable editorial type and buying actions. */
+:root{
+ --prime-red:#FF0033; --prime-green:#00FF66; --prime-blue:#005DFF;
+ --prime-black:#020617; --prime-white:#F8FAFC;
+ --prime-red-ink:#B00026; --prime-green-ink:#166534; --prime-blue-ink:#005DFF;
+ --prime-green-wash:#EDF9F1; --prime-blue-wash:#EEF5FF;
+ --paper:#fff; --surface:#fff; --surface-orchard:#F8FAFC;
+ --surface-cream:#F8FAFC; --afra-light-surface:#F8FAFC; --afra-cream-surface:#F8FAFC;
+ --focus:var(--prime-blue); --action:var(--prime-red-ink); --action-ink:#fff;
+ --line:#D9E1E9; --line-soft:#D9E1E9;
+ --elev-1:0 6px 24px rgb(2 6 23/.055); --elev-2:0 12px 32px rgb(2 6 23/.10);
+}
+html,body{background:#fff;color:var(--prime-black)}
+header{background:#fff;border-block-end:1px solid var(--line-soft)}
+.desktop-nav a:hover,.text-link:hover{color:var(--prime-blue-ink)}
+main:has(>.hero) .hero{align-items:center}
+.hero-photo{align-self:stretch;background:#fff;box-shadow:none;border:1px solid var(--line-soft);border-radius:16px}
+.hero-photo figcaption{background:#fff}
+.hero-copy{background:#fff;color:var(--prime-black);border:0;border-radius:0;padding:clamp(24px,3vw,42px) clamp(10px,2vw,24px);box-shadow:none}
+.hero-copy .eyebrow{color:var(--text-muted);font-weight:650;margin-bottom:16px;line-height:1.55}
+.hero-copy .eyebrow::before{display:block;width:24px;height:3px;background:var(--prime-red);border-radius:2px}
+.hero h1{color:var(--prime-black);font-weight:850;margin:0 0 16px}
+.hero h1 span{color:#334155;font-weight:600}
+.hero-copy .brand-values{display:inline-flex;align-items:center;gap:8px;color:var(--prime-green-ink);background:var(--prime-green-wash);border-radius:4px;padding:7px 10px;font-weight:730;font-size:clamp(.81rem,1.05vw,.98rem);margin:0 0 17px}
+.hero-copy .brand-values::before{content:"";width:8px;height:8px;border-radius:50%;flex:none;background:var(--prime-green);border:1px solid var(--prime-green-ink)}
+.hero .lede{color:#475569;margin-block-end:24px}
+.hero .button,.rfq-form button[type=submit]{background:var(--prime-red-ink);color:#fff;border:1px solid var(--prime-red-ink);box-shadow:none;font-weight:750}
+.hero .button:hover,.rfq-form button[type=submit]:hover{background:#8F001E;color:#fff;border-color:#8F001E}
+.hero .button:focus-visible,.rfq-form button:focus-visible, .site-footer a:focus-visible{outline:3px solid var(--prime-blue);outline-offset:3px}
+.product-section{background:var(--prime-white);border-top:1px solid var(--line-soft)}
+.product-details{background:#fff;box-shadow:none;border:1px solid var(--line-soft)!important}
+.specs{border-block-start:2px solid var(--prime-green-ink)}
+.market-grid{border-block-start:1px solid var(--line-soft)}
+.market-grid h2{color:var(--ink)}
+.market-grid .text-link,.news-linkline a,.news-source a{color:var(--prime-blue-ink)}
+.enquiry>.contact,.contact{background:var(--prime-blue-wash);box-shadow:none;border:1px solid #D9E5F8}
+.contact .email,.contact .text-link{color:var(--prime-blue-ink)}
+.rfq-fields input:focus-visible,.rfq-fields textarea:focus-visible{outline-color:var(--prime-blue)}
+footer,.site-footer{background:var(--prime-white);border-block-start:1px solid var(--line-soft);color:var(--ink)}
+footer a,.footer-links a,.footer-inner .wordmark{color:var(--ink)}
+.footer-brand img[src*="aframad-prime-wordmark"]{padding:0;background:#fff;border-radius:0}
+footer a:focus-visible,.site-footer a:focus-visible{outline-color:var(--prime-blue)}
+@media(max-width:760px){
+ main:has(>.hero) .hero{gap:16px;padding-block:16px 32px}
+ .hero-photo{border-radius:12px}
+ .hero-copy{padding:4px 4px 8px}
+ .hero-copy .eyebrow{margin-bottom:10px;font-size:var(--type-xs)}
+ .hero h1{margin-bottom:14px}
+ .hero-copy .brand-values{margin-bottom:14px;padding:6px 8px}
+ .hero .lede{margin-bottom:16px}
+ .hero .button{padding-inline:18px}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .hero-copy{padding:24px 12px}
+}
+@media(orientation:landscape) and (min-width:540px) and (max-width:950px) and (max-height:430px){
+ .hero-copy{padding:8px}
+ .hero-copy .eyebrow,.hero h1,.hero-copy .brand-values,.hero .lede{margin-bottom:8px}
+ .hero-copy .brand-values{padding:4px 7px}
+}
+@media(forced-colors:active){
+ .hero .button,.rfq-form button[type=submit]{border:1px solid ButtonText}
+ footer a:focus-visible,.site-footer a:focus-visible,.hero .button:focus-visible{outline-color:Highlight}
+}

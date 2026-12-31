@@ -51,3 +51,10 @@
 @media(prefers-reduced-motion:no-preference){
  .motion-enhanced .hero-photo img{object-position:calc(30% + var(--hero-p,0)*45%) center}
 }
+
+/* Keep the verified motion behavior; pale, quiet product surfaces. */
+.motion-story{background:#F8FAFC}
+.motion-step{border-color:#D9E1E9}
+.motion-enhanced .motion-stage{background:#F8FAFC;color:#020617;border-color:#D9E1E9;box-shadow:0 6px 24px rgb(2 6 23/.055)}
+.motion-enhanced .motion-step{border-color:#D9E1E9}
+.motion-enhanced .motion-step.is-active{outline-color:#64748B;border-inline-start-color:#FF0033}
