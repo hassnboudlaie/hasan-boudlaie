@@ -23,16 +23,16 @@ html[lang=zh-Hans] .news-main,html[lang=zh-Hans] .news-linkline{font-family:Afra
 
 /* Fresh Produce India editorial, scoped to article & headline. */
 .news-linkline>div{width:100%}.news-linkline a{display:flex;width:fit-content;max-width:100%;padding-block:3px}
-.news-mumbai .news-article-head{max-width:780px}.news-mumbai .news-lead{font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.75;color:var(--ink,#26332b);margin:20px 0 0}
+.news-mumbai .news-article-head{max-width:780px}.news-mumbai .news-lead{font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.75;color:var(--ink,#020617);margin:20px 0 0}
 .news-mumbai .news-picture img{display:block;width:100%;object-fit:cover;max-height:490px}
-.news-mumbai .news-event{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:17px 20px;margin-block:0 27px;background:#fff9df;border-inline-start:4px solid #386641;color:#233e27}
+.news-mumbai .news-event{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:17px 20px;margin-block:0 27px;background:#F8FAFC;border-inline-start:4px solid #020617;color:#020617}
 .news-event small,.news-event strong{display:block}.news-event small{font-size:.84rem;margin-block-end:3px}.news-event strong{font-size:1.03rem}
-.news-mumbai .news-text section h2{color:#386641;font-size:clamp(1.22rem,2.1vw,1.52rem);line-height:1.5;margin:26px 0 9px}
-.news-mumbai .news-source a{color:#235e79;text-decoration:underline;text-underline-offset:3px}
+.news-mumbai .news-text section h2{color:#020617;font-size:clamp(1.22rem,2.1vw,1.52rem);line-height:1.5;margin:26px 0 9px}
+.news-mumbai .news-source a{color:#005DFF;text-decoration:underline;text-underline-offset:3px}
 .news-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-block:18px}
-.news-actions .button{background:#386641;color:white;line-height:1.45;min-height:44px}
-.news-phone{display:flex;flex-wrap:wrap;align-items:center;gap:5px;color:#235e79;min-height:44px;text-decoration:underline}
-.mumbai-headline{color:#235e79!important}
+.news-actions .button{background:#020617;color:white;line-height:1.45;min-height:44px}
+.news-phone{display:flex;flex-wrap:wrap;align-items:center;gap:5px;color:#005DFF;min-height:44px;text-decoration:underline}
+.mumbai-headline{color:#005DFF!important}
 @media(max-width:480px){.news-mumbai .news-event{grid-template-columns:1fr;padding:12px 15px;gap:8px}.news-actions{display:block}.news-actions .button,.news-phone{margin-block:8px;max-width:100%;white-space:normal}}
 @font-face{font-family:AfraHindiMumbai;src:url(assets/Hindi-mumbai-2027.woff2) format("woff2");font-display:swap}
 @font-face{font-family:AfraChineseMumbai;src:url(assets/Chinese-mumbai-2027.woff2) format("woff2");font-display:swap}
