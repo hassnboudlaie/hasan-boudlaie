@@ -736,6 +736,374 @@
         }
       ],
       "titleFa": "اصطلاحات هواپیما، فرودگاه و مسافر"
+    },
+    {
+      "date": "2026-12-31",
+      "reviewed": true,
+      "day": 3,
+      "title": "Aviation abbreviations and manual interpretation",
+      "questions": [
+        {
+          "id": "D03-1",
+          "stem": "Which abbreviation refers to the manual that guides cabin crew operations?",
+          "options": [
+            "CMC",
+            "C/L",
+            "CCOM",
+            "CRM"
+          ],
+          "answer": 2,
+          "explanation": "CCOM نام Cabin Crew Operations Manual است. CMC گواهینامه عضو خدمه، C/L چک‌لیست و CRM مدیریت منابع خدمه است.",
+          "source": "OM-CCOM 00.pdf | PDF page 14 | Abbreviations",
+          "page": 14,
+          "topic": "Aviation abbreviations",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Identify the abbreviation of the cabin crew manual"
+        },
+        {
+          "id": "D03-2",
+          "stem": "A training note refers to regulations governing dangerous goods, rather than the goods themselves. Which abbreviation fits?",
+          "options": [
+            "DGR",
+            "DG",
+            "CCOM",
+            "CAA.IRI"
+          ],
+          "answer": 0,
+          "explanation": "DGR به مقررات کالاهای خطرناک اشاره دارد؛ DG خود کالاهای خطرناک، CCOM جزوه عملیات خدمه و CAA.IRI مرجع هوانوردی ایران است.",
+          "source": "OM-CCOM 00.pdf | PDF page 14 | Abbreviations",
+          "page": 14,
+          "topic": "Aviation abbreviations",
+          "kind": "Application",
+          "difficulty": "intermediate",
+          "objective": "Distinguish dangerous goods from their regulations"
+        },
+        {
+          "id": "D03-3",
+          "stem": "Which abbreviation indicates the certificate of a crew member?",
+          "options": [
+            "CMD",
+            "COM",
+            "CC",
+            "CMC"
+          ],
+          "answer": 3,
+          "explanation": "CMC مخفف Crew Member Certificate است؛ CMD فرمان، COM ارتباطات و CC خدمه کابین است.",
+          "source": "OM-CCOM 00.pdf | PDF page 14 | Abbreviations",
+          "page": 14,
+          "topic": "Aviation abbreviations",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Recognize the crew member certificate"
+        },
+        {
+          "id": "D03-4",
+          "stem": "A schedule is updated with a revised estimated arrival rather than departure. Which label should change?",
+          "options": [
+            "ETD",
+            "ETA",
+            "FDP",
+            "FLT"
+          ],
+          "answer": 1,
+          "explanation": "ETA زمان تخمینی ورود است؛ ETD زمان تخمینی خروج، FDP دوره وظیفه پرواز و FLT پرواز است.",
+          "source": "OM-CCOM 00.pdf | PDF page 15 | Abbreviations",
+          "page": 15,
+          "topic": "Aviation abbreviations",
+          "kind": "Application",
+          "difficulty": "intermediate",
+          "objective": "Distinguish estimated arrival and departure"
+        },
+        {
+          "id": "D03-5",
+          "stem": "Which abbreviation relates to monitoring flight data?",
+          "options": [
+            "FRM",
+            "FDM",
+            "FTL",
+            "FDP"
+          ],
+          "answer": 1,
+          "explanation": "FDM یعنی Flight Data Monitoring؛ FRM مدیریت ریسک خستگی، FTL محدودیت زمان پرواز و FDP دوره وظیفه پروازی است.",
+          "source": "OM-CCOM 00.pdf | PDF page 15 | Abbreviations",
+          "page": 15,
+          "topic": "Aviation abbreviations",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Recognize flight data monitoring"
+        },
+        {
+          "id": "D03-6",
+          "stem": "Which pairing correctly matches the two terms in the abbreviation list?",
+          "options": [
+            "FDP — Flight Time Limitation; FTL — Flight Duty Period",
+            "FDP — Flight Data Monitoring; FTL — Flight Duty Period",
+            "FDP — Fatigue Risk Management; FTL — Flight Data Monitoring",
+            "FDP — Flight Duty Period; FTL — Flight Time Limitation"
+          ],
+          "answer": 3,
+          "explanation": "FDP دوره وظیفه پرواز و FTL محدودیت زمان پرواز است. ترکیب جابه‌جا این دو را اشتباه تعریف کرده؛ پایش داده پرواز FDM است و مدیریت ریسک خستگی FRM؛ بنابراین دو ترکیب دیگر نیز درست نیستند.",
+          "source": "OM-CCOM 00.pdf | PDF page 15 | Abbreviations",
+          "page": 15,
+          "topic": "Aviation abbreviations",
+          "kind": "Comprehension",
+          "difficulty": "intermediate",
+          "objective": "Distinguish flight duty period and limitation"
+        },
+        {
+          "id": "D03-7",
+          "stem": "Which organization is abbreviated ICAO in the manual?",
+          "options": [
+            "International Civil Aviation Organization",
+            "International Air Transport Association",
+            "Civil Aviation Authority of Islamic Republic of Iran",
+            "In-Flight Service Department"
+          ],
+          "answer": 0,
+          "explanation": "ICAO سازمان بین‌المللی هوانوردی کشوری است. IATA انجمن بین‌المللی حمل‌ونقل هوایی، CAA.IRI مرجع هوانوردی ایران و IFS بخش خدمات حین پرواز است.",
+          "source": "OM-CCOM 00.pdf | PDF page 15 | Abbreviations",
+          "page": 15,
+          "topic": "Aviation abbreviations",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Differentiate ICAO and IATA"
+        },
+        {
+          "id": "D03-8",
+          "stem": "A colleague refers to the system for managing fatigue-related risk. Which abbreviation names the system?",
+          "options": [
+            "FRM",
+            "FDM",
+            "FRMS",
+            "FTL"
+          ],
+          "answer": 2,
+          "explanation": "FRMS سیستم مدیریت ریسک خستگی است؛ FRM فقط نام مدیریت ریسک خستگی بدون واژه System است، FDM پایش داده و FTL محدودیت زمان پرواز است.",
+          "source": "OM-CCOM 00.pdf | PDF page 15 | Abbreviations",
+          "page": 15,
+          "topic": "Aviation abbreviations",
+          "kind": "Comprehension",
+          "difficulty": "intermediate",
+          "objective": "Differentiate FRMS from related abbreviations"
+        },
+        {
+          "id": "D03-9",
+          "stem": "Which abbreviation means Minimum Equipment List?",
+          "options": [
+            "MED",
+            "MAINT",
+            "MOR",
+            "MEL"
+          ],
+          "answer": 3,
+          "explanation": "MEL فهرست حداقل تجهیزات است؛ MED پزشکی، MAINT نگهداری و MOR گزارش‌دهی الزامی رخدادهاست.",
+          "source": "OM-CCOM 00.pdf | PDF page 16 | Abbreviations",
+          "page": 16,
+          "topic": "Aviation abbreviations",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Identify the minimum equipment list abbreviation"
+        },
+        {
+          "id": "D03-10",
+          "stem": "Which label refers to mandatory reporting of occurrences?",
+          "options": [
+            "MEL",
+            "MOR",
+            "NOTOC",
+            "INFO"
+          ],
+          "answer": 1,
+          "explanation": "MOR گزارش‌دهی الزامی رخدادهاست؛ MEL فهرست حداقل تجهیزات، NOTOC اطلاعیه به کاپیتان و INFO اطلاعات است.",
+          "source": "OM-CCOM 00.pdf | PDF page 16 | Abbreviations",
+          "page": 16,
+          "topic": "Aviation abbreviations",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Recognize mandatory occurrence reporting"
+        },
+        {
+          "id": "D03-11",
+          "stem": "A form marks an item as not applicable to the present case. Which abbreviation matches that meaning?",
+          "options": [
+            "N/A",
+            "INOP",
+            "NORM",
+            "MIN"
+          ],
+          "answer": 0,
+          "explanation": "N/A یعنی قابل اعمال نیست؛ INOP از کار افتاده، NORM عادی و MIN حداقل یا دقیقه است. قابل اعمال نبودن با معیوب بودن فرق دارد.",
+          "source": "OM-CCOM 00.pdf | PDF page 16 | Abbreviations",
+          "page": 16,
+          "topic": "Aviation abbreviations",
+          "kind": "Application",
+          "difficulty": "intermediate",
+          "objective": "Distinguish not applicable from inoperative"
+        },
+        {
+          "id": "D03-12",
+          "stem": "Which abbreviation refers to a person with reduced mobility?",
+          "options": [
+            "PIL",
+            "PSU",
+            "PRM",
+            "PIC"
+          ],
+          "answer": 2,
+          "explanation": "PRM فرد با تحرک محدود است؛ PIL فهرست اطلاعات مسافر، PSU واحد خدمات مسافر و PIC خلبان فرمانده است.",
+          "source": "OM-CCOM 00.pdf | PDF page 17 | Abbreviations",
+          "page": 17,
+          "topic": "Aviation abbreviations",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Identify person with reduced mobility"
+        },
+        {
+          "id": "D03-13",
+          "stem": "In a crew roster, which abbreviation represents the senior cabin crew member?",
+          "options": [
+            "SCCM",
+            "SCP",
+            "SBC",
+            "SEP"
+          ],
+          "answer": 0,
+          "explanation": "SCCM عضو ارشد خدمه کابین است؛ SCP گروه ویژه مسافر، SBC کارت توجیه ایمنی و SEP اصطلاح مرتبط با ایمنی و رویه‌هاست.",
+          "source": "OM-CCOM 00.pdf | PDF page 17 | Abbreviations",
+          "page": 17,
+          "topic": "Aviation abbreviations",
+          "kind": "Application",
+          "difficulty": "intermediate",
+          "objective": "Identify the senior cabin crew role"
+        },
+        {
+          "id": "D03-14",
+          "stem": "A document is marked as a temporary revision. Which abbreviation denotes this status?",
+          "options": [
+            "TBC",
+            "TOD",
+            "SYS",
+            "TR"
+          ],
+          "answer": 3,
+          "explanation": "TR به Temporary Revision اشاره دارد؛ TBC نیازمند تأیید، TOD آغاز نزول و SYS سیستم است.",
+          "source": "OM-CCOM 00.pdf | PDF page 17 | Abbreviations",
+          "page": 17,
+          "topic": "Aviation abbreviations",
+          "kind": "Comprehension",
+          "difficulty": "basic",
+          "objective": "Recognize temporary revision notation"
+        },
+        {
+          "id": "D03-15",
+          "stem": "Which abbreviation denotes the Window of Circadian Low?",
+          "options": [
+            "WCHR",
+            "WCHS",
+            "WOCL",
+            "U/S"
+          ],
+          "answer": 2,
+          "explanation": "WOCL بازه افت ریتم شبانه‌روزی است؛ WCHR ویلچر رمپ، WCHS ویلچر پله و U/S غیرقابل سرویس است.",
+          "source": "OM-CCOM 00.pdf | PDF page 18 | Abbreviations",
+          "page": 18,
+          "topic": "Aviation communication",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Recognize circadian-low window abbreviation"
+        },
+        {
+          "id": "D03-16",
+          "stem": "Which sequence represents the letters M–T–V in the aviation alphabet shown in the manual?",
+          "options": [
+            "Mike – Delta – Victor",
+            "Mike – Tango – Victor",
+            "November – Tango – Victor",
+            "Mike – Tango – Uniform"
+          ],
+          "answer": 1,
+          "explanation": "M با Mike، T با Tango و V با Victor بیان می‌شود. Delta حرف D را نشان می‌دهد؛ November حرف N و Uniform حرف U است.",
+          "source": "OM-CCOM 00.pdf | PDF page 18 | Aviation alphabet",
+          "page": 18,
+          "topic": "Aviation communication",
+          "kind": "Application",
+          "difficulty": "intermediate",
+          "objective": "Apply phonetic alphabet to a short sequence"
+        },
+        {
+          "id": "D03-17",
+          "stem": "Which language is identified as the common language for operations manuals and other company manuals?",
+          "options": [
+            "Persian only",
+            "English and Persian equally for all manuals",
+            "English",
+            "The language selected by each crew member"
+          ],
+          "answer": 2,
+          "explanation": "مطابق بند b صفحه ۱۹، زبان مشترک جزوه‌ها انگلیسی است. فارسی می‌تواند برای برخی اطلاعیه‌ها به کار رود، اما نه به‌عنوان زبان اصلی همه جزوه‌ها. انتخاب شخصی یا فارسیِ صرف در این بند ذکر نشده است.",
+          "source": "OM-CCOM 00.pdf | PDF page 19 | Common Language",
+          "page": 19,
+          "topic": "Manual conventions",
+          "kind": "Comprehension",
+          "difficulty": "intermediate",
+          "objective": "Identify the language used for company manuals"
+        },
+        {
+          "id": "D03-18",
+          "stem": "How should masculine pronouns in the CCOM be interpreted for company employees?",
+          "options": [
+            "They apply equally to female and male employees",
+            "They apply only to male employees",
+            "They apply only when the text separately mentions women",
+            "They exclude female crew members from mandatory provisions"
+          ],
+          "answer": 0,
+          "explanation": "در قرارداد نگارشی CCOM ضمیرهای مذکر برای هر دو جنس معتبرند. کاربرد صرفاً برای مردان، لزوم ذکر جداگانه زنان و معافیت زنان از الزامات با توضیح صفحه ۱۹ ناسازگار است.",
+          "source": "OM-CCOM 00.pdf | PDF page 19 | Editorial Convention",
+          "page": 19,
+          "topic": "Manual conventions",
+          "kind": "Comprehension",
+          "difficulty": "basic",
+          "objective": "Interpret inclusive editorial conventions"
+        },
+        {
+          "id": "D03-19",
+          "stem": "A manual provision uses 'may' rather than 'shall' or 'should'. What level of obligation does this indicate?",
+          "options": [
+            "Mandatory",
+            "Optional",
+            "Recommended",
+            "Prohibited"
+          ],
+          "answer": 1,
+          "explanation": "May اختیاری است؛ shall و must الزامی، should توصیه‌ای و عبارت‌های منفی مانند may not منع انجام را می‌رسانند. بنابراین این سه گزینه معنای may ساده نیستند.",
+          "source": "OM-CCOM 00.pdf | PDF page 20 | Editorial Convention",
+          "page": 20,
+          "topic": "Manual interpretation",
+          "kind": "Application",
+          "difficulty": "intermediate",
+          "objective": "Distinguish optional from mandatory and recommended language"
+        },
+        {
+          "id": "D03-20",
+          "stem": "A method has been reviewed by the Authority or airline without either objection or approval. Which designation fits under the manual?",
+          "options": [
+            "Approved",
+            "Prescribed",
+            "Mandatory",
+            "Acceptable"
+          ],
+          "answer": 3,
+          "explanation": "Acceptable یعنی بررسی شده اما مخالفت یا تصویب نشده است. Approved مستلزم تأیید است؛ Prescribed به سیاست یا روش مکتوب صادرشده مربوط است و Mandatory الزام اجرای حکم است، نه صرف بررسی.",
+          "source": "OM-CCOM 00.pdf | PDF page 20 | Editorial Convention",
+          "page": 20,
+          "topic": "Manual interpretation",
+          "kind": "Comprehension",
+          "difficulty": "intermediate",
+          "objective": "Distinguish acceptable from approved and prescribed"
+        }
+      ]
     }
   ]
 }
