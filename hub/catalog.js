@@ -133,8 +133,13 @@
  function toggle(href){
   const a=appMap.get(href);if(!a)return;
   const removing=saved.includes(href);
+  const restoreFocus=removing&&active==='pinned'&&document.activeElement===controls.get(href);
   saved=removing?saved.filter(x=>x!==href):[href,...saved];
   write(favKey,saved);renderQuick();update();
+  if(restoreFocus){
+   const next=appLinks.map(a=>a.closest('.super-app-entry')).find(card=>card&&!card.hidden&&card.getClientRects().length)?.querySelector('.super-favorite');
+   (next||categorySelect).focus({preventScroll:true});
+  }
   announce(translate(
    removing?'Removed from saved apps: ':'Added to saved apps: ',
    removing?'از نشان‌شده‌ها حذف شد: ':'به نشان‌شده‌ها اضافه شد: '
@@ -158,8 +163,14 @@
   const link=e.target.closest?.('a.hub-quick-link');
   if(link)open(link.getAttribute('href'));
  });
- document.getElementById('hubClearRecents')?.addEventListener('click',()=>{
+ document.getElementById('hubClearRecents')?.addEventListener('click',event=>{
+  const restoreFocus=document.activeElement===event.currentTarget;
   recent=[];write(recentKey,[]);renderQuick();
+  if(restoreFocus){
+   const disclosure=document.getElementById('hubQuickDisclosure');
+   const summary=disclosure&&!disclosure.hidden?disclosure.querySelector('summary'):null;
+   (summary||categorySelect).focus({preventScroll:true});
+  }
   announce(translate('Recently opened apps cleared.','سابقه اپ‌های بازشده پاک شد.'));
  });
  categorySelect.addEventListener('change',()=>setFilter(categorySelect.value));
