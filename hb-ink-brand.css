@@ -54,3 +54,82 @@ body.hb-home.hb-personal-tiles .hb-welcome-tile:hover,body.hb-home.hb-personal-t
 body.hb-home .hb-welcome-tile svg{color:inherit!important}
 body.hb-home .hb-welcome-tile strong{color:inherit!important}
 @media(max-width:700px){body.hb-home .hb-welcome-tiles{padding:10px}}
+
+/* Editorial color roles v2: the strongest color owns a deliberately narrow masthead.
+   White is the working canvas; olive denotes selected services; gold is action. */
+body.hb-unified .hb-shell-header{background:var(--hb-brand-navy)!important;color:var(--hb-brand-white)!important;border-bottom:1px solid var(--hb-brand-navy)!important;box-shadow:none!important}
+body.hb-unified .hb-shell-header .brand{color:var(--hb-brand-white)!important;gap:12px;min-height:44px}
+body.hb-unified .hb-shell-header .brand-info strong,body.hb-unified .hb-shell-header .brand-info strong span{color:var(--hb-brand-white)!important}
+body.hb-unified .hb-shell-header .brand-info small{color:#E4E9E3!important;letter-spacing:.08em}
+body.hb-unified .hb-shell-header .hb-brand-portrait{background:transparent!important;border-radius:4px!important;width:44px;height:44px;object-fit:contain!important}
+body.hb-unified .hb-shell-header .lang-toggle{background:transparent!important;border:1px solid #FFFFFF66!important;color:var(--hb-brand-white)!important;padding:3px;box-shadow:none!important}
+body.hb-unified .hb-shell-header .lang-toggle :is(a,button){color:var(--hb-brand-white)!important;background:transparent!important;border:0!important}
+body.hb-unified .hb-shell-header .lang-toggle :is(a[aria-current=true],button[aria-pressed=true]){background:var(--hb-brand-yellow)!important;color:var(--hb-brand-navy)!important}
+body.hb-unified .hb-shell-header .menu-toggle{background:transparent!important;border-color:#FFFFFF66!important;color:var(--hb-brand-white)!important;border-radius:6px;box-shadow:none}
+body.hb-unified .hb-shell-header :is(.brand,.menu-toggle,.lang-toggle a,.lang-toggle button):focus-visible{outline:2px solid var(--hb-brand-yellow)!important;outline-offset:3px}
+@media(min-width:1101px){
+ body.hb-unified .hb-shell-header .topnav{background:transparent!important;border:0!important}
+ body.hb-unified .hb-shell-header .topnav>a,body.hb-unified .hb-shell-header .hb-more>summary{color:var(--hb-brand-white)!important;background:transparent!important;font-weight:650;text-decoration:none}
+ body.hb-unified .hb-shell-header .topnav>a[aria-current=page]{color:var(--hb-brand-yellow)!important;text-decoration:none!important;border-block-end:2px solid var(--hb-brand-yellow);font-weight:750}
+ body.hb-unified .hb-shell-header .topnav>a[aria-current=page]:after{display:none!important}
+ body.hb-unified .hb-shell-header .topnav>a:hover,body.hb-unified .hb-shell-header .hb-more>summary:hover{color:var(--hb-brand-yellow)!important}
+ body.hb-unified .hb-shell-header .topnav>a:focus-visible,body.hb-unified .hb-shell-header .hb-more>summary:focus-visible{outline:2px solid var(--hb-brand-yellow)!important}
+}
+body.hb-unified .hb-shell-header .hb-more-menu{background:var(--hb-brand-white)!important;color:var(--hb-brand-navy)!important;border-color:var(--hb-ink-line)!important}
+body.hb-unified .hb-shell-header .hb-more-menu a{color:var(--hb-brand-navy)!important;background:transparent!important;min-height:44px}
+body.hb-unified .hb-shell-header .hb-more-menu a:hover{background:#EEF3ED!important;color:var(--hb-brand-green)!important}
+body.hb-unified .hb-shell-header .hb-more-menu a:focus-visible{outline:2px solid var(--hb-brand-navy)!important}
+@media(max-width:1100px){
+ body.hb-unified .hb-shell-header .topnav.open{background:var(--hb-brand-white)!important;border-color:var(--hb-ink-line)!important;color:var(--hb-brand-navy)!important}
+ body.hb-unified .hb-shell-header .topnav>a,body.hb-unified .hb-shell-header .hb-more summary{color:var(--hb-brand-navy)!important}
+ body.hb-unified .hb-shell-header .topnav>a[aria-current=page]{background:#EEF3ED!important;color:var(--hb-brand-green)!important;text-decoration:underline;text-underline-offset:4px}
+ body.hb-unified .hb-shell-header .topnav :focus-visible{outline:2px solid var(--hb-brand-navy)!important}
+}
+/* Compact consistent nav across public pages and Hub; text identifies selection. */
+@media(max-width:780px),(max-width:1024px) and (pointer:coarse) and (hover:none){
+ body.hb-dock-enabled .hb-floating-nav{border-radius:12px!important;padding:3px!important;box-shadow:0 3px 14px #20334F20!important;background:var(--hb-brand-white)!important;border-color:var(--hb-ink-line)!important;inset-block-end:calc(8px + env(safe-area-inset-bottom,0px))!important}
+ body.hb-dock-enabled .hb-floating-nav .hb-floating-link{min-block-size:52px!important;font-size:13px!important;border-radius:8px!important;gap:3px!important;color:var(--hb-brand-navy)!important}
+ body.hb-dock-enabled .hb-floating-nav .hb-floating-link[aria-current]{background:var(--hb-brand-navy)!important;color:var(--hb-brand-white)!important}
+ body.hb-dock-enabled .hb-floating-nav .hb-floating-link:focus-visible{outline:2px solid var(--hb-brand-green)!important;outline-offset:2px}
+ body.hb-dock-enabled .hb-floating-nav .hb-floating-link[aria-current]:focus-visible{outline:2px solid var(--hb-brand-yellow)!important;outline-offset:-3px}
+ body.hb-dock-enabled .hb-floating-nav svg{inline-size:23px!important;block-size:23px!important}
+}
+/* HB Hub: a deliberate olive primary decision route, not a row of equally loud cards. */
+body.hb-unified .hb-intro{border:0!important;border-radius:0!important;padding:24px 0!important;background:var(--hb-brand-white)!important}
+body.hb-unified .hb-intro h1{color:var(--hb-brand-navy)!important;font-weight:850;font-size:clamp(29px,4vw,40px);line-height:1.45}
+body.hb-unified .hb-intent-home .hb-ceo-quick{color:var(--hb-brand-green)!important;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+body.hb-unified .hb-intent-home .hb-intent-card.hb-intent-main{background:var(--hb-brand-green)!important;color:var(--hb-brand-white)!important;border-color:var(--hb-brand-green)!important;border-radius:6px;min-height:72px}
+body.hb-unified .hb-intent-home .hb-intent-main .hb-intent-text :is(strong,small){color:var(--hb-brand-white)!important}
+body.hb-unified .hb-intent-home .hb-intent-main .hb-intent-icon{background:var(--hb-brand-white)!important;color:var(--hb-brand-green)!important;border-radius:5px}
+body.hb-unified .hb-intent-home .hb-intent-main .hb-intent-arrow{color:var(--hb-brand-yellow)!important}
+body.hb-unified .hb-intent-home .hb-intent-main:focus-visible{outline:3px solid var(--hb-brand-navy)!important;outline-offset:3px}
+body.hb-unified .hb-intent-home .hb-intent-card:not(.hb-intent-main){border-radius:6px;border-color:var(--hb-ink-line)!important}
+body.hb-unified .hb-direct h2{color:var(--hb-brand-navy)!important}
+/* Utility readers share HB signature and compact, legible masthead. */
+.hb-utility-brand{display:inline-flex!important;align-items:center;gap:8px;text-decoration:none;min-height:44px;flex-shrink:0;white-space:nowrap}
+.hb-utility-brand img{display:block;width:40px;height:40px;object-fit:contain;border-radius:4px;flex:none}
+body.hb-personal-utility>header{background:var(--hb-brand-navy)!important;color:var(--hb-brand-white)!important;border-color:var(--hb-brand-navy)!important}
+body.hb-personal-utility>header .bar{min-height:64px;gap:12px}
+body.hb-personal-utility>header a,body.hb-personal-utility>header a span{color:var(--hb-brand-white)!important;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+body.hb-personal-utility>header a:hover{text-decoration:underline;text-underline-offset:4px}
+body.hb-personal-utility>header a:focus-visible{outline:2px solid var(--hb-brand-yellow)!important}
+body.hb-tool-surface .nav{background:var(--hb-brand-navy)!important;color:var(--hb-brand-white)!important;padding:10px 16px;border:0!important;border-radius:6px;margin-bottom:16px;justify-content:space-between}
+body.hb-tool-surface .nav a{color:var(--hb-brand-white)!important}
+body.hb-tool-surface .nav a:focus-visible{outline:2px solid var(--hb-brand-yellow)!important}
+body.hb-tool-surface .hero{background:#EEF3ED!important;border:1px solid var(--hb-ink-line)!important;border-radius:6px;padding:16px 18px}
+body.hb-tool-surface .hero h1{color:var(--hb-brand-navy)!important}
+body.hb-tool-surface .hero .hb-case-start{background:var(--hb-brand-yellow)!important;color:var(--hb-brand-navy)!important;border:1px solid var(--hb-brand-yellow)!important;border-radius:4px}
+body.hb-tool-surface [data-hbw-ink]::before,body.hb-unified .hb-intro [data-hbw-ink]::before{display:none}
+body.hb-tool-surface .tool{border-radius:8px!important;border-color:var(--hb-ink-line)!important}
+body.hb-tool-surface .tool .trial-link{background:var(--hb-brand-green)!important;border-color:var(--hb-brand-green)!important;color:var(--hb-brand-white)!important;border-radius:4px}
+body.hb-personal-utility .intro{background:var(--hb-brand-white)!important;color:var(--hb-brand-navy)!important;border:0!important;border-block-end:1px solid var(--hb-ink-line)!important;border-radius:0!important;padding-inline:0}
+body.hb-personal-utility .intro .kicker{color:var(--hb-brand-green)!important}
+body.hb-personal-utility #caseform>.primary{background:var(--hb-brand-green)!important;color:var(--hb-brand-white)!important;border-color:var(--hb-brand-green)!important;border-radius:4px}
+@media(max-width:380px){body.hb-unified .hb-shell-header .brand{gap:7px}body.hb-unified .hb-shell-header .hb-brand-portrait{width:37px;height:37px}body.hb-tool-surface .nav{padding:9px 10px}body.hb-personal-utility>header .bar{gap:8px}body.hb-personal-utility>header a{font-size:14px}}
+/* Library and clinic: no second invented mark after the actual signature. */
+body.hb-personal-utility [data-hbw-ink]::before{display:none!important}
+body.hb-personal-utility .catalog-header{background:var(--hb-brand-white)!important;color:var(--hb-brand-navy)!important;border:0!important;border-block-end:1px solid var(--hb-ink-line)!important;border-radius:0!important;box-shadow:none!important;padding:24px 0 16px!important;margin-block:0 16px!important}
+body.hb-personal-utility .catalog-header h1,body.hb-personal-utility .catalog-header p{color:var(--hb-brand-navy)!important}
+body.hb-personal-utility .catalog-header .catalog-tag{color:var(--hb-brand-green)!important}
+body.hb-personal-utility .catalog-header .catalog-badge{display:none!important}
+body.hb-personal-utility .category-grid :is(button,a){border-radius:6px!important;box-shadow:none!important;border-color:var(--hb-ink-line)!important}
