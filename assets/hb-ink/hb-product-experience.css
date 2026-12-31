@@ -1,52 +1,52 @@
 /* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
-:root{--hb-deep:#1D4ED8;--hb-accent:#8B8178;--hb-soft:#F8F8F5;--hb-ink:#1D4ED8;--hb-border:#C4BFB9}
-.hb-product-hero{background:radial-gradient(ellipse at 12% 0%,#1D4ED8 0,transparent 58%),linear-gradient(125deg,#050505,#050505);color:#F8F8F5;box-shadow:0 16px 40px #05050517}
-.hb-product-hero h1{color:#F8F8F5}
-.hb-product-hero p{color:#ECEBE7}
-.hb-product-kicker{color:#C9C5BF}
-.hb-product-search input{background:#F8F8F5;border:1px solid #C4BFB9;color:#1D4ED8}
-.hb-product-search button,.hb-product-cta{background:#C9C5BF;color:#1D4ED8}
-.hb-product-hero a.hb-product-secondary{color:#F8F8F5}
-.hb-product-preview{background:#F8F8F50e;border:1px solid #C4BFB930}
-.hb-product-preview a{background:#F8F8F5;color:#1D4ED8}
-.hb-product-preview a b{color:#1D4ED8}
-.hb-product-preview a small{color:#615A54}
-.hb-product-code{background:#ECEBE7;color:#615A54}
-.hb-product-path article{background:#F8F8F5}
-.hb-product-path article p{color:#615A54}
-.hb-product-path article small{color:#615A54}
-.hb-tool-surface .hero{background:radial-gradient(ellipse at 10% 0%,#4C4540,transparent 70%),#1D4ED8}
-.hb-tool-surface .tool{box-shadow:0 4px 16px #05050507}
-.hb-tool-surface .tool:hover{box-shadow:0 12px 26px #05050511}
-.hb-tool-surface .tool .request-link{border:1px solid #C4BFB9}
-.hb-tool-surface .section h2{border-inline-start:4px solid #8B8178}
-.hb-trial-surface .hero{background:radial-gradient(ellipse at 10% 0%,#1D4ED8,transparent 75%),#1D4ED8}
-.hb-trial-surface .panel{box-shadow:0 6px 22px #05050509}
-.hb-trial-surface .hb-ai-card{background:#F8F8F5;border:1px solid #C4BFB9}
-.hb-trial-surface .hb-ai-card h3{color:#1D4ED8}
-.hb-product-categories>h2{color:#1D4ED8}
-.hb-product-categories>a{border:1px solid #C4BFB9;background:#F8F8F5;color:#1D4ED8}
-.hb-product-categories>a:hover{background:#F8F8F5;border-color:#C4BFB9}
-.hb-product-categories .hb-cat-mark{background:#F8F8F5;color:#615A54}
-.hb-unified .hb-profile-summary{border-top:1px solid #C4BFB9;border-bottom:1px solid #C4BFB9}
-.hb-hub-compact p{color:#615A54}
-.hb-tool-surface .hb-category-overview button{border:1px solid #C4BFB9;background:#F8F8F5;color:#1D4ED8}
-.hb-tool-surface .hb-category-overview button:hover{border-color:#C4BFB9;background:#F8F8F5}
-.hb-tool-surface .hb-category-overview small{color:#615A54}
-.hb-tool-surface .hb-show-all{border:1px solid #C4BFB9;color:#1D4ED8;background:#F8F8F5}
-.hb-unified .hb-product-hero a:focus-visible,.hb-product-categories>a:focus-visible,.hb-tool-surface .hb-category-overview button:focus-visible{outline:3px solid #8B8178}
-.hb-unified{--hb-ink:#1D4ED8;--hb-line:#C4BFB9;--hb-muted:#615A54;--hb-primary:#1D4ED8;--hb-bg:#F8F8F5}
-.hb-unified .hb-product-hero.hb-hero-simple{background:#1D4ED8}
-.hb-unified .hb-hero-simple p{color:#DFDDD8}
-.hb-unified .hb-hero-simple .hb-product-search button{background:#C9C5BF;color:#1D4ED8}
-.hb-unified .hb-feature-section h2{color:#1D4ED8}
-.hb-unified .hb-feature-section .hb-product-preview a{border:1px solid #C4BFB9}
-.hb-unified .hb-feature-section .hb-product-preview a:hover{background:#F8F8F5;border-color:#C4BFB9}
-.hb-unified .hb-feature-section .hb-product-code{background:#ECEBE7;color:#1D4ED8}
-.hb-unified .hb-path-link{color:#615A54}
-.hb-unified .hb-hub-shortcuts>a{background:#F8F8F5;border:1px solid #C4BFB9;color:#1D4ED8}
-.hb-unified .hb-hub-shortcuts>a:hover{background:#F8F8F5;border-color:#C4BFB9}
-.hb-unified .hb-hub-shortcuts small{color:#615A54}
-@media (max-width:700px){.hb-mobile-nav{background:#F8F8F5fa;border-top:1px solid #C4BFB9;box-shadow:0 -4px 16px #05050509}
-.hb-mobile-nav a{color:#615A54}
-.hb-mobile-nav a[aria-current=page]{background:#ECEBE7;color:#1D4ED8}}
+:root{--hb-deep:#2E3A57;--hb-accent:#8D9EAC;--hb-soft:#F9F7F1;--hb-ink:#2E3A57;--hb-border:#B9CCD7}
+.hb-product-hero{background:radial-gradient(ellipse at 12% 0%,#2E3A57 0,transparent 58%),linear-gradient(125deg,#2E3A57,#2E3A57);color:#F9F7F1;box-shadow:0 16px 40px #2E3A5717}
+.hb-product-hero h1{color:#F9F7F1}
+.hb-product-hero p{color:#E8EFF1}
+.hb-product-kicker{color:#D6E4EB}
+.hb-product-search input{background:#F9F7F1;border:1px solid #B9CCD7;color:#2E3A57}
+.hb-product-search button,.hb-product-cta{background:#D6E4EB;color:#2E3A57}
+.hb-product-hero a.hb-product-secondary{color:#F9F7F1}
+.hb-product-preview{background:#F9F7F10e;border:1px solid #B9CCD730}
+.hb-product-preview a{background:#F9F7F1;color:#2E3A57}
+.hb-product-preview a b{color:#2E3A57}
+.hb-product-preview a small{color:#4C596A}
+.hb-product-code{background:#E8EFF1;color:#4C596A}
+.hb-product-path article{background:#F9F7F1}
+.hb-product-path article p{color:#4C596A}
+.hb-product-path article small{color:#4C596A}
+.hb-tool-surface .hero{background:radial-gradient(ellipse at 10% 0%,#34425A,transparent 70%),#2E3A57}
+.hb-tool-surface .tool{box-shadow:0 4px 16px #2E3A5707}
+.hb-tool-surface .tool:hover{box-shadow:0 12px 26px #2E3A5711}
+.hb-tool-surface .tool .request-link{border:1px solid #B9CCD7}
+.hb-tool-surface .section h2{border-inline-start:4px solid #8D9EAC}
+.hb-trial-surface .hero{background:radial-gradient(ellipse at 10% 0%,#2E3A57,transparent 75%),#2E3A57}
+.hb-trial-surface .panel{box-shadow:0 6px 22px #2E3A5709}
+.hb-trial-surface .hb-ai-card{background:#F9F7F1;border:1px solid #B9CCD7}
+.hb-trial-surface .hb-ai-card h3{color:#2E3A57}
+.hb-product-categories>h2{color:#2E3A57}
+.hb-product-categories>a{border:1px solid #B9CCD7;background:#F9F7F1;color:#2E3A57}
+.hb-product-categories>a:hover{background:#F9F7F1;border-color:#B9CCD7}
+.hb-product-categories .hb-cat-mark{background:#F9F7F1;color:#4C596A}
+.hb-unified .hb-profile-summary{border-top:1px solid #B9CCD7;border-bottom:1px solid #B9CCD7}
+.hb-hub-compact p{color:#4C596A}
+.hb-tool-surface .hb-category-overview button{border:1px solid #B9CCD7;background:#F9F7F1;color:#2E3A57}
+.hb-tool-surface .hb-category-overview button:hover{border-color:#B9CCD7;background:#F9F7F1}
+.hb-tool-surface .hb-category-overview small{color:#4C596A}
+.hb-tool-surface .hb-show-all{border:1px solid #B9CCD7;color:#2E3A57;background:#F9F7F1}
+.hb-unified .hb-product-hero a:focus-visible,.hb-product-categories>a:focus-visible,.hb-tool-surface .hb-category-overview button:focus-visible{outline:3px solid #8D9EAC}
+.hb-unified{--hb-ink:#2E3A57;--hb-line:#B9CCD7;--hb-muted:#4C596A;--hb-primary:#2E3A57;--hb-bg:#F9F7F1}
+.hb-unified .hb-product-hero.hb-hero-simple{background:#2E3A57}
+.hb-unified .hb-hero-simple p{color:#DCE7EA}
+.hb-unified .hb-hero-simple .hb-product-search button{background:#D6E4EB;color:#2E3A57}
+.hb-unified .hb-feature-section h2{color:#2E3A57}
+.hb-unified .hb-feature-section .hb-product-preview a{border:1px solid #B9CCD7}
+.hb-unified .hb-feature-section .hb-product-preview a:hover{background:#F9F7F1;border-color:#B9CCD7}
+.hb-unified .hb-feature-section .hb-product-code{background:#E8EFF1;color:#2E3A57}
+.hb-unified .hb-path-link{color:#4C596A}
+.hb-unified .hb-hub-shortcuts>a{background:#F9F7F1;border:1px solid #B9CCD7;color:#2E3A57}
+.hb-unified .hb-hub-shortcuts>a:hover{background:#F9F7F1;border-color:#B9CCD7}
+.hb-unified .hb-hub-shortcuts small{color:#4C596A}
+@media (max-width:700px){.hb-mobile-nav{background:#F9F7F1fa;border-top:1px solid #B9CCD7;box-shadow:0 -4px 16px #2E3A5709}
+.hb-mobile-nav a{color:#4C596A}
+.hb-mobile-nav a[aria-current=page]{background:#E8EFF1;color:#2E3A57}}

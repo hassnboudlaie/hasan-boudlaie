@@ -1,47 +1,47 @@
 /* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
-:root{--bg:#F8F8F5;--paper:#F8F8F5;--surface:#F8F8F5;--ink:#050505;--teal:#1D4ED8;--deep:#1D4ED8;--muted:#615A54;--line:#C4BFB9;--accent:#8B8178;--sand:#ECEBE7;--mint:#ECEBE7;--shadow:0 16px 50px #0505050f}
-.topbar{background:#F8F8F5eb;border-bottom:1px solid #1D4ED817}
-.brand-mark{color:#F8F8F5}
-.topnav a{color:#615A54}
-.lang-toggle button[aria-pressed=true]{color:#F8F8F5}
-.btn{border:1px solid #C4BFB9}
-.btn:hover{box-shadow:0 8px 24px #0505051f}
-.btn-dark{color:#F8F8F5}
-.btn-light{background:#F8F8F5e0}
-.eyebrow{color:#615A54}
-.label-chips span{border:1px solid #C4BFB9;background:#F8F8F5;color:#615A54}
-.hero-copy h1 em{color:#615A54}
-.hero-copy .lead{color:#615A54}
-.hero-meta{color:#615A54}
-.portrait-back{background:linear-gradient(145deg,#DFDDD8,#DFDDD8)}
-.portrait-caption{background:#F8F8F5;border:1px solid #C4BFB9}
-.subtle-section{background:#ECEBE7;border-block:1px solid #C4BFB9}
-.service-card{background:#F8F8F5;border:1px solid #C4BFB9}
-.proof .stat{border-inline-start:1px solid #C4BFB9}
-.feature-card{border:1px solid #C4BFB9}
-.feature-card img,.app-card img{background:#ECEBE7}
-.method-item span{color:#615A54}
-.cta-band{background:linear-gradient(120deg,#050505,#4C4540);color:#F8F8F5}
-.cta-band p{color:#DFDDD8}
-.cta-band .eyebrow{color:#C9C5BF}
-.footer{background:#050505;color:#ECEBE7}
-.footer h3{color:#F8F8F5}
-.footer p{color:#C9C5BF}
-.footer-bottom{border-top:1px solid #4C4540;color:#B9B3AC}
-.filter-btn{border:1px solid #C4BFB9;background:#F8F8F5;color:#615A54}
-.search-field{border:1px solid #C4BFB9}
-.app-card{background:#F8F8F5;border:1px solid #C4BFB9}
-.chip{background:#F8F8F5;color:#615A54}
-.hub-card p{color:#ECEBE7}
-.hub-card .eyebrow{color:#C9C5BF}
-.hub-link{border:1px solid #C4BFB9}
-.hub-hint{background:#ECEBE7;color:#615A54}
-.install-feedback{color:#DFDDD8}
-.site-shortcuts a{background:#F8F8F5}
-@media (max-width:750px){.topnav{background:#F8F8F5;box-shadow:0 14px 20px #05050514}}
-.proof-tag{background:#ECEBE7;color:#615A54}
-.proof-index{color:#615A54}
-.case-breakdown p{color:#615A54}
-@media (max-width:950px){.topnav{background:#F8F8F5;box-shadow:0 14px 20px #05050514}}
-@media (max-width:1100px){.topnav{background:#F8F8F5;box-shadow:0 14px 20px #05050514}}
-:focus-visible{outline:3px solid #8B8178}
+:root{--bg:#F9F7F1;--paper:#F9F7F1;--surface:#F9F7F1;--ink:#2E3A57;--teal:#2E3A57;--deep:#2E3A57;--muted:#4C596A;--line:#B9CCD7;--accent:#8D9EAC;--sand:#E8EFF1;--mint:#E8EFF1;--shadow:0 16px 50px #2E3A570f}
+.topbar{background:#F9F7F1eb;border-bottom:1px solid #2E3A5717}
+.brand-mark{color:#F9F7F1}
+.topnav a{color:#4C596A}
+.lang-toggle button[aria-pressed=true]{color:#F9F7F1}
+.btn{border:1px solid #B9CCD7}
+.btn:hover{box-shadow:0 8px 24px #2E3A571f}
+.btn-dark{color:#F9F7F1}
+.btn-light{background:#F9F7F1e0}
+.eyebrow{color:#4C596A}
+.label-chips span{border:1px solid #B9CCD7;background:#F9F7F1;color:#4C596A}
+.hero-copy h1 em{color:#4C596A}
+.hero-copy .lead{color:#4C596A}
+.hero-meta{color:#4C596A}
+.portrait-back{background:linear-gradient(145deg,#DCE7EA,#DCE7EA)}
+.portrait-caption{background:#F9F7F1;border:1px solid #B9CCD7}
+.subtle-section{background:#E8EFF1;border-block:1px solid #B9CCD7}
+.service-card{background:#F9F7F1;border:1px solid #B9CCD7}
+.proof .stat{border-inline-start:1px solid #B9CCD7}
+.feature-card{border:1px solid #B9CCD7}
+.feature-card img,.app-card img{background:#E8EFF1}
+.method-item span{color:#4C596A}
+.cta-band{background:linear-gradient(120deg,#2E3A57,#34425A);color:#F9F7F1}
+.cta-band p{color:#DCE7EA}
+.cta-band .eyebrow{color:#D6E4EB}
+.footer{background:#2E3A57;color:#E8EFF1}
+.footer h3{color:#F9F7F1}
+.footer p{color:#D6E4EB}
+.footer-bottom{border-top:1px solid #34425A;color:#BACBD5}
+.filter-btn{border:1px solid #B9CCD7;background:#F9F7F1;color:#4C596A}
+.search-field{border:1px solid #B9CCD7}
+.app-card{background:#F9F7F1;border:1px solid #B9CCD7}
+.chip{background:#F9F7F1;color:#4C596A}
+.hub-card p{color:#E8EFF1}
+.hub-card .eyebrow{color:#D6E4EB}
+.hub-link{border:1px solid #B9CCD7}
+.hub-hint{background:#E8EFF1;color:#4C596A}
+.install-feedback{color:#DCE7EA}
+.site-shortcuts a{background:#F9F7F1}
+@media (max-width:750px){.topnav{background:#F9F7F1;box-shadow:0 14px 20px #2E3A5714}}
+.proof-tag{background:#E8EFF1;color:#4C596A}
+.proof-index{color:#4C596A}
+.case-breakdown p{color:#4C596A}
+@media (max-width:950px){.topnav{background:#F9F7F1;box-shadow:0 14px 20px #2E3A5714}}
+@media (max-width:1100px){.topnav{background:#F9F7F1;box-shadow:0 14px 20px #2E3A5714}}
+:focus-visible{outline:3px solid #8D9EAC}

@@ -1,5 +1,5 @@
-/* Hasan Boudlaie: approved Ink & Paper brand. Shared client applications are intentionally excluded. */
-:root{--hb-ink-black:#050505;--hb-ink-paper:#F8F8F5;--hb-ink-gray:#8B8178;--hb-ink-red:#C1121F;--hb-ink-blue:#1D4ED8;--hb-ink-muted:#615A54;--hb-ink-soft:color-mix(in srgb,var(--hb-ink-gray) 8%,var(--hb-ink-paper));--hb-ink-line:color-mix(in srgb,var(--hb-ink-gray) 37%,var(--hb-ink-paper));}
+/* Hasan Boudlaie: approved Ice & Blueberry brand. Shared client applications are intentionally excluded. */
+:root{--hb-ink-black:#2E3A57;--hb-ink-paper:#F9F7F1;--hb-ink-gray:#8D9EAC;--hb-ink-red:#415C75;--hb-ink-blue:#2E3A57;--hb-ink-muted:#4C596A;--hb-ink-soft:color-mix(in srgb,var(--hb-ink-gray) 8%,var(--hb-ink-paper));--hb-ink-line:color-mix(in srgb,var(--hb-ink-gray) 37%,var(--hb-ink-paper));}
 html{background:var(--hb-ink-paper);color:var(--hb-ink-black);accent-color:var(--hb-ink-blue)}
 body{background-color:var(--hb-ink-paper);color:var(--hb-ink-black)}
 ::selection{background:var(--hb-ink-blue);color:var(--hb-ink-paper)}
@@ -14,3 +14,33 @@ input,textarea{caret-color:var(--hb-ink-blue)}
 .hb-welcome-next,.hb-shell-footer,.case-cta .cta-band{background:var(--hb-ink-black)!important;color:var(--hb-ink-paper)!important}
 .hb-welcome-next :focus-visible,.hb-shell-footer :focus-visible,.case-cta .cta-band :focus-visible{outline-color:var(--hb-ink-paper)!important}
 .hb-welcome-secondary{border-color:var(--hb-ink-red);color:var(--hb-ink-red)}
+
+/* Approved 31 December 2026 visual grammar: Ice #C6DCEA, Blueberry #2E3A57.
+   Warm paper is a supporting neutral; semantic dark text is never replaced with pale ice. */
+:root{--hb-brand-navy:#2E3A57;--hb-brand-ice:#C6DCEA;--hb-brand-paper:#F9F7F1}
+html{accent-color:var(--hb-brand-navy)}
+::selection{background:var(--hb-brand-ice);color:var(--hb-brand-navy)}
+.hb-shell-header .hb-brand-portrait{border:0!important;border-radius:8px!important;object-fit:contain!important}
+.hb-unified .hb-floating-nav .hb-floating-link[aria-current]{background:var(--hb-brand-ice)!important;color:var(--hb-brand-navy)!important}
+body.hb-personal-tiles .hb-shell-header .lang-toggle :is(a[aria-current=true],button[aria-pressed=true]){background:var(--hb-brand-navy);color:var(--hb-brand-paper)}
+body.hb-home.hb-personal-tiles .hb-welcome-hero{display:grid;grid-template-columns:1.55fr 1fr;grid-template-areas:"copy photo";align-items:stretch;gap:clamp(20px,3vw,40px);padding:clamp(22px,3.8vw,48px);background:var(--hb-brand-navy)!important;color:var(--hb-brand-paper)!important;border-radius:12px}
+body.hb-home.hb-personal-tiles .hb-welcome-copy{grid-area:copy;text-align:start;align-self:center;background:transparent!important;padding:0!important;margin:0!important;color:var(--hb-brand-paper)!important;min-width:0}
+body.hb-home.hb-personal-tiles .hb-welcome-copy h1{font-size:clamp(33px,4.1vw,58px);line-height:1.44;letter-spacing:0;color:var(--hb-brand-paper)!important;margin:0 0 16px}
+body.hb-home.hb-personal-tiles .hb-welcome-copy h1 span{display:block;color:var(--hb-brand-paper)!important}
+body.hb-home.hb-personal-tiles .hb-welcome-copy h1 .hb-ice-headline-accent{color:var(--hb-brand-ice)!important}
+body.hb-home.hb-personal-tiles .hb-welcome-copy p{color:var(--hb-brand-paper)!important;max-width:37ch;margin:0 0 24px;font-size:clamp(16px,1.5vw,19px);line-height:1.85}
+body.hb-home.hb-personal-tiles .hb-welcome-actions{justify-content:flex-start;gap:12px;margin:0}
+body.hb-home.hb-personal-tiles .hb-welcome-actions .hb-welcome-primary{background:var(--hb-brand-ice)!important;color:var(--hb-brand-navy)!important;border:1px solid var(--hb-brand-ice)!important;border-radius:6px;min-height:48px}
+body.hb-home.hb-personal-tiles .hb-welcome-actions .hb-welcome-secondary{background:transparent!important;color:var(--hb-brand-paper)!important;border:1px solid var(--hb-brand-ice)!important;border-radius:6px;min-height:48px}
+body.hb-home.hb-personal-tiles .hb-welcome-actions .hb-welcome-primary:hover{background:var(--hb-brand-paper)!important;color:var(--hb-brand-navy)!important}
+body.hb-home.hb-personal-tiles .hb-welcome-actions .hb-welcome-secondary:hover{background:var(--hb-brand-ice)!important;color:var(--hb-brand-navy)!important}
+body.hb-home .hb-welcome-hero :focus-visible{outline-color:var(--hb-brand-paper)!important}
+body.hb-home.hb-personal-tiles .hb-welcome-photo{grid-area:photo;display:grid;grid-template-rows:minmax(0,1fr) auto;height:auto;min-width:0;border-radius:8px;overflow:hidden;background:var(--hb-brand-ice)!important;min-height:0;margin:0}
+body.hb-home.hb-personal-tiles .hb-welcome-photo img{width:100%;height:100%;max-height:420px;min-height:280px;object-fit:cover;object-position:center 38%;display:block}
+body.hb-home.hb-personal-tiles .hb-welcome-photo:after{display:none!important}
+body.hb-home .hb-welcome-photo figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;background:var(--hb-brand-ice);color:var(--hb-brand-navy);font-weight:750;font-size:14px}
+body.hb-home .hb-welcome-photo figcaption span[lang=en]{font:700 11px/1.5 Arial,sans-serif;letter-spacing:.3px}
+body.hb-home .hb-welcome-tiles{margin:24px 0;gap:10px}
+body.hb-home.hb-personal-tiles .hb-welcome-tile{background:var(--hb-brand-paper)!important;border:1px solid var(--hb-ink-line);border-top:3px solid var(--hb-brand-ice);color:var(--hb-brand-navy)!important;border-radius:8px}
+body.hb-home.hb-personal-tiles .hb-welcome-tile:hover{background:var(--hb-brand-ice)!important;border-color:var(--hb-brand-navy)}
+@media(max-width:700px){body.hb-home.hb-personal-tiles .hb-welcome-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "photo";padding:22px 18px;gap:20px}body.hb-home.hb-personal-tiles .hb-welcome-copy h1{font-size:clamp(30px,7.6vw,43px)}body.hb-home.hb-personal-tiles .hb-welcome-photo img{min-height:0;height:clamp(220px,70vw,340px)}body.hb-home .hb-welcome-actions>a{flex:1 1 124px;padding:12px 9px;font-size:14px}}
