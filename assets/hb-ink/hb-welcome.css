@@ -1,20 +1,20 @@
 /* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
-.hb-unified .hb-welcome-hero{background:linear-gradient(180deg,#E8EFF1,#F9F7F1)}
-.hb-unified .hb-welcome-photo{background:#D6E4EB}
-.hb-unified .hb-welcome-photo:after{background:linear-gradient(180deg,transparent,#E8EFF1)}
-.hb-unified .hb-welcome-copy h1{color:#22304D}
-.hb-unified .hb-welcome-copy p{color:#4C596A}
-.hb-unified .hb-welcome-actions a{border:1px solid #22304D}
-.hb-unified .hb-welcome-primary{background:#22304D;color:#F9F7F1}
-.hb-unified .hb-welcome-primary:hover{background:#22304D;color:#F9F7F1}
-.hb-unified .hb-welcome-secondary{color:#22304D;background:#F9F7F1}
-.hb-unified .hb-welcome-secondary:hover{background:#DCE7EA}
-.hb-unified .hb-welcome-tile{background:#F9F7F1;border:1px solid #B9CCD7;color:#22304D}
-.hb-unified .hb-welcome-tile strong{color:#22304D}
-.hb-unified .hb-welcome-tile:hover{border-color:#8D9EAC;background:#DCE7EA}
-.hb-unified .hb-welcome-next{background:#E8EFF1}
-.hb-unified .hb-welcome-next h2{color:#22304D}
-.hb-unified .hb-welcome-next p{color:#4C596A}
-.hb-unified .hb-welcome-proof a,.hb-unified .hb-welcome-small-link{color:#22304D}
-.hb-unified .hb-welcome-main :focus-visible{outline:2px solid #34425A}
-.hb-unified.hb-home #expertise .hb-welcome-tile:focus-visible{outline:3px solid #34425A}
+.hb-unified .hb-welcome-hero{background:linear-gradient(180deg,#EEF3ED,#FFFFFF)}
+.hb-unified .hb-welcome-photo{background:#DCE4DA}
+.hb-unified .hb-welcome-photo:after{background:linear-gradient(180deg,transparent,#EEF3ED)}
+.hb-unified .hb-welcome-copy h1{color:#20334F}
+.hb-unified .hb-welcome-copy p{color:#405347}
+.hb-unified .hb-welcome-actions a{border:1px solid #20334F}
+.hb-unified .hb-welcome-primary{background:#20334F;color:#FFFFFF}
+.hb-unified .hb-welcome-primary:hover{background:#20334F;color:#FFFFFF}
+.hb-unified .hb-welcome-secondary{color:#20334F;background:#FFFFFF}
+.hb-unified .hb-welcome-secondary:hover{background:#E2EBE0}
+.hb-unified .hb-welcome-tile{background:#FFFFFF;border:1px solid #B9C9B6;color:#20334F}
+.hb-unified .hb-welcome-tile strong{color:#20334F}
+.hb-unified .hb-welcome-tile:hover{border-color:#788B75;background:#E2EBE0}
+.hb-unified .hb-welcome-next{background:#EEF3ED}
+.hb-unified .hb-welcome-next h2{color:#20334F}
+.hb-unified .hb-welcome-next p{color:#405347}
+.hb-unified .hb-welcome-proof a,.hb-unified .hb-welcome-small-link{color:#20334F}
+.hb-unified .hb-welcome-main :focus-visible{outline:2px solid #20334F}
+.hb-unified.hb-home #expertise .hb-welcome-tile:focus-visible{outline:3px solid #20334F}

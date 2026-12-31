@@ -1,32 +1,32 @@
 /* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
-body.hb-unified{--hb-bg:#F9F7F1;--hb-paper:#F9F7F1;--hb-ink:#22304D;--hb-muted:#4C596A;--hb-line:#B9CCD7;--hb-primary:#22304D;--hb-gold:#8D9EAC;--surface:#F9F7F1}
-.hb-unified :focus-visible{outline:3px solid #8D9EAC}
-.hb-unified .topbar,.hb-unified .site-header{background:#F9F7F1ed}
-.hb-unified .hb-more-menu{box-shadow:0 12px 30px #22304D13}
-.hb-unified .hb-more-menu a:hover,.hb-unified .hb-more-menu a[aria-current=page]{background:#F9F7F1}
-.hb-unified .hb-work{background:#F9F7F1}
-.hb-unified .hb-workspace{background:#F9F7F1}
-.hb-unified .hb-workspace-card{background:#F9F7F1}
-.hb-unified .hb-workspace-card:hover{background:#F9F7F1;border-color:#8D9EAC}
-.hb-unified .hb-workspace-card[aria-current=page]{background:#F9F7F1;border-color:#8D9EAC}
-.hb-unified .hb-workspace-icon{background:#E8EFF1;color:#22304D}
-.hb-unified .hub-card{background:#22304D}
-.hb-unified .super-group{background:#F9F7F1}
-.hb-unified .hb-group-toggle:after{color:#4C596A}
-.hb-unified .hb-group-toggle .group-count{background:#F9F7F1;color:#4C596A}
-.hb-unified .super-app-entry{background:#F9F7F1}
-.hb-unified .super-app-meta small{color:#4C596A}
-body.hb-tool-surface{background:#F9F7F1;color:#22304D}
-.hb-tool-surface .hero{background:#22304D}
-.hb-tool-surface .panel,.hb-tool-surface .tool,.hb-tool-surface .card{border-color:#B9CCD7}
-.hb-tool-surface .nav{border-bottom:1px solid #B9CCD7}
-body.hb-unified{--hb-bg:#F9F7F1;--hb-line:#B9CCD7;--hb-primary:#22304D;--hb-gold:#8D9EAC}
-.hb-unified .topbar,.hb-unified .site-header{background:#F9F7F1;border-bottom-color:#B9CCD7}
-.hb-unified .brand-mark{background:#22304D}
-.hb-unified .btn-dark,.hb-unified .btn.primary{background:#22304D;border-color:#22304D}
-.hb-unified :where(.page-intro,.cases-hero,.hb-intro) .lead{color:#4C596A}
-.hb-unified :where(.contact-panel,.contact-option,.research-link-panel,.case-detail,.hb-training,.hb-service,.hb-case,.super-group){border:1px solid #B9CCD7;background:#F9F7F1}
-.hb-unified :where(.contact-option,.hb-workspace-card,.super-app-entry):hover{background:#F9F7F1;border-color:#B9CCD7}
-.hb-unified .super-app-entry{background:#F9F7F1;border-color:#B9CCD7}
-.hb-unified .super-filters button[aria-pressed=true]{background:#22304D;border-color:#22304D}
-.hb-unified .footer{border-top:1px solid #B9CCD7}
+body.hb-unified{--hb-bg:#FFFFFF;--hb-paper:#FFFFFF;--hb-ink:#20334F;--hb-muted:#405347;--hb-line:#B9C9B6;--hb-primary:#20334F;--hb-gold:#788B75;--surface:#FFFFFF}
+.hb-unified :focus-visible{outline:3px solid #788B75}
+.hb-unified .topbar,.hb-unified .site-header{background:#FFFFFFed}
+.hb-unified .hb-more-menu{box-shadow:0 12px 30px #20334F13}
+.hb-unified .hb-more-menu a:hover,.hb-unified .hb-more-menu a[aria-current=page]{background:#FFFFFF}
+.hb-unified .hb-work{background:#FFFFFF}
+.hb-unified .hb-workspace{background:#FFFFFF}
+.hb-unified .hb-workspace-card{background:#FFFFFF}
+.hb-unified .hb-workspace-card:hover{background:#FFFFFF;border-color:#788B75}
+.hb-unified .hb-workspace-card[aria-current=page]{background:#FFFFFF;border-color:#788B75}
+.hb-unified .hb-workspace-icon{background:#EEF3ED;color:#20334F}
+.hb-unified .hub-card{background:#20334F}
+.hb-unified .super-group{background:#FFFFFF}
+.hb-unified .hb-group-toggle:after{color:#405347}
+.hb-unified .hb-group-toggle .group-count{background:#FFFFFF;color:#405347}
+.hb-unified .super-app-entry{background:#FFFFFF}
+.hb-unified .super-app-meta small{color:#405347}
+body.hb-tool-surface{background:#FFFFFF;color:#20334F}
+.hb-tool-surface .hero{background:#20334F}
+.hb-tool-surface .panel,.hb-tool-surface .tool,.hb-tool-surface .card{border-color:#B9C9B6}
+.hb-tool-surface .nav{border-bottom:1px solid #B9C9B6}
+body.hb-unified{--hb-bg:#FFFFFF;--hb-line:#B9C9B6;--hb-primary:#20334F;--hb-gold:#788B75}
+.hb-unified .topbar,.hb-unified .site-header{background:#FFFFFF;border-bottom-color:#B9C9B6}
+.hb-unified .brand-mark{background:#20334F}
+.hb-unified .btn-dark,.hb-unified .btn.primary{background:#20334F;border-color:#20334F}
+.hb-unified :where(.page-intro,.cases-hero,.hb-intro) .lead{color:#405347}
+.hb-unified :where(.contact-panel,.contact-option,.research-link-panel,.case-detail,.hb-training,.hb-service,.hb-case,.super-group){border:1px solid #B9C9B6;background:#FFFFFF}
+.hb-unified :where(.contact-option,.hb-workspace-card,.super-app-entry):hover{background:#FFFFFF;border-color:#B9C9B6}
+.hb-unified .super-app-entry{background:#FFFFFF;border-color:#B9C9B6}
+.hb-unified .super-filters button[aria-pressed=true]{background:#20334F;border-color:#20334F}
+.hb-unified .footer{border-top:1px solid #B9C9B6}

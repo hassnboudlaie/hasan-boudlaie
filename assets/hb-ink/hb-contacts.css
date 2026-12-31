@@ -1,9 +1,9 @@
 /* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
-.hb-contact-directory{background:#F9F7F1;border:1px solid #B9CCD7;color:#22304D}
-.hb-contact-directory .hb-contact-title{color:#22304D}
-.hb-contact-directory a.hb-contact-item{border:1px solid #B9CCD7;background:#F9F7F1;color:#22304D}
-.hb-contact-directory a.hb-contact-item:hover{background:#F9F7F1;border-color:#8D9EAC}
-.hb-contact-icon{background:#E8EFF1;color:#22304D}
-.hb-contact-value{color:#4C596A}
-.hb-contact-directory .hb-contact-request{background:#22304D}
-.hb-contact-directory a:focus-visible{outline:3px solid #8D9EAC}
+.hb-contact-directory{background:#FFFFFF;border:1px solid #B9C9B6;color:#20334F}
+.hb-contact-directory .hb-contact-title{color:#20334F}
+.hb-contact-directory a.hb-contact-item{border:1px solid #B9C9B6;background:#FFFFFF;color:#20334F}
+.hb-contact-directory a.hb-contact-item:hover{background:#FFFFFF;border-color:#788B75}
+.hb-contact-icon{background:#EEF3ED;color:#20334F}
+.hb-contact-value{color:#405347}
+.hb-contact-directory .hb-contact-request{background:#20334F}
+.hb-contact-directory a:focus-visible{outline:3px solid #788B75}

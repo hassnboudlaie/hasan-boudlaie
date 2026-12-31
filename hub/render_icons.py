@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image,ImageDraw
 import re,math
 root=Path(__file__).resolve().parent
-NAVY="#22304D"; ICE="#C6DCEA"; PAPER="#F9F7F1"
+NAVY="#20334F"; ICE="#EEC643"; PAPER="#FFFFFF"
 paths=[('M46 141 C66 115 88 77 103 42 C110 24 118 18 123 23 C131 33 115 68 111 81 L87 166 C84 178 79 174 82 158 C87 130 106 103 131 93 L177 75', '7.5'), ('M178 37 C169 78 151 126 134 165 C131 174 126 172 128 161 L170 45 C180 19 215 27 224 46 C237 73 200 93 178 99 C213 85 239 97 237 119 C234 148 193 167 165 159', '7.5'), ('M39 188 C115 192 203 174 280 163', '4')]
 def points(src):
  tokens=re.findall(r'[MLC]|-?\d+(?:\.\d+)?',src); i=0; pts=[];cur=None

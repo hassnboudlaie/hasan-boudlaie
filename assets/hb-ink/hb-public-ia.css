@@ -1,24 +1,24 @@
 /* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
-.hb-unified.hb-public-ia{background:#F9F7F1;color:#22304D}
-.hb-public-ia .hb-ia-intro{border-bottom:1px solid #B9CCD7}
-.hb-public-ia .hb-ia-intro h1{color:#22304D}
-.hb-public-ia .hb-ia-intro p{color:#4C596A}
-.hb-public-ia .hb-ia-kicker{color:#4C596A}
-.hb-public-ia .hb-ia-section h2{color:#22304D}
-.hb-public-ia .hb-ia-section p{color:#4C596A}
-.hb-public-ia .hb-ia-rows{border-top:1px solid #B9CCD7}
-.hb-public-ia .hb-ia-row{border-bottom:1px solid #B9CCD7}
-.hb-public-ia .hb-ia-row h3{color:#22304D}
-.hb-public-ia .hb-ia-row small,.hb-public-ia .hb-ia-meta{color:#4C596A}
-.hb-public-ia .hb-ia-link{color:#22304D}
-.hb-public-ia .hb-ia-cta{background:#22304D;color:#F9F7F1!important;border:1px solid #22304D}
-.hb-public-ia .hb-ia-cta:hover{background:#22304D}
-.hb-public-ia .hb-ia-facts{border-top:1px solid #B9CCD7}
-.hb-public-ia .hb-ia-facts li{border-bottom:1px solid #B9CCD7;color:#22304D}
-.hb-public-ia .hb-ia-panel{background:#DCE7EA;border:1px solid #B9CCD7}
-.hb-public-ia .footer{background:#22304D;color:#F9F7F1;border-top-color:#34425A}
-.hb-public-ia .footer h3,.hb-public-ia .footer a,.hb-public-ia .footer a span{color:#F9F7F1}
-.hb-public-ia .footer p,.hb-public-ia .footer-bottom,.hb-public-ia .footer-bottom span{color:#D6E4EB}
-.hb-public-ia .footer-bottom{border-top-color:#34425A}
-.hb-unified .brand-mark.hb-brand-portrait{border:1px solid #B9CCD7}
-.hb-public-ia :focus-visible{outline:2px solid #8D9EAC}
+.hb-unified.hb-public-ia{background:#FFFFFF;color:#20334F}
+.hb-public-ia .hb-ia-intro{border-bottom:1px solid #B9C9B6}
+.hb-public-ia .hb-ia-intro h1{color:#20334F}
+.hb-public-ia .hb-ia-intro p{color:#405347}
+.hb-public-ia .hb-ia-kicker{color:#405347}
+.hb-public-ia .hb-ia-section h2{color:#20334F}
+.hb-public-ia .hb-ia-section p{color:#405347}
+.hb-public-ia .hb-ia-rows{border-top:1px solid #B9C9B6}
+.hb-public-ia .hb-ia-row{border-bottom:1px solid #B9C9B6}
+.hb-public-ia .hb-ia-row h3{color:#20334F}
+.hb-public-ia .hb-ia-row small,.hb-public-ia .hb-ia-meta{color:#405347}
+.hb-public-ia .hb-ia-link{color:#20334F}
+.hb-public-ia .hb-ia-cta{background:#20334F;color:#FFFFFF!important;border:1px solid #20334F}
+.hb-public-ia .hb-ia-cta:hover{background:#20334F}
+.hb-public-ia .hb-ia-facts{border-top:1px solid #B9C9B6}
+.hb-public-ia .hb-ia-facts li{border-bottom:1px solid #B9C9B6;color:#20334F}
+.hb-public-ia .hb-ia-panel{background:#E2EBE0;border:1px solid #B9C9B6}
+.hb-public-ia .footer{background:#20334F;color:#FFFFFF;border-top-color:#20334F}
+.hb-public-ia .footer h3,.hb-public-ia .footer a,.hb-public-ia .footer a span{color:#FFFFFF}
+.hb-public-ia .footer p,.hb-public-ia .footer-bottom,.hb-public-ia .footer-bottom span{color:#DCE4DA}
+.hb-public-ia .footer-bottom{border-top-color:#20334F}
+.hb-unified .brand-mark.hb-brand-portrait{border:1px solid #B9C9B6}
+.hb-public-ia :focus-visible{outline:2px solid #788B75}

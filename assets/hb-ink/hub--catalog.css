@@ -1,14 +1,14 @@
 /* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
-.super-search>span{color:#4C596A}
-.super-search input{border:1px solid #B9CCD7;color:#22304D}
-.super-filters button{border:1px solid #B9CCD7;background:#F9F7F1;color:#22304D}
-.super-filters button[aria-pressed=true]{background:#22304D;color:#F9F7F1;border-color:#22304D}
-.super-group-head h3{color:#22304D}
-.super-group-head .group-count{background:#E8EFF1;color:#4C596A}
-.super-app-link{border:1px solid #B9CCD7;box-shadow:0 4px 15px #22304D08;color:#22304D}
-.super-app-link:hover{border-color:#B9CCD7}
-.super-app-media{background:#F9F7F1}
-.super-fallback{background:#22304D;color:#F9F7F1}
-.super-app-meta small{color:#4C596A}
-.super-arrow{color:#4C596A}
-.super-no-results{border:1px dashed #B9CCD7;background:#F9F7F1;color:#4C596A}
+.super-search>span{color:#405347}
+.super-search input{border:1px solid #B9C9B6;color:#20334F}
+.super-filters button{border:1px solid #B9C9B6;background:#FFFFFF;color:#20334F}
+.super-filters button[aria-pressed=true]{background:#20334F;color:#FFFFFF;border-color:#20334F}
+.super-group-head h3{color:#20334F}
+.super-group-head .group-count{background:#EEF3ED;color:#405347}
+.super-app-link{border:1px solid #B9C9B6;box-shadow:0 4px 15px #20334F08;color:#20334F}
+.super-app-link:hover{border-color:#B9C9B6}
+.super-app-media{background:#FFFFFF}
+.super-fallback{background:#20334F;color:#FFFFFF}
+.super-app-meta small{color:#405347}
+.super-arrow{color:#405347}
+.super-no-results{border:1px dashed #B9C9B6;background:#FFFFFF;color:#405347}

@@ -1,7 +1,7 @@
 /* Personal site only — Ice / Blueberry identity; 60 / 30 / 10 visual roles.
    Shared HB application styles are deliberately untouched. */
 body.hb-personal-tiles{
- --hb-ink-gray:#8D9EAC;--personal-ceramic:#F9F7F1;--personal-tile:#22304D;--personal-cobalt:#22304D;--personal-sun:#C6DCEA;--personal-clay:#415C75;
+ --hb-ink-gray:#788B75;--personal-ceramic:#FFFFFF;--personal-tile:#20334F;--personal-cobalt:#20334F;--personal-sun:#EEC643;--personal-clay:#345238;
  --personal-border:color-mix(in srgb,var(--hb-ink-gray) 38%,var(--personal-ceramic));
  --personal-tint:color-mix(in srgb,var(--hb-ink-gray) 8%,var(--personal-ceramic));
  --hb-canvas:var(--personal-ceramic);--hb-cream:var(--personal-ceramic);--hb-espresso:var(--personal-cobalt);--hb-cocoa:var(--personal-tile);--hb-secondary:var(--personal-cobalt);--hb-hairline:var(--personal-border);--hb-champagne:var(--personal-sun);--hb-champagne-light:var(--personal-tint);--hb-champagne-deep:var(--personal-tile);
@@ -16,7 +16,7 @@ body.hb-personal-tiles .hb-shell-header .lang-toggle :is(a[aria-current=true],bu
 body.hb-personal-tiles .hb-shell-header .hb-brand-portrait{border-color:var(--personal-tile)}
 body.hb-personal-tiles .hb-shell-footer{background:var(--personal-cobalt)!important;color:var(--personal-ceramic)!important;border-color:var(--personal-tile)}
 body.hb-personal-tiles .hb-shell-footer :is(strong,p,a,span){color:var(--personal-ceramic)!important}
-body.hb-personal-tiles .hb-floating-nav{background:var(--personal-ceramic);border-color:var(--personal-border);color:var(--personal-cobalt);box-shadow:0 6px 26px #22304D26}
+body.hb-personal-tiles .hb-floating-nav{background:var(--personal-ceramic);border-color:var(--personal-border);color:var(--personal-cobalt);box-shadow:0 6px 26px #20334F26}
 body.hb-personal-tiles .hb-floating-nav .hb-floating-link{color:var(--personal-cobalt)}
 body.hb-personal-tiles .hb-floating-nav .hb-floating-link[aria-current]{background:var(--personal-cobalt);color:var(--personal-ceramic)}
 body.hb-personal-tiles :is(.hb-welcome-copy,.hb-welcome-hero,.hb-welcome-tile,.hb-ia-panel,.case-detail,.hb-photo-gallery){background:var(--personal-ceramic);color:var(--personal-cobalt);border-color:var(--personal-border)}

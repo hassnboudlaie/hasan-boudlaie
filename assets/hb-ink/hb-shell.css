@@ -1,23 +1,23 @@
 /* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
-.hb-unified .hb-shell-header{background:#F9F7F1;border-bottom:1px solid #B9CCD7}
-.hb-unified .hb-shell-header .hb-brand-portrait{border:1px solid #B9CCD7}
-.hb-unified .hb-shell-header .brand-info strong{color:#22304D}
-.hb-unified .hb-shell-header .brand-info small{color:#4C596A}
-.hb-unified .hb-shell-header .topnav a,.hb-unified .hb-shell-header .hb-more summary{color:#4C596A}
-.hb-unified .hb-shell-header .topnav a[aria-current=page]{color:#22304D}
-.hb-unified .hb-shell-header .hb-more-menu{background:#F9F7F1;border:1px solid #B9CCD7}
-.hb-unified .hb-shell-header .hb-more-menu a:hover,.hb-unified .hb-shell-header .hb-more-menu a[aria-current=page]{background:#DCE7EA}
-.hb-unified .hb-shell-header .menu-toggle{background:#F9F7F1;color:#22304D;border-color:#B9CCD7}
-.hb-unified .hb-shell-header .lang-toggle button[aria-pressed=true]{background:#22304D;color:#F9F7F1}
-.hb-unified .hb-shell-header :focus-visible{outline:2px solid #8D9EAC}
-.hb-unified .hb-shell-footer{background:#22304D!important;color:#F9F7F1!important;border-top:1px solid #34425A}
-.hb-unified .hb-shell-footer strong,.hb-unified .hb-shell-footer a{color:#F9F7F1}
-.hb-unified .hb-shell-footer p{color:#D6E4EB}
-@media (max-width:1100px){.hb-unified .hb-shell-header .topnav{background:#F9F7F1;border:1px solid #B9CCD7;box-shadow:0 12px 24px #22304D16}
-.hb-unified .hb-shell-header .topnav a[aria-current=page]{background:#DCE7EA}}
-.hb-unified .hb-hub-filterbar .hb-hub-field{color:#22304D}
-.hb-unified .hb-hub-filterbar select{background:#F9F7F1;border:1px solid #B9CCD7;color:#22304D}
-.hb-unified .hb-hub-filterbar .super-search input{color:#22304D}
-.hb-unified .hb-hub-quick-disclosure{border-bottom:1px solid #B9CCD7}
-.hb-unified .hb-hub-quick-disclosure>summary{color:#22304D}
-.hb-unified .hb-hub-compact h1{color:#22304D}
+.hb-unified .hb-shell-header{background:#FFFFFF;border-bottom:1px solid #B9C9B6}
+.hb-unified .hb-shell-header .hb-brand-portrait{border:1px solid #B9C9B6}
+.hb-unified .hb-shell-header .brand-info strong{color:#20334F}
+.hb-unified .hb-shell-header .brand-info small{color:#405347}
+.hb-unified .hb-shell-header .topnav a,.hb-unified .hb-shell-header .hb-more summary{color:#405347}
+.hb-unified .hb-shell-header .topnav a[aria-current=page]{color:#20334F}
+.hb-unified .hb-shell-header .hb-more-menu{background:#FFFFFF;border:1px solid #B9C9B6}
+.hb-unified .hb-shell-header .hb-more-menu a:hover,.hb-unified .hb-shell-header .hb-more-menu a[aria-current=page]{background:#E2EBE0}
+.hb-unified .hb-shell-header .menu-toggle{background:#FFFFFF;color:#20334F;border-color:#B9C9B6}
+.hb-unified .hb-shell-header .lang-toggle button[aria-pressed=true]{background:#20334F;color:#FFFFFF}
+.hb-unified .hb-shell-header :focus-visible{outline:2px solid #788B75}
+.hb-unified .hb-shell-footer{background:#20334F!important;color:#FFFFFF!important;border-top:1px solid #20334F}
+.hb-unified .hb-shell-footer strong,.hb-unified .hb-shell-footer a{color:#FFFFFF}
+.hb-unified .hb-shell-footer p{color:#DCE4DA}
+@media (max-width:1100px){.hb-unified .hb-shell-header .topnav{background:#FFFFFF;border:1px solid #B9C9B6;box-shadow:0 12px 24px #20334F16}
+.hb-unified .hb-shell-header .topnav a[aria-current=page]{background:#E2EBE0}}
+.hb-unified .hb-hub-filterbar .hb-hub-field{color:#20334F}
+.hb-unified .hb-hub-filterbar select{background:#FFFFFF;border:1px solid #B9C9B6;color:#20334F}
+.hb-unified .hb-hub-filterbar .super-search input{color:#20334F}
+.hb-unified .hb-hub-quick-disclosure{border-bottom:1px solid #B9C9B6}
+.hb-unified .hb-hub-quick-disclosure>summary{color:#20334F}
+.hb-unified .hb-hub-compact h1{color:#20334F}

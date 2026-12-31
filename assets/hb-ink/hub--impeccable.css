@@ -1,37 +1,37 @@
 /* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
-:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #8D9EAC}
-.hub-card{background:#22304D}
-.site-shortcuts a{background:#F9F7F1;border-color:#B9CCD7}
-.site-shortcuts a:hover{background:#E8EFF1;border-color:#B9CCD7}
-.super-search input{border:1px solid #B9CCD7;background:#F9F7F1;color:#22304D}
-.super-search input:focus{border-color:#22304D}
-.super-search>span{color:#4C596A}
-.super-filters button{border-color:#B9CCD7}
-.super-filters button:hover:not([aria-pressed=true]){background:#E8EFF1}
-.super-filters button[aria-pressed=true]{background:#22304D;color:#F9F7F1}
-.super-results-count{color:#4C596A}
-.super-app-link{border:1px solid #B9CCD7;background:#F9F7F1}
-.super-app-link:hover{border-color:#8D9EAC;background:#F9F7F1}
-.super-app-meta small{color:#4C596A}
-.super-arrow{color:#4C596A}
-.super-reset{color:#F9F7F1;background:#22304D;border:1px solid #22304D}
-.super-reset:hover{background:#34425A;border-color:#34425A}
-.hub-directory-help{color:#4C596A}
-.super-favorite{background:#F9F7F1;color:#4C596A;border:1px solid #B9CCD7}
-.super-favorite:hover{background:#E8EFF1;border-color:#8D9EAC}
-.super-favorite[aria-pressed=true]{background:#F9F7F1;color:#4C596A;border-color:#8D9EAC}
-.super-favorite[aria-pressed=true] svg{fill:#4C596A}
-.hub-quick-section{border-top:1px solid #B9CCD7}
-.hub-quick-head h2{color:#22304D}
-.hub-quick-head p{color:#4C596A}
-.hub-quick-panel{border:1px solid #B9CCD7;background:#F9F7F1}
-.hub-quick-panel h3{color:#22304D}
-.hub-recent-heading button{color:#4C596A;border:1px solid #B9CCD7;background:#F9F7F1}
-.hub-quick-link{background:#F9F7F1;border:1px solid #B9CCD7;color:#22304D}
-.hub-quick-link:hover{border-color:#8D9EAC;background:#F9F7F1}
-.hub-quick-media{background:#E8EFF1}
-.hub-quick-meta small{color:#4C596A}
-.hub-quick-empty{color:#4C596A}
-.super-app-entry{border:1px solid #B9CCD7;background:#F9F7F1}
-.super-app-entry:hover{border-color:#8D9EAC;background:#F9F7F1}
-.super-app-entry:focus-within{border-color:#8D9EAC}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #788B75}
+.hub-card{background:#20334F}
+.site-shortcuts a{background:#FFFFFF;border-color:#B9C9B6}
+.site-shortcuts a:hover{background:#EEF3ED;border-color:#B9C9B6}
+.super-search input{border:1px solid #B9C9B6;background:#FFFFFF;color:#20334F}
+.super-search input:focus{border-color:#20334F}
+.super-search>span{color:#405347}
+.super-filters button{border-color:#B9C9B6}
+.super-filters button:hover:not([aria-pressed=true]){background:#EEF3ED}
+.super-filters button[aria-pressed=true]{background:#20334F;color:#FFFFFF}
+.super-results-count{color:#405347}
+.super-app-link{border:1px solid #B9C9B6;background:#FFFFFF}
+.super-app-link:hover{border-color:#788B75;background:#FFFFFF}
+.super-app-meta small{color:#405347}
+.super-arrow{color:#405347}
+.super-reset{color:#FFFFFF;background:#20334F;border:1px solid #20334F}
+.super-reset:hover{background:#20334F;border-color:#20334F}
+.hub-directory-help{color:#405347}
+.super-favorite{background:#FFFFFF;color:#405347;border:1px solid #B9C9B6}
+.super-favorite:hover{background:#EEF3ED;border-color:#788B75}
+.super-favorite[aria-pressed=true]{background:#FFFFFF;color:#405347;border-color:#788B75}
+.super-favorite[aria-pressed=true] svg{fill:#405347}
+.hub-quick-section{border-top:1px solid #B9C9B6}
+.hub-quick-head h2{color:#20334F}
+.hub-quick-head p{color:#405347}
+.hub-quick-panel{border:1px solid #B9C9B6;background:#FFFFFF}
+.hub-quick-panel h3{color:#20334F}
+.hub-recent-heading button{color:#405347;border:1px solid #B9C9B6;background:#FFFFFF}
+.hub-quick-link{background:#FFFFFF;border:1px solid #B9C9B6;color:#20334F}
+.hub-quick-link:hover{border-color:#788B75;background:#FFFFFF}
+.hub-quick-media{background:#EEF3ED}
+.hub-quick-meta small{color:#405347}
+.hub-quick-empty{color:#405347}
+.super-app-entry{border:1px solid #B9C9B6;background:#FFFFFF}
+.super-app-entry:hover{border-color:#788B75;background:#FFFFFF}
+.super-app-entry:focus-within{border-color:#788B75}

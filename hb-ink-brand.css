@@ -1,5 +1,5 @@
 /* Hasan Boudlaie: approved Ice & Blueberry brand. Shared client applications are intentionally excluded. */
-:root{--hb-ink-black:#22304D;--hb-ink-paper:#F9F7F1;--hb-ink-gray:#8D9EAC;--hb-ink-red:#415C75;--hb-ink-blue:#22304D;--hb-ink-muted:#4C596A;--hb-ink-soft:color-mix(in srgb,var(--hb-ink-gray) 8%,var(--hb-ink-paper));--hb-ink-line:color-mix(in srgb,var(--hb-ink-gray) 37%,var(--hb-ink-paper));}
+:root{--hb-ink-black:#20334F;--hb-ink-paper:#FFFFFF;--hb-ink-gray:#788B75;--hb-ink-red:#345238;--hb-ink-blue:#20334F;--hb-ink-muted:#405347;--hb-ink-soft:color-mix(in srgb,var(--hb-ink-gray) 8%,var(--hb-ink-paper));--hb-ink-line:color-mix(in srgb,var(--hb-ink-gray) 37%,var(--hb-ink-paper));}
 html{background:var(--hb-ink-paper);color:var(--hb-ink-black);accent-color:var(--hb-ink-blue)}
 body{background-color:var(--hb-ink-paper);color:var(--hb-ink-black)}
 ::selection{background:var(--hb-ink-blue);color:var(--hb-ink-paper)}
@@ -15,9 +15,9 @@ input,textarea{caret-color:var(--hb-ink-blue)}
 .hb-welcome-next :focus-visible,.hb-shell-footer :focus-visible,.case-cta .cta-band :focus-visible{outline-color:var(--hb-ink-paper)!important}
 .hb-welcome-secondary{border-color:var(--hb-ink-red);color:var(--hb-ink-red)}
 
-/* Approved 31 December 2026 visual grammar: Ice #C6DCEA, Blueberry #22304D.
+/* 31 December 2026 four-color preview: yellow #EEC643, navy #20334F, green #345238.
    Warm paper is a supporting neutral; semantic dark text is never replaced with pale ice. */
-:root{--hb-brand-navy:#22304D;--hb-brand-ice:#C6DCEA;--hb-brand-paper:#F9F7F1}
+:root{--hb-brand-navy:#20334F;--hb-brand-ice:#EEC643;--hb-brand-paper:#FFFFFF}
 html{accent-color:var(--hb-brand-navy)}
 ::selection{background:var(--hb-brand-ice);color:var(--hb-brand-navy)}
 .hb-shell-header .hb-brand-portrait{border:0!important;border-radius:8px!important;object-fit:contain!important}
@@ -44,3 +44,13 @@ body.hb-home .hb-welcome-tiles{margin:24px 0;gap:10px}
 body.hb-home.hb-personal-tiles .hb-welcome-tile{background:var(--hb-brand-paper)!important;border:1px solid var(--hb-ink-line);border-top:3px solid var(--hb-brand-ice);color:var(--hb-brand-navy)!important;border-radius:8px}
 body.hb-home.hb-personal-tiles .hb-welcome-tile:hover{background:var(--hb-brand-ice)!important;border-color:var(--hb-brand-navy)}
 @media(max-width:700px){body.hb-home.hb-personal-tiles .hb-welcome-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "photo";padding:22px 18px;gap:20px}body.hb-home.hb-personal-tiles .hb-welcome-copy h1{font-size:clamp(30px,7.6vw,43px)}body.hb-home.hb-personal-tiles .hb-welcome-photo img{min-height:0;height:clamp(220px,70vw,340px)}body.hb-home .hb-welcome-actions>a{flex:1 1 124px;padding:12px 9px;font-size:14px}}
+
+/* Four-colour edition. Keep typography and product identities, emphasize the approved service band. */
+:root{--hb-brand-green:#345238;--hb-brand-yellow:#EEC643;--hb-brand-white:#FFFFFF}
+body.hb-home .hb-welcome-photo figcaption{background:var(--hb-brand-green)!important;color:var(--hb-brand-white)!important}
+body.hb-home .hb-welcome-tiles{background:var(--hb-brand-green);padding:16px;border-radius:8px;gap:8px}
+body.hb-home.hb-personal-tiles .hb-welcome-tile{background:var(--hb-brand-green)!important;border-color:#789477!important;border-top:3px solid var(--hb-brand-yellow)!important;color:var(--hb-brand-white)!important}
+body.hb-home.hb-personal-tiles .hb-welcome-tile:hover,body.hb-home.hb-personal-tiles .hb-welcome-tile:focus-visible{background:var(--hb-brand-yellow)!important;color:var(--hb-brand-navy)!important}
+body.hb-home .hb-welcome-tile svg{color:inherit!important}
+body.hb-home .hb-welcome-tile strong{color:inherit!important}
+@media(max-width:700px){body.hb-home .hb-welcome-tiles{padding:10px}}
