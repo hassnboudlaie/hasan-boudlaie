@@ -1,5 +1,5 @@
 /* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
-@media  screen and (max-width:780px), screen and (max-width:1024px) and (pointer:coarse) and (hover:none) {.hb-floating-nav{border:1px solid #B9CCD7;background:#F9F7F1;color:#2E3A57;box-shadow:0 6px 26px #2E3A5729}
-.hb-floating-nav .hb-floating-link{color:#2E3A57}
-.hb-floating-nav .hb-floating-link[aria-current]{background:#DCE7EA;color:#2E3A57}
+@media  screen and (max-width:780px), screen and (max-width:1024px) and (pointer:coarse) and (hover:none) {.hb-floating-nav{border:1px solid #B9CCD7;background:#F9F7F1;color:#22304D;box-shadow:0 6px 26px #22304D29}
+.hb-floating-nav .hb-floating-link{color:#22304D}
+.hb-floating-nav .hb-floating-link[aria-current]{background:#DCE7EA;color:#22304D}
 .hb-floating-nav .hb-floating-link:focus-visible{outline:2px solid #34425A}}

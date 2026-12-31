@@ -1,5 +1,5 @@
 /* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
-body.hb-unified #superDirectory .super-app-meta strong{color:#2E3A57}
+body.hb-unified #superDirectory .super-app-meta strong{color:#22304D}
 body.hb-unified #superDirectory .super-app-meta small{color:#4C596A}
 body.hb-unified #superDirectory :is(.super-app-link,.super-favorite,.hb-group-toggle):focus-visible{outline:3px solid #415C75}
 body.hb-unified #superDirectory .super-app-entry{border-color:#B9CCD7}

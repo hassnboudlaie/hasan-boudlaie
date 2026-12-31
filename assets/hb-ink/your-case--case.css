@@ -1,25 +1,25 @@
 /* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
-body{background:#F9F7F1;color:#2E3A57}
+body{background:#F9F7F1;color:#22304D}
 header{background:#F9F7F1;border-bottom:1px solid #B9CCD7}
-.intro{background:#2E3A57;color:#F9F7F1}
+.intro{background:#22304D;color:#F9F7F1}
 .kicker{color:#D6E4EB}
 form,#result,.contact{border:1px solid #B9CCD7;background:#F9F7F1}
 .privacy,.hint,#message,#fileStatus{color:#4C596A}
 .privacy{background:#F9F7F1}
-input,textarea,select{border:1px solid #B9CCD7;background:#F9F7F1;color:#2E3A57}
-button{border:1px solid #34425A;background:#F9F7F1;color:#2E3A57}
-button.primary{background:#2E3A57;color:#F9F7F1;border-color:#2E3A57}
-a{color:#2E3A57}
+input,textarea,select{border:1px solid #B9CCD7;background:#F9F7F1;color:#22304D}
+button{border:1px solid #34425A;background:#F9F7F1;color:#22304D}
+button.primary{background:#22304D;color:#F9F7F1;border-color:#22304D}
+a{color:#22304D}
 a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #415C75}
 details{border-block-start:1px solid #B9CCD7}
 #output section{border-block-start:1px solid #B9CCD7}
-@media  print{.hint{color:#2E3A57}}
+@media  print{.hint{color:#22304D}}
 #result.decision-result{border-color:#B9CCD7;background:#F9F7F1}
 .decision-result .decision-kicker{color:#4C596A}
 .decision-result #output .decision-first{background:#E8EFF1;border-inline-start:4px solid #34425A}
-.decision-result .decision-continue{background:#2E3A57;color:#F9F7F1}
-.decision-result .decision-details summary{color:#2E3A57}
+.decision-result .decision-continue{background:#22304D;color:#F9F7F1}
+.decision-result .decision-details summary{color:#22304D}
 .decision-result .decision-background{border-block-start:1px solid #B9CCD7}
 .sample-note{color:#4C596A}
-.sample-note button{color:#2E3A57;border:1px solid #8D9EAC}
-.sample-note button:focus-visible{outline:2px solid #2E3A57}
+.sample-note button{color:#22304D;border:1px solid #8D9EAC}
+.sample-note button:focus-visible{outline:2px solid #22304D}

@@ -1,5 +1,5 @@
 /* Hasan Boudlaie: approved Ice & Blueberry brand. Shared client applications are intentionally excluded. */
-:root{--hb-ink-black:#2E3A57;--hb-ink-paper:#F9F7F1;--hb-ink-gray:#8D9EAC;--hb-ink-red:#415C75;--hb-ink-blue:#2E3A57;--hb-ink-muted:#4C596A;--hb-ink-soft:color-mix(in srgb,var(--hb-ink-gray) 8%,var(--hb-ink-paper));--hb-ink-line:color-mix(in srgb,var(--hb-ink-gray) 37%,var(--hb-ink-paper));}
+:root{--hb-ink-black:#22304D;--hb-ink-paper:#F9F7F1;--hb-ink-gray:#8D9EAC;--hb-ink-red:#415C75;--hb-ink-blue:#22304D;--hb-ink-muted:#4C596A;--hb-ink-soft:color-mix(in srgb,var(--hb-ink-gray) 8%,var(--hb-ink-paper));--hb-ink-line:color-mix(in srgb,var(--hb-ink-gray) 37%,var(--hb-ink-paper));}
 html{background:var(--hb-ink-paper);color:var(--hb-ink-black);accent-color:var(--hb-ink-blue)}
 body{background-color:var(--hb-ink-paper);color:var(--hb-ink-black)}
 ::selection{background:var(--hb-ink-blue);color:var(--hb-ink-paper)}
@@ -15,9 +15,9 @@ input,textarea{caret-color:var(--hb-ink-blue)}
 .hb-welcome-next :focus-visible,.hb-shell-footer :focus-visible,.case-cta .cta-band :focus-visible{outline-color:var(--hb-ink-paper)!important}
 .hb-welcome-secondary{border-color:var(--hb-ink-red);color:var(--hb-ink-red)}
 
-/* Approved 31 December 2026 visual grammar: Ice #C6DCEA, Blueberry #2E3A57.
+/* Approved 31 December 2026 visual grammar: Ice #C6DCEA, Blueberry #22304D.
    Warm paper is a supporting neutral; semantic dark text is never replaced with pale ice. */
-:root{--hb-brand-navy:#2E3A57;--hb-brand-ice:#C6DCEA;--hb-brand-paper:#F9F7F1}
+:root{--hb-brand-navy:#22304D;--hb-brand-ice:#C6DCEA;--hb-brand-paper:#F9F7F1}
 html{accent-color:var(--hb-brand-navy)}
 ::selection{background:var(--hb-brand-ice);color:var(--hb-brand-navy)}
 .hb-shell-header .hb-brand-portrait{border:0!important;border-radius:8px!important;object-fit:contain!important}

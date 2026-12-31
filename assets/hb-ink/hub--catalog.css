@@ -1,14 +1,14 @@
 /* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
 .super-search>span{color:#4C596A}
-.super-search input{border:1px solid #B9CCD7;color:#2E3A57}
-.super-filters button{border:1px solid #B9CCD7;background:#F9F7F1;color:#2E3A57}
-.super-filters button[aria-pressed=true]{background:#2E3A57;color:#F9F7F1;border-color:#2E3A57}
-.super-group-head h3{color:#2E3A57}
+.super-search input{border:1px solid #B9CCD7;color:#22304D}
+.super-filters button{border:1px solid #B9CCD7;background:#F9F7F1;color:#22304D}
+.super-filters button[aria-pressed=true]{background:#22304D;color:#F9F7F1;border-color:#22304D}
+.super-group-head h3{color:#22304D}
 .super-group-head .group-count{background:#E8EFF1;color:#4C596A}
-.super-app-link{border:1px solid #B9CCD7;box-shadow:0 4px 15px #2E3A5708;color:#2E3A57}
+.super-app-link{border:1px solid #B9CCD7;box-shadow:0 4px 15px #22304D08;color:#22304D}
 .super-app-link:hover{border-color:#B9CCD7}
 .super-app-media{background:#F9F7F1}
-.super-fallback{background:#2E3A57;color:#F9F7F1}
+.super-fallback{background:#22304D;color:#F9F7F1}
 .super-app-meta small{color:#4C596A}
 .super-arrow{color:#4C596A}
 .super-no-results{border:1px dashed #B9CCD7;background:#F9F7F1;color:#4C596A}

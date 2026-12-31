@@ -1,4 +1,4 @@
 /* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
-.hb-public, .hb-training{--hb-paper:#F9F7F1;--hb-surface:#E8EFF1;--hb-forest:#2E3A57;--hb-ink:#2E3A57;--hb-border:#B9CCD7}
+.hb-public, .hb-training{--hb-paper:#F9F7F1;--hb-surface:#E8EFF1;--hb-forest:#22304D;--hb-ink:#22304D;--hb-border:#B9CCD7}
 .hb-public :focus-visible, .hb-training :focus-visible{outline:3px solid #34425A}
 .hb-service p, .hb-case p, .hb-banner p{color:#4C596A}

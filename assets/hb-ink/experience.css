@@ -1,11 +1,11 @@
 /* HB Ink brand color-only companion. Base CSS owns layout and behavior. */
-:root{--bg:#F9F7F1;--paper:#F9F7F1;--surface:#F9F7F1;--ink:#2E3A57;--teal:#2E3A57;--deep:#2E3A57;--muted:#4C596A;--line:#B9CCD7;--accent:#8D9EAC;--sand:#E8EFF1;--mint:#E8EFF1;--shadow:0 16px 50px #2E3A570f}
-.topbar{background:#F9F7F1eb;border-bottom:1px solid #2E3A5717}
+:root{--bg:#F9F7F1;--paper:#F9F7F1;--surface:#F9F7F1;--ink:#22304D;--teal:#22304D;--deep:#22304D;--muted:#4C596A;--line:#B9CCD7;--accent:#8D9EAC;--sand:#E8EFF1;--mint:#E8EFF1;--shadow:0 16px 50px #22304D0f}
+.topbar{background:#F9F7F1eb;border-bottom:1px solid #22304D17}
 .brand-mark{color:#F9F7F1}
 .topnav a{color:#4C596A}
 .lang-toggle button[aria-pressed=true]{color:#F9F7F1}
 .btn{border:1px solid #B9CCD7}
-.btn:hover{box-shadow:0 8px 24px #2E3A571f}
+.btn:hover{box-shadow:0 8px 24px #22304D1f}
 .btn-dark{color:#F9F7F1}
 .btn-light{background:#F9F7F1e0}
 .eyebrow{color:#4C596A}
@@ -21,10 +21,10 @@
 .feature-card{border:1px solid #B9CCD7}
 .feature-card img,.app-card img{background:#E8EFF1}
 .method-item span{color:#4C596A}
-.cta-band{background:linear-gradient(120deg,#2E3A57,#34425A);color:#F9F7F1}
+.cta-band{background:linear-gradient(120deg,#22304D,#34425A);color:#F9F7F1}
 .cta-band p{color:#DCE7EA}
 .cta-band .eyebrow{color:#D6E4EB}
-.footer{background:#2E3A57;color:#E8EFF1}
+.footer{background:#22304D;color:#E8EFF1}
 .footer h3{color:#F9F7F1}
 .footer p{color:#D6E4EB}
 .footer-bottom{border-top:1px solid #34425A;color:#BACBD5}
@@ -38,10 +38,10 @@
 .hub-hint{background:#E8EFF1;color:#4C596A}
 .install-feedback{color:#DCE7EA}
 .site-shortcuts a{background:#F9F7F1}
-@media (max-width:750px){.topnav{background:#F9F7F1;box-shadow:0 14px 20px #2E3A5714}}
+@media (max-width:750px){.topnav{background:#F9F7F1;box-shadow:0 14px 20px #22304D14}}
 .proof-tag{background:#E8EFF1;color:#4C596A}
 .proof-index{color:#4C596A}
 .case-breakdown p{color:#4C596A}
-@media (max-width:950px){.topnav{background:#F9F7F1;box-shadow:0 14px 20px #2E3A5714}}
-@media (max-width:1100px){.topnav{background:#F9F7F1;box-shadow:0 14px 20px #2E3A5714}}
+@media (max-width:950px){.topnav{background:#F9F7F1;box-shadow:0 14px 20px #22304D14}}
+@media (max-width:1100px){.topnav{background:#F9F7F1;box-shadow:0 14px 20px #22304D14}}
 :focus-visible{outline:3px solid #8D9EAC}
