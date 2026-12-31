@@ -236,3 +236,48 @@ footer a:focus-visible,.site-footer a:focus-visible{outline-color:var(--prime-bl
  .hero .button,.rfq-form button[type=submit]{border:1px solid ButtonText}
  footer a:focus-visible,.site-footer a:focus-visible,.hero .button:focus-visible{outline-color:Highlight}
 }
+
+/* PRIME Orchard & Ruby — intentional, vivid palette derived from the approved red/green/blue signals.
+   Warm paper, green orchard surfaces, and ruby trade action; each hue has a distinct role. */
+:root {
+ --prime-red-ink:#A80F2B;--prime-green-ink:#174B35;--prime-blue-ink:#164EA9;
+ --prime-green-wash:#E7F1E7;--prime-blue-wash:#E6EDF8;
+ --paper:#FFFCF6;--surface:#FFFCF6;--surface-cream:#E7F1E7;--surface-orchard:#E6EDF8;
+ --afra-light-surface:#E6EDF8;--afra-cream-surface:#E7F1E7;
+ --ink:#142E25;--muted:#46594D;--text:#142E25;--text-muted:#46594D;--text-orchard:#174B35;
+ --text-trade:var(--prime-blue-ink);--action:var(--prime-red-ink);--action-ink:#fff;
+ --line:#CBD8CC;--line-soft:#CBD8CC;--focus:#005DFF;
+}
+html,body{background:var(--paper);color:var(--ink)}
+header{background:#FFFCF6;border-block-end:1px solid #D0DACF}
+header .fruit-ticker{background:#174B35!important;color:#F8FAFC!important;border-block:1px solid #174B35!important}
+header .fruit-ticker .fruit-ticker-label{color:#F8FAFC!important}
+header .fruit-ticker .fruit-ticker-label::before{background:#00FF66;border-color:#00FF66}
+header .fruit-ticker .fruit-ticker-card{color:#F8FAFC!important;border-inline-end-color:#739786!important}
+header .fruit-ticker .fruit-ticker-card:hover{color:#C1F9D7!important}
+header .fruit-ticker .fruit-ticker-toggle{background:#E7F1E7!important;color:#174B35!important;border-color:#E7F1E7!important}
+header .fruit-ticker :focus-visible{outline-color:#FFF!important}
+body:has(main>.hero) main{background:var(--paper)}
+.hero-photo{background:#FFFCF6;border:1px solid #D1DACC;border-radius:18px}
+.hero-photo figcaption{background:var(--paper);color:var(--muted)}
+.hero-copy{background:transparent;color:var(--ink)}
+.hero-copy .eyebrow{color:#456150}
+.hero-copy .eyebrow::before{background:#FF0033}
+.hero h1{color:#174B35;font-weight:900}
+.hero h1 span{color:#7F172A;font-weight:700}
+.hero-copy .brand-values{background:#E7F1E7;color:#174B35;border-radius:7px}
+.hero .lede{color:#46594D}
+.hero .button,.rfq-form button[type=submit]{background:#A80F2B;border-color:#A80F2B;color:#fff;box-shadow:0 5px 14px rgb(168 15 43/.16)}
+.hero .button:hover,.rfq-form button[type=submit]:hover{background:#7F172A;border-color:#7F172A}
+.product-section{background:#E7F1E7;border-block:1px solid #C5D8C8}
+.product-editorial h2,.journey h2,.enquiry h2{color:#174B35}
+.product-details{background:#FFFCF6;border-color:#C5D8C8!important}
+.specs{border-block-start-color:#174B35}
+.market{background:#E6EDF8}
+.market-grid h2{color:#123B79}
+.market-grid .text-link,.news-linkline a,.news-source a{color:#164EA9}
+.enquiry>.contact,.contact{background:#E7F1E7;border:1px solid #C5D8C8}
+.contact .email,.contact .text-link{color:#164EA9}
+.site-footer,footer{background:#F3F4EC;color:#142E25;border-block-start:1px solid #CDD9CC}
+footer a,.footer-links a{color:#142E25}
+@media(max-width:760px){.hero-photo{border-radius:16px}.hero-copy{padding:7px 5px 12px}.hero h1{font-weight:900}.hero h1 span{font-size:clamp(19px,5vw,25px)}}

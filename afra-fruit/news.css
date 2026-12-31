@@ -48,3 +48,9 @@ html[lang=zh-Hans] .news-mumbai,html[lang=zh-Hans] .mumbai-headline{font-family:
 .news-actions .button{background:#B00026;color:#fff}
 .news-actions .button:hover{background:#8F001E;color:#fff}
 .news-linkline a:hover{color:#020617!important}
+/* PRIME Orchard & Ruby — editorial role harmonization. */
+.news-article-head h1,.news-mumbai .news-text section h2{color:#174B35}
+.news-mumbai .news-event{background:#E6EDF8;border-inline-start-color:#164EA9}
+.news-actions .button{background:#A80F2B;color:#fff}
+.news-actions .button:hover{background:#7F172A;color:#fff}
+.news-linkline a:hover{color:#174B35!important}

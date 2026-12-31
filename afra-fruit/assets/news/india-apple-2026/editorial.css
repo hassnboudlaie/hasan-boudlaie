@@ -25,3 +25,9 @@ body{background:#fff}
 .site-foot a{color:#020617}.share-button{border-color:#64748B}
 .share-button:hover{background:#EEF5FF}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline-color:#005DFF}
+/* PRIME Orchard & Ruby — readable long-form color roles. */
+:root{--stamp:#A80F2B;--ink:#142E25;--white:#FFFCF6;--wine:#174B35;--paper:#FFFCF6;--gray:#CBD8CC;--line:#CBD8CC}
+body,.masthead{background:#FFFCF6;color:#142E25}.article-top h1,.article-body h2{color:#174B35}
+.lead{color:#46594D}.home-link,.sources a,.related a,.meta a{color:#164EA9}
+.site-foot{background:#E7F1E7;color:#142E25}.site-foot a{color:#142E25}
+.share-button{color:#174B35;border-color:#174B35}.share-button:hover{background:#E7F1E7}
