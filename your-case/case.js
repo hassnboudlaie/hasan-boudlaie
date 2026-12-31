@@ -34,6 +34,14 @@ let audioUrl="", audioFile=null, audioRequest=null, localJob=0, localWorker=null
 $("audio-online").hidden=!window.HB_CASE_AUDIO?.enabled;
 const clean=id=>$(id).value.trim();
 const msg=(id,s)=>{$(id).textContent=s};
+// An edited input invalidates the displayed recommendation, not the saved review.
+function invalidateResult(){
+ if($("result").hidden)return;
+ sections=[]; $("result").hidden=true;
+ msg("message","ورودی‌ها تغییر کرد. برای پاسخ تازه، دوباره دکمهٔ دریافت اقدام را بزنید.");
+}
+$("caseform").addEventListener("input",invalidateResult);
+$("caseform").addEventListener("change",invalidateResult);
 function fSize(f,max){return f&&f.size>0&&f.size<=max}
 $("doc").addEventListener("change",async e=>{
  const token=++fileToken,f=e.target.files[0];if(!f)return;
@@ -42,7 +50,7 @@ $("doc").addEventListener("change",async e=>{
  if(!t||/[\u0000-\u0008]/.test(t))throw Error();
  const prior=isUntouchedExample()?"":clean("problem"),next=prior?prior+"\n\n"+t:t;
  if(next.length>8000){msg("fileStatus","متن وارد نشد: مجموع متن بیش از ۸۰۰۰ نویسه است. گزیده‌ای کوتاه‌تر وارد کنید.");return;}
- $("problem").value=next;lastExample="";syncExampleNote();msg("fileStatus","متن فایل اضافه شد. پیش از تحلیل، آن را بازبینی کنید.");
+ $("problem").value=next;lastExample="";syncExampleNote();invalidateResult();msg("fileStatus","متن فایل اضافه شد. پیش از تحلیل، آن را بازبینی کنید.");
  }catch{if(token===fileToken)msg("fileStatus","خواندن فایل ممکن نشد. آن را با قالب UTF-8 ذخیره کنید یا متن را اینجا بچسبانید.");}
 });
 $("audiofile").addEventListener("change",event=>{
@@ -84,7 +92,7 @@ function insertTranscript(transcript){
   msg("fileStatus","مجموع متن بیش از ۸۰۰۰ نویسه است. از بخش‌های کوتاه‌تر فایل استفاده کنید.");
   return;
  }
- $("problem").value=combined;lastExample="";syncExampleNote();
+ $("problem").value=combined;lastExample="";syncExampleNote();invalidateResult();
  msg("fileStatus","متن اضافه شد. واژه‌ها و اعداد را پیش از تحلیل مرور کنید.");
 }
 $("transcribe-local").addEventListener("click",async()=>{
@@ -171,7 +179,7 @@ function isUntouchedExample(){return Boolean(lastExample&&problemInput.value===l
 function syncExampleNote(){sampleNote.hidden=!isUntouchedExample();}
 function clearUntouchedExample(){if(isUntouchedExample())problemInput.value="";lastExample="";syncExampleNote();}
 problemInput.addEventListener("input",syncExampleNote);
-$("clear-example").addEventListener("click",()=>{clearUntouchedExample();problemInput.focus();});
+$("clear-example").addEventListener("click",()=>{clearUntouchedExample();invalidateResult();problemInput.focus();});
 function syncEvidenceBranches(){
  for(const id of ["delay","waste","cash","performance","conflict"]){
   const active=quickTask.value===id, evidence=$(id+"-evidence");
