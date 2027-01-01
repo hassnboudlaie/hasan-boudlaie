@@ -469,3 +469,234 @@ html[data-theme=dark] #site .hb-acad-metrics dd {color:#eec643!important;font-si
 html[data-theme=dark] #site .quiz-question-no {color:#eec643!important;}
 html[data-theme=dark] #site .lab-wrapper .lab-hero {background:#162c05!important;color:#fff!important;}
 html[data-theme=dark] #site .lab-wrapper .lab-primary {background:#f28418!important;color:#162c05!important;border-color:#f28418!important;}
+
+/* R9.4 | Hallmark / Impeccable private refinement. Academic study, not commerce.
+   One visual rhythm: blue study surfaces, lemon learning actions, orange lab.
+   Preserve all selectors, native interaction, accessibility and data contracts. */
+:root {
+  --ob4-ink:#24324e; --ob4-navy:#182744; --ob4-cobalt:#22579a;
+  --ob4-cobalt-hover:#193f70; --ob4-ice:#c6dcea; --ob4-ice-clear:#dbe8f0;
+  --ob4-paper:#edf5fa; --ob4-white:#f9fcfe; --ob4-lemon:#eec643;
+  --ob4-lemon-hover:#f6d96d; --ob4-muted:#3c526b; --ob4-line:#809eb8;
+  --ob4-forest:#162c05; --ob4-orange:#f28418; --ob4-orange-soft:#fde7ca;
+  --ob4-study-shadow:0 12px 24px rgba(30,51,84,.16);
+  --ob4-glass:rgba(219,232,240,.86);
+  --ob4-glass-edge:rgba(255,255,255,.72);
+  --ob4-glass-shine:inset 0 1px 0 rgba(255,255,255,.86),0 6px 16px rgba(31,57,85,.13);
+  --ob4-glass-dark:rgba(35,50,76,.88);
+  --ob4-dark-muted:#c6dcea; --ob4-dark-line:#7893ac; --ob4-dark-shadow:0 8px 20px rgba(0,0,0,.26);
+  --ob4-dark-surface:#283957;
+  --ob4-spring:cubic-bezier(.22,1.25,.36,1);
+  --ob4-curve:cubic-bezier(.2,.85,.28,1);
+}
+html:not([data-theme=dark]) {
+  --r9-ink:var(--ob4-ink);--r9-deep:var(--ob4-navy);
+  --r9-paper:var(--ob4-ice-clear);--r9-surface:var(--ob4-paper);
+  --r9-soft:var(--ob4-ice);--r9-muted:var(--ob4-muted);
+  --r9-line:var(--ob4-line);--r9-action:var(--ob4-cobalt);
+  --r9-action-hover:var(--ob4-cobalt-hover);--r9-focus:var(--ob4-cobalt);
+  --r9-elevation:var(--ob4-study-shadow);--r9-dark-surface:linear-gradient(145deg,var(--ob4-navy),var(--ob4-cobalt));
+}
+/* Entry keeps the native role and verification form fully visible and operable. */
+html:not([data-theme=dark]) body #entryGate {
+  background:var(--ob4-ice-clear)!important;
+}
+body #entryGate .ob-entrance-shell.entrance-shell {
+  border:1px solid var(--ob4-line)!important;
+  box-shadow:var(--ob4-study-shadow)!important;
+  border-radius:20px!important;
+}
+body #entryGate .ob-entrance-intro {
+  background:linear-gradient(138deg,var(--ob4-navy) 10%,var(--ob4-cobalt) 100%)!important;
+}
+#entryGate .ob-entrance-intro::before {background:none;}
+#entryGate .ob-entrance-editorial h1 {font-weight:950;line-height:1.42;min-width:0;overflow-wrap:break-word;}
+#entryGate .ob-entrance-course-route {
+  padding:12px 8px;border:1px solid var(--ob4-glass-edge)!important;
+  background:var(--ob4-glass-dark)!important;
+  box-shadow:inset 0 1px 0 var(--ob4-glass-edge);
+  border-radius:14px;
+}
+#entryGate .ob-entrance-course-route>div {align-content:start}
+#entryGate .ob-entrance-course-route strong {color:var(--ob4-lemon)!important;font-size:clamp(23px,3.2vw,38px)!important;}
+html:not([data-theme=dark]) #entryGate .ob-entrance-form-side {background:var(--ob4-paper)!important;}
+#entryGate .ob-entrance-form-side .entrance-brand strong {font-size:clamp(25px,2.75vw,36px);line-height:1.45;}
+html:not([data-theme=dark]) #entryGate .ob-entrance-form-side .entrance-tabs {
+  background:var(--ob4-glass)!important;border:1px solid var(--ob4-line)!important;
+  box-shadow:var(--ob4-glass-shine);padding:5px;border-radius:13px;
+}
+#entryGate .entrance-tabs button {min-height:48px;border-radius:9px;line-height:1.4;min-width:0;}
+html:not([data-theme=dark]) body #entryGate .entrance-tabs button[aria-pressed=true] {
+  background:var(--ob4-cobalt)!important;color:var(--ob4-white)!important;
+  box-shadow:0 3px 7px rgba(24,39,68,.22)!important;
+}
+html:not([data-theme=dark]) #entryGate .entrance-primary {
+  background:var(--ob4-lemon)!important;color:var(--ob4-navy)!important;
+  border-color:var(--ob4-lemon)!important;box-shadow:0 4px 0 var(--ob4-cobalt-hover)!important;
+}
+html:not([data-theme=dark]) #entryGate .entrance-primary:hover {
+  background:var(--ob4-lemon-hover)!important;
+}
+html:not([data-theme=dark]) body #entryGate .entrance-form input {
+  color:var(--ob4-ink);background:var(--ob4-white);
+  border-color:var(--ob4-line);min-block-size:54px;
+}
+html:not([data-theme=dark]) body #entryGate .entrance-form input::placeholder {
+ color:var(--ob4-muted);opacity:1;
+}
+/* Preserve adaptive workspace grid. Give its title a strong ink plane and let
+   the active task and actual numbers carry hue, instead of nested pale boxes. */
+#site .ob-workspace-title {flex:1 1 auto;min-width:0;overflow-wrap:break-word;}
+html:not([data-theme=dark]) #site .ob-workspace-title {
+  background:var(--ob4-navy)!important;border:1px solid var(--ob4-navy)!important;
+  border-radius:13px;padding:16px 20px!important;
+}
+html:not([data-theme=dark]) #site .ob-workspace-title h2 {
+  color:var(--ob4-white)!important;font-size:clamp(24px,3vw,38px);line-height:1.4;
+}
+html:not([data-theme=dark]) #site .ob-workspace-title p {color:var(--ob4-ice)!important;font-size:15px;}
+#site .mast {background:var(--ob4-navy)!important;border-color:var(--ob4-line)!important;}
+#site .mast .brand-copy h1 {color:var(--ob4-white)!important;font-size:clamp(20px,2.2vw,30px)!important;line-height:1.4;}
+html:not([data-theme=dark]) #site #bottomNav:not(:empty) {
+  background:var(--ob4-glass)!important;border-color:var(--ob4-line)!important;
+  box-shadow:var(--ob4-glass-shine)!important;
+}
+@supports(backdrop-filter:blur(12px)) {
+  html:not([data-theme=dark]) #site #bottomNav:not(:empty) {
+    backdrop-filter:blur(16px) saturate(130%);
+  }
+}
+html:not([data-theme=dark]) #site #bottomNav :is(a,button)[aria-current=page],
+html:not([data-theme=dark]) #site .bottom-nav button.active {
+  background:var(--ob4-cobalt)!important;color:var(--ob4-white)!important;
+  border-color:var(--ob4-cobalt)!important;
+  box-shadow:inset 0 -3px 0 var(--ob4-lemon)!important;
+}
+html:not([data-theme=dark]) #site #bottomNav :is(a,button):not([aria-current=page]):not(.active) {
+  color:var(--ob4-ink)!important;background:transparent!important;
+}
+html:not([data-theme=dark]) #site #bottomNav :is(a,button):not([aria-current=page]):not(.active):hover {
+  background:var(--ob4-white)!important;
+}
+html:not([data-theme=dark]) #site .hb-acad-dashboard {
+  background:transparent!important;border-color:var(--ob4-line)!important;
+  box-shadow:none!important;
+}
+html:not([data-theme=dark]) #site .hb-acad-dashboard .hb-acad-next {
+  background:var(--ob4-cobalt)!important;border-color:var(--ob4-cobalt)!important;
+  border-radius:16px;box-shadow:var(--ob4-study-shadow);
+}
+#site .hb-acad-dashboard .hb-acad-next h3 {font-weight:900;font-size:clamp(23px,2.5vw,32px);line-height:1.5;overflow-wrap:anywhere;}
+#site .hb-acad-dashboard .hb-acad-next :is(.btn.gold,.btn.secondary) {
+  box-shadow:0 3px 0 var(--ob4-navy)!important;
+  background:var(--ob4-lemon)!important;color:var(--ob4-navy)!important;
+}
+#site .hb-acad-dashboard .hb-acad-next :is(.btn.gold,.btn.secondary):hover {background:var(--ob4-lemon-hover)!important;}
+html:not([data-theme=dark]) #site .hb-acad-metrics>div {
+  background:var(--ob4-navy)!important;border:1px solid var(--ob4-navy)!important;
+  border-radius:12px;padding:14px 16px;
+}
+#site .hb-acad-metrics dd {font-size:clamp(29px,3.1vw,42px)!important;line-height:1.15;font-variant-numeric:tabular-nums;}
+#site .hb-acad-metrics dt {font-size:clamp(14px,1.15vw,16px)!important;line-height:1.55;}
+#site .hb-acad-dashboard .hb-acad-progress progress {
+  accent-color:var(--ob4-cobalt);height:10px;
+}
+html:not([data-theme=dark]) #site .hb-acad-dashboard :is(details.hb-acad-path,details.hb-acad-agenda,details.hb-acad-record,details.hb-acad-mission,details.hb-acad-definitions,details.hb-acad-class-metrics) {
+  background:var(--ob4-paper)!important;border-color:var(--ob4-line)!important;
+}
+#site .hb-acad-dashboard :is(details.hb-acad-path,details.hb-acad-agenda,details.hb-acad-record,details.hb-acad-mission,details.hb-acad-definitions,details.hb-acad-class-metrics)>summary {
+  min-height:48px;font-size:16px;line-height:1.6;
+}
+html:not([data-theme=dark]) #site .hb-acad-dashboard details[open]>summary {color:var(--ob4-cobalt)!important;}
+/* Session selection is visibly different from a reading page: a dark header,
+   blue active session number, and a bright native focus state. */
+html:not([data-theme=dark]) #site .ob-session-directory .session-section>summary {
+  background:var(--ob4-navy)!important;color:var(--ob4-white)!important;
+  font-size:clamp(17px,1.6vw,21px);
+}
+html:not([data-theme=dark]) #site .ob-session-directory .session-tile.published {
+  background:var(--ob4-paper)!important;border:1px solid var(--ob4-line)!important;
+}
+#site .ob-session-directory .session-tile .num {
+  flex-shrink:0;font-size:23px;font-variant-numeric:tabular-nums;
+}
+html:not([data-theme=dark]) #site .ob-session-directory .session-tile.published .num {
+  background:var(--ob4-cobalt)!important;color:var(--ob4-white)!important;
+}
+#site .ob-lesson-header {background:var(--ob4-navy)!important;color:var(--ob4-white)!important;border-color:var(--ob4-line)!important;}
+#site .ob-lesson-header h2 {line-height:1.45;overflow-wrap:break-word;}
+#site .ob-lesson-header .ob-lesson-session-number {font-size:15px;font-variant-numeric:tabular-nums;}
+html:not([data-theme=dark]) #site .ob-reading-aside .section-picker {
+ background:var(--ob4-ice)!important;border-color:var(--ob4-line)!important;
+}
+html:not([data-theme=dark]) #site .ob-reading-content>.hb-academic-guide:first-child {
+ background:var(--ob4-paper)!important;border:1px solid var(--ob4-line)!important;
+}
+#site .ob-reading-content :is(h2,h3,h4) {line-height:1.55;overflow-wrap:anywhere;}
+#site .ob-reading-content :is(p,li) {line-height:1.95;}
+#site .ob-reading-content .hb-lesson-shortcuts .btn {min-height:44px;}
+html:not([data-theme=dark]) #site .hb-lesson-shortcuts .btn.current {
+ background:var(--ob4-cobalt)!important;color:var(--ob4-white)!important;
+ box-shadow:inset 0 -3px 0 var(--ob4-lemon)!important;
+}
+/* The laboratory's deliberate semantic world, not a grade/correctness color. */
+html:not([data-theme=dark]) #site .lab-wrapper .lab-hero {background:var(--ob4-forest)!important;}
+html:not([data-theme=dark]) #site .lab-wrapper .lab-primary {
+ background:var(--ob4-orange)!important;color:var(--ob4-forest)!important;
+}
+html:not([data-theme=dark]) #site .lab-wrapper .lab-options button[aria-pressed=true] {
+ background:var(--ob4-orange-soft)!important;color:var(--ob4-forest)!important;
+}
+html:not([data-theme=dark]) #site .quiz-portal-header {background:var(--ob4-navy)!important;}
+/* Deliberate touch response on existing navigation controls. No content entry
+   animation, autofocus, layout reordering, scrolling or masking. */
+@media(prefers-reduced-motion:no-preference) {
+  #entryGate .entrance-tabs button,#entryGate .entrance-primary,
+  #site #bottomNav :is(a,button),#site .hb-lesson-shortcuts .btn,
+  #site .hb-acad-next :is(.btn.gold,.btn.secondary),#site .session-tile.published {
+    transition:transform 250ms var(--ob4-spring),background-color 150ms var(--ob4-curve),color 150ms var(--ob4-curve),box-shadow 150ms var(--ob4-curve),border-color 150ms var(--ob4-curve);
+  }
+  #entryGate .entrance-tabs button:active,#entryGate .entrance-primary:active,
+  #site #bottomNav :is(a,button):active,#site .hb-lesson-shortcuts .btn:active,
+  #site .hb-acad-next :is(.btn.gold,.btn.secondary):active,
+  #site .session-tile.published:active {transform:scale(.975);}
+  @media(hover:hover) and (pointer:fine) {
+    #site .session-tile.published:hover {transform:translateY(-2px);}
+  }
+}
+#entryGate :is(button,input,a):focus-visible,
+#site :is(button,input,select,textarea,a,summary):focus-visible {
+  outline:3px solid var(--ob4-cobalt)!important;outline-offset:3px;
+}
+#site :is(.mast,.ob-lesson-header,.hb-acad-next) :is(button,a):focus-visible,
+html[data-theme=dark] #site :is(button,input,select,textarea,a,summary):focus-visible {
+ outline-color:var(--ob4-lemon)!important;
+}
+html:not([data-theme=dark]) #site .lab-wrapper :is(button,input,select,textarea,a,summary):focus-visible {
+ outline-color:var(--ob4-forest)!important;
+}
+@media(max-width:760px) {
+ #entryGate .ob-entrance-form-side {padding:20px 16px;}
+ #entryGate .ob-entrance-intro {padding:16px 16px!important;gap:12px!important;}
+ #entryGate .ob-entrance-editorial h1 {font-size:clamp(26px,7.1vw,34px);}
+ #entryGate .ob-entrance-course-route {padding:8px 4px!important;}
+ #entryGate .ob-entrance-course-route>div {padding-inline:6px;}
+ #entryGate .ob-entrance-course-route strong {font-size:24px!important;}
+ #entryGate .ob-entrance-course-route span {font-size:12px;line-height:1.65;}
+ html:not([data-theme=dark]) #site .ob-workspace-title {padding:12px 14px!important;}
+ #site .hb-acad-dashboard .hb-acad-next h3 {font-size:23px;}
+ #site .hb-acad-metrics>div {padding:10px 12px!important;}
+ #site .hb-acad-metrics dd {font-size:30px!important;}
+}
+@media(max-width:360px) {
+ #entryGate .ob-entrance-form-side {padding:16px 12px;}
+ #site .hb-acad-metrics>div {padding:8px!important;}
+ #site .hb-acad-metrics dd {font-size:27px!important;}
+}
+@media(prefers-reduced-motion:reduce) {
+ #entryGate *,#site *{transition:none!important;animation-duration:.01ms!important;}
+ #entryGate .entrance-tabs button:active,#entryGate .entrance-primary:active,
+ #site #bottomNav :is(a,button):active,#site .hb-lesson-shortcuts .btn:active,
+ #site .hb-acad-next :is(.btn.gold,.btn.secondary):active,
+ #site .session-tile.published:active {transform:none!important;}
+}
