@@ -22,5 +22,79 @@
     "https://commons.wikimedia.org/wiki/File:Dubai_skyline_at_dusk.jpg",
     "CC BY 2.0",
     "https://creativecommons.org/licenses/by/2.0/"
-  ]
+  ],
+  "revision_3_covers": {
+    "opendoor": {
+      "filename": "cover-opendoor.webp",
+      "photographer": "Pavel Danilyuk",
+      "source": "https://www.pexels.com/photo/person-handing-the-key-of-the-with-silver-pendant-7937691/",
+      "license": "Pexels License",
+      "license_url": "https://www.pexels.com/license/",
+      "caption": "نمای نزدیک تحویل کلید خانه؛ تصویر نمونه از یک معامله، نه مشتری اوپن‌دور.",
+      "modifications": "resized, cropped in display; editorial illustration only"
+    },
+    "matterport": {
+      "filename": "cover-matterport.webp",
+      "photographer": "Niranjan Ramamurthy",
+      "source": "https://commons.wikimedia.org/wiki/File:Matterport_Pro2_Capturing_360_Panoramas_in_Phu_Quoc_Vietnam.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "caption": "دوربین واقعی Matterport Pro2 روی سه‌پایه در فوکوک ویتنام؛ نمونه تصویری تجهیزات، نه ملک عرضه‌شده.",
+      "modifications": "resized, cropped in display; editorial illustration only"
+    },
+    "homelight": {
+      "filename": "cover-homelight.webp",
+      "photographer": "RDNE Stock project",
+      "source": "https://www.pexels.com/photo/a-couple-talking-to-the-real-estate-agent-8293636/",
+      "license": "Pexels License",
+      "license_url": "https://www.pexels.com/license/",
+      "caption": "گفت‌وگوی یک زوج با مشاور املاک؛ تصویر نمونه، نه مشتریان HomeLight.",
+      "modifications": "resized, cropped in display; editorial illustration only"
+    },
+    "mashvisor": {
+      "filename": "cover-mashvisor.webp",
+      "photographer": "RDNE Stock project",
+      "source": "https://www.pexels.com/photo/a-real-estate-agent-using-a-calculator-8292839/",
+      "license": "Pexels License",
+      "license_url": "https://www.pexels.com/license/",
+      "caption": "بررسی هزینه‌های خرید ملک با ماشین‌حساب؛ تصویر نمونه، نه داده‌های Mashvisor.",
+      "modifications": "resized, cropped in display; editorial illustration only"
+    },
+    "housecanary": {
+      "filename": "cover-housecanary.webp",
+      "photographer": "Alfred Twu",
+      "source": "https://commons.wikimedia.org/wiki/File:South-Los-Angeles-subdivision-houses-near-Darby-Park-Aerial-view-from-north-August-2014.jpg",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "caption": "نمای هوایی خانه‌های مسکونی جنوب لس‌آنجلس در سال ۲۰۱۴؛ تصویر زمینه بازار، نه محصول HouseCanary.",
+      "modifications": "resized, cropped in display; editorial illustration only"
+    },
+    "quintoandar": {
+      "filename": "cover-quintoandar.webp",
+      "photographer": "Wilfredo Rodríguez / Wilfredor",
+      "source": "https://commons.wikimedia.org/wiki/File:Modernist_apartment_block_with_plant-filled_balconies,_S%C3%A3o_Paulo.jpg",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "caption": "آپارتمان‌های مسکونی سائوپائولو در برزیل؛ تصویر زمینه بازار، نه املاک تحت مدیریت QuintoAndar.",
+      "modifications": "resized, cropped in display; editorial illustration only"
+    },
+    "dxbinteract": {
+      "filename": "cover-dxbinteract.webp",
+      "photographer": "paulmorj",
+      "source": "https://commons.wikimedia.org/wiki/File:Dubai_skyline_at_dusk.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "caption": "نمای شهری دبی؛ تصویر زمینه گزارش، نه ملک عرضه‌شده.",
+      "modifications": "resized, cropped in display; editorial illustration only"
+    },
+    "welcome": {
+      "filename": "cover-welcome.webp",
+      "photographer": "vcmxnajg1 / Igor Yu",
+      "source": "https://commons.wikimedia.org/wiki/File:Modern-home-dusk_(Creative_Commons).jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "caption": "نمای یک خانه معاصر در غروب؛ تصویر تحریریه، نه ملک عرضه‌شده.",
+      "modifications": "resized, cropped in display; editorial illustration only"
+    }
+  }
 }
