@@ -27,6 +27,14 @@
       <details><summary>راهنمای ابزار</summary><bdi id="english" lang="en" dir="ltr"></bdi><p id="intro"></p></details>
     </header>
     <p id="notice" role="status"></p>
+    <section class="panel" id="tool-recovery" aria-labelledby="recovery-title" hidden>
+      <h2 id="recovery-title">مسیر مناسب را انتخاب کنید</h2>
+      <p>این پیوند ابزار فعالی را باز نمی‌کند. ابزار دیگری انتخاب کنید یا مسئله‌تان را مطرح کنید تا مسیر مناسب را پیدا کنید.</p>
+      <div class="controls">
+        <a href="../" style="display:inline-flex;align-items:center;min-height:44px;background:var(--primary);color:var(--on-primary);border-radius:8px;padding:8px 14px;text-decoration:none;font-weight:700">انتخاب ابزار</a>
+        <a href="../../your-case/?from=tools" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 12px">طرح مسئله</a>
+      </div>
+    </section>
     <noscript>برای اجرای ابزار، جاوااسکریپت را فعال کنید.</noscript>
     <div id="workspace" hidden>
       <section class="panel project">
@@ -50,5 +58,5 @@
       <div id="navigation" class="controls"></div>
     </div>
   </main>
-<script>(()=>{const key=new URLSearchParams(location.search).get("tool")||"";if(/^[a-z0-9-]{1,45}$/.test(key)){const a=document.getElementById("caseEntry");const target=new URL(a.href);target.searchParams.set("tool",key);a.href=target.href;}})();</script></body>
+<script>document.addEventListener("DOMContentLoaded",()=>{const key=new URLSearchParams(location.search).get("tool")||"";const a=document.getElementById("caseEntry");const catalog=window.HB_TOOL_CATALOG||[];const tool=catalog.flatMap(group=>group.tools).find(item=>item.id===key&&item.status==="available"&&item.href==="./workbench/?tool="+key);const model=tool&&window.HB_TOOL_MODELS&&Object.hasOwn(window.HB_TOOL_MODELS,key);if(model){const target=new URL(a.href);target.searchParams.set("tool",key);a.href=target.href;return;}document.title="انتخاب ابزار مدیریت | HB";document.getElementById("title").textContent="ابزار موردنظر در دسترس نیست";document.querySelector(".hero details").hidden=true;document.querySelector(".topbar .controls").hidden=true;document.querySelector(".hb-case-entry").hidden=true;document.getElementById("notice").textContent="";document.getElementById("tool-recovery").hidden=false;});</script></body>
 </html>
