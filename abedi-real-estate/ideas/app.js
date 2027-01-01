@@ -3,6 +3,12 @@ const form=document.querySelector('#idea-form'), statusEl=document.querySelector
 const selected = id => {document.querySelectorAll('.idea-card').forEach(c=>c.classList.toggle('selected',c.id==='idea-'+id));};
 document.querySelectorAll('.choose').forEach(button=>button.addEventListener('click',()=>{select.value=button.dataset.idea;selected(select.value);document.querySelector('#request').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});select.focus({preventScroll:true});}));
 select.addEventListener('change',()=>selected(select.value));
+const params=new URLSearchParams(location.search), idea=params.get('idea'), service=params.get('service');
+if(idea && Array.from(select.options).some(o=>o.value===idea)) select.value=idea;
+if(['business-model','feasibility','launch'].includes(service)) {
+ const target=Array.from(form.querySelectorAll('input[name=service]')).find(x=>x.value===service);
+ if(target) target.checked=true;
+}
 const ascii=s=>s.replace(/[۰-۹٠-٩]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c)>=0?'۰۱۲۳۴۵۶۷۸۹'.indexOf(c):'٠١٢٣٤٥٦٧٨٩'.indexOf(c)));
 const contactValue=()=>{let v=ascii(document.querySelector('#contact').value.trim()); return v.includes('@')?v:v.replace(/[\s()-]/g,'');};
 const validContact=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||/^\+?\d{10,15}$/.test(v);
@@ -34,3 +40,6 @@ form.addEventListener('submit',async e=>{
  finally{submitting=false;fields.forEach(x=>x.disabled=false);submit.disabled=false;submit.textContent='ثبت درخواست بررسی';}
 });
 document.querySelector('#again').addEventListener('click',()=>{document.querySelector('#receipt').hidden=true;document.querySelector('#receipt-id').textContent='';document.querySelector('#form-content').hidden=false;select.focus();});
+
+const back=document.querySelector('#request-back');
+if(back && /^[a-z][a-z0-9-]{1,59}$/.test(idea||'') && idea!=='custom' && Array.from(select.options).some(o=>o.value===idea)) {back.href='../'+idea+'/';back.lastChild.textContent=' بازگشت به جزئیات ایده';}

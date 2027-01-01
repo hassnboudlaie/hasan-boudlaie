@@ -1,25 +1,49 @@
-"""Append a checked idea to ideas.json, then run python3 render.py. Never put leads here."""
-import json, re, html
+"""Generate the idea bank's one real route per service, plus its dedicated request form."""
 from pathlib import Path
-p=Path(__file__).parent
-data=json.loads((p/'ideas.json').read_text())
-ids=set()
-cards=[]; options=[]
-e=html.escape
-for i,d in enumerate(data,1):
-    assert re.fullmatch('[a-z][a-z0-9-]{1,59}',d['id']) and d['id'] not in ids
-    ids.add(d['id'])
-    assert d['color'] in ('blue','green','gold','purple','teal') and re.fullmatch(r'\.\./world/[a-z0-9-]+/',d['article'])
-    assert d['source'].startswith('https://')
-    assert all(d[k].strip() for k in ('headline','question','story','income','start','benefit','model','country','category'))
-    num=str(i).zfill(2).translate(str.maketrans('0123456789','۰۱۲۳۴۵۶۷۸۹'))
-    cards.append(f'''<article class="idea-card {e(d['color'])}" id="idea-{e(d['id'])}">
-<div class="idea-index"><span class="index-num">{num}</span><span>{e(d['category'])}</span><bdi>{e(d['model'])} · {e(d['country'])}</bdi></div>
-<div class="idea-copy"><h3>{e(d['headline'])}</h3><p class="question">{e(d['question'])}</p><p>{e(d['story'])}</p><dl><div><dt>مسیر درآمد</dt><dd>{e(d['income'])}</dd></div><div><dt>از کجا شروع کنیم؟</dt><dd>{e(d['start'])}</dd></div></dl></div>
-<div class="idea-action"><span class="benefit-label">منفعت مشتری</span><p>{e(d['benefit'])}</p><button class="button choose" type="button" data-idea="{e(d['id'])}">این ایده را بررسی کنیم</button><a class="source" href="{e(d['article'])}">داستان کامل {e(d['model'])}</a><a class="source official" href="{e(d['source'])}" rel="noopener noreferrer">وب‌سایت مرجع</a></div></article>''')
-    options.append(f'<option value="{e(d["id"])}">{e(d["category"])} · {e(d["model"])}</option>')
-f=p/'index.html'; s=f.read_text()
-s=re.sub(r'(?<=<!-- IDEAS_LIST_START -->).*?(?=<!-- IDEAS_LIST_END -->)','\n'+'\n'.join(cards)+'\n',s,flags=re.S)
-s=re.sub(r'(?<=<!-- IDEAS_OPTIONS_START -->).*?(?=<!-- IDEAS_OPTIONS_END -->)',''.join(options),s,flags=re.S)
-s=s.replace('<span class="window-count">۰۵</span>',f'<span class="window-count">{str(len(data)).translate(str.maketrans("0123456789","۰۱۲۳۴۵۶۷۸۹"))}</span>')
-f.write_text(s)
+import json,html,re
+P=Path(__file__).parent;BASE='https://hassnboudlaie.github.io/hasan-boudlaie/abedi-real-estate/ideas/';d=json.loads((P/'ideas.json').read_text());e=html.escape
+assert len(set(x['id'] for x in d))==len(d)
+for x in d:
+ assert re.fullmatch('[a-z][a-z0-9-]{1,59}',x['id']) and re.fullmatch(r'\.\./world/[a-z0-9-]+/',x['article']) and x['source'].startswith('https://')
+ assert all(x['detail'][k] for k in ['label','hook','audience','problem','value','offer','mvp','revenue','needs','risks'])
+ # Maintain a complete, genuinely local proposal—not article text.
+ assert len(x['detail']['mvp'])==3
+ICONS={
+'housecanary':'<path d="M36 20h78l17 17v100H36z" stroke="currentColor" stroke-width="3" fill="url(#g)"/><path d="M113 20v19h18M51 52h59M51 65h39M52 114l16-22 13 12 25-33" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="112" cy="109" r="18" fill="var(--core)" stroke="currentColor" stroke-width="2"/><path d="M104 108l6 6 11-13M125 123l12 14" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>',
+'quintoandar':'<path d="M19 62l47-38 47 38v73H19z" stroke="currentColor" stroke-width="3" fill="url(#g)" stroke-linejoin="round"/><path d="M43 135V83h45v52M44 58h43" stroke="currentColor" stroke-width="3" fill="none"/><path d="M113 34a25 25 0 1025 25 25 25 0 00-25-25z" fill="var(--core)" stroke="currentColor" stroke-width="3"/><path d="M113 84v49h17v-12h-17m0-14h22" stroke="currentColor" stroke-width="5" fill="none" stroke-linejoin="round"/><circle cx="113" cy="59" r="6" fill="currentColor"/>',
+'dxbinteract':'<path d="M12 46l45-22 45 22 46-22v96l-46 23-45-23-45 23z" stroke="currentColor" stroke-width="3" fill="url(#g)" stroke-linejoin="round"/><path d="M57 24v96M102 46v97M12 80l45-23 45 25 46-23M22 112l25-13" stroke="currentColor" stroke-width="2" opacity=".7" fill="none"/><path d="M80 25c-17 0-29 12-29 28 0 19 29 45 29 45s29-26 29-45c0-16-12-28-29-28z" stroke="currentColor" fill="var(--core)" stroke-width="3"/><circle cx="80" cy="53" r="8" fill="currentColor"/>',
+'mashvisor':'<path d="M80 19v116M44 135h73M25 48h110M43 48L19 103h48zM117 48L92 103h49z" stroke="currentColor" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 103h56l-11 13H26zm72 0h58l-12 13H99z" fill="url(#g)" stroke="currentColor" stroke-width="2.5"/><circle cx="80" cy="22" r="6" fill="currentColor"/><path d="M32 78h22M43 67v22M106 78h22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+'homelight':'<path d="M79 77L34 29M79 77l45-48M79 77l-45 47M79 77l45 47" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 5"/><g fill="url(#g)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M12 26L34 10l22 16v31H12zM102 26l22-16 22 16v31h-44zM12 120l22-17 22 17v31H12zM102 120l22-17 22 17v31h-44z"/></g><circle cx="79" cy="77" r="23" fill="var(--core)" stroke="currentColor" stroke-width="3"/><path d="M67 77l8 9 16-17" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+'matterport':'<path d="M18 49L80 13 142 49v64l-62 36-62-36z" fill="url(#g)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M18 49l62 36 62-36M80 85v64M48 31l64 37M112 68v64M18 80l62 36 62-36" stroke="currentColor" stroke-width="2" opacity=".7" fill="none"/><path d="M47 97l16 10v24l-16-9zM97 99l27-15v14l-27 15z" fill="currentColor" opacity=".40"/><circle cx="80" cy="85" r="8" fill="var(--core)" stroke="currentColor" stroke-width="2.5"/>',
+'opendoor':'<path d="M19 19h69v119H19z" fill="url(#g)" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M30 30l48 10v98l-48-14z" fill="var(--core)" stroke="currentColor" stroke-width="2.5"/><circle cx="65" cy="78" r="4" fill="currentColor"/><circle cx="116" cy="72" r="31" fill="var(--core)" stroke="currentColor" stroke-width="3"/><path d="M116 50v22l14 11M105 124l11 11 25-25" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+}
+def svg(x,uid):return f'<svg viewBox="0 0 160 160" aria-hidden="true" focusable="false"><defs><linearGradient id="g-{uid}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="currentColor" stop-opacity=".26"/><stop offset="1" stop-color="currentColor" stop-opacity=".025"/></linearGradient></defs>{ICONS.get(x["id"],ICONS["housecanary"]).replace("url(#g)",f"url(#g-{uid})")}</svg>'
+arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>'
+back='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>'
+logo='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#0077B6" d="M3 43V15L20 3l8 6v34H18V25L11 30v13z"/><path fill="#0077B6" d="M30 43V13l15 10v20H35V32l-5-3z"/><path fill="#FACC15" d="M32 3h10v10H32z" transform="rotate(12 37 8)"/></svg>'
+def head(title,desc,url,rel='',robots='index,follow',script='',schema=None):
+ structured=('<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False).replace('</','<\\/')+'</script>') if schema else ''
+ return f'''<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | املاک بودلایی و عابدی</title><meta name="description" content="{e(desc)}"><meta name="robots" content="{robots}"><meta name="theme-color" content="#162c34"><link rel="canonical" href="{url}"><meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:locale" content="fa_IR"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self' data:; img-src 'self' data:; connect-src 'self' https://hxcjkewlaniahvuqwwbb.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="stylesheet" href="{rel}style.css"><link rel="stylesheet" href="{rel}palette.css">{f'<script defer src="{rel}{script}"></script>' if script else ''}{structured}</head>'''
+def header(rel):
+ return f'<a class="skip" href="#content">رفتن به محتوا</a><header class="top"><div class="wrap top-inner"><a class="brand" href="{rel}../">{logo}<span>املاک بودلایی و عابدی<small>کسب‌وکار هوشمند املاک</small></span></a><nav aria-label="راهبری"><a href="{rel}../world/">مجله املاک</a><a class="nav-cta" href="{rel}request/">درخواست مشاوره</a></nav></div></header>'
+def footer(rel):return f'<footer class="wrap footer"><strong>املاک بودلایی و عابدی</strong><a href="{rel}../">صفحه اصلی</a><a href="{rel}../world/">مجله املاک</a><small>ایده‌ها پیشنهادهای قابل‌بررسی‌اند؛ نه تضمین درآمد.</small></footer></body></html>'
+order=['opendoor','matterport','housecanary','quintoandar','dxbinteract','mashvisor','homelight']
+ordered=sorted(d,key=lambda x:order.index(x['id']) if x['id'] in order else -1)
+cards=[]
+for x in ordered:
+ a=x['detail'];slug=x['id']
+ cards.append(f'<a class="glass-card" id="idea-{slug}" data-id="{slug}" href="{slug}/" aria-label="{e(a["label"])}؛ {e(a["hook"])}؛ دیدن جزئیات"><div class="card-meta"><span class="tag">{e(x["category"])}</span><bdi>{e(x["model"])}</bdi></div><div class="icon-stage">{svg(x,slug)}</div><div class="copy"><h2>{e(a["label"])}</h2><p>{e(a["hook"])}</p></div><div class="open">{arrow}</div></a>')
+count=str(len(d)).translate(str.maketrans('0123456789','۰۱۲۳۴۵۶۷۸۹'))
+schema={'@context':'https://schema.org','@type':'CollectionPage','name':'بانک ایده‌های کسب‌وکار املاک','url':BASE,'inLanguage':'fa','mainEntity':{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i+1,'name':x['detail']['label'],'url':BASE+x['id']+'/'} for i,x in enumerate(ordered)]}}
+gallery=head('بانک ایده‌های کسب‌وکار املاک','ایده‌های عملی برای طراحی مدل کسب‌وکار، امکان‌سنجی و راه‌اندازی خدمات املاک در ایران.',BASE,script='gallery.js',schema=schema)+'<body class="gallery-page">'+header('')+f'<main id="content" class="gallery-shell"><div class="wrap"><div class="gallery-intro"><h1>بانک ایده‌های<br><span>کسب‌وکار املاک</span></h1><p>به‌جای تکرار کارهای روزمره دفتر، یک مسیر تازه انتخاب کن و ببین چگونه در بازار ایران قابل بررسی است.</p></div><div class="gallery-tools"><span>{count} مسیر برای بررسی</span><span class="section-line"></span><span>انتخاب ایده</span></div><div class="glass-grid">{"".join(cards)}</div><div class="custom-line"><p>ایده خودت را داری؟</p><a href="request/?idea=custom">بررسی اختصاصی ایده من {arrow}</a></div></div></main>'+footer('')
+(P/'index.html').write_text(gallery)
+for x in d:
+ a=x['detail'];slug=x['id'];rel='../';schema={'@context':'https://schema.org','@type':'WebPage','name':a['label'],'description':a['value'],'inLanguage':'fa','url':BASE+slug+'/','isPartOf':{'@type':'CollectionPage','url':BASE},'about':{'@type':'Thing','name':x['category']},'breadcrumb':{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'بانک ایده‌ها','item':BASE},{'@type':'ListItem','position':2,'name':a['label'],'item':BASE+slug+'/'}]}}
+ out=head(a['label']+' | بانک ایده‌ها',a['value'],BASE+slug+'/',rel,schema=schema)+f'<body class="detail-page" data-id="{slug}">'+header(rel)+f'''<main id="content"><section class="detail-hero"><div class="wrap"><a class="backlink" href="../#idea-{slug}">{back} بازگشت به بانک ایده</a><div class="detail-head"><div><p class="label">{e(x['category'])}</p><h1>{e(a['label'])}</h1><p>{e(a['hook'])}</p><a class="hero-cta" href="#service-panel">بررسی این ایده {arrow}</a></div><div class="detail-symbol">{svg(x,slug+'-detail')}</div></div></div></section><div class="wrap detail-main"><article class="detail-content"><section><h2>مسئله‌ای که حل می‌کنیم</h2><p>{e(a['problem'])}</p><p class="audience"><b>مخاطب:</b> {e(a['audience'])}</p></section><section><h2>مشتری چه چیزی به دست می‌آورد؟</h2><p>{e(a['value'])}</p></section><section class="offer-box"><h2>چه خدمتی برای دفترت طراحی کنیم؟</h2><p>{e(a['offer'])}</p></section><section><h2>چطور در ۳۰ روز شروع کنیم؟</h2><ol class="steps">{"".join('<li>'+e(s)+'</li>' for s in a['mvp'])}</ol></section><section><h2>درآمد احتمالی از کجاست؟</h2><p>{e(a['revenue'])}</p><h3>پیش‌نیازها</h3><p>{e(a['needs'])}</p></section><section class="caution"><h2>پیش از سرمایه‌گذاری</h2><p>{e(a['risks'])}</p></section><a class="world-link" href="../{e(x['article'])}">مطالعه تجربه جهانی <bdi>{e(x['model'])}</bdi>{arrow}</a></article><aside class="service-panel" id="service-panel"><h2>این ایده را بررسی کنیم؟</h2><p>نوع کمک را انتخاب کن؛ درخواست، سفارش قطعی یا تعهد مالی نیست.</p><div class="service-options"><a href="../request/?idea={slug}&amp;service=business-model">طراحی مدل کسب‌وکار {arrow}</a><a href="../request/?idea={slug}&amp;service=feasibility">امکان‌سنجی (FS) {arrow}</a><a href="../request/?idea={slug}&amp;service=launch">راه‌اندازی کسب‌وکار {arrow}</a></div><p class="note">تصمیم نهایی بعد از بررسی شرایط، هزینه و ریسک.</p></aside></div></main>'''+footer(rel)
+ (P/slug).mkdir(exist_ok=True);(P/slug/'index.html').write_text(out)
+form=(P/'form-template.txt').read_text()
+opt=''.join(f'<option value="{e(x["id"])}">{e(x["detail"]["label"])} · {e(x["model"])}</option>' for x in d)
+form=re.sub(r'(?<=<!-- IDEAS_OPTIONS_START -->).*?(?=<!-- IDEAS_OPTIONS_END -->)',lambda _:opt,form,flags=re.S)
+req=head('درخواست بررسی ایده','ثبت درخواست خصوصی طراحی مدل کسب‌وکار، امکان‌سنجی یا راه‌اندازی کسب‌وکار املاک.',BASE+'request/',rel='../',robots='noindex,follow',script='app.js')+f'<body class="request-body">{header("../")}<main id="content" class="request-page"><div class="wrap"><a id="request-back" class="backlink" href="../">{back} بازگشت به بانک ایده‌ها</a><div class="request-grid"><div class="request-intro"><h1>درخواست بررسی ایده</h1><p>ابتدا شرایط و بازار تو را می‌فهمیم، سپس پیشنهاد متناسب بررسی می‌شود. ثبت درخواست به معنی سفارش قطعی یا تعهد مالی نیست.</p></div>{form}</div></div></main>{footer("../")}'
+(P/'request').mkdir(exist_ok=True);(P/'request/index.html').write_text(req)
+(P/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{s}</loc></url>' for s in ['']+[x['id']+'/' for x in d])+'</urlset>\n')
