@@ -1,0 +1,60 @@
+/* Independent orchard-to-market narrative inspired by MotionSites' public Orchard Pie concept.
+   No borrowed code, imagery or premium template assets. */
+.motion-story{padding-block:clamp(48px,7vw,100px);background:#EFF4FA;color:var(--navy);overflow:clip;--story-p:0}
+.motion-intro{max-width:76ch;margin-block-end:clamp(24px,5vw,55px)}.motion-intro h2,.motion-intro .eyebrow{color:var(--navy)}.motion-intro p:last-child{margin:0}
+.motion-track{position:relative}.motion-stage{display:none}.motion-chapters{display:grid;gap:clamp(22px,3vw,44px)}
+.motion-step{--phase:.5;display:grid;grid-template-columns:1fr .8fr;align-items:center;gap:clamp(20px,4vw,48px);background:#fff;border:1px solid #005DFF;border-radius:20px;padding:clamp(14px,2.4vw,28px);position:relative;min-width:0}
+.motion-step-copy{min-width:0;padding:clamp(4px,1vw,12px)}.motion-step h3{color:var(--navy);font-size:clamp(1.35rem,2.5vw,2.35rem);line-height:1.35;margin:12px 0}.motion-step p{color:var(--navy);margin:0;font-size:clamp(.97rem,1.1vw,1.12rem);line-height:1.8}.motion-kicker{display:inline-flex;align-items:center;gap:9px;font-size:.81rem;font-weight:800;letter-spacing:.04em;color:var(--navy);direction:ltr}
+.motion-kicker:before{content:"";width:9px;height:9px;border-radius:100%;background:#FF0033;border:1px solid #020617}
+.motion-step-visual{overflow:hidden;border-radius:14px;background:#020617;aspect-ratio:1.57;display:grid;align-items:stretch}
+.motion-step-visual svg,.motion-frame svg{width:100%;height:100%;display:block}
+.orchard-visual{position:relative;background:#020617;overflow:hidden;height:100%;min-height:0;border-radius:14px}
+.orchard-visual img{width:100%;height:100%;object-fit:cover;transform:scale(1.055);transform-origin:62% 44%}
+.orchard-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,#03203Dc9);pointer-events:none}
+.orchard-coordinate{font-size:.77rem;letter-spacing:.08em;font-weight:800;position:absolute;inset-inline-start:18px;inset-block-end:16px;color:#fff;text-shadow:0 1px 5px #000;z-index:1;direction:ltr}
+.orchard-ring{position:absolute;top:31%;left:58%;width:17%;aspect-ratio:1;border:2px solid #fff;box-shadow:0 0 0 7px #639CC580;border-radius:50%;z-index:1;transform:translate(-50%,-50%);pointer-events:none}
+.route-apple{transform:translate(340px,134px)}
+/* Positive progressive motion affects illustrations only: content remains fully visible, even without JS. */
+@media(prefers-reduced-motion:no-preference){
+ .motion-enhanced .orchard-visual img{transform:translateY(calc((var(--phase,0) - .5) * 28px)) scale(calc(1.12 + var(--phase,0) * .09))}
+ .motion-enhanced .orchard-ring{transform:translate(-50%,-50%) scale(calc(.78 + var(--phase,0) * .48));box-shadow:0 0 0 calc(3px + var(--phase,0)*7px) #639CC580}
+ .motion-enhanced .inspection-ring{stroke-dashoffset:calc(910 * (1 - var(--phase,0)))}
+ .motion-enhanced .scan-line{transform:translateY(calc((var(--phase,0) - .5)*160px))}
+ .motion-enhanced .crate-group{transform:translateY(calc((1 - var(--phase,0))*42px))}
+ .motion-enhanced .shipment{transform:translateX(calc((var(--phase,0) - .5)*80px))}
+ .motion-enhanced .buyer-route{stroke-dashoffset:calc(430 * (1 - var(--phase,0)))}
+ .motion-enhanced .route-apple{transform:translate(calc(145px + var(--phase,0)*390px),calc(210px - (1 - 4 * (var(--phase,0) - .5) * (var(--phase,0) - .5))*76px))}
+}
+@media(min-width:950px) and (prefers-reduced-motion:no-preference){
+ .motion-enhanced .motion-track{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.88fr);gap:clamp(30px,5vw,72px);align-items:start}
+ .motion-enhanced .motion-stage{display:block;position:sticky;top:28px;align-self:start;--phase:0;background:#020617;color:white;padding:13px;border-radius:23px;border:1px solid #020617;box-shadow:0 20px 70px #03203D25;min-width:0}
+ .motion-stage-screen{width:100%;aspect-ratio:1.58;overflow:hidden;border-radius:14px;position:relative}
+ .motion-frame{position:absolute;inset:0;opacity:0;transform:translateY(25px) scale(.98);transition:opacity .32s ease,transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+ .motion-frame.is-active{opacity:1;transform:translateY(0) scale(1)}
+ .motion-progress{display:flex;align-items:center;gap:18px;padding:16px 10px 7px;direction:ltr}
+ .motion-count{font-size:.8rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.08em;min-width:57px}
+ .motion-progress-rail{height:5px;border-radius:99px;background:#639CC55E;position:relative;flex:1}
+ .motion-progress-fill{display:block;width:calc(var(--story-p,0)*100%);height:100%;background:#005DFF;border-radius:99px}
+ .motion-progress-marker{position:absolute;width:18px;height:18px;left:calc(var(--story-p,0)*100%);top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#FF0033;border:2px solid #fff}
+ .motion-enhanced .motion-chapters{gap:20px;padding-block-end:16px}
+ .motion-enhanced .motion-step{min-height:clamp(310px,50vh,520px);display:flex;align-items:center;padding:clamp(20px,3vw,42px);border-color:#005DFF;box-shadow:none;background:#fff}
+ .motion-enhanced .motion-step.is-active{outline:2px solid #020617;outline-offset:0;border-inline-start:6px solid #FF0033;box-shadow:0 12px 34px #03203D14}
+ .motion-enhanced .motion-step-visual{display:none}
+}
+@media(max-width:680px){
+ .motion-step{grid-template-columns:1fr;gap:14px;padding:12px;border-radius:16px}.motion-step-copy{padding:10px 8px 12px}
+ .motion-step h3{font-size:1.35rem}.motion-step-visual{aspect-ratio:1.55}.motion-intro{margin-block-end:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ .motion-story *, .motion-story *::before,.motion-story *::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ .motion-enhanced .hero-photo img{object-position:calc(30% + var(--hero-p,0)*45%) center}
+}
+
+/* Keep the verified motion behavior; pale, quiet product surfaces. */
+.motion-story{background:#F8FAFC}
+.motion-step{border-color:#D9E1E9}
+.motion-enhanced .motion-stage{background:#F8FAFC;color:#020617;border-color:#D9E1E9;box-shadow:0 6px 24px rgb(2 6 23/.055)}
+.motion-enhanced .motion-step{border-color:#D9E1E9}
+.motion-enhanced .motion-step.is-active{outline-color:#64748B;border-inline-start-color:#FF0033}
