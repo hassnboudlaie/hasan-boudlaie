@@ -6,6 +6,14 @@
  const rateBase=document.body.dataset.shared;
  let card=null, demo=false, current=null, fingerprint='', clockSignature='', pdfBusy=false, rateBusy=false, refreshPromise=null;
  const asyncText={fa:['در حال بررسی نرخ‌ها','در حال آماده‌سازی PDF'],hi:['दरों की जाँच जारी','PDF तैयार हो रहा है'],en:['Checking current rates','Preparing PDF']}[t.lang];
+ const stateLabels={fa:{waiting:'مشخصات یا نرخ کامل نیست',checking:'در حال بررسی نرخ‌ها',ready:'برآورد قیمت آماده است',creating:'در حال ساخت فایل PDF',downloaded:'فایل PDF آماده دانلود است',error:'ساخت PDF کامل نشد'},en:{waiting:'Details or rates incomplete',checking:'Checking today’s rates',ready:'Price estimate ready',creating:'Creating the PDF',downloaded:'PDF prepared for download',error:'PDF could not be created'},hi:{waiting:'विवरण या दर अधूरी है',checking:'आज की दरें जाँची जा रही हैं',ready:'मूल्य का अनुमान तैयार है',creating:'PDF बन रहा है',downloaded:'PDF डाउनलोड के लिए तैयार है',error:'PDF नहीं बन सका'}}[t.lang];
+ let pdfOutcome='',pdfFingerprint='';
+ function updateFeedback(s){
+  const state=pdfBusy?'creating':rateBusy?'checking':pdfOutcome&&pdfFingerprint===fingerprint?pdfOutcome:s.total!==null?'ready':'waiting';
+  const node=$('quote-feedback');if(node.dataset.state!==state)node.dataset.state=state;
+  if($('quote-state-text').textContent!==stateLabels[state])$('quote-state-text').textContent=stateLabels[state];
+  const paperValues={'paper-product':selected('fruit'),'paper-qty':s.kg===null?'—':n.format(s.kg/1000)+' '+guide[5],'paper-amount':s.total===null?'—':money.format(s.total/100)};for(const [id,value] of Object.entries(paperValues)){const e=$(id);if(e.textContent!==value)e.textContent=value;}
+ }
  const pdfLabel=$('pdf-direct').textContent;
  const guide={fa:['مرحله','ادامه','مشاهده پیشنهاد','در انتظار نرخ تجاری','قیمت برآوردی','تن'],en:['Step','Continue','Review proposal','Commercial price pending','Indicative price','t'],hi:['चरण','आगे','प्रस्ताव देखें','व्यापारिक दर बाकी','अनुमानित मूल्य','टन']}[t.lang];
  let activeStep=0;
@@ -100,6 +108,7 @@
   $('demo-banner').hidden=!demo;
   $('rate-status').textContent=rateBusy?asyncText[0]:demo?t.sampletitle:s.valid.label;
   $('rate-status').setAttribute('aria-busy',String(rateBusy));
+  updateFeedback(s);
   const container=$('line-items');container.replaceChildren();
   for(const l of s.lines){const row=document.createElement('div'),name=document.createElement('span'),v=document.createElement('b');row.className='line';name.textContent=t[l.key];v.className='is-'+l.status;v.textContent=l.status==='priced'?money.format(l.amount/100):l.status==='excluded'?t.excluded:t.pending;row.append(name,v);container.append(row)}
   $('known-row').hidden=!s.hasKnown||s.total!==null;$('known').textContent=s.hasKnown?money.format(s.known/100):'—';
@@ -144,10 +153,10 @@
  }
  $('print').addEventListener('click',async()=>{await refreshRates();fillPrint();window.print()});
  $('pdf-direct').addEventListener('click',async()=>{
-  if(pdfBusy)return;pdfBusy=true;render();try{await refreshRates();if(!kgValue())return;fillPrint();
-   const blob=await window.AframadQuotePDF.create({root:$('printed'),lang:t.lang,dir:t.dir,logo:document.querySelector('.print-head img'),title:quoteId,demo});
-   let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='AFRAMAD-PRIME-'+(demo?'DEMO-':'')+quoteId+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)
-  }catch(e){fillPrint();window.print()}finally{pdfBusy=false;render()}
+  if(pdfBusy)return;pdfOutcome='';pdfBusy=true;render();try{await refreshRates();if(!kgValue())return;fillPrint();
+   const creatingFingerprint=fingerprint;const blob=await window.AframadQuotePDF.create({root:$('printed'),lang:t.lang,dir:t.dir,logo:document.querySelector('.print-head img'),title:quoteId,demo});
+   let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='AFRAMAD-PRIME-'+(demo?'DEMO-':'')+quoteId+'.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);pdfOutcome='downloaded';pdfFingerprint=creatingFingerprint
+  }catch(e){pdfOutcome='error';pdfFingerprint=fingerprint;fillPrint();window.print()}finally{pdfBusy=false;render()}
  });window.addEventListener('beforeprint',fillPrint);
  showStep(0);updateFruit();updatePlace();render();
  function refreshRates(){
