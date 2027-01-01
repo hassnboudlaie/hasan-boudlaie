@@ -327,3 +327,145 @@ html:not([data-theme=dark]) body #entryGate .entrance-install-link {
 html:not([data-theme=dark]) body #entryGate .ob-locale-buttons button {
   border-color:var(--r9-input-line)!important;color:var(--hb-blueberry)!important;
 }
+
+/* R9.3 — owner-selected color system, clearer editorial hierarchy.
+   Visual CSS only; no authentication, navigation, learning logic or data changes.
+   Ice / Blueberry = study shell; Cobalt / Lemon = learning decisions;
+   Forest / Tiger Orange = interactive laboratory. */
+html:not([data-theme=dark]) {
+  --r9-paper:#dce9f1; --r9-surface:#f6fafc; --r9-soft:#c6dcea;
+  --r9-line:#9eb8cb; --r9-muted:#354d65;
+  --r9-elevation:0 8px 22px #2e3a5716;
+}
+html:not([data-theme=dark]) body #entryGate {
+  background:linear-gradient(155deg,#c6dcea 0%,#e7f0f5 58%,#b8d2e3 100%)!important;
+}
+html:not([data-theme=dark]) body #entryGate .ob-entrance-form-side {
+  background:#e9f3f9!important;
+}
+html:not([data-theme=dark]) #entryGate .entrance-tabs {
+  background:#c6dcea!important;border-color:#87a8c0!important;
+}
+html:not([data-theme=dark]) #entryGate .entrance-primary {
+  color:#fff!important;background:#22579a!important;border-color:#22579a!important;
+  box-shadow:0 4px 0 #193d6b!important;
+}
+html:not([data-theme=dark]) #entryGate .ob-entrance-course-route {
+  background:#172d50!important;border-color:#7391b0!important;
+}
+html:not([data-theme=dark]) #entryGate .ob-entrance-course-route strong {
+  font-size:clamp(22px,3vw,32px)!important;color:#eec643!important;
+}
+html:not([data-theme=dark]) #site .ob-workspace-title {
+  background:#c6dcea;border:1px solid #91adc2;border-radius:12px;
+  padding:12px 16px!important;
+}
+html:not([data-theme=dark]) #site .ob-workspace-title h2 {
+  color:#2e3a57!important;font-size:clamp(23px,3vw,35px);
+}
+html:not([data-theme=dark]) #site .ob-workspace-title p {color:#354d65!important;}
+html:not([data-theme=dark]) #site #bottomNav:not(:empty) {
+  background:#c6dcea!important;border-color:#90adc4!important;
+}
+html:not([data-theme=dark]) #site #bottomNav :is(a,button)[aria-current=page],
+html:not([data-theme=dark]) #site .bottom-nav button.active {
+  color:#fff!important;background:#22579a!important;border-color:#22579a!important;
+  box-shadow:inset 0 -3px 0 #eec643!important;
+}
+html:not([data-theme=dark]) #site #contextNav:not([hidden]) {
+  background:#c6dcea!important;color:#2e3a57!important;
+}
+html:not([data-theme=dark]) #site .hb-acad-dashboard {
+  background:#e9f3f9!important;border-color:#93afc3!important;
+}
+html:not([data-theme=dark]) #site .hb-acad-dashboard .hb-acad-next {
+  background:linear-gradient(135deg,#22579a,#2e3a57)!important;
+  border:1px solid #22579a!important;
+}
+html:not([data-theme=dark]) #site .hb-acad-metrics>div {
+  background:#2e3a57!important;border:1px solid #2e3a57!important;
+  color:white!important;
+}
+html:not([data-theme=dark]) #site .hb-acad-metrics dt {
+  color:#e7f1f7!important;font-size:clamp(13px,1.2vw,15px)!important;
+}
+html:not([data-theme=dark]) #site .hb-acad-metrics dd {
+  color:#eec643!important;font-size:clamp(28px,3vw,40px)!important;
+  font-variant-numeric:tabular-nums;
+}
+html:not([data-theme=dark]) #site .hb-acad-dashboard :is(details.hb-acad-path,details.hb-acad-agenda,details.hb-acad-record,details.hb-acad-mission,details.hb-acad-definitions,details.hb-acad-class-metrics) {
+  background:#d6e7f0!important;border-color:#9db7ca!important;
+}
+html:not([data-theme=dark]) #site .hb-acad-dashboard :is(details.hb-acad-path,details.hb-acad-agenda,details.hb-acad-record,details.hb-acad-mission,details.hb-acad-definitions,details.hb-acad-class-metrics)>summary {
+  color:#2e3a57!important;
+}
+html:not([data-theme=dark]) #site .ob-session-directory .session-section>summary {
+  background:#2e3a57!important;color:#fff!important;
+}
+html:not([data-theme=dark]) #site .ob-session-directory .session-tile.published {
+  background:#e3eff6!important;border-color:#9eb8cb!important;
+}
+html:not([data-theme=dark]) #site .ob-session-directory .session-tile.published .num {
+  background:#22579a!important;color:#fff!important;border:1px solid #22579a!important;
+}
+html:not([data-theme=dark]) #site .ob-reading-content {color:#2e3a57!important;}
+html:not([data-theme=dark]) #site .ob-reading-content>.hb-academic-guide:first-child {
+  background:#e5f0f6!important;border:1px solid #9eb8cb!important;
+}
+html:not([data-theme=dark]) #site .ob-reading-content :is(.card,.case-source,.case-question-block) {
+  background:#f3f8fb!important;
+}
+html:not([data-theme=dark]) #site .hb-case-picker {
+  background:#c6dcea!important;border-color:#93afc3!important;
+}
+html:not([data-theme=dark]) #site .hb-lesson-shortcuts .btn.current {
+  background:#22579a!important;color:#fff!important;
+  box-shadow:inset 0 -3px 0 #eec643!important;
+}
+html:not([data-theme=dark]) #site .lab-wrapper {
+  --lab-bg:#e7eee0;--lab-paper:#f4f8ee;--lab-ink:#162c05;--lab-accent:#3b5a23;
+  background:#e7eee0!important;
+}
+html:not([data-theme=dark]) #site .lab-wrapper .lab-hero {
+  background:#162c05!important;color:#fff!important;
+}
+html:not([data-theme=dark]) #site .lab-wrapper :is(.lab-kpis>div,.lab-kpis>article) {
+  background:#162c05!important;color:#fff!important;
+  border-radius:12px;border:1px solid #162c05!important;
+}
+html:not([data-theme=dark]) #site .lab-wrapper .lab-kpis dt {color:#e7eee0!important;}
+html:not([data-theme=dark]) #site .lab-wrapper .lab-kpis :is(dd,dd strong) {
+  color:#f28418!important;font-size:clamp(23px,2.8vw,34px)!important;
+}
+html:not([data-theme=dark]) #site .lab-wrapper .lab-primary {
+  background:#f28418!important;color:#162c05!important;border-color:#ab540a!important;
+}
+html:not([data-theme=dark]) #site .lab-wrapper .lab-pill {color:#162c05!important;background:#f28418!important;}
+@media(max-width:760px){
+  html:not([data-theme=dark]) #site .ob-workspace-title {padding:10px 12px!important;}
+}
+html:not([data-theme=dark]) #site .quiz-portal-header {
+  background:linear-gradient(135deg,#22579a,#2e3a57)!important;color:white!important;
+}
+html:not([data-theme=dark]) #site .quiz-portal-header p {color:#e7f1f7!important;}
+html:not([data-theme=dark]) #site .quiz-question-no {color:#22579a!important;font-weight:900;}
+html:not([data-theme=dark]) #site .quiz-confirm {
+  background:#c6dcea!important;color:#2e3a57!important;border:1px solid #9eb8cb!important;
+}
+html:not([data-theme=dark]) #site .quiz-confirm strong {
+  display:inline-block;background:#2e3a57!important;color:#eec643!important;
+  border-radius:8px;padding:3px 10px;font-size:clamp(20px,2.4vw,27px)!important;
+  font-variant-numeric:tabular-nums;
+}
+html:not([data-theme=dark]) #site .quiz-admin-metrics {
+  color:#eec643!important;background:#2e3a57!important;border-radius:12px;padding:12px 16px;
+}
+html[data-theme=dark] #site :is(.hb-acad-dashboard,.ob-session-directory .session-section,.ob-home-session-directory,.ob-console-section) {
+  background:#2e3a57!important;border-color:#647e9b!important;
+}
+html[data-theme=dark] #site .hb-acad-metrics>div {background:#23344f!important;border-color:#647e9b!important;}
+html[data-theme=dark] #site .hb-acad-metrics dt {color:#c6dcea!important;}
+html[data-theme=dark] #site .hb-acad-metrics dd {color:#eec643!important;font-size:clamp(28px,3vw,40px)!important;font-variant-numeric:tabular-nums;}
+html[data-theme=dark] #site .quiz-question-no {color:#eec643!important;}
+html[data-theme=dark] #site .lab-wrapper .lab-hero {background:#162c05!important;color:#fff!important;}
+html[data-theme=dark] #site .lab-wrapper .lab-primary {background:#f28418!important;color:#162c05!important;border-color:#f28418!important;}
