@@ -59,7 +59,7 @@
   const kg=kgValue(), weight=Number(get('weight')), packages=kg?Math.ceil(kg/weight):0, last=kg?kg-(packages-1)*weight:0;
   const route=get('route'), valid=approved(), place=get('place').trim(), routeCard=valid.ok?card.routes?.[route]:null, fruitKey=[get('fruit'),get('purpose'),get('variety'),get('grade'),get('fruit')==='apple'?get('size'):'na'].join('/'), packKey=[get('pack'),weight].join('/');
   // A commercial route is usable only if explicitly approved and the selected named place matches its rate card.
-  const routeOk=!!(routeCard&&routeCard.approved===true&&(route==='cfr-jnpt'||route==='cif-jnpt' ? routeCard.placeId==='IN-JNPT' : route==='fca-iran' ? typeof routeCard.namedPlace==='string'&&routeCard.namedPlace.trim().toLowerCase()===place.toLowerCase()&&place.length>0 : false));
+  const routeOk=!!(routeCard&&routeCard.approved===true&&(route==='cfr-jnpt'||route==='cif-jnpt' ? routeCard.placeId==='IN-JNPT' : route==='fca-iran' ? typeof routeCard.namedPlace==='string'&&place.length>0&&[routeCard.namedPlace,...(Array.isArray(routeCard.aliases)?routeCard.aliases:[])].some(v=>typeof v==='string'&&v.trim().toLowerCase()===place.toLowerCase()) : false));
   const applicable=(key)=>key==='freight'?route!=='fca-iran':key==='insurance'?route==='cif-jnpt'||route==='custom':true;
   const lines=['goods','packline','origin','export','freight','insurance'].map(key=>{
    if(!applicable(key))return {key,status:'excluded',amount:null};
@@ -91,7 +91,7 @@
   const complete=[get('fruit')!=='apple'||(get('grade')!=='other'&&get('size')!=='mixed'),good,get('pack')!=='other',!!s.place];
   document.querySelectorAll('[data-step]').forEach(b=>b.classList.toggle('step-filled',!!complete[Number(b.dataset.step)]));
   if(good){$('qty-range').value=String(Math.max(1,Math.min(1000,Math.round(s.kg/1000))));$('qty-range').style.setProperty('--slider-progress',((Number($('qty-range').value)-1)/999*100)+'%');}
-  document.querySelectorAll('[data-fruit]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fruit===get('fruit'))));
+  document.querySelectorAll('button[data-fruit]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fruit===get('fruit'))));
   document.querySelectorAll('[data-tonnes]').forEach(b=>b.setAttribute('aria-pressed',String(good&&Number(b.dataset.tonnes)*1000===s.kg)));
 
   $('qty').setAttribute('aria-invalid',String(!good));$('qtyerr').textContent=good?'':t.invalid;
@@ -104,14 +104,14 @@
   for(const l of s.lines){const row=document.createElement('div'),name=document.createElement('span'),v=document.createElement('b');row.className='line';name.textContent=t[l.key];v.className='is-'+l.status;v.textContent=l.status==='priced'?money.format(l.amount/100):l.status==='excluded'?t.excluded:t.pending;row.append(name,v);container.append(row)}
   $('known-row').hidden=!s.hasKnown||s.total!==null;$('known').textContent=s.hasKnown?money.format(s.known/100):'—';
   $('total').textContent=s.total!==null?money.format(s.total/100):'—';$('unit').textContent=s.unit!==null?money.format(s.unit):'—';
-  $('estimate-note').textContent=!good?t.invalid:s.total!==null?t.estimate:s.valid.ok&&!s.routeOk?t.pendingroute:t.pendingmsg;
-  $('rate-meta').textContent=s.total!==null?t.version+': '+card.commercialRateId+' · '+t.timevalid+': '+timeFmt(s.expiry):t.sourcelabel;
+  $('estimate-note').textContent=!good?t.invalid:s.total!==null?t.estimate:s.valid.ok&&!s.routeOk?t.pendingroute:s.valid.ok?(t.modelIncomplete||t.pendingmsg):t.pendingmsg;
+  $('rate-meta').textContent=s.total!==null?t.version+': '+card.commercialRateId+' · '+(card.referenceDate?(t.refdate||'Model reference')+': '+card.referenceDate+' · ':'')+t.timevalid+': '+timeFmt(s.expiry):t.sourcelabel;
   ['copy','download','print','pdf-direct'].forEach(id=>$(id).disabled=!good||(id==='pdf-direct'&&pdfBusy));
   $('pdf-direct').setAttribute('aria-busy',String(pdfBusy));$('pdf-direct').textContent=pdfBusy?asyncText[1]:pdfLabel;
   const contact=document.querySelector('.contact-link');contact.href='mailto:info@aframad.com'+(good&&!demo?'?subject='+encodeURIComponent('AFRAMAD PRIME | '+quoteId)+'&body='+encodeURIComponent(summary()):'');
  }
  function summary(){
-  const s=build(), result=[t.ref+' | AFRAMAD PRIME',demo?t.demo:'',t.quoteid+': '+quoteId,t.prepared+': '+timeFmt(issuedAt),t.version+': '+(s.total!==null?card.commercialRateId+' / '+timeFmt(s.expiry):s.valid.label),'',t.specs,t.fruit+': '+selected('fruit'),t.purpose+': '+(get('fruit')==='apple'?selected('purpose'):'—'),t.variety+': '+selected('variety'),t.grade+': '+selected('grade'),t.size+': '+(get('fruit')==='apple'?selected('size'):'—'),t.qtylabel+': '+n.format(s.kg/1000)+' '+t.tons,t.netweight+': '+n.format(s.kg)+' '+t.net,t.pack+': '+selected('pack'),t.weight+': '+selected('weight'),t.packages+': '+n.format(s.packages),t.last+': '+n.format(s.last)+' '+t.kgshort,t.routekind+': '+selected('route'),t.named+': '+(s.place||t.pending),t.date+': '+(get('date')||'—'),t.extra+': '+(get('extra').trim()||'—'),t.contact+': '+(get('company').trim()||'—'),t.email+': '+(get('email').trim()||'—'),'','USD',...s.lines.map(l=>t[l.key]+': '+(l.status==='priced'?money.format(l.amount/100):l.status==='excluded'?t.excluded:t.pending))];
+  const s=build(), result=[t.ref+' | AFRAMAD PRIME',demo?t.demo:'',t.quoteid+': '+quoteId,t.prepared+': '+timeFmt(issuedAt),t.version+': '+(s.total!==null?card.commercialRateId+' / '+(card.referenceDate?(t.refdate||'Model reference')+': '+card.referenceDate+' / ':'')+timeFmt(s.expiry):s.valid.label),'',t.specs,t.fruit+': '+selected('fruit'),t.purpose+': '+(get('fruit')==='apple'?selected('purpose'):'—'),t.variety+': '+selected('variety'),t.grade+': '+selected('grade'),t.size+': '+(get('fruit')==='apple'?selected('size'):'—'),t.qtylabel+': '+n.format(s.kg/1000)+' '+t.tons,t.netweight+': '+n.format(s.kg)+' '+t.net,t.pack+': '+selected('pack'),t.weight+': '+selected('weight'),t.packages+': '+n.format(s.packages),t.last+': '+n.format(s.last)+' '+t.kgshort,t.routekind+': '+selected('route'),t.named+': '+(s.place||t.pending),t.date+': '+(get('date')||'—'),t.extra+': '+(get('extra').trim()||'—'),t.contact+': '+(get('company').trim()||'—'),t.email+': '+(get('email').trim()||'—'),'','USD',...s.lines.map(l=>t[l.key]+': '+(l.status==='priced'?money.format(l.amount/100):l.status==='excluded'?t.excluded:t.pending))];
   if(s.hasKnown&&s.total===null)result.push(t.known+': '+money.format(s.known/100));
   result.push(t.total+': '+(s.total===null?t.pendingall:money.format(s.total/100)),t.perkg+': '+(s.unit===null?t.pendingall:money.format(s.unit)),'',t.estnote,t.duties,$('term-note').textContent);
   return result.filter(x=>x!==undefined).join('\n');
@@ -121,7 +121,7 @@
  $('step-prev').addEventListener('click',()=>showStep(activeStep-1,true));$('step-next').addEventListener('click',()=>showStep(activeStep+1,true));
  document.querySelector('.mobile-quote a').addEventListener('click',e=>{e.preventDefault();showStep(4,false);$('quote-result').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})});
 
- document.querySelectorAll('[data-fruit]').forEach(b=>b.addEventListener('click',()=>{if(get('fruit')!==b.dataset.fruit){$('fruit').value=b.dataset.fruit;updateFruit();render()}}));
+ document.querySelectorAll('button[data-fruit]').forEach(b=>b.addEventListener('click',()=>{if(get('fruit')!==b.dataset.fruit){$('fruit').value=b.dataset.fruit;updateFruit();render()}}));
  const setQty=value=>{$('qty').value=String(value);render()};
  $('qty-range').addEventListener('input',e=>setQty(e.target.value));
  document.querySelectorAll('[data-tonnes]').forEach(b=>b.addEventListener('click',()=>setQty(b.dataset.tonnes)));
@@ -135,7 +135,7 @@
   let s=build(),set=(id,x)=>$(id).textContent=x,appendPair=(container,label,value)=>{let d=document.createElement('div'),a=document.createElement('small'),b=document.createElement('strong');a.textContent=label;b.textContent=value;d.append(a,b);container.append(d)};
   $('printed').dataset.fruit=get('fruit');$('printed').dataset.variety=get('variety');$('printed').dataset.priced=String(s.total!==null);
   set('print-title',(demo?t.sampletitle+' · ':'')+(s.total!==null?t.quote:t.request));let m=$('print-meta');m.replaceChildren();
-  appendPair(m,t.quoteid,quoteId);appendPair(m,t.prepared,timeFmt(issuedAt));appendPair(m,t.timevalid,s.total!==null?timeFmt(s.expiry):t.pending);appendPair(m,t.version,s.total!==null?card.commercialRateId:t.pending);
+  appendPair(m,t.quoteid,quoteId);appendPair(m,t.prepared,timeFmt(issuedAt));appendPair(m,t.timevalid,s.total!==null?timeFmt(s.expiry):t.pending);appendPair(m,t.version,s.total!==null?card.commercialRateId+(card.referenceDate?' · '+(t.refdate||'Model reference')+': '+card.referenceDate:''):t.pending);
   let c=$('print-specs');c.replaceChildren();
   for(let [lab,val] of [[t.contact,get('company')||'—'],[t.email,get('email')||'—'],[t.fruit,selected('fruit')],[t.variety,selected('variety')],[t.purpose,get('fruit')==='apple'?selected('purpose'):'—'],[t.grade,selected('grade')],[t.size,get('fruit')==='apple'?selected('size'):'—'],[t.qtylabel,n.format(s.kg/1000)+' '+t.tons],[t.pack,selected('pack')],[t.weight,selected('weight')],[t.packages,n.format(s.packages)],[t.last,n.format(s.last)+' '+t.kgshort],[t.routekind,selected('route')],[t.named,s.place||t.pending],[t.date,get('date')||'—'],[t.extra,get('extra')||'—']])appendPair(c,lab,val);
   let rows=$('print-lines');rows.replaceChildren();for(let l of s.lines){let tr=document.createElement('tr'),a=document.createElement('td'),b=document.createElement('td');tr.dataset.status=l.status;a.textContent=t[l.key];b.textContent=l.status==='priced'?money.format(l.amount/100):l.status==='excluded'?t.excluded:t.pending;tr.append(a,b);rows.append(tr)}
