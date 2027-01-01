@@ -327,3 +327,110 @@ html:not([data-theme=dark]) body #entryGate .entrance-install-link {
 html:not([data-theme=dark]) body #entryGate .ob-locale-buttons button {
   border-color:var(--r9-input-line)!important;color:var(--hb-blueberry)!important;
 }
+
+/* R10 — Color fields, legible academic type and responsive selection feedback.
+   Preserve the three approved role palettes. Reading and inputs retain paper. */
+html:not([data-theme=dark]) {
+  --r9-paper:var(--hb-ice);--r9-soft:#e0edf4;--r9-line:#a4bfd1;
+}
+html:not([data-theme=dark]) body #entryGate {
+  background:radial-gradient(ellipse at 88% 0%,#22579a32,transparent 65%),var(--hb-ice);
+}
+html:not([data-theme=dark]) body #entryGate .ob-entrance-form-side {
+  background:var(--hb-ice)!important;
+}
+body #entryGate .ob-entrance-intro {
+  background:radial-gradient(ellipse at 15% 90%,#22579a 0%,transparent 65%),var(--hb-blueberry)!important;
+}
+#entryGate .ob-entrance-editorial h1 {font-size:clamp(25px,3vw,44px);font-weight:900;line-height:1.4;}
+#entryGate .ob-entrance-editorial p {font-size:clamp(15px,1.3vw,18px);line-height:1.8;}
+#entryGate .ob-entrance-course-route strong {font-size:clamp(22px,2.5vw,32px);font-weight:850;}
+#entryGate .ob-entrance-course-route span {font-size:13px;font-weight:650;}
+#entryGate .ob-entrance-form-side h2 {font-size:clamp(20px,2.1vw,28px);font-weight:900;line-height:1.45;}
+#entryGate .ob-entrance-form-side :is(label,.entrance-brand strong) {font-size:15px;font-weight:800;}
+#entryGate .ob-entrance-form-side :is(.entrance-brand small,.entrance-hint) {font-size:13px;line-height:1.65;}
+body #entryGate .entrance-tabs {background:var(--hb-blueberry)!important;border-color:var(--hb-blueberry)!important;padding:5px;}
+html body #entryGate .entrance-tabs button:not([aria-pressed=true]) {color:var(--hb-ice)!important;}
+html body #entryGate .entrance-tabs button[aria-pressed=true] {
+  color:var(--hb-blueberry)!important;background:var(--hb-lemon)!important;
+  border-color:var(--hb-lemon)!important;box-shadow:0 2px 8px #101d3240!important;
+  font-weight:850;
+}
+html body #entryGate .entrance-tabs button:not([aria-pressed=true]):hover {background:#405775!important;}
+body #entryGate .entrance-primary {font-size:16px;font-weight:850;}
+#site .ob-workspace-title h2 {font-size:clamp(24px,3vw,38px)!important;font-weight:900!important;line-height:1.35;}
+#site .ob-workspace-title p {font-size:15px;line-height:1.65;}
+#site .hb-acad-dashboard {background:var(--r9-soft)!important;}
+#site .hb-acad-metrics>div {
+  background:var(--hb-blueberry)!important;border:1px solid #526f91!important;
+  color:var(--hb-ice)!important;border-radius:14px;
+}
+#site .hb-acad-metrics dt {color:var(--hb-ice)!important;font-weight:650;font-size:14px;line-height:1.5;}
+#site .hb-acad-metrics dd {
+  color:var(--hb-lemon)!important;font-size:clamp(27px,3vw,38px)!important;
+  font-weight:900!important;font-variant-numeric:tabular-nums;line-height:1.25;
+}
+#site .ob-session-directory .session-tile.published .num {background:var(--hb-blueberry)!important;color:var(--hb-lemon)!important;font-variant-numeric:tabular-nums;font-weight:900;}
+#site .ob-session-tile-info strong {font-size:19px!important;font-weight:850;line-height:1.55;}
+#site .ob-session-tile-info small {font-size:14px!important;line-height:1.55;}
+#site .ob-lesson-header .ob-lesson-session-number {color:var(--hb-lemon)!important;font-weight:900;font-size:clamp(24px,3.6vw,42px)!important;}
+#site .quiz-admin-metrics>span>strong, #site .quiz-question .quiz-question-no {color:var(--hb-cobalt);font-weight:900;font-variant-numeric:tabular-nums;}
+html[data-theme=dark] #site .quiz-admin-metrics>span>strong,html[data-theme=dark] #site .quiz-question .quiz-question-no {color:var(--hb-lemon);}
+#site .quiz-confirm>strong {
+  display:block;padding:12px 16px;margin-block:12px;
+  border-radius:10px;background:var(--hb-blueberry);color:var(--hb-lemon)!important;
+  font-size:clamp(18px,2.5vw,26px);line-height:1.5;font-weight:900;
+}
+#site .quiz-confirm code {font-weight:800;}
+#site .lab-wrapper .lab-kpis div {background:var(--hb-forest)!important;color:#fff!important;}
+#site .lab-wrapper .lab-kpis dt {color:#fff;font-weight:650;line-height:1.5;}
+#site .lab-wrapper .lab-kpis dd strong {color:var(--hb-orange)!important;font-size:18px;font-weight:900;}
+/* A continuous, non-blocking glass selection indicator tracks the existing
+   active route; the semantic current-page state remains the navigation source. */
+html body #site #bottomNav:not(:empty) {
+  isolation:isolate;background:linear-gradient(145deg,#405775,var(--hb-blueberry) 52%)!important;
+  border-color:#8198ae!important;
+}
+html body #site #bottomNav:not(:empty) :is(a,button) {
+  position:relative;z-index:1;background:transparent!important;color:var(--hb-ice)!important;
+  border-color:transparent!important;box-shadow:none!important;
+}
+html body #site #bottomNav:not(:empty) :is(a,button):not([aria-current=page]):hover {background:#526f9180!important;}
+html body #site #bottomNav:not(:empty) :is(a,button)[aria-current=page] {
+  background:var(--hb-lemon)!important;color:var(--hb-blueberry)!important;
+  box-shadow:0 2px 6px #101d3240!important;
+}
+html body #site #bottomNav.hb-motion-ready::before {
+  content:"";position:absolute;z-index:0;pointer-events:none;top:0;left:0;
+  width:var(--hb-marker-w);height:var(--hb-marker-h);
+  transform:translate(var(--hb-marker-x),var(--hb-marker-y));
+  border-radius:10px;background:linear-gradient(150deg,#fff0b4,var(--hb-lemon) 48%);
+  box-shadow:inset 0 1px 1px #fff9,0 3px 8px #101d3255;
+}
+html body #site #bottomNav.hb-motion-ready :is(a,button)[aria-current=page] {
+  background:transparent!important;box-shadow:none!important;
+}
+#site #bottomNav :is(button,a):focus-visible,#entryGate .entrance-tabs button:focus-visible {
+  outline-color:#fff!important;outline-offset:2px!important;
+}
+@media(prefers-reduced-motion:no-preference) {
+  #site #bottomNav.hb-motion-ready::before {transition:transform .32s cubic-bezier(.2,.8,.2,1),width .28s ease,height .28s ease;}
+  #entryGate .entrance-primary:active,#site :is(.session-tile,.btn):active {transform:scale(.985);}
+  #entryGate .entrance-primary,#site :is(.session-tile,.btn) {transition:transform .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease;}
+}
+@media(max-width:760px) {
+  #entryGate .ob-entrance-editorial h1 {font-size:26px;}
+  #entryGate .ob-entrance-editorial p {font-size:15px;}
+  #site .hb-acad-metrics dt {font-size:13px;}
+  #site .hb-acad-metrics dd {font-size:29px!important;}
+  #site .ob-session-tile-info strong {font-size:17px!important;}
+}
+@media(prefers-reduced-motion:reduce) {
+  #site #bottomNav.hb-motion-ready::before {transition:none!important;}
+}
+
+html:not([data-theme=dark]) body #entryGate .entrance-tabs button[aria-pressed=true],
+html[data-theme=dark] body #entryGate .entrance-tabs button[aria-pressed=true] {
+  color:var(--hb-blueberry)!important;background:var(--hb-lemon)!important;
+  border-color:var(--hb-lemon)!important;box-shadow:0 2px 8px #101d3240!important;
+}
