@@ -1,0 +1,30 @@
+name: Assemble approved Allameh session 5 PDF
+on:
+  push:
+    branches:
+      - allameh-session5-pdf-staging-20270101
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Reassemble exact approved PDF and verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=ob-mba-classroom/materials/readings/Allameh-52-Slides-Mobile.pdf
+          cat .allameh-pdf-staging/part-00 .allameh-pdf-staging/part-01 > "$target"
+          test "$(wc -c < "$target")" -eq 16940205
+          printf '%s  %s\n' ffa84d8d602962e620cc6d685ade5c46cc844a174cf8ca6e9c483c8b80b5592a "$target" | sha256sum --check
+          test "$(git hash-object "$target")" = f6b9251b3f24c8daecb0f3aa6622a75f4fccb407
+          git add "$target"
+          git rm -r .allameh-pdf-staging
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Verify and assemble exact instructor-approved session 5 PDF"
+          git push origin HEAD:"allameh-session5-pdf-staging-20270101"
