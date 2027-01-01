@@ -400,6 +400,7 @@ function quickCase() {
       <div class="cash-meter" aria-hidden="true"></div>
       <div class="quick-answer" aria-live="polite"></div>
       <div class="quick-options"><h2 tabindex="-1"></h2></div>
+      <button type="button" class="subtle resume-review" hidden>مرور نتیجهٔ ثبت‌شده</button>
       <div class="quick-more" hidden>
         <div class="delegation">
           <p></p><div class="person" aria-hidden="true">یک کارشناس</div>
@@ -431,6 +432,19 @@ function quickCase() {
   const story = find('.story');
   const comparison = find('.compare');
   const again = find('.again');
+  const resume = find('.resume-review');
+  function savedReview() {
+    const answer = answerFor(active);
+    const path = answer?.completedPath;
+    if (!completionDate(active) || path?.v !== 1 || !Number.isInteger(path.choice) || !Number.isInteger(path.task)) return null;
+    const choice = data.choices.find(c => c.key === path.choice);
+    return choice?.tasks[path.task] ? {choice, report: choice.tasks[path.task]} : null;
+  }
+  resume.onclick = () => {
+    const saved = savedReview();
+    if (saved) showResult(saved.choice, saved.report, true);
+    else resume.hidden = true;
+  };
   story.textContent = active.narrative || active.hook;
   find('.reserve').textContent = data.reserve + ' ' + fa(data.target);
   find('.cash-line small').textContent = data.unit;
@@ -475,6 +489,7 @@ function quickCase() {
     output.replaceChildren();
     updateCash(data.initial, data.initialLabel || data.metric);
     options.hidden = false;
+    resume.hidden = !savedReview();
     more.hidden = true;
     comparison.hidden = true;
     again.setAttribute("aria-expanded", "false");
@@ -563,12 +578,13 @@ function quickCase() {
     }
   }
   let selected;
-  function showResult(choice, report) {
+  function showResult(choice, report, reviewing = false) {
     selected = choice;
     const [label, cash, title, detail] = report || [choice.short, choice.balance, choice.title, choice.detail];
     story.hidden = true;
     if (context) context.hidden = true;
     options.hidden = true;
+    resume.hidden = true;
     more.hidden = false;
     if(stepSource)stepSource.hidden=Boolean(report);
     delegation.hidden = Boolean(report);
@@ -597,7 +613,7 @@ function quickCase() {
       }
     }
     if (report) {
-      recordQuickCompletion(choice.key, choice.tasks.indexOf(report));
+      if (!reviewing) recordQuickCompletion(choice.key, choice.tasks.indexOf(report));
       renderProgress();
       executiveDebrief(output,active,{choice:choice.key,decision:choice.label+'؛ بازنگری: '+label,analysis:active.options[choice.key].why+' '+detail});
     }
