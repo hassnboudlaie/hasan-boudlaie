@@ -26,7 +26,7 @@
 <div class="tool-results-bar"><p class="note" id="result" aria-live="polite"></p><button id="clearFilters" type="button" class="tool-clear" hidden>پاک‌کردن فیلترها</button></div><div id="library"></div><noscript>برای نمایش فهرست، جاوااسکریپت مرورگر را فعال کنید.</noscript></main>
 <script src="./catalog.js?v=10"></script><script>
 (function(){'use strict';const data=window.HB_TOOL_CATALOG,el=id=>document.getElementById(id);if(!Array.isArray(data)){el('result').textContent='فهرست بارگذاری نشد؛ صفحه را تازه‌سازی کنید.';return;}const items=data.flatMap(g=>g.tools),num=n=>n.toLocaleString('fa-IR'),labels={available:'نسخه اجرایی موجود',restricted:'نسخه اختصاصی / دسترسی محدود',guide:'راهنمای موجود',planned:'در برنامه توسعه'};
-const make=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const make=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-0x06F0)).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-0x0660)).replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const favoriteKey='hb-management-toolkit:favorites';
 let marked=new Set();
 try{marked=new Set(JSON.parse(localStorage.getItem(favoriteKey)||'[]'));}catch{}
