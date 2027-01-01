@@ -1104,6 +1104,376 @@
           "objective": "Distinguish acceptable from approved and prescribed"
         }
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "reviewed": true,
+      "day": 4,
+      "title": "Crew responsibilities, professional conduct and fitness",
+      "questions": [
+        {
+          "id": "D04-1",
+          "stem": "Which objective has priority in the cabin crew role?",
+          "options": [
+            "Passenger safety",
+            "Onboard sales performance",
+            "Passenger entertainment",
+            "Service speed"
+          ],
+          "answer": 0,
+          "explanation": "مطابق CCOM اولویت اصلی ایمنی مسافران (Passenger Safety) است. فروش، سرگرمی و سرعت خدمت ممکن است بخشی از تجربه مسافر باشند، اما هدف اصلی تعریف‌شده نیستند.",
+          "source": "OM-CCOM 00.pdf | PDF page 21 | Cabin crew duties",
+          "page": 21,
+          "topic": "Cabin crew responsibilities",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Identify the primary duty of cabin crew"
+        },
+        {
+          "id": "D04-2",
+          "stem": "Who is responsible for ensuring that a cabin crew member's certificates remain valid?",
+          "options": [
+            "The Commander alone",
+            "The crew member concerned",
+            "A colleague on the same roster",
+            "The passenger services team"
+          ],
+          "answer": 1,
+          "explanation": "مسئول حفظ اعتبار گواهینامه‌های شخصی، خود عضو خدمه است. فرمانده، همکار و واحد خدمات مسافر جایگزین این مسئولیت فردی نیستند.",
+          "source": "OM-CCOM 00.pdf | PDF page 21 | Cabin crew duties",
+          "page": 21,
+          "topic": "Cabin crew responsibilities",
+          "kind": "Comprehension",
+          "difficulty": "basic",
+          "objective": "Recognize responsibility for certificate validity"
+        },
+        {
+          "id": "D04-3",
+          "stem": "A new IFS memo has been issued. What is the appropriate professional response before flight duty?",
+          "options": [
+            "Wait for a passenger to ask about it",
+            "Rely exclusively on last month's instructions",
+            "Acknowledge only verbally reported updates",
+            "Read and acknowledge the latest memo"
+          ],
+          "answer": 3,
+          "explanation": "عضو خدمه باید تازه‌ترین یادداشت‌ها و اطلاعیه‌های IFS را بخواند و دریافتشان را تأیید کند. انتظار برای سؤال مسافر، تکیه بر اطلاعات قدیمی یا محدود شدن به گزارش شفاهی با این وظیفه سازگار نیست.",
+          "source": "OM-CCOM 00.pdf | PDF page 21 | Cabin crew duties",
+          "page": 21,
+          "topic": "Professional readiness",
+          "kind": "Application",
+          "difficulty": "intermediate",
+          "objective": "Apply pre-flight information awareness"
+        },
+        {
+          "id": "D04-4",
+          "stem": "Why does the manual require cabin crew to wear the company uniform?",
+          "options": [
+            "To distinguish passengers by their ticket class",
+            "To identify the crew as company representatives",
+            "To distinguish domestic flights from international flights",
+            "To identify the aircraft type without other documents"
+          ],
+          "answer": 1,
+          "explanation": "Uniform برای شناسایی خدمه و نمایش هویت سازمان است. طبقه بلیت، نوع مسیر و نوع هواپیما اهداف تعریف‌شده برای لباس خدمه نیستند.",
+          "source": "OM-CCOM 00.pdf | PDF page 22 | Cabin crew uniform and appearance",
+          "page": 22,
+          "topic": "Professional appearance",
+          "kind": "Comprehension",
+          "difficulty": "basic",
+          "objective": "Explain the purpose of the crew uniform"
+        },
+        {
+          "id": "D04-5",
+          "stem": "According to the manual, what minimum passport validity is required when reporting for flight duty?",
+          "options": [
+            "Three months",
+            "One year",
+            "Six months",
+            "Two weeks"
+          ],
+          "answer": 2,
+          "explanation": "جزوه حداقل اعتبار گذرنامه را ۶ ماه تعیین می‌کند. سه ماه، یک سال یا دو هفته حداقل مقرر در این بند نیست.",
+          "source": "OM-CCOM 00.pdf | PDF page 22 | Cabin crew documents",
+          "page": 22,
+          "topic": "Professional readiness",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Recognize passport validity requirement"
+        },
+        {
+          "id": "D04-6",
+          "stem": "How often must cabin crew undergo the routine medical check-up described in the manual?",
+          "options": [
+            "Every six months",
+            "Once before employment only",
+            "Every two years",
+            "Annually"
+          ],
+          "answer": 3,
+          "explanation": "Medical check-up به‌صورت سالانه الزامی است. شش‌ماهه، یک‌بار هنگام استخدام یا دوساله بودن با الزام سالانه منبع مطابق نیست.",
+          "source": "OM-CCOM 00.pdf | PDF page 22 | Crew medical certificate",
+          "page": 22,
+          "topic": "Professional readiness",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Recognize routine medical check-up frequency"
+        },
+        {
+          "id": "D04-7",
+          "stem": "What is the stated validity period of the Crew Member Certificate (CMC)?",
+          "options": [
+            "One year",
+            "Six months",
+            "Two years",
+            "Indefinite until employment ends"
+          ],
+          "answer": 0,
+          "explanation": "CMC طبق جزوه برای یک سال اعتبار دارد. شش ماه، دو سال یا اعتبار نامحدود تا پایان استخدام شرایط ذکرشده نیست.",
+          "source": "OM-CCOM 00.pdf | PDF page 22 | Crew member certificate",
+          "page": 22,
+          "topic": "Professional readiness",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Identify the validity period of the crew member certificate"
+        },
+        {
+          "id": "D04-8",
+          "stem": "The General Declaration (GD) is described as a form for which type of flight?",
+          "options": [
+            "Domestic flights",
+            "Cargo flights only",
+            "International flights",
+            "Training flights only"
+          ],
+          "answer": 2,
+          "explanation": "General Declaration در جزوه برای پروازهای بین‌المللی تعریف شده است؛ داخلی بودن، حمل بار به‌تنهایی یا آموزشی بودن شرط تعریف‌شده کاربرد فرم نیستند.",
+          "source": "OM-CCOM 00.pdf | PDF page 23 | General declaration",
+          "page": 23,
+          "topic": "Flight documents",
+          "kind": "Comprehension",
+          "difficulty": "basic",
+          "objective": "Recognize the type of flights requiring General Declaration"
+        },
+        {
+          "id": "D04-9",
+          "stem": "A crew member is leaving the company and still has company-owned materials. What is the correct general obligation?",
+          "options": [
+            "Keep them unless a colleague asks for them",
+            "Return all company belongings",
+            "Transfer ownership to a new colleague",
+            "Discard them after the final flight"
+          ],
+          "answer": 1,
+          "explanation": "در پایان اشتغال، تمام اموال متعلق به شرکت باید بازگردانده شوند. نگه‌داشتن، انتقال مالکیت به همکار و دور انداختن، هیچ‌کدام جایگزین بازگرداندن نیست.",
+          "source": "OM-CCOM 00.pdf | PDF page 23 | Handling of company materials",
+          "page": 23,
+          "topic": "Professional conduct",
+          "kind": "Scenario-based",
+          "difficulty": "intermediate",
+          "objective": "Apply duty of care to company property"
+        },
+        {
+          "id": "D04-10",
+          "stem": "Two crew members are waiting in a public area. How should they handle confidential company matters?",
+          "options": [
+            "Discuss them quietly if no uniform is worn",
+            "Discuss them if it is outside duty time",
+            "Discuss them only with another employee nearby",
+            "Avoid discussing them in public"
+          ],
+          "answer": 3,
+          "explanation": "محرمانگی (Confidentiality) در مکان عمومی چه هنگام کار و چه خارج از کار باید رعایت شود. پوشیدن لباس عادی، خارج بودن از زمان وظیفه و همکار بودن طرف صحبت مجوز بحث عمومی نیست.",
+          "source": "OM-CCOM 00.pdf | PDF page 24 | Behavior on and off duty",
+          "page": 24,
+          "topic": "Professional conduct",
+          "kind": "Scenario-based",
+          "difficulty": "intermediate",
+          "objective": "Apply confidentiality in public"
+        },
+        {
+          "id": "D04-11",
+          "stem": "What manner does the manual expect when interacting with passengers, authorities and colleagues?",
+          "options": [
+            "Polite, tactful and helpful",
+            "Formal but deliberately unhelpful",
+            "Helpful only to passengers",
+            "Assertive without regard to courtesy"
+          ],
+          "answer": 0,
+          "explanation": "جزوه رفتار مؤدبانه، سنجیده و یاری‌رسان (Polite, Tactful and Helpful) را برای مسافران، مقام‌ها و همکاران می‌خواهد. بی‌کمکی عمدی، محدود کردن احترام به مسافران یا کنار گذاشتن ادب با این معیار همخوان نیست.",
+          "source": "OM-CCOM 00.pdf | PDF page 24 | Behavior on and off duty",
+          "page": 24,
+          "topic": "Professional conduct",
+          "kind": "Comprehension",
+          "difficulty": "basic",
+          "objective": "Recognize expected interpersonal conduct"
+        },
+        {
+          "id": "D04-12",
+          "stem": "How does the onboard smoking policy apply to electronic cigarettes?",
+          "options": [
+            "They are excluded for cabin crew",
+            "They are permitted only with no visible smoke",
+            "They are included in the prohibition",
+            "They are permitted when passengers agree"
+          ],
+          "answer": 2,
+          "explanation": "سیگار الکترونیکی (Electronic Cigarette) نیز تحت منع استعمال دخانیات است و برای خدمه یا مسافران استثنا ندارد. نبود دود قابل مشاهده یا رضایت مسافر نیز مجوز ایجاد نمی‌کند.",
+          "source": "OM-CCOM 00.pdf | PDF page 24 | Smoking policy",
+          "page": 24,
+          "topic": "Professional conduct",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Distinguish the scope of the smoking prohibition"
+        },
+        {
+          "id": "D04-13",
+          "stem": "A reporter requests a statement about company matters. What should a crew member establish before making the statement?",
+          "options": [
+            "Whether the reporter is a passenger",
+            "Whether the interview is outside duty hours",
+            "Whether the statement will be anonymous",
+            "Whether the airline has authorized the statement"
+          ],
+          "answer": 3,
+          "explanation": "ارائه اظهارنظر به رسانه یا عموم منوط به مجوز شرکت هواپیمایی است. مسافر بودن خبرنگار، خارج از شیفت بودن و ناشناس بودن بیان، جای مجوز را نمی‌گیرند.",
+          "source": "OM-CCOM 00.pdf | PDF page 24 | Public statement by crew members",
+          "page": 24,
+          "topic": "Professional conduct",
+          "kind": "Scenario-based",
+          "difficulty": "intermediate",
+          "objective": "Recognize authorization requirement for public statements"
+        },
+        {
+          "id": "D04-14",
+          "stem": "Which type of leave is intended for planned, foreseeable personal absence?",
+          "options": [
+            "Normal Leave",
+            "Urgent Leave",
+            "Sick Leave",
+            "Unfit for Flight Duty"
+          ],
+          "answer": 0,
+          "explanation": "Normal Leave برای غیبت برنامه‌ریزی‌شده و قابل پیش‌بینی است. Urgent Leave به وضعیت شخصی فوری و پیش‌بینی‌نشده، Sick Leave به بیماری و Unfit به عدم آمادگی انجام ایمن وظیفه مربوط است.",
+          "source": "OM-CCOM 00.pdf | PDF page 25 | Normal Leave",
+          "page": 25,
+          "topic": "Leave policy",
+          "kind": "Comprehension",
+          "difficulty": "basic",
+          "objective": "Recognize the purpose of Normal Leave"
+        },
+        {
+          "id": "D04-15",
+          "stem": "A Fleet Manager has recommended a Normal Leave request. Does this alone constitute its final approval?",
+          "options": [
+            "Yes, whenever the request is foreseeable",
+            "Yes, unless the crew member cancels it",
+            "No, the designated final approving authority must decide",
+            "No, the leave is automatically rejected"
+          ],
+          "answer": 2,
+          "explanation": "نظر Fleet Manager توصیه عملیاتی است و به‌تنهایی تأیید نهایی محسوب نمی‌شود. تأیید خودکار برای درخواست قابل پیش‌بینی یا مشروط به عدم لغو وجود ندارد؛ رد خودکار نیز نتیجه الزامی این توصیه نیست.",
+          "source": "OM-CCOM 00.pdf | PDF page 25 | Normal Leave",
+          "page": 25,
+          "topic": "Leave policy",
+          "kind": "Application",
+          "difficulty": "intermediate",
+          "objective": "Distinguish recommendation from final leave approval"
+        },
+        {
+          "id": "D04-16",
+          "stem": "An unforeseen personal matter is reported. A medical condition is then found to prevent the crew member from safely performing flight duties. Which interpretation is correct according to the manual?",
+          "options": [
+            "Urgent Leave replaces Sick Leave whenever the condition is unexpected",
+            "The appropriate Sick Leave or Unfit for Flight Duty procedure applies; Urgent Leave is not a substitute",
+            "Normal Leave always takes precedence over a medical condition",
+            "The original personal leave category must remain unchanged regardless of fitness"
+          ],
+          "answer": 1,
+          "explanation": "طبق جزوه هنگام بیماریِ مؤثر بر توان انجام ایمن وظایف، Urgent Leave جایگزین Sick Leave یا Unfit for Flight Duty نیست. غیرمنتظره بودن بیماری مجوز این جایگزینی، الزام مرخصی عادی یا حفظ دسته مرخصی شخصی برخلاف وضعیت واقعی نیست.",
+          "source": "OM-CCOM 00.pdf | PDF page 25 | Urgent Leave",
+          "page": 25,
+          "topic": "Leave policy",
+          "kind": "Application",
+          "difficulty": "intermediate",
+          "objective": "Apply appropriate leave classification when fitness is affected"
+        },
+        {
+          "id": "D04-17",
+          "stem": "A crew member is genuinely unable to perform assigned duties safely but fears that previous unfit declarations may count against them. What principle applies?",
+          "options": [
+            "They should operate if they have declared unfitness before",
+            "They must wait until management determines a numerical limit",
+            "A genuine inability must not be overridden by concern about past declarations",
+            "They must use planned leave instead regardless of fitness"
+          ],
+          "answer": 2,
+          "explanation": "ایمنی مقدم است و در ناتوانی واقعی، نگرانی درباره تعداد اعلام‌های قبلی نباید باعث اجبار به پرواز شود. انجام وظیفه به علت سوابق، انتظار برای سقف عددی و استفاده اجباری از مرخصی عادی با اصول جزوه سازگار نیست.",
+          "source": "OM-CCOM 00.pdf | PDF page 26 | Unfit for Flight Duty",
+          "page": 26,
+          "topic": "Fitness for duty",
+          "kind": "Scenario-based",
+          "difficulty": "intermediate",
+          "objective": "Recognize safety priority when genuinely unfit"
+        },
+        {
+          "id": "D04-18",
+          "stem": "What is the stated purpose of reviewing a pattern of unfit declarations?",
+          "options": [
+            "Assess fitness and identify support, training or management needs",
+            "Set an automatic disciplinary penalty based on count alone",
+            "Prevent the initial declaration until a committee meets",
+            "Pressure crew members to work despite being unfit"
+          ],
+          "answer": 0,
+          "explanation": "مرور اعلام‌های عدم آمادگی برای سنجش آمادگی عملیاتی و نیاز به حمایت، آموزش یا مدیریت است. تنبیه خودکار صرفاً براساس تعداد، تأخیر در اعلام اولیه و فشار برای کار در حالت عدم آمادگی، صریحاً با هدف مرور ناسازگارند.",
+          "source": "OM-CCOM 00.pdf | PDF page 26 | Unfit for Flight Duty",
+          "page": 26,
+          "topic": "Fitness for duty",
+          "kind": "Comprehension",
+          "difficulty": "intermediate",
+          "objective": "Explain the purpose and limits of unfit review"
+        },
+        {
+          "id": "D04-19",
+          "stem": "Which professional is named for confirming medical fitness before return to flight duty following Sick Leave?",
+          "options": [
+            "Fleet Manager alone",
+            "Crew Scheduling Manager",
+            "Senior Cabin Crew Member",
+            "Aviation Medical Examiner (AME)"
+          ],
+          "answer": 3,
+          "explanation": "تأیید آمادگی پزشکی توسط AME است؛ Fleet Manager تأیید عملیاتی جداگانه دارد. مدیر برنامه‌ریزی و SCCM مرجع تأیید پزشکی در این بند نیستند.",
+          "source": "OM-CCOM 00.pdf | PDF page 27 | Sick Leave",
+          "page": 27,
+          "topic": "Fitness for duty",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Recognize medical-fitness confirmation for return after sick leave"
+        },
+        {
+          "id": "D04-20",
+          "stem": "What does the manual say about granting a requested day off (OFR)?",
+          "options": [
+            "It is guaranteed once a request has been submitted",
+            "It depends on manpower and is not guaranteed",
+            "It is guaranteed when the crew member has no prior leave",
+            "It is solely at the crew member's discretion"
+          ],
+          "answer": 1,
+          "explanation": "OFR به نیروی انسانی موجود بستگی دارد و تضمین‌شده نیست. صرف ثبت درخواست، نداشتن مرخصی قبلی یا انتخاب فرد به‌تنهایی آن را قطعی نمی‌کند.",
+          "source": "OM-CCOM 00.pdf | PDF page 27 | Request Day Off",
+          "page": 27,
+          "topic": "Leave policy",
+          "kind": "Comprehension",
+          "difficulty": "basic",
+          "objective": "Recognize that requested time off is conditional"
+        }
+      ],
+      "focusFa": "مسئولیت خدمه، رفتار حرفه‌ای و آمادگی برای پرواز",
+      "titleFa": "مسئولیت خدمه، رفتار حرفه‌ای و آمادگی برای پرواز"
     }
   ]
 }
