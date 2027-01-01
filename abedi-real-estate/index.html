@@ -295,14 +295,70 @@ footer .footer-meta details[open] summary{justify-content:flex-start!important}
 .worth-entry .ideas-entry:focus-visible{outline:2px solid #0077b6;outline-offset:3px}
 @media(max-width:480px){.worth-entry .ideas-entry{gap:8px;grid-template-columns:26px minmax(0,1fr) auto;padding:10px;min-height:62px;font-size:12px}.worth-entry .ideas-entry span strong{font-size:13px}.worth-entry .ideas-entry span small{font-size:10px}.worth-entry .ideas-entry-action{font-size:10px}}
 
-/* Material pass — a sculpted glass rail rather than a flat toolbar. */
-.mast .customer-nav{border-radius:999px!important;background:linear-gradient(155deg,rgba(39,91,109,.98),rgba(4,39,55,.96) 50%,rgba(5,49,69,.98));border:1px solid #77a6b4;box-shadow:0 9px 20px #02304732,inset 0 2px 1px #cae7ef52,inset 0 -3px 7px #001c2c66}
-.mast .customer-nav::before{content:"";position:absolute;inset:1px 5px auto;height:45%;border-radius:999px;background:linear-gradient(180deg,#e4f9ff22,#e4f9ff00);z-index:0;pointer-events:none}
-.mast .customer-nav .nav-light{border-radius:999px;background:linear-gradient(165deg,#3f8aa3 0%,#23627e 34%,#10415a 73%,#0b384d);border-color:#d0eff5;box-shadow:0 6px 12px #00162373,inset 0 2px 1px #e1fbffaa,inset 0 -2px 5px #70c6db66}
-.mast .customer-nav .nav-light::after{content:"";position:absolute;inset:2px 10px auto;height:6px;border-radius:50%;background:linear-gradient(90deg,transparent,#e5faffad,transparent);opacity:.74;pointer-events:none}
-.mast .customer-nav a{border-radius:999px}
-.mast .customer-nav a[aria-current="location"] svg,.mast .customer-nav a.is-active svg{color:#e8fbff;filter:drop-shadow(0 1px 2px #a4eef355)}
-@media(max-width:720px){.mast .customer-nav{border-radius:999px!important;min-height:66px;padding:5px 7px}.mast .customer-nav .nav-light{border-radius:999px}.mast .customer-nav a{min-height:54px}}
+
+/* Refined smoked glass — semantic active marker, no continuous idle animation. */
+.mast .customer-nav,.worth-glass-nav{
+  --shell:#0a1e2b;--shine:#d4f0ff;
+  position:relative;isolation:isolate;display:flex;align-items:center;gap:5px;width:max-content;max-width:100%;min-height:60px;padding:6px;
+  color:#edfaff;border:1px solid #678b9d;border-radius:24px;
+  background:radial-gradient(ellipse at 13% 0,#7aa7bb3b 0,transparent 45%),linear-gradient(155deg,#263f50 0%,#0c2433 29%,#0a1b28 61%,#163448 100%);
+  box-shadow:0 17px 30px -16px #061b2cbd,0 3px 6px #08233443,inset 0 1px 1px #d8f2ff8a,inset 0 -2px 5px #000916a8;
+  -webkit-backdrop-filter:blur(20px) saturate(130%);backdrop-filter:blur(20px) saturate(130%)
+}
+.mast .customer-nav::before,.worth-glass-nav::before{
+  content:"";position:absolute;inset:2px;border-radius:21px;pointer-events:none;z-index:0;
+  border:1px solid #c6eaff22;background:linear-gradient(150deg,#d7f3ff0a 0%,#fff0 42%,#84cbd30f 100%)
+}
+.mast .customer-nav .nav-light,.worth-glass-nav .nav-light{
+  z-index:0;position:absolute;top:0;left:0;width:var(--nav-w,0px);height:var(--nav-h,0px);
+  border:1px solid #effbff;border-radius:17px;pointer-events:none;
+  background:radial-gradient(ellipse at 18% 6%,#e6faff78 0%,transparent 58%),linear-gradient(165deg,#779cb5 0%,#335f7d 29%,#173d55 67%,#183040 100%);
+  box-shadow:0 6px 14px #001019a6,0 0 8px #b2e5ff69,inset 0 1px 1px #fffefc,inset 0 -2px 3px #93d9ef7a;
+  transform:translate(var(--nav-tx,0px),var(--nav-ty,0px));transition:none!important
+}
+.mast .customer-nav .nav-light::before,.worth-glass-nav .nav-light::before{
+  content:"";position:absolute;inset:2px;border-radius:15px;border:1px solid #d7f6ff4a;pointer-events:none;
+  background:linear-gradient(174deg,#f1fdff33,transparent 47%,#17344720 65%,#bcf4fc19)
+}
+.mast .customer-nav .nav-light::after,.worth-glass-nav .nav-light::after{
+  content:"";position:absolute;top:1px;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,#fff,transparent);opacity:1;box-shadow:0 2px 7px #e7fcff;
+}
+.mast .customer-nav a,.worth-glass-nav a{z-index:1;position:relative;border-radius:17px;min-width:0;min-height:48px;display:flex;align-items:center;justify-content:center;gap:7px;padding:8px 13px;font-weight:750;color:#d3e7f0;text-decoration:none;white-space:nowrap;transition:color .2s ease,background .16s ease;line-height:1.35}
+.mast .customer-nav a svg,.worth-glass-nav a svg{flex-shrink:0;width:22px;height:22px;color:#a8c9d9}
+.mast .customer-nav a:hover,.worth-glass-nav a:hover{background:#b9e7ff12;color:#fff}
+.mast .customer-nav a[aria-current],.mast .customer-nav a.is-active,.worth-glass-nav a[aria-current]{color:#fff;text-shadow:0 1px 2px #092331}
+.mast .customer-nav a[aria-current] svg,.mast .customer-nav a.is-active svg,.worth-glass-nav a[aria-current] svg{color:#fff;filter:drop-shadow(0 0 4px #c9f5ff69)}
+.mast .customer-nav a:focus-visible,.worth-glass-nav a:focus-visible{outline:2px solid #facc15;outline-offset:2px}
+.mast .customer-nav #savedCount,.worth-glass-nav #savedCount{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;border:1px solid #dcefff;background:linear-gradient(#ecf8ff,#a4cfdf);color:#0a2638;font-size:11px;font-weight:900;box-shadow:0 2px 4px #00152269;border-radius:50%;font-variant-numeric:tabular-nums}
+.mast .customer-nav #savedCount[data-empty="true"],.worth-glass-nav #savedCount[data-empty="true"]{opacity:0;pointer-events:none}
+@media(max-width:979px) and (min-width:721px){.mast .customer-nav,.worth-glass-nav{width:max-content;max-width:100%;justify-content:center}}
+@media(max-width:720px){
+ body{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
+ .mast .customer-nav,.worth-glass-nav{position:fixed;inset:auto 10px calc(12px + env(safe-area-inset-bottom)) 10px;min-height:65px;width:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;max-width:none;gap:4px;padding:5px;z-index:40;border-radius:24px}
+ .mast .customer-nav a,.worth-glass-nav a{flex-direction:column;min-height:54px;gap:3px;padding:5px 2px;font-size:11px;line-height:1.32}
+ .mast .customer-nav a svg,.worth-glass-nav a svg{width:21px;height:21px}
+ .mast .customer-nav #savedCount,.worth-glass-nav #savedCount{position:absolute;top:3px;inset-inline-start:calc(50% + 8px);font-size:10px;min-width:17px;height:17px}
+}
+@media(max-width:360px){.mast .customer-nav,.worth-glass-nav{inset-inline:7px;padding:4px;gap:3px}.mast .customer-nav a,.worth-glass-nav a{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.mast .customer-nav .nav-light,.worth-glass-nav .nav-light{transition:none!important}.mast .customer-nav a,.worth-glass-nav a{transition:none}}
+
+/* Saved properties — actual state, tactile microfeedback and reversible change. */
+.favorite-feedback{border-color:#c8dce8!important;background:linear-gradient(145deg,#ffffff 0%,#eef7fb 100%)!important;color:#12364d!important;box-shadow:0 9px 24px #0d304532,0 2px 5px #244d6f1c,inset 0 1px 1px #fff!important;border-radius:20px!important;gap:9px;padding:9px 11px!important}
+.favorite-feedback .feedback-mark{display:grid;place-items:center;width:37px;height:37px;flex-shrink:0;border-radius:12px;border:1px solid #c6e4df;background:linear-gradient(145deg,#effaf5,#cbece0);color:#176c61;box-shadow:inset 0 1px 2px #fff,0 3px 5px #184d4a20}
+.favorite-feedback .feedback-mark svg{color:#176c61;stroke-width:2.2}
+.favorite-feedback .feedback-text{color:#153850;font-weight:750;font-size:13px;line-height:1.5}
+.favorite-feedback button.undo-favorite{background:linear-gradient(#ffffff,#e5eff5);color:#18516f;border-color:#adc6d7;box-shadow:inset 0 1px 0 #fff,0 3px 5px #284a6222;font-size:12px;border-radius:11px;padding:7px 10px}
+.favorite-feedback button.dismiss-feedback{color:#45677d;box-shadow:none;background:none;border:0}
+.favorite-feedback button:active{transform:translateY(1px)}
+.favorite-feedback button:focus-visible{outline:2px solid #0077b6;outline-offset:2px}
+.listing-save[aria-pressed="true"]{color:#ab3039!important;border-color:#da9c9d!important;background:linear-gradient(155deg,#fffafa,#fde3e4)!important;box-shadow:0 3px 7px #8e37331b,inset 0 1px 0 #fff!important}
+.listing-save.is-feedback svg{animation:favorite-pop .40s cubic-bezier(.19,.87,.41,1.23) both}
+@keyframes favorite-pop{0%{transform:scale(.74)}45%{transform:scale(1.21) rotate(-7deg)}75%{transform:scale(.96)}100%{transform:scale(1) rotate(0)}}
+.saved-actions label{border-radius:10px;border:1px solid #bad1de;padding:6px 9px;display:inline-flex;gap:6px;align-items:center;background:#f7fbff;cursor:pointer;min-height:44px;transition:background .2s ease,border-color .2s ease}
+.saved-actions label:has(input:checked){background:#dceee6;border-color:#529b80;color:#0b5747;box-shadow:inset 0 1px 3px #305b4621}
+.saved-actions input{accent-color:#176d57}
+@media(max-width:720px){.favorite-feedback{inset:auto 12px calc(91px + env(safe-area-inset-bottom)) 12px}}
+@media(prefers-reduced-motion:reduce){.listing-save.is-feedback svg{animation:none!important}.favorite-feedback button,.saved-actions label{transition:none}}
 </style><script>document.addEventListener('DOMContentLoaded',()=>{const bar=document.getElementById('worldTicker');if(!bar)return;const title=bar.querySelector('.re-news-headline'),viewport=bar.querySelector('.re-news-window'),feed=new URL(bar.href,location.href),reduce=matchMedia('(prefers-reduced-motion: reduce)');function measure(){let overflow=title.scrollWidth-viewport.clientWidth,rtl=getComputedStyle(bar).direction==='rtl';const d=overflow>0?overflow:-Math.min(96,-overflow);bar.style.setProperty('--world-distance',`${rtl?d:-d}px`);return Math.abs(d)>3}function play(){bar.dataset.scroll='off';if(!reduce.matches&&measure()){void title.offsetWidth;bar.dataset.scroll='on'}}const ro=new ResizeObserver(measure);ro.observe(viewport);ro.observe(title);reduce.addEventListener('change',()=>{if(reduce.matches)bar.dataset.scroll='off'});async function refresh(){try{const r=await fetch(feed.href,{cache:'no-store'});if(!r.ok)return;const first=new DOMParser().parseFromString(await r.text(),'text/html').querySelector('#world-archive a[data-world-story]'),text=first?.querySelector('h2')?.textContent?.trim();if(!text||text.length>220)return;if(title.textContent.trim()!==text){title.textContent=text;bar.setAttribute('aria-label','ورود به مجله املاک؛ آخرین خبر: '+text);play()}}catch{}}document.fonts?.ready.then(play);refresh();setInterval(refresh,180000)});</script>
 
 <a class="skip-link" href="#search">رفتن به جست‌وجوی ملک</a><div class="commercial"><a id="worldTicker" class="re-news-ticker" href="./world/" aria-label="ورود به مجله املاک؛ آخرین خبر: اگر به‌جای جست‌وجوی ملک، اول مشاور مناسب را پیدا کنیم چه می‌شود؟"><span class="re-news-label">مجله املاک</span><span class="re-news-window"><span class="re-news-headline">اگر به‌جای جست‌وجوی ملک، اول مشاور مناسب را پیدا کنیم چه می‌شود؟</span></span></a><header class="mast"><b class="brand-lockup" aria-label="املاک بودلایی و عابدی"><svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><path fill="#0077B6" d="M3 43V15L20 3l8 6v34H18V25L11 30v13z"/><path fill="#0077B6" d="M30 43V13l15 10v20H35V32l-5-3z"/><path fill="#FACC15" d="M32 3h10v10H32z" transform="rotate(12 37 8)"/></svg><div class="brand-type"><div class="brand-persian"><i>املاک</i><strong>بودلایی و عابدی</strong></div><span dir="ltr">BOUDLAIE &amp; ABEDI REALTY</span></div></b><nav class="customer-nav" aria-label="ناوبری اصلی"><a href="#search" aria-current="location"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span>جست‌وجوی ملک</span></a><a href="./worth/"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span>ارزیابی ملک</span></a><a href="#savedHomes" id="savedNav"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 5.1a5.2 5.2 0 0 0-7.4 0L12 6.6l-1.5-1.5a5.2 5.2 0 0 0-7.4 7.4L12 21l8.9-8.5a5.2 5.2 0 0 0 0-7.4Z"/></svg><span>نشان‌شده‌ها</span> <span id="savedCount" aria-label="تعداد نشان‌شده‌ها">۰</span></a></nav><a class="header-cta" href="./worth/?mode=sell">ثبت ملک</a></header>
@@ -683,15 +739,17 @@ function saveLocal(){try{localStorage.setItem(saveKey,JSON.stringify([...savedUr
 const customerNav=document.querySelector('.customer-nav');
 const navLight=document.createElement('span');navLight.className='nav-light';navLight.setAttribute('aria-hidden','true');customerNav.prepend(navLight);
 const navLinks=[...customerNav.querySelectorAll('a')];let activeNav=navLinks[0];
-function positionNav(){if(!activeNav||!activeNav.isConnected)return;const n=customerNav.getBoundingClientRect(),a=activeNav.getBoundingClientRect();if(!n.width||!a.width)return;customerNav.style.setProperty('--nav-tx',(a.left-n.left-customerNav.clientLeft)+'px');customerNav.style.setProperty('--nav-ty',(a.top-n.top-customerNav.clientTop)+'px');customerNav.style.setProperty('--nav-w',a.width+'px');customerNav.style.setProperty('--nav-h',a.height+'px');customerNav.classList.add('nav-ready')}
-function selectNav(a){if(!a)return;activeNav=a;navLinks.forEach(x=>{x.classList.toggle('is-active',x===a);if(x===a&&x.hash)x.setAttribute('aria-current','location');else x.removeAttribute('aria-current')});positionNav()}
+let railPosition=null,railTarget=null,railFrame=0,railPrev=0;const railVelocity=[0,0,0,0];
+function drawRail(pos){['--nav-tx','--nav-ty','--nav-w','--nav-h'].forEach((key,i)=>customerNav.style.setProperty(key,pos[i]+'px'))}
+function stepRail(ts){const dt=Math.min(.026,Math.max(.001,railPrev?(ts-railPrev)/1000:1/60));railPrev=ts;let settled=true;for(let i=0;i<4;i++){const delta=railTarget[i]-railPosition[i];railVelocity[i]+=(300*delta-29*railVelocity[i])*dt;railPosition[i]+=railVelocity[i]*dt;if(Math.abs(delta)>.3||Math.abs(railVelocity[i])>.3)settled=false}drawRail(railPosition);if(settled){railPosition=railTarget.slice();railVelocity.fill(0);drawRail(railPosition);railFrame=0;railPrev=0}else railFrame=requestAnimationFrame(stepRail)}
+function positionNav(animate=false){if(!activeNav||!activeNav.isConnected)return;const n=customerNav.getBoundingClientRect(),a=activeNav.getBoundingClientRect();if(!n.width||!a.width)return;railTarget=[a.left-n.left-customerNav.clientLeft,a.top-n.top-customerNav.clientTop,a.width,a.height];if(!railPosition||animate!==true||matchMedia('(prefers-reduced-motion:reduce)').matches){if(railFrame)cancelAnimationFrame(railFrame);railFrame=0;railPrev=0;railPosition=railTarget.slice();railVelocity.fill(0);drawRail(railPosition)}else if(!railFrame){railPrev=0;railFrame=requestAnimationFrame(stepRail)}customerNav.classList.add('nav-ready')}
+function selectNav(a){if(!a)return;activeNav=a;navLinks.forEach(x=>{x.classList.toggle('is-active',x===a);if(x===a&&x.hash)x.setAttribute('aria-current','location');else x.removeAttribute('aria-current')});positionNav(true)}
 navLinks.forEach(a=>a.addEventListener('click',()=>selectNav(a)));
-window.addEventListener('resize',positionNav,{passive:true});
-if('ResizeObserver'in window)new ResizeObserver(positionNav).observe(customerNav);
-document.fonts?.ready.then(positionNav);requestAnimationFrame(()=>{positionNav();requestAnimationFrame(()=>customerNav.classList.add('nav-motion'))});
+window.addEventListener('resize',()=>positionNav(false),{passive:true});if('ResizeObserver'in window)new ResizeObserver(()=>positionNav(false)).observe(customerNav);
+document.fonts?.ready.then(()=>positionNav(false));requestAnimationFrame(()=>positionNav(false));
 // Actual saved-property feedback and reversible local removal. No synthetic success.
 const feedback=document.createElement('aside');feedback.className='favorite-feedback';feedback.hidden=true;
-feedback.innerHTML='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="feedback-text" role="status"></span><button class="undo-favorite" type="button" hidden>بازگرداندن</button><button type="button" class="dismiss-feedback" aria-label="بستن پیام">×</button>';
+feedback.innerHTML='<span class="feedback-mark"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="feedback-text" role="status"></span><button class="undo-favorite" type="button" hidden>بازگرداندن</button><button type="button" class="dismiss-feedback" aria-label="بستن پیام">×</button>';
 document.body.append(feedback);
 const feedbackText=feedback.querySelector('.feedback-text'),undoButton=feedback.querySelector('.undo-favorite'),dismissFeedback=feedback.querySelector('.dismiss-feedback');
 let pendingUndo=null,lastTrigger=null;
@@ -702,7 +760,7 @@ function removeFavorite(url,trigger){if(!savedUrls.has(url))return;let compared=
 undoButton.onclick=()=>{const prior=pendingUndo;if(!prior)return;if(savedUrls.size>=30&&!savedUrls.has(prior.url)){showFavoriteNotice('حداکثر ۳۰ ملک را می‌توانید نشان کنید.',prior);return}savedUrls.add(prior.url);if(prior.compared&&compareUrls.size<3)compareUrls.add(prior.url);saveLocal();renderSaved();showFavoriteNotice('نشان ملک بازگردانده شد.');$('savedNav').focus({preventScroll:true})};
 
 function renderSaved(){
- $('savedCount').textContent=fa(savedUrls.size);$('savedHint').textContent=persistent?'ذخیره در همین دستگاه':'این مرورگر ذخیره دائم را در دسترس نمی‌گذارد.';
+ $('savedCount').textContent=fa(savedUrls.size);$('savedCount').dataset.empty=String(!savedUrls.size);$('savedHint').textContent=persistent?'ذخیره در همین دستگاه':'این مرورگر ذخیره دائم را در دسترس نمی‌گذارد.';
  const items=catalog().filter(p=>isPublic(p)&&savedUrls.has(p.url));const available=new Set(items.map(p=>p.url));for(let u of [...compareUrls])if(!available.has(u))compareUrls.delete(u);
  $('savedStatus').textContent=items.length?fa(items.length)+' آگهی در فهرست فعلی'+(savedUrls.size>items.length?'؛ '+fa(savedUrls.size-items.length)+' نشان خارج از رصد فعلی':''):(savedUrls.size?'نشان‌های قبلی در فهرست فعلی پیدا نشدند. پس از به‌روزرسانی دوباره بررسی کنید.':'هنوز ملکی نشان نکرده‌اید. در نتیجه جست‌وجو روی قلب بزنید.');
  const list=$('savedList');list.replaceChildren();items.forEach(p=>{let a=document.createElement('article');a.className='saved-card';const checked=compareUrls.has(p.url);a.innerHTML='<div><strong>'+money(p.price)+'</strong><h3>'+esc(p.area)+'</h3><p>'+fa(p.size)+' متر • '+(p.rooms?fa(p.rooms)+' خواب':'خواب نامشخص')+'</p><small>'+esc(p.source)+' • قیمت و موجودی: استعلام</small></div><div class="saved-actions"><label><input type="checkbox" '+(checked?'checked':'')+'> انتخاب برای مقایسه</label><a target="_blank" rel="noopener noreferrer" href="'+esc(p.url)+'">اصل آگهی</a><button type="button">حذف نشان</button></div>';a.querySelector('input').addEventListener('change',e=>{if(e.target.checked&&compareUrls.size===3){e.target.checked=false;$('compareStatus').textContent='حداکثر ۳ ملک را می‌توانید مقایسه کنید.';return}e.target.checked?compareUrls.add(p.url):compareUrls.delete(p.url);renderComparison(items)});a.querySelector('button').addEventListener('click',e=>{removeFavorite(p.url,e.currentTarget);$('savedTitle').focus();syncHearts()});list.append(a)});
@@ -715,6 +773,7 @@ $('matchList').addEventListener('click',e=>{let b=e.target.closest('[data-save-i
 $('savedNav').addEventListener('click',e=>{e.preventDefault();$('savedHomes').hidden=false;renderSaved();$('savedTitle').focus({preventScroll:true});$('savedHomes').scrollIntoView()});
 $('closeSaved').onclick=()=>{$('savedHomes').hidden=true;selectNav(navLinks[0]);$('savedNav').focus();$('search').scrollIntoView()};$('clearCompare').onclick=()=>{compareUrls.clear();renderSaved();$('clearCompare').focus()};$('editSearch').onclick=()=>{document.querySelector('#search .prefs').open=true;$('cap').focus({preventScroll:true});$('search').scrollIntoView()};
 renderSaved();
+if(location.hash==='#savedHomes'){requestAnimationFrame(()=>{$('savedNav').click()})}
 
  // Keep office workspace separated and local; open on explicit request only.
  by('office').addEventListener('toggle',()=>{by('results').hidden=!by('office').open});
