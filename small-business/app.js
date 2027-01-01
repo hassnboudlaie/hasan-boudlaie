@@ -49,12 +49,15 @@ function addProject(){
 }
 function closeMenu(){const menu=$('#mainMenu');if(menu?.open)menu.open=false}
 function go(page){
- if(!['home','profile','wizard','status','plan','price'].includes(page))page='home';
+ if(!['home','profile','wizard','status','plan','price','cash'].includes(page))page='home';
+ if(activePage==='cash'&&page!=='cash')clearCashInputs();
  activePage=page;
  $$('.screen').forEach(el=>el.classList.toggle('active',el.id==='page-'+page));
  $$('[data-nav]').forEach(el=>{el.classList.toggle('selected',el.dataset.nav===page);el.setAttribute('aria-current',el.dataset.nav===page?'page':'false')});
- const heads={home:'راه‌اندازی کسب‌وکار من',profile:'معرفی کسب‌وکار',wizard:'پرسش‌های راه‌اندازی',status:'وضعیت کسب‌وکار من',plan:'برنامه کسب‌وکار من',price:'تعیین قیمت فروش'};
+ const heads={home:'راه‌اندازی کسب‌وکار من',profile:'معرفی کسب‌وکار',wizard:'پرسش‌های راه‌اندازی',status:'وضعیت کسب‌وکار من',plan:'برنامه کسب‌وکار من',price:'تعیین قیمت فروش',cash:'بررسی نقدینگی'};
  $('#pageHeading').textContent=heads[page];
+ $('#saveLabel').textContent=page==='cash'?'محاسبهٔ موقت':'ذخیره خودکار';
+ $('.page-footer').hidden=page==='cash';
  if(page==='home')renderHome();
  if(page==='wizard')renderStep();
  if(page==='status')renderStatus();
@@ -68,6 +71,7 @@ function go(page){
   summary.focus({preventScroll:true});
   renderFinance();
  }
+ if(page==='cash'){renderCash();$('#cashOpening').focus({preventScroll:true});}
  if(page==='plan')renderPlan();
  window.scrollTo({top:0,behavior:'instant'});
 }
@@ -265,6 +269,39 @@ function calculate(f=state.finance){
  if(valid(cash,burn)&&burn>0)runway=cash/burn;
  return{margin,breakEven,profit,runway,warning,currency};
 }
+// Quick cash decision: separate, temporary inputs; no localStorage or transfer.
+const cashFields=['cashOpening','cashIncoming','cashOutgoing'];
+function cashQuote(n,scale){
+ const negative=n<0n;let raw=(negative?-n:n).toString().padStart(scale+1,'0');
+ const whole=(scale?raw.slice(0,-scale):raw).replace(/\B(?=(\d{3})+(?!\d))/g,'٬');
+ const fraction=scale?raw.slice(-scale).replace(/0+$/,''):'';
+ return ((negative?'−':'')+whole+(fraction?'٫'+fraction:'')).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
+}
+function cashEstimate(){
+ const values=cashFields.map(id=>decimalParts(normalizedAmount($('#'+id).value)));
+ if(values.some(v=>!v||v.scale>2))return null;
+ const scale=Math.max(...values.map(v=>v.scale)),[opening,incoming,outgoing]=values.map(v=>toScale(v,scale)),net=incoming-outgoing;
+ const balances=[1n,2n,3n].map(month=>opening+month*net),first=balances.findIndex(v=>v<=0n);
+ const gap=balances[2]<0n?-balances[2]:0n;
+ let headline,runway,action;
+ if(net<0n){const hundredths=opening*100n/(-net),duration=opening>0n&&hundredths===0n?'کمتر از ۰٫۰۱':cashQuote(hundredths,2);runway='با این روند، مدت پوشش کسری یکنواخت حدود '+duration+' ماه است.';}
+ else runway='با فرض ثبات دریافت و پرداخت، کسری ماهانه ایجاد نمی‌شود؛ زمان اتمام نقدینگی از این مدل به دست نمی‌آید.';
+ if(first===0){headline='تا پایان ماه اول، نقد کافی باقی نمی‌ماند';action='مسئول مالی: امروز تاریخ دریافت‌ها و پرداخت‌های ۷ روز آینده را مشخص کند. کسری هر سررسید را بررسی کنید. معیار بازبینی: موجودی نقد روزانه، نه فروش ثبت‌شده.';}
+ else if(first>0){headline=(balances[first]===0n?'موجودی نقد پایان ماه ':'خطر کمبود نقد در ماه ')+cashQuote(BigInt(first+1),0)+(balances[first]===0n?' صفر می‌شود':'');action='مسئول مالی: این هفته تاریخ سررسید دریافت‌ها و پرداخت‌ها را مشخص کند. هر هفته کمترین ماندهٔ واقعی را بسنجید. '+(gap>0n?'کسری برآوردی پایان ماه سوم: '+cashQuote(gap,scale)+' '+(state.profile.currency||'واحد پول انتخابی')+'؛ نه نیاز قطعی به تأمین مالی.':'مانده صفر است؛ برای پرداخت‌های پیش از دریافت، حاشیهٔ اطمینان بررسی شود.');}
+ else{headline='در این سناریو، نقد پایان هر سه ماه مثبت است';action='مسئول مالی: دریافت و پرداخت واقعی را هفتگی ثبت کند. پرداخت‌های پیش از دریافت را جدا بررسی کنید. معیار بازبینی: کمترین موجودی نقد هفته.';}
+ return{opening,incoming,outgoing,net,balances,first,gap,scale,headline,runway,action,currency:state.profile.currency||'واحد پول انتخابی'};
+}
+function renderCash(){
+ $('#cashCurrency').textContent=state.profile.currency||'واحد پول انتخابی';
+ const d=cashEstimate(),box=$('#cashResults'),btn=$('#downloadCashNote');box.hidden=!d;btn.hidden=!d;btn.disabled=!d;
+ if(!d){$('#cashStatus').textContent=cashFields.some(id=>!$('#'+id).value.trim())?'هر سه رقم را وارد کنید. اگر واقعاً دریافت یا پرداختی ندارید، صفر بنویسید.':'عدد معتبر و نامنفی با حداکثر دو رقم اعشار وارد کنید.';return;}
+ $('#cashStatus').textContent='برآورد جریان نقدی سه ماه آینده';$('#cashHeadline').textContent=d.headline;$('#cashRunway').textContent=(d.net<0n?'کسری خالص ماهانه: ':d.net>0n?'مازاد خالص ماهانه: ':'خالص جریان نقد ماهانه: ')+cashQuote(d.net<0n?-d.net:d.net,d.scale)+' '+d.currency+' · '+d.runway;
+ const table=$('#cashMonths');table.replaceChildren();d.balances.forEach((v,i)=>{const tr=table.insertRow(),th=document.createElement('th'),td=tr.insertCell();th.scope='row';th.textContent='پایان ماه '+cashQuote(BigInt(i+1),0);tr.prepend(th);td.textContent=(v<0n?'کسری: ':'')+cashQuote(v<0n?-v:v,d.scale)+' '+d.currency;td.dataset.negative=String(v<0n);});
+ $('#cashAction').textContent=d.action;
+}
+function clearCashInputs(){cashFields.forEach(id=>{$('#'+id).value='';});renderCash();}
+function cashNote(){const d=cashEstimate();if(!d)return;const money=v=>cashQuote(v,d.scale)+' '+d.currency;
+ const lines=['برگهٔ تصمیم نقدینگی | همیار کسب‌وکار','موجودی نقد آزاد امروز: '+money(d.opening),'دریافت نقد ماهانه: '+money(d.incoming),'پرداخت نقد ماهانه: '+money(d.outgoing),'خالص جریان ماهانه: '+money(d.net),'',d.headline,d.runway,...d.balances.map((v,i)=>'پایان ماه '+cashQuote(BigInt(i+1),0)+': '+(v<0n?'کسری ': '')+money(v<0n?-v:v)),'','قدم بعد: '+d.action,'','برآورد مشروط با فرض تکرار همین جریان در هر ماه؛ زمان سررسید، تغییر فروش، هزینه‌های نامنظم و دریافت قطعی‌نشده باید جدا بررسی شوند.','روش جریان نقد: https://business.gov.au/finance/cash-flow/set-up-a-cash-flow-statement'];downloadBlob(lines.join('\n'),'برگه-تصمیم-نقدینگی.txt','text/plain;charset=utf-8');toast('برگهٔ تصمیم نقدینگی آماده شد');}
 function financeData(){const calc=calculate();return{inputs:{...state.finance},...calc}}
 function canPriceNote(calc){
  const volume=parseAmount(state.finance.volume),fixed=parseAmount(state.finance.fixed);
@@ -340,7 +377,7 @@ function renderFinance(){
  ['حاشیه سود هر فروش',calc.margin===null?'برای محاسبه، قیمت و هزینه هر واحد را وارد کنید':formatMoney(calc.margin,calc.currency)],
  ['تعداد فروش لازم برای سربه‌سر ماهانه',calc.breakEven===null?'نیازمند قیمت، هزینه متغیر و ثابت معتبر':faNum(calc.breakEven)+' واحد'],
  ['سود یا زیان ماهانه برآوردی',calc.profit===null?'نیازمند تعداد فروش و هزینه‌های معتبر':formatMoney(calc.profit,calc.currency)],
- ['دوام نقدینگی',calc.runway===null?'نیازمند موجودی نقد و خروج ماهانه':faNum(calc.runway)+' ماه']
+ ['دوام نقدینگی بدون دریافت تازه',calc.runway===null?'نیازمند موجودی نقد و خروج ماهانه':faNum(calc.runway)+' ماه']
  ];
  if(activePage==='price')lines.pop();
  const next=$('#priceNext'), volume=parseAmount(state.finance.volume);
@@ -413,7 +450,7 @@ function buildHTMLReport(){
  const rows=report.stages.map(stage=>'<section class="step"><h2>'+esc(stage.title)+'</h2><div class="answers">'+stage.questions.map(q=>'<div class="qa"><strong>'+esc(q.question)+'</strong><p>'+esc(q.response)+'</p></div>').join('')+'</div></section>').join('');
  const tasks=report.roadmap.map(phase=>'<section class="period"><h2>'+esc(phase.label)+'</h2><ul>'+phase.tasks.map(t=>'<li>'+(t.done?'☑ ':'☐ ')+esc(t.text)+'</li>').join('')+'</ul></section>').join('');
  const f=report.financial;
- const fields=[['حاشیه سود هر فروش',f.margin===null?'نامشخص':formatMoney(f.margin,f.currency)],['فروش لازم برای سربه‌سر',f.breakEven===null?'نامشخص':faNum(f.breakEven)+' واحد'],['برآورد سود ماهانه',f.profit===null?'نامشخص':formatMoney(f.profit,f.currency)],['دوام نقدینگی',f.runway===null?'نامشخص':faNum(f.runway)+' ماه']];
+ const fields=[['حاشیه سود هر فروش',f.margin===null?'نامشخص':formatMoney(f.margin,f.currency)],['فروش لازم برای سربه‌سر',f.breakEven===null?'نامشخص':faNum(f.breakEven)+' واحد'],['برآورد سود ماهانه',f.profit===null?'نامشخص':formatMoney(f.profit,f.currency)],['دوام نقدینگی بدون دریافت تازه',f.runway===null?'نامشخص':faNum(f.runway)+' ماه']];
  const fin=fields.map(x=>'<p><b>'+esc(x[0])+'</b>: '+esc(x[1])+'</p>').join('');
  const style='*{box-sizing:border-box}body{font-family:Tahoma,Arial,sans-serif;max-width:1050px;margin:auto;padding:22px;color:#163b2e;direction:rtl;line-height:1.9}header{background:linear-gradient(120deg,#144735,#27674e);color:white;padding:22px;border-radius:15px}h1{margin:0;font-size:24px}header p{margin:4px 0 0}h2{font-size:16px;color:#1e6347;margin:0 0 12px}.intro{padding:15px;border:1px solid #dce9dd;background:#f2f7f1;border-radius:12px;margin:16px 0}.step{border:1px solid #deeadf;padding:13px;border-radius:12px;margin:10px 0;break-inside:avoid}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.qa{background:#fbfdfb;padding:9px;border-radius:8px}.qa strong{font-size:12px}.qa p{font-size:12px;margin:3px 0 0;color:#43614c}.period{break-inside:avoid;border:1px solid #dce9dd;border-radius:10px;padding:12px}.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.period li{font-size:12px;padding:3px}.small{font-size:11px;color:#607b68}.fin{margin-top:16px;padding:13px;border-radius:11px;background:#f7f9f5}.fin p{font-size:12px;margin:5px}@media(max-width:700px){.answers,.phases{grid-template-columns:1fr}}@page{size:A4;margin:11mm}@media print{body{padding:0}header{border-radius:0}.step{break-inside:avoid}}';
  return '<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>برنامه کسب‌وکار '+esc(prof.businessName)+'</title><style>'+style+'</style></head><body><header><h1>برنامه راه‌اندازی و رشد «'+esc(prof.businessName||'کسب‌وکار من')+'»</h1><p>تکمیل‌کننده: '+esc(prof.owner||'بدون نام')+' · '+esc(profileNames.sectors[prof.sector]||'سایر فعالیت‌ها')+' · '+esc(new Date().toLocaleDateString('fa-IR'))+'</p></header><div class="intro">'+report.summary.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div><h2>پاسخ‌های ۱۰ مرحله</h2>'+rows+'<h2>برنامه اقدام ۹۰روزه</h2><div class="phases">'+tasks+'</div><div class="fin"><h2>محاسبات مالی اختیاری</h2>'+fin+'<p class="small">مقادیر تنها بر اساس داده‌های اعلام‌شده محاسبه شده‌اند؛ این گزارش تأییدیه بازار، مجوز یا پیش‌بینی قطعی نیست.</p></div><p class="small">چارچوب مسیر برگرفته از توالی موضوعات کتاب راهنمای شروع کسب‌وکار کوچینگ، با بازنویسی پرسش‌ها برای تمام صنایع و کسب‌وکارهای کوچک و متوسط است.</p></body></html>';
@@ -471,13 +508,16 @@ function init(){
  $('#skipStep').addEventListener('click',()=>moveStep(1));
  $('#downloadReport').addEventListener('click',downloadReport);
  $('#downloadPriceNote').addEventListener('click',priceNote);
+ $('#downloadCashNote').addEventListener('click',cashNote);
+ $('#clearCashNote').addEventListener('click',()=>{clearCashInputs();$('#cashOpening').focus()});
+ cashFields.forEach(id=>$('#'+id).addEventListener('input',renderCash));
  $('#printReport').addEventListener('click',()=>{go('plan');window.print()});
  $('#backupBtn').addEventListener('click',backup);
  $('#restoreBtn').addEventListener('click',()=>$('#restoreFile').click());
  $('#restoreFile').addEventListener('change',event=>{restore(event.target.files[0]);event.target.value=''});
  $('#resetBtn').addEventListener('click',reset);
  $$('[data-fin]').forEach(el=>el.addEventListener('input',()=>{state.finance[el.dataset.fin]=el.value;save();renderFinance()}));
- populateProfile();populateFinance();renderProjectPicker();setupInstall();go(new URLSearchParams(location.search).get('view')==='price'?'price':'home');
+ populateProfile();populateFinance();renderProjectPicker();setupInstall();const view=new URLSearchParams(location.search).get('view');go(view==='price'||view==='cash'?view:'home');
 }
 document.addEventListener('DOMContentLoaded',init);
 })();

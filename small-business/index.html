@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="./style.css?v=1">
 <title>همیار کسب‌وکار | راه‌اندازی کسب‌وکار من</title>
 <script src="./steps.js?v=1" defer></script>
-<script src="./app.js?v=9" defer></script>
+<script src="./app.js?v=10" defer></script>
 <link rel="stylesheet" href="../hb-impeccable-shared.css?v=20261114">
 <style>
  .sb-decisions{margin-block:1.15rem}.sb-decisions h2{font-size:clamp(1.13rem,4vw,1.35rem);margin-block:0 .55rem}.sb-decision-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.5rem;list-style:none;padding:0;margin:0}.sb-decision-list a{display:flex;align-items:center;justify-content:space-between;gap:.45rem;min-height:44px;padding:.45rem .75rem;border-radius:.7rem;border:1px solid #6b9282;background:#f0f8f4;color:#123f37;font-size:1rem;font-weight:700;text-decoration:none}.sb-decision-list a:hover{background:#dceee5}.sb-decision-list a:focus-visible{outline:2px solid #123f37;outline-offset:2px}
@@ -21,6 +21,15 @@
 @media(max-width:360px){.project-select select{width:104px}}
  #financeArea .muted-note{color:#425d4e;font-size:.875rem}#financeArea .fin-cell>span{color:#405c4b;font-size:.875rem}#financeArea .fin-note{color:#76501a;font-size:.875rem}#priceComparison>summary{min-height:44px}
  .price-comparison{margin-block:16px}.price-comparison[hidden]{display:none}.price-comparison table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed;border:1px solid #c9ded0;border-radius:12px;overflow:hidden;font-size:clamp(.75rem,2.4vw,.95rem);line-height:1.75;background:#f7fbf6}.price-comparison th,.price-comparison td{padding:10px 6px;text-align:center;overflow-wrap:anywhere;vertical-align:middle;border-bottom:1px solid #d5e5d7}.price-comparison tbody th{text-align:start;color:#254d40;font-weight:600}.price-comparison thead th{background:#e5eee8;color:#183d32;font-weight:700}.price-comparison tbody td{color:#145c44}.price-comparison tbody tr:last-child>*{border-bottom:0}.price-comparison b{font-weight:750}
+
+ #page-cash .cash-intro{color:#354f42;font-size:1rem;line-height:1.8;margin-block:.5rem 1rem}
+ #page-cash .cash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem;margin-block:1rem}
+ #page-cash .cash-grid input{min-height:48px}#page-cash .cash-grid input:focus-visible,#page-cash button:focus-visible,#page-cash a:focus-visible{outline:3px solid #173f35;outline-offset:3px}
+ #page-cash .cash-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:stretch;margin-block:.75rem}#page-cash .cash-actions button{min-height:44px}
+ #page-cash .cash-results{margin-block:1rem;padding:1rem;background:#edf6ee;border:1px solid #6b9282;border-radius:.8rem;color:#173f35}
+ #page-cash .cash-results[hidden]{display:none}#page-cash .cash-result-title{font-size:1.15rem;margin:0 0 .6rem;color:#173f35}
+ #page-cash .cash-table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:start;font-size:.95rem}#page-cash .cash-table th,#page-cash .cash-table td{padding:.65rem .25rem;border-bottom:1px solid #adc6b5;overflow-wrap:anywhere;vertical-align:top}#page-cash .cash-table th{text-align:start;font-weight:650}#page-cash .cash-table td{text-align:start;font-weight:700}#page-cash .cash-table td[data-negative=true]{color:#8a2934}
+ #page-cash .cash-action{border-inline-start:4px solid #1b6149;padding:.55rem .75rem;margin-block:.8rem;background:#fff;color:#254638;line-height:1.8}#page-cash .cash-limit{font-size:.875rem;line-height:1.8;color:#425d4e}#page-cash .cash-limit a{color:#174c39;font-weight:650}#page-cash [hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="../hb-wordmark.css?v=1"><script defer src="../hb-wordmark.js?v=1" data-hbw-tone="growth"></script>
 </head>
@@ -56,7 +65,7 @@
   <ul class="sb-decision-list">
    <li><a href="../your-case/?task=waste">کم‌کردن موجودی مانده یا دورریز<span aria-hidden="true">←</span></a></li>
    <li><a href="./?view=price">تعیین قیمت فروش<span aria-hidden="true">←</span></a></li>
-   <li><a href="../your-case/?task=cash">پیش‌بینی کسری نقدینگی<span aria-hidden="true">←</span></a></li>
+   <li><a href="./?view=cash">بررسی نقدینگی ۹۰ روز آینده<span aria-hidden="true">←</span></a></li>
   </ul>
  </section>
  <div class="hero">
@@ -145,6 +154,27 @@
 <section id="page-price" class="screen">
  <div id="quickPriceArea"></div>
  <div class="section-actions"><a class="text-link" href="../your-case/?task=price">این قیمت را برای مسئلهٔ من بررسی کن ←</a> <a class="text-link" href="./">بازگشت به همیار</a></div>
+</section>
+<section id="page-cash" class="screen">
+ <div class="paper">
+  <h2>پولم تا سه ماه آینده می‌رسد؟</h2>
+  <p class="cash-intro">موجودی نقد امروز، دریافت‌ها و پرداخت‌های واقعیِ مورد انتظار یک ماه را وارد کنید. همهٔ رقم‌ها هم‌واحد باشند: <strong id="cashCurrency">تومان</strong>.</p>
+  <div class="cash-grid">
+   <label class="field"><span>موجودی نقد آزاد امروز</span><input type="text" inputmode="decimal" id="cashOpening" autocomplete="off" placeholder="مثلاً ۵۰٬۰۰۰٬۰۰۰"></label>
+   <label class="field"><span>دریافت نقدی ماهانه</span><input type="text" inputmode="decimal" id="cashIncoming" autocomplete="off" placeholder="مثلاً ۲۰٬۰۰۰٬۰۰۰"></label>
+   <label class="field"><span>پرداخت نقدی ماهانه</span><input type="text" inputmode="decimal" id="cashOutgoing" autocomplete="off" placeholder="مثلاً ۴۰٬۰۰۰٬۰۰۰"></label>
+  </div>
+  <p id="cashStatus" class="cash-limit" role="status">هر سه رقم را وارد کنید. اگر واقعاً دریافت یا پرداختی ندارید، صفر بنویسید.</p>
+  <div class="cash-results" id="cashResults" hidden>
+   <h3 class="cash-result-title" id="cashHeadline"></h3>
+   <p id="cashRunway"></p>
+   <table class="cash-table" aria-label="موجودی برآوردی پایان هر ماه"><tbody id="cashMonths"></tbody></table>
+   <div class="cash-action"><strong>قدم بعد</strong><p id="cashAction"></p></div>
+  </div>
+  <div class="cash-actions"><button type="button" class="btn primary" id="downloadCashNote" hidden disabled>دریافت برگهٔ تصمیم نقدینگی</button><button type="button" class="btn ghost" id="clearCashNote">پاک‌کردن ارقام</button></div>
+  <p class="cash-limit">این برآورد با فرض تکرار همین دریافت و پرداخت در هر ماه تهیه می‌شود؛ زمان دقیق سررسیدها، فصل فروش و دریافت‌های قطعی‌نشده ممکن است نتیجه را تغییر دهند. ارقام این محاسبه ذخیره یا ارسال نمی‌شوند. <a href="https://business.gov.au/finance/cash-flow/set-up-a-cash-flow-statement" target="_blank" rel="noopener noreferrer">مبنای محاسبهٔ جریان نقدی</a></p>
+ </div>
+ <div class="section-actions"><a class="text-link" href="../your-case/?task=cash">این کسری را برای مسئلهٔ من بررسی کن ←</a><a class="text-link" href="./">بازگشت به همیار</a></div>
 </section>
 <section id="page-plan" class="screen">
  <div class="paper">
