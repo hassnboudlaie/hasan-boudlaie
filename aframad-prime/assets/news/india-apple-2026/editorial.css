@@ -1,3 +1,4 @@
+@import url("../../../prime-liquid-glass.css");
 @font-face{font-family:Vazirmatn;src:url("../../Vazirmatn.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{--stamp:#FF0033;--ink:#020617;--white:#F8FAFC;--gray:#CBD5E1;--wine:#020617;--paper:#fff;--line:#CBD5E1}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.94 Vazirmatn,Tahoma,Arial,sans-serif}
