@@ -283,7 +283,7 @@ function priceNote(){
  const f=state.finance, altVolume=parseAmount(f.altVolume),altPrice=parseAmount(f.altPrice);
  const alt=calculate({...f,price:f.altPrice,volume:f.altVolume});
  if(completePriceOption(calc,volume)&&completePriceOption(alt,altVolume)){
-  lines.splice(lines.length-2,0,'مقایسهٔ دو گزینه با هزینه‌های یکسان','قیمت گزینهٔ اصلی: '+money(price)+' | تعداد: '+precise(volume),'قیمت گزینهٔ دوم: '+money(altPrice)+' | تعداد: '+precise(altVolume),'حاشیهٔ هر واحد در گزینهٔ دوم: '+money(alt.margin),'سربه‌سر گزینهٔ دوم: '+(alt.margin>0?precise(alt.breakEven)+' واحد':'دست‌نیافتنی'),'سود یا زیان گزینهٔ دوم: '+money(alt.profit),'نتیجهٔ مقایسه: '+priceComparisonVerdict(calc,alt),'مقایسه فرضی است؛ نتیجه برای انتخاب قطعی قیمت یا پیش‌بینی تقاضا کافی نیست.','');
+  lines.splice(lines.length-2,0,'مقایسهٔ دو گزینه با هزینه‌های یکسان','قیمت گزینهٔ اصلی: '+money(price)+' | تعداد: '+precise(volume),'قیمت گزینهٔ دوم: '+money(altPrice)+' | تعداد: '+precise(altVolume),'حاشیهٔ هر واحد در گزینهٔ دوم: '+money(alt.margin),'سربه‌سر گزینهٔ دوم: '+(alt.margin>0?precise(alt.breakEven)+' واحد':'دست‌نیافتنی'),'سود یا زیان گزینهٔ دوم: '+money(alt.profit),'نتیجهٔ مقایسه: '+priceComparisonVerdict(calc,alt),...(priceMatchText(f)?[priceMatchText(f)]:[]),'مقایسه فرضی است؛ نتیجه برای انتخاب قطعی قیمت یا پیش‌بینی تقاضا کافی نیست.','');
  }
  downloadBlob(lines.join('\n'),'برگه-تصمیم-قیمت.txt','text/plain;charset=utf-8');toast('برگهٔ تصمیم قیمت آماده شد');
 }
@@ -295,6 +295,26 @@ function priceComparisonVerdict(base,alternative){
  if(base.profit<0&&alternative.profit<0)return 'هر دو گزینه در این برآورد زیان‌ده‌اند. قبل از انتخاب، هزینه‌ها یا قیمت را دوباره بررسی کنید.';
  if(base.profit===alternative.profit)return 'سود یا زیان برآوردی هر دو گزینه برابر است. دست‌یابی به حجم فروش و ریسک قیمت را مقایسه کنید.';
  return (alternative.profit>base.profit?'گزینهٔ دوم':'گزینهٔ اصلی')+' با فرض تعداد فروش واردشده، نتیجهٔ مالی بهتری دارد. قبل از تغییر سراسری، تقاضای واقعی را در یک فروش آزمایشی بسنجید.';
+}
+// The fixed monthly cost is unchanged for the two prices; equal monthly profit
+// means equal gross contribution. Compute the minimum whole-unit count exactly.
+function priceMatchTarget(f){
+ const part=k=>decimalParts(normalizedAmount(f[k]));
+ const price=part('price'),variable=part('variable'),alternative=part('altPrice'),volume=part('volume');
+ const n=parseAmount(f.volume),altVolume=parseAmount(f.altVolume);
+ if(!price||!variable||!alternative||!volume||!Number.isSafeInteger(n)||n<=0||!Number.isSafeInteger(altVolume)||altVolume<0)return null;
+ const scale=Math.max(price.scale,variable.scale,alternative.scale),c=toScale(price,scale)-toScale(variable,scale),a=toScale(alternative,scale)-toScale(variable,scale);
+ if(c<=0n)return null;
+ if(a<=0n)return{impossible:true};
+ const contribution=c*BigInt(n),target=(contribution+a-1n)/a;
+ if(target>BigInt(Number.MAX_SAFE_INTEGER))return null;
+ const count=Number(target);return{count,gap:count-altVolume};
+}
+function priceMatchText(f){
+ const target=priceMatchTarget(f);if(!target)return '';
+ if(target.impossible)return 'گزینهٔ دوم با حاشیهٔ صفر یا منفی نمی‌تواند به نتیجهٔ مالی برآوردی گزینهٔ اول برسد.';
+ const fmt=v=>new Intl.NumberFormat('fa-IR',{maximumFractionDigits:0}).format(v);
+ return 'برای رسیدن به نتیجهٔ مالی ماهانهٔ گزینهٔ اول، با قیمت دوم دست‌کم '+fmt(target.count)+' واحد باید فروخته شود. '+(target.gap>0?'حجم فروش واردشده '+fmt(target.gap)+' واحد کمتر از این حد است.':target.gap===0?'حجم فروش واردشده به این حد می‌رسد.':'حجم فروش واردشده '+fmt(-target.gap)+' واحد بیشتر از این حد است.')+' این حد محاسباتی است، نه پیش‌بینی تقاضا.';
 }
 function comparePrice(base){
  const box=$('#priceComparison'),results=$('#priceCompareResults'),message=$('#priceCompareStatus');
@@ -309,6 +329,7 @@ function comparePrice(base){
  const body=table.createTBody();const breakEven=c=>c.margin<=0?'دست‌نیافتنی':faNum(c.breakEven)+' واحد';
  for(const row of [['سود / زیان',formatMoney(base.profit,base.currency),formatMoney(alternative.profit,base.currency)],['سربه‌سر',breakEven(base),breakEven(alternative)]]){const tr=body.insertRow(),th=document.createElement('th');th.scope='row';th.textContent=row[0];tr.append(th);for(const value of row.slice(1)){const b=document.createElement('b');b.textContent=value;tr.insertCell().append(b)}}
  results.append(table);
+ const targetText=priceMatchText(f);if(targetText){const p=document.createElement('p');p.className='fin-note';p.dataset.priceMatch='true';p.textContent=targetText;results.append(p)}
  results.hidden=false;
  message.textContent=priceComparisonVerdict(base,alternative);
 }
