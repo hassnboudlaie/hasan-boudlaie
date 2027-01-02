@@ -1474,6 +1474,376 @@
       ],
       "focusFa": "مسئولیت خدمه، رفتار حرفه‌ای و آمادگی برای پرواز",
       "titleFa": "مسئولیت خدمه، رفتار حرفه‌ای و آمادگی برای پرواز"
+    },
+    {
+      "date": "2027-01-02",
+      "reviewed": true,
+      "day": 5,
+      "title": "Crew readiness, flight theory and communication",
+      "questions": [
+        {
+          "id": "D05-1",
+          "page": 28,
+          "topic": "Training attendance",
+          "kind": "Comprehension",
+          "difficulty": "basic",
+          "objective": "Recognize punctuality as a training obligation",
+          "stem": "Which behavior is expected when attending scheduled crew training?",
+          "options": [
+            "Arrive whenever the lesson content becomes relevant",
+            "Attend only if personally invited by the instructor",
+            "Arrive at the scheduled time",
+            "Replace attendance with an informal conversation"
+          ],
+          "answer": 2,
+          "explanation": "حضور به‌موقع در آموزش الزام است؛ انتخاب زمان دلخواه، انتظار دعوت شخصی یا گفت‌وگوی غیررسمی جای حضور در جلسه را نمی‌گیرد.",
+          "source": "OM-CCOM 00.pdf | PDF page 28 | Crew removal from training"
+        },
+        {
+          "id": "D05-2",
+          "page": 28,
+          "topic": "Training standards",
+          "kind": "Application",
+          "difficulty": "intermediate",
+          "objective": "Apply professional appearance standards to training",
+          "stem": "A crew member assumes that appearance standards apply to flights but not to training. What is the correct interpretation?",
+          "options": [
+            "The standards also apply at the training centre",
+            "Only passengers must follow the standards",
+            "Training attendance cancels the standards",
+            "The standards apply only to simulator instructors"
+          ],
+          "answer": 0,
+          "explanation": "دستورالعمل آراستگی در محیط آموزش هم برقرار است؛ نه فقط برای مسافر یا مدرس، و حضور در کلاس آن را لغو نمی‌کند.",
+          "source": "OM-CCOM 00.pdf | PDF page 28 | Crew removal from training"
+        },
+        {
+          "id": "D05-3",
+          "page": 29,
+          "topic": "Standby readiness",
+          "kind": "Comprehension",
+          "difficulty": "basic",
+          "objective": "Recognize general readiness during standby",
+          "stem": "What best describes a professional standby duty?",
+          "options": [
+            "A period of unrestricted personal leave",
+            "A duty that begins only after an aircraft departs",
+            "A period intended solely for classroom revision",
+            "A designated period of readiness for assignment"
+          ],
+          "answer": 3,
+          "explanation": "آماده‌باش یعنی دوره مشخص آمادگی برای دریافت مأموریت؛ مرخصی آزاد، شروع پس از پرواز یا زمان اختصاصی مطالعه نیست.",
+          "source": "OM-CCOM 00.pdf | PDF page 29 | Cabin crew standby duties checklist"
+        },
+        {
+          "id": "D05-4",
+          "page": 29,
+          "topic": "Standby equipment",
+          "kind": "Application",
+          "difficulty": "intermediate",
+          "objective": "Keep required equipment ready",
+          "stem": "A colleague is preparing for standby. Which action best supports readiness?",
+          "options": [
+            "Assume the equipment can be borrowed later",
+            "Prepare the necessary uniform and equipment in advance",
+            "Store documents where they cannot be accessed",
+            "Leave the uniform unprepared until assigned"
+          ],
+          "answer": 1,
+          "explanation": "آماده‌کردن لباس و تجهیزات پیشاپیش با چک‌لیست آمادگی هماهنگ است؛ قرض‌گرفتن احتمالی، دور از دسترس گذاشتن مدارک و تأخیر در آماده‌سازی این هدف را تأمین نمی‌کند.",
+          "source": "OM-CCOM 00.pdf | PDF page 29 | Cabin crew standby duties checklist"
+        },
+        {
+          "id": "D05-5",
+          "page": 30,
+          "topic": "Crew health",
+          "kind": "Scenario",
+          "difficulty": "intermediate",
+          "objective": "Distinguish authority decision from crew judgment",
+          "stem": "A suspected serious infectious illness is reported on arrival. Who determines whether isolation is necessary?",
+          "options": [
+            "The affected passenger alone",
+            "The travel agent",
+            "The airline catering team",
+            "The airport medical or health authority"
+          ],
+          "answer": 3,
+          "explanation": "تصمیم درباره ضرورت جداسازی با مرجع پزشکی یا بهداشتی فرودگاه است؛ مسافر، آژانس و واحد پذیرایی مرجع تصمیم‌گیر تخصصی نیستند.",
+          "source": "OM-CCOM 00.pdf | PDF page 30 | Quarantine regulations"
+        },
+        {
+          "id": "D05-6",
+          "page": 30,
+          "topic": "Fitness and substances",
+          "kind": "Scenario",
+          "difficulty": "intermediate",
+          "objective": "Recognize impairment as incompatible with duty",
+          "stem": "A crew member has taken a substance that may impair a safety-critical function. Which principle applies?",
+          "options": [
+            "Continue duty if other crew members are present",
+            "Ignore impairment if the flight is short",
+            "Do not undertake duty while under its impairing influence",
+            "Assess suitability solely by whether passengers notice"
+          ],
+          "answer": 2,
+          "explanation": "اثر مختل‌کننده بر عملکرد ایمنی با انجام وظیفه سازگار نیست؛ حضور همکار، کوتاهی پرواز یا دیده‌نشدن مشکل این اصل را تغییر نمی‌دهد.",
+          "source": "OM-CCOM 00.pdf | PDF page 30 | Alcohol and other intoxicating liquor"
+        },
+        {
+          "id": "D05-7",
+          "page": 31,
+          "topic": "Crew roles",
+          "kind": "Comprehension",
+          "difficulty": "basic",
+          "objective": "Distinguish additional cabin crew role",
+          "stem": "Which statement best describes an additional cabin crew member in the manual?",
+          "options": [
+            "They may perform assigned non-safety-related duties in addition to the normal crew",
+            "They automatically replace the commander",
+            "They are identical to the legal minimum crew",
+            "They are passengers without assigned duties"
+          ],
+          "answer": 0,
+          "explanation": "خدمه اضافی می‌توانند وظایف مشخص غیرایمنی را در کنار خدمه عملیاتی انجام دهند؛ جایگزین فرمانده یا حداقل قانونی نیستند و با مسافر فاقد وظیفه تفاوت دارند.",
+          "source": "OM-CCOM 00.pdf | PDF page 31 | Additional cabin crew"
+        },
+        {
+          "id": "D05-8",
+          "page": 31,
+          "topic": "Crew roles",
+          "kind": "Scenario",
+          "difficulty": "intermediate",
+          "objective": "Recognize role clarity for positioning personnel",
+          "stem": "A crew member is travelling to another location without operating that flight. Which term best describes this role?",
+          "options": [
+            "Operating captain",
+            "Positioning cabin crew",
+            "Ground dispatcher",
+            "Cabin passenger service supervisor"
+          ],
+          "answer": 1,
+          "explanation": "خدمه positioning برای جابه‌جایی به محل دیگر سفر می‌کنند و خدمه عملیاتی همان پرواز نیستند؛ فرمانده، مسئول اعزام و سرپرست خدمات تعریف این موقعیت نیستند.",
+          "source": "OM-CCOM 00.pdf | PDF page 31 | Deadhead / positioning cabin crew"
+        },
+        {
+          "id": "D05-9",
+          "page": 31,
+          "topic": "Crew wellbeing",
+          "kind": "Comprehension",
+          "difficulty": "basic",
+          "objective": "Recognize regular nutrition as a wellbeing principle",
+          "stem": "Which general principle does the manual emphasize about nutrition during flight duty?",
+          "options": [
+            "Crew members should have regular meals",
+            "Nutrition matters only on days off",
+            "Crew members should avoid all meals on duty",
+            "A meal is needed only if a passenger requests one"
+          ],
+          "answer": 0,
+          "explanation": "صرف وعده‌های منظم برای خدمه مورد تأکید است؛ غذا فقط برای روز تعطیل یا درخواست مسافر نیست و حذف کامل وعده‌ها توصیه نشده است.",
+          "source": "OM-CCOM 00.pdf | PDF page 31 | Crew meal during flight"
+        },
+        {
+          "id": "D05-10",
+          "page": 32,
+          "topic": "Flight theory",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Identify lift",
+          "stem": "Which force acts against aircraft weight to support flight?",
+          "options": [
+            "Thrust",
+            "Drag",
+            "Friction",
+            "Lift"
+          ],
+          "answer": 3,
+          "explanation": "Lift نیروی بالابر در برابر وزن است؛ thrust نیروی پیش‌برنده و drag مقاومت حرکت است؛ اصطکاک یکی از پدیده‌های ایجاد مقاومت است.",
+          "source": "OM-CCOM 00.pdf | PDF page 32 | Theory of flight"
+        },
+        {
+          "id": "D05-11",
+          "page": 32,
+          "topic": "Flight theory",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Identify drag",
+          "stem": "Which force describes air resistance to an aircraft's motion?",
+          "options": [
+            "Weight",
+            "Lift",
+            "Drag",
+            "Thrust"
+          ],
+          "answer": 2,
+          "explanation": "Drag مقاومت هوا در برابر حرکت است؛ وزن ناشی از گرانش، lift بالابر و thrust پیش‌برنده‌اند.",
+          "source": "OM-CCOM 00.pdf | PDF page 32 | Theory of flight"
+        },
+        {
+          "id": "D05-12",
+          "page": 32,
+          "topic": "Flight theory",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Identify thrust",
+          "stem": "Which force is generated by propulsion to overcome drag?",
+          "options": [
+            "Weight",
+            "Thrust",
+            "Lift",
+            "Gravity"
+          ],
+          "answer": 1,
+          "explanation": "Thrust نیروی حاصل از پیشرانش برای مقابله با drag است؛ وزن و گرانش به سمت پایین و lift در برابر وزن عمل می‌کنند.",
+          "source": "OM-CCOM 00.pdf | PDF page 32 | Theory of flight"
+        },
+        {
+          "id": "D05-13",
+          "page": 32,
+          "topic": "Flight theory",
+          "kind": "Application",
+          "difficulty": "intermediate",
+          "objective": "Relate weight increase to lift requirement",
+          "stem": "All else being equal, what happens to the lift needed to support a heavier aircraft?",
+          "options": [
+            "It increases",
+            "It is replaced by drag",
+            "It becomes unnecessary",
+            "It must decrease"
+          ],
+          "answer": 0,
+          "explanation": "با افزایش وزن، برای پشتیبانی از هواپیما نیروی بالابر بیشتری لازم است؛ drag جای آن را نمی‌گیرد، نیاز به بالابر از بین نمی‌رود و کاهش نمی‌یابد.",
+          "source": "OM-CCOM 00.pdf | PDF page 32 | Theory of flight"
+        },
+        {
+          "id": "D05-14",
+          "page": 32,
+          "topic": "Flight theory",
+          "kind": "Comprehension",
+          "difficulty": "basic",
+          "objective": "Explain role of smooth aerodynamic surfaces",
+          "stem": "Why are aircraft surfaces designed to be smooth from an aerodynamic perspective?",
+          "options": [
+            "To increase gravitational attraction",
+            "To reduce frictional drag",
+            "To remove the need for lift",
+            "To generate additional weight"
+          ],
+          "answer": 1,
+          "explanation": "سطوح صاف مقاومت اصطکاکی را کاهش می‌دهند؛ جاذبه را افزایش نمی‌دهند، نیاز به بالابر را حذف نمی‌کنند و هدف افزایش وزن نیست.",
+          "source": "OM-CCOM 00.pdf | PDF page 32 | Theory of flight"
+        },
+        {
+          "id": "D05-15",
+          "page": 33,
+          "topic": "SOP principles",
+          "kind": "Comprehension",
+          "difficulty": "basic",
+          "objective": "Identify manufacturer alignment as SOP design principle",
+          "stem": "According to the manual, what should standard operating procedures reflect?",
+          "options": [
+            "Personal preferences of each passenger",
+            "Advertising priorities alone",
+            "Unwritten personal customs of individual crew members",
+            "The manufacturer's design and operating philosophy"
+          ],
+          "answer": 3,
+          "explanation": "رویه‌های استاندارد باید با فلسفه طراحی و بهره‌برداری سازنده هماهنگ باشند؛ سلیقه مسافر، تبلیغات و عادت فردی مبنای آن‌ها نیستند.",
+          "source": "OM-CCOM 00.pdf | PDF page 33 | Standard operating procedures introduction"
+        },
+        {
+          "id": "D05-16",
+          "page": 33,
+          "topic": "Training competence",
+          "kind": "Application",
+          "difficulty": "intermediate",
+          "objective": "Recognize instruction and demonstrated competence",
+          "stem": "Which approach meets the general regulatory expectation for assigned operations personnel?",
+          "options": [
+            "Rely only on seniority without instruction",
+            "Assign duties without verifying understanding",
+            "Ensure instruction, demonstrated ability and awareness of responsibilities",
+            "Treat training as optional when experience is claimed"
+          ],
+          "answer": 2,
+          "explanation": "پرسنل باید آموزش مناسب ببینند، توانایی خود را نشان دهند و مسئولیت‌ها را بشناسند؛ ارشدیت یا ادعای تجربه بدون آموزش و بررسی کافی نیست.",
+          "source": "OM-CCOM 00.pdf | PDF page 33 | Regulatory"
+        },
+        {
+          "id": "D05-17",
+          "page": 34,
+          "topic": "Flight terminology",
+          "kind": "Comprehension",
+          "difficulty": "basic",
+          "objective": "Recognize general ground movement after landing",
+          "stem": "In general flight terminology, what does taxi-in refer to?",
+          "options": [
+            "Climbing toward cruising altitude",
+            "Ground movement toward the parking area after landing",
+            "Maintaining level cruise",
+            "Reducing altitude before approach"
+          ],
+          "answer": 1,
+          "explanation": "Taxi-in به حرکت روی زمین به‌سوی محل توقف پس از فرود اشاره دارد؛ climb، cruise و descent مراحل دیگر پرواز هستند.",
+          "source": "OM-CCOM 00.pdf | PDF page 34 | Phases of flight"
+        },
+        {
+          "id": "D05-18",
+          "page": 34,
+          "topic": "Communication",
+          "kind": "Recall",
+          "difficulty": "basic",
+          "objective": "Identify broad communication counterparts",
+          "stem": "Which set describes the three broad cabin crew communication groups in the manual?",
+          "options": [
+            "Only passengers, agents and caterers",
+            "Only cabin crew and maintenance contractors",
+            "Travel agencies, ground transport and ticketing",
+            "Flight deck, passengers and fellow cabin crew"
+          ],
+          "answer": 3,
+          "explanation": "سه گروه ارتباطی شامل کابین خلبان، مسافران و سایر خدمه کابین‌اند؛ مجموعه‌های دیگر کامل یا مطابق دسته‌بندی متن نیستند.",
+          "source": "OM-CCOM 00.pdf | PDF page 34 | Communication and co-ordination"
+        },
+        {
+          "id": "D05-19",
+          "page": 35,
+          "topic": "Crew coordination",
+          "kind": "Scenario",
+          "difficulty": "intermediate",
+          "objective": "Support coordination when instructions appear unsuitable",
+          "stem": "A crew member believes an instruction may not fit the situation. Which general communication behavior best reflects CRM?",
+          "options": [
+            "Ignore the issue and remain silent",
+            "Make an unrelated public announcement",
+            "Raise the concern and discuss the appropriate course with the commander",
+            "Replace the instruction with a personal rule without discussion"
+          ],
+          "answer": 2,
+          "explanation": "طرح نگرانی و گفت‌وگوی حرفه‌ای با فرمانده مطابق اصل CRM است؛ سکوت، اعلام عمومی نامرتبط یا جایگزینی خودسرانه به هماهنگی کمک نمی‌کند.",
+          "source": "OM-CCOM 00.pdf | PDF page 35 | General flight and cabin crew communication"
+        },
+        {
+          "id": "D05-20",
+          "page": 35,
+          "topic": "Crew coordination",
+          "kind": "Scenario",
+          "difficulty": "intermediate",
+          "objective": "Recognize value of clear communication",
+          "stem": "An instructor asks why effective communication matters particularly in unusual situations. What is the strongest reason?",
+          "options": [
+            "It helps crew coordinate and can improve safety outcomes",
+            "It mainly improves promotional announcements",
+            "It reduces the need to know one's own responsibilities",
+            "It replaces professional judgement and teamwork"
+          ],
+          "answer": 0,
+          "explanation": "ارتباط روشن در شرایط غیرعادی هماهنگی را تقویت می‌کند و می‌تواند بر ایمنی اثر بگذارد؛ تبلیغات هدف آن نیست و جای مسئولیت‌پذیری، قضاوت حرفه‌ای یا کار تیمی را نمی‌گیرد.",
+          "source": "OM-CCOM 00.pdf | PDF page 35 | Communication between flight deck and cabin"
+        }
+      ],
+      "focusFa": "آمادگی خدمه، مبانی پرواز و ارتباط حرفه‌ای",
+      "titleFa": "آمادگی خدمه و مبانی پرواز"
     }
   ]
 }
