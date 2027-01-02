@@ -42,3 +42,6 @@
 
 /* Constrain original uncropped logo asset to its deliberate transparent-margin viewport. */
 .official-brand{contain:paint;min-width:0}.detail-symbol,.detail-head>div{min-width:0}.detail-head{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}@media(max-width:650px){.detail-head{grid-template-columns:minmax(0,1fr)}}
+
+/* New editorial idea cards follow the existing desktop row rhythm. */
+@media(min-width:651px){.glass-card[data-id=inspectify],.glass-card[data-id=uniplaces]{grid-column:span 6}}
